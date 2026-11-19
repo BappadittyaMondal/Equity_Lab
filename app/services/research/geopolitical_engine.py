@@ -640,3 +640,73 @@ def evaluate_physical_disruption_gate(
     }
 
 
+# Phase 209: Sub-National State Fiscal & DISCOM Counterparty Sieve
+SUB_NATIONAL_STATE_FISCAL_REGISTRY: Dict[str, Dict[str, Any]] = {
+    "PUNJAB": {"status": "CRITICAL_FISCAL_STRESS", "haircut_pct": -15.0, "discom_delay_days": 180, "risk_tier": "HIGH_VULNERABILITY"},
+    "BIHAR": {"status": "ELEVATED_DEFICIT", "haircut_pct": -10.0, "discom_delay_days": 120, "risk_tier": "MODERATE_VULNERABILITY"},
+    "JHARKHAND": {"status": "ELEVATED_DEFICIT", "haircut_pct": -10.0, "discom_delay_days": 120, "risk_tier": "MODERATE_VULNERABILITY"},
+    "KERALA": {"status": "HIGH_DEBT_SERVICING", "haircut_pct": -10.0, "discom_delay_days": 90, "risk_tier": "MODERATE_VULNERABILITY"},
+    "GUJARAT": {"status": "INDUSTRIAL_CAPEX_CORRIDOR", "haircut_pct": 10.0, "discom_delay_days": 30, "risk_tier": "LOW_POLICY_TAILWIND"},
+    "MAHARASHTRA": {"status": "INDUSTRIAL_CAPEX_CORRIDOR", "haircut_pct": 10.0, "discom_delay_days": 30, "risk_tier": "LOW_POLICY_TAILWIND"},
+    "UTTAR_PRADESH": {"status": "DEFENSE_INDUSTRIAL_CORRIDOR", "haircut_pct": 12.0, "discom_delay_days": 45, "risk_tier": "LOW_POLICY_TAILWIND"},
+    "TAMIL_NADU": {"status": "INDUSTRIAL_MANUFACTURING_HUB", "haircut_pct": 8.0, "discom_delay_days": 60, "risk_tier": "LOW_POLICY_TAILWIND"},
+    "KARNATAKA": {"status": "TECH_AND_AEROSPACE_CORRIDOR", "haircut_pct": 8.0, "discom_delay_days": 45, "risk_tier": "LOW_POLICY_TAILWIND"},
+}
+
+
+def evaluate_sub_national_fiscal_risk(
+    symbol: str,
+    client_states: Optional[List[str]] = None,
+    order_book_cr: Optional[float] = None,
+    discom_exposure_pct: Optional[float] = None,
+    sector: Optional[str] = None
+) -> Dict[str, Any]:
+    """Phase 209: Evaluates infrastructure, EPC, and power companies against sub-national state-level fiscal insolvency."""
+    clean_sym = normalize_symbol(symbol)
+    states = [s.upper().strip() for s in (client_states or []) if s]
+    discom_pct = float(discom_exposure_pct) if discom_exposure_pct is not None else 0.0
+
+    if not states and discom_pct == 0.0:
+        return {
+            "symbol": clean_sym,
+            "status": "NO_STATE_CONCENTRATION_OBSERVED",
+            "sub_national_overlay_pct": 0.0,
+            "discom_exposure_pct": 0.0,
+            "is_counterparty_stressed": False,
+            "thesis": "No state-level revenue concentration or DISCOM overdue exposure observed.",
+            "flags": []
+        }
+
+    net_overlay = 0.0
+    flags = []
+    high_stress_count = 0
+
+    for st in states:
+        reg = SUB_NATIONAL_STATE_FISCAL_REGISTRY.get(st)
+        if reg:
+            net_overlay += reg["haircut_pct"]
+            if reg["haircut_pct"] < 0:
+                high_stress_count += 1
+                flags.append(f"State Fiscal Stress ({st}): {reg['status']} (Delayed receivables ~{reg['discom_delay_days']}d).")
+            else:
+                flags.append(f"State Policy Tailwind ({st}): {reg['status']} (Healthy realization cycles).")
+
+    if discom_pct > 40.0:
+        net_overlay -= 10.0
+        flags.append(f"Elevated DISCOM Overdue Risk: {discom_pct:.1f}% exposure to state power distribution utilities.")
+
+    bounded_overlay = round(max(-25.0, min(15.0, net_overlay)), 2)
+    is_stressed = bounded_overlay < -5.0
+
+    return {
+        "symbol": clean_sym,
+        "status": "SUB_NATIONAL_FISCAL_STRESS" if is_stressed else "SUB_NATIONAL_CORRIDOR_HEALTHY",
+        "sub_national_overlay_pct": bounded_overlay,
+        "discom_exposure_pct": discom_pct,
+        "high_stress_state_count": high_stress_count,
+        "is_counterparty_stressed": is_stressed,
+        "thesis": f"Sub-national fiscal overlay of {bounded_overlay:+.1f}% based on state geographic footprint ({len(states)} states).",
+        "flags": flags
+    }
+
+

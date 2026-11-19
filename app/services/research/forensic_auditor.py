@@ -260,6 +260,74 @@ class ForensicAuditResult:
     confidence_score: float = 1.0
     missing_metrics: List[str] = field(default_factory=list)
     cadr_result: Optional[CADRResult] = None   # Phase 135: CADR gate result
+    msme_fragility_result: Optional["MSMEFragilityResult"] = None  # Phase 207: MSME fragility sieve
+
+
+@dataclass
+class MSMEFragilityResult:
+    """Phase 207: MSME Counterparty Fragility forensic assessment result."""
+    dso: Optional[float]                          # Days Sales Outstanding
+    unorganized_channel_pct: Optional[float]      # Estimated % sales to unorganized MSMEs
+    fragility_score: Optional[float]              # 0 to 100 (higher = greater counterparty distress)
+    is_fragile: bool
+    status: str                                   # "STABLE" | "MODERATE_STRESS" | "CRITICAL_MSME_FRAGILITY" | "DATA_UNAVAILABLE"
+    risk_haircut_pct: float                       # 0.0 to 25.0% sizing haircut (Tier 2, non-fatal veto)
+    rationale: str
+
+
+def compute_msme_fragility(
+    dso: Optional[float] = None,
+    unorganized_channel_pct: Optional[float] = None,
+    receivables_to_revenue_pct: Optional[float] = None,
+    archetype: str = "GENERAL",
+) -> MSMEFragilityResult:
+    """Phase 207: Evaluates B2B client base vulnerability to Section 43B(h) and Account Aggregator formalization shocks."""
+    if dso is None and receivables_to_revenue_pct is None:
+        return MSMEFragilityResult(
+            dso=None,
+            unorganized_channel_pct=unorganized_channel_pct,
+            fragility_score=None,
+            is_fragile=False,
+            status="DATA_UNAVAILABLE",
+            risk_haircut_pct=0.0,
+            rationale="Debtor collection days (DSO) unobserved; failing closed with neutral risk haircut."
+        )
+
+    effective_dso = float(dso) if dso is not None else 60.0
+    unorg_pct = float(unorganized_channel_pct) if unorganized_channel_pct is not None else (65.0 if effective_dso > 120.0 else 30.0)
+
+    # Compute composite fragility index (0-100)
+    raw_score = (effective_dso / 180.0) * 60.0 + (min(100.0, unorg_pct) / 100.0) * 40.0
+    fragility_score = round(min(100.0, max(0.0, raw_score)), 1)
+
+    # Turnaround archetype contextual forgiveness
+    is_turnaround = archetype.upper() in ("TURNAROUND", "DISTRESS", "RECOVERY")
+
+    if effective_dso > 150.0 or (effective_dso > 120.0 and unorg_pct >= 50.0):
+        status = "CRITICAL_MSME_FRAGILITY"
+        is_fragile = True
+        haircut = 15.0 if is_turnaround else 25.0
+        rationale = f"Critical MSME counterparty risk (DSO={effective_dso:.1f}d, Unorganized={unorg_pct:.1f}%): severe exposure to Section 43B(h) payment default shock (Haircut: {haircut:.1f}%)."
+    elif effective_dso > 90.0 or unorg_pct >= 40.0:
+        status = "MODERATE_STRESS"
+        is_fragile = False
+        haircut = 10.0 if not is_turnaround else 5.0
+        rationale = f"Moderate working capital elongation (DSO={effective_dso:.1f}d, Unorganized={unorg_pct:.1f}%): monitor debtor collections (Haircut: {haircut:.1f}%)."
+    else:
+        status = "STABLE"
+        is_fragile = False
+        haircut = 0.0
+        rationale = f"Healthy debtor turnover (DSO={effective_dso:.1f}d, Unorganized={unorg_pct:.1f}%): low exposure to informal vendor insolvency."
+
+    return MSMEFragilityResult(
+        dso=effective_dso,
+        unorganized_channel_pct=unorg_pct,
+        fragility_score=fragility_score,
+        is_fragile=is_fragile,
+        status=status,
+        risk_haircut_pct=haircut,
+        rationale=rationale
+    )
 
 
 class ForensicAuditor:
@@ -283,6 +351,9 @@ class ForensicAuditor:
         shares_before_action: Optional[float] = None,
         shares_after_action: Optional[float] = None,
         buyback_explains: Optional[bool] = None,
+        # Phase 207: MSME Counterparty Fragility parameters
+        dso: Optional[float] = None,
+        unorganized_channel_pct: Optional[float] = None,
     ) -> ForensicAuditResult:
         """Perform comprehensive forensic audit on an equity without silent default assumptions.
 
@@ -408,6 +479,18 @@ class ForensicAuditor:
             # No score penalty — contextual advisory only
             red_flags.append(f"[CAUTION] {cadr_result.flag_message}")
 
+        # 7. Phase 207: MSME Counterparty Fragility Sieve
+        msme_fragility = compute_msme_fragility(
+            dso=dso,
+            unorganized_channel_pct=unorganized_channel_pct,
+            archetype=archetype,
+        )
+        if msme_fragility.is_fragile:
+            score = max(0.0, score - (msme_fragility.risk_haircut_pct * 0.5))
+            red_flags.append(f"[MSME_FRAGILITY] {msme_fragility.rationale}")
+        elif msme_fragility.status == "MODERATE_STRESS":
+            red_flags.append(f"[CAUTION] {msme_fragility.rationale}")
+
         divergence = bool(
             net_income_3y_cagr is not None and ocf_3y_cagr is not None and
             net_income_3y_cagr > 10.0 and ocf_3y_cagr < 0.0
@@ -427,4 +510,5 @@ class ForensicAuditor:
             confidence_score=confidence_score,
             missing_metrics=missing_metrics,
             cadr_result=cadr_result,
+            msme_fragility_result=msme_fragility,
         )

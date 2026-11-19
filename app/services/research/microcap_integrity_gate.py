@@ -26,6 +26,7 @@ class MicroCapGateResult:
     adv_quality: str = "VERIFIED_20D"  # "VERIFIED_20D", "PROXY_10D_MINIMUM", "INSUFFICIENT"
     order_adv_participation_cap_pct: float = 10.0
     target_portfolio_allocation_cap_pct: float = 5.0
+    circuit_proximity_buffer_pct: Optional[float] = None  # Phase 211
     veto_reasons: List[str] = field(default_factory=list)
 
 
@@ -38,6 +39,11 @@ def evaluate_microcap_integrity_gate(
     circuit_band_pct: Optional[float] = None,
     as_of: Optional[Any] = None,
     market_cap_cr: Optional[float] = None,
+    # Phase 211: Circuit Proximity & Structural Liquidity parameters
+    current_price: Optional[float] = None,
+    lower_circuit_limit: Optional[float] = None,
+    bid_quantity: Optional[float] = None,
+    ask_quantity: Optional[float] = None,
 ) -> MicroCapGateResult:
     """Evaluate micro/small-cap liquidity, governance, and surveillance gates for an equity."""
     clean_sym = normalize_symbol(symbol)
@@ -112,12 +118,28 @@ def evaluate_microcap_integrity_gate(
     if adtv_valid and target_portfolio_value_inr * 0.05 > max_position_size_inr:
         veto_reasons.append(f"Target allocation exceeds 10% 20D ADTV liquidity cap (Max ₹{max_position_size_inr:,.0f}).")
 
+    # 6. Phase 211: Circuit Proximity Buffer & Zero-Bid Liquidity Trap
+    circuit_buffer = None
+    if current_price is not None and lower_circuit_limit is not None:
+        cp = float(current_price)
+        lc = float(lower_circuit_limit)
+        if cp > 0 and lc > 0:
+            circuit_buffer = round(((cp - lc) / cp) * 100.0, 2)
+            if circuit_buffer <= 1.5:
+                veto_reasons.append(f"Circuit Lock Trap: Current price (₹{cp:.2f}) is within {circuit_buffer:.1f}% of lower circuit limit (₹{lc:.2f}). Liquidity freeze risk.")
+
+    if bid_quantity is not None and ask_quantity is not None:
+        bq = float(bid_quantity)
+        aq = float(ask_quantity)
+        if bq == 0.0 and aq > 0.0:
+            veto_reasons.append(f"Zero Bid Liquidity Trap: Total bid depth is 0 with {aq:,.0f} shares offered on sell side. Exit impossible.")
+
     pass_all = len(veto_reasons) == 0 and len(missing_evidence) == 0
     all_reasons = veto_reasons + missing_evidence
 
     if pass_all:
         status_code = "APPROVED"
-    elif any("exceeds maximum 20.0%" in r or "surveillance restriction" in r or "below minimum 0.70" in r for r in veto_reasons):
+    elif any("exceeds maximum 20.0%" in r or "surveillance restriction" in r or "below minimum 0.70" in r or "Circuit Lock Trap" in r or "Zero Bid Liquidity Trap" in r for r in veto_reasons):
         status_code = "REJECTED_GATE_VETO"
     elif not adtv_valid or missing_evidence:
         status_code = "REJECTED_INSUFFICIENT_DATA"
@@ -134,5 +156,6 @@ def evaluate_microcap_integrity_gate(
         cfo_ebitda_ratio=cfo_ratio,
         asm_gsm_stage=surv_stage,
         adv_quality=adv_quality,
+        circuit_proximity_buffer_pct=circuit_buffer,
         veto_reasons=veto_reasons
     )

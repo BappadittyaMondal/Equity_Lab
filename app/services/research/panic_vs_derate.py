@@ -236,7 +236,7 @@ def classify_panic_vs_derate(item: Dict[str, Any]) -> Dict[str, Any]:
             "Do not commit capital until one direction is confirmed."
         )
 
-    return {
+    res = {
         "verdict": verdict,
         "panic_signal_count": p,
         "derate_signal_count": d,
@@ -251,4 +251,62 @@ def classify_panic_vs_derate(item: Dict[str, Any]) -> Dict[str, Any]:
             "requiring confirmation from next quarterly filing. "
             "Thresholds: RSI≤40, drop≥15%, ROCE_QoQ≤-3pp, P/E≤85% of 1Y avg."
         ),
+    }
+
+    # Phase 210: Enrich with Refinancing Solvency Frontier if debt metrics present
+    if any(k in item for k in ("short_term_debt", "current_borrowings", "debt_due_1y", "finance_costs", "interest_expense", "cfo_latest")):
+        res["solvency_frontier"] = evaluate_refinancing_solvency_frontier(item)
+
+    return res
+
+
+# Phase 210: Refinancing Solvency Frontier Engine
+def evaluate_refinancing_solvency_frontier(item: Dict[str, Any]) -> Dict[str, Any]:
+    """Phase 210: Evaluates whether a sharp price drop is a transitory multiple compression
+    buying opportunity or a structural refinancing insolvency trap.
+
+    Refinancing Stress Ratio (RSR):
+        RSR = (Debt Due within 12M + Annual Finance Cost) / max(1.0, CFO + Liquid Cash)
+    """
+    clean_sym = str(item.get("symbol", "UNKNOWN")).upper().strip()
+    short_term_debt = float(item.get("short_term_debt") or item.get("current_borrowings") or item.get("debt_due_1y") or 0.0)
+    finance_cost = float(item.get("finance_costs") or item.get("interest_expense") or item.get("annual_interest") or 0.0)
+    cfo = float(item.get("cfo_latest") or item.get("cfo") or item.get("operating_cash_flow") or 0.0)
+    cash = float(item.get("cash_and_equivalents") or item.get("cash") or item.get("surplus_cash") or 0.0)
+    total_debt = float(item.get("debt") or item.get("total_debt") or short_term_debt)
+
+    liquid_capacity = max(1.0, cfo + cash)
+    refinancing_obligations = short_term_debt + finance_cost
+
+    rsr = round(refinancing_obligations / liquid_capacity, 2) if liquid_capacity > 0 else 9.99
+
+    is_zero_net_debt = (total_debt - cash) <= 0.0
+
+    if is_zero_net_debt or (rsr <= 0.50 and cfo > 0):
+        verdict = "TRANSITORY_PANIC_BUYING_OPPORTUNITY"
+        risk_level = "LOW_SOLVENCY_RISK"
+        sizing_action = "PERMIT_STAGED_SIP_ACCUMULATION"
+        thesis = f"Zero near-term refinancing threat (RSR={rsr:.2f}, Net Debt={total_debt - cash:.1f}Cr). Price drop is purely transitory multiple compression."
+    elif rsr > 1.25 or (cfo < 0 and short_term_debt > cash):
+        verdict = "REFINANCING_DISTRESS_TRAP"
+        risk_level = "CRITICAL_SOLVENCY_RISK"
+        sizing_action = "HARD_AVOID_OR_LIQUIDATE"
+        thesis = f"Critical debt refinancing wall (RSR={rsr:.2f} > 1.25, CFO={cfo:.1f}Cr). Corporate liquidity cannot service debt maturities without dilution or NCLT."
+    else:
+        verdict = "MODERATE_SOLVENCY_BUFFER"
+        risk_level = "MONITOR_DEBT_MATURITIES"
+        sizing_action = "APPLY_25PCT_SIZING_HAIRCUT"
+        thesis = f"Moderate refinancing coverage (RSR={rsr:.2f}). Monitor upcoming debt maturities."
+
+    return {
+        "symbol": clean_sym,
+        "refinancing_stress_ratio": rsr,
+        "verdict": verdict,
+        "risk_level": risk_level,
+        "sizing_action": sizing_action,
+        "short_term_debt_cr": short_term_debt,
+        "finance_cost_cr": finance_cost,
+        "liquid_capacity_cr": round(liquid_capacity, 1),
+        "is_zero_net_debt": is_zero_net_debt,
+        "thesis": thesis
     }

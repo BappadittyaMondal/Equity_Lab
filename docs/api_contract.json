@@ -4894,6 +4894,62 @@
         }
       }
     },
+    "/api/v1/research/ai-committee/master-council-review": {
+      "post": {
+        "tags": [
+          "Next-Gen AI Committee & Intelligence"
+        ],
+        "summary": "Run Master Council Review",
+        "description": "Run Simulated Master Investor Council (10 superstar investors & top fund managers) debate.",
+        "operationId": "run_master_council_review_api_v1_research_ai_committee_master_council_review_post",
+        "parameters": [
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MasterCouncilReviewRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Run Master Council Review Api V1 Research Ai Committee Master Council Review Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/research/ai-committee/governance-audit/{symbol}": {
       "get": {
         "tags": [
@@ -5209,6 +5265,174 @@
                   "type": "object",
                   "additionalProperties": true,
                   "title": "Response Get Evt Tail Metrics Api V1 Research Ai Committee Evt Tail  Symbol  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/research/ai-committee/superstar-radar": {
+      "post": {
+        "tags": [
+          "Next-Gen AI Committee & Intelligence"
+        ],
+        "summary": "Get Superstar Radar",
+        "description": "Query multi-tier smart money radar (Individual HNIs, Domestic DIIs, Foreign FIIs).",
+        "operationId": "get_superstar_radar_api_v1_research_ai_committee_superstar_radar_post",
+        "parameters": [
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SuperstarRadarRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Superstar Radar Api V1 Research Ai Committee Superstar Radar Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/research/ai-committee/superstar-reconstruct": {
+      "post": {
+        "tags": [
+          "Next-Gen AI Committee & Intelligence"
+        ],
+        "summary": "Reconstruct Superstar Deals",
+        "description": "Reconstruct exact entry/exit/trim transactions and forensic attributions across filings and deals.",
+        "operationId": "reconstruct_superstar_deals_api_v1_research_ai_committee_superstar_reconstruct_post",
+        "parameters": [
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SuperstarReconstructRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Reconstruct Superstar Deals Api V1 Research Ai Committee Superstar Reconstruct Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/research/ai-committee/insider-warrant-radar": {
+      "post": {
+        "tags": [
+          "Next-Gen AI Committee & Intelligence"
+        ],
+        "summary": "Audit Insider And Warrants",
+        "description": "Audit SEBI PIT Regulation 7(2) insider market flows and preferential warrant moneyness.",
+        "operationId": "audit_insider_and_warrants_api_v1_research_ai_committee_insider_warrant_radar_post",
+        "parameters": [
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InsiderWarrantRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Audit Insider And Warrants Api V1 Research Ai Committee Insider Warrant Radar Post"
                 }
               }
             }
@@ -6387,12 +6611,34 @@
         ],
         "summary": "Get Flagged Surveillance",
         "operationId": "get_flagged_surveillance_api_v1_data_surveillance_flagged_get",
+        "parameters": [
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Successful Response",
             "content": {
               "application/json": {
                 "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
               }
             }
           }
@@ -6414,6 +6660,16 @@
             "schema": {
               "type": "string",
               "title": "Symbol"
+            }
+          },
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "X-Api-Key"
             }
           }
         ],
@@ -9580,6 +9836,74 @@
         "type": "object",
         "title": "InsiderConvictionSignal"
       },
+      "InsiderWarrantRequest": {
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "title": "Symbol",
+            "example": "KEDIA_PICK"
+          },
+          "pit_transactions": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pit Transactions"
+          },
+          "warrants": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Warrants"
+          },
+          "current_market_price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Market Price",
+            "example": 350.0
+          },
+          "debt_to_equity": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Debt To Equity",
+            "example": 0.15
+          }
+        },
+        "type": "object",
+        "required": [
+          "symbol"
+        ],
+        "title": "InsiderWarrantRequest"
+      },
       "LogPredictionRequest": {
         "properties": {
           "symbol": {
@@ -10239,6 +10563,51 @@
           "meta"
         ],
         "title": "MarketRegimeResponse"
+      },
+      "MasterCouncilReviewRequest": {
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "title": "Symbol",
+            "example": "SHILCHAR"
+          },
+          "stock_data": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stock Data"
+          },
+          "requested_members": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Requested Members",
+            "example": [
+              "RAAMDEO_AGRAWAL",
+              "ANIL_LAMBA",
+              "PRASHANT_JAIN"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "symbol"
+        ],
+        "title": "MasterCouncilReviewRequest"
       },
       "MetaHeader": {
         "properties": {
@@ -11564,6 +11933,21 @@
               }
             ],
             "title": "Base Recommended Pct"
+          },
+          "tilt_protection_active": {
+            "type": "boolean",
+            "title": "Tilt Protection Active",
+            "default": false
+          },
+          "tilt_multiplier": {
+            "type": "number",
+            "title": "Tilt Multiplier",
+            "default": 1.0
+          },
+          "consecutive_stop_losses": {
+            "type": "integer",
+            "title": "Consecutive Stop Losses",
+            "default": 0
           }
         },
         "type": "object",
@@ -12608,6 +12992,122 @@
           "symbol"
         ],
         "title": "StressTestRequest"
+      },
+      "SuperstarRadarRequest": {
+        "properties": {
+          "tier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tier",
+            "example": "INDIVIDUAL"
+          },
+          "action": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Action",
+            "example": "FRESH_ENTRY"
+          },
+          "sample_records": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sample Records"
+          }
+        },
+        "type": "object",
+        "title": "SuperstarRadarRequest"
+      },
+      "SuperstarReconstructRequest": {
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "title": "Symbol",
+            "example": "JYOTISTRUC"
+          },
+          "current_holders": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Holders"
+          },
+          "historical_holders": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Historical Holders"
+          },
+          "bulk_deals": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bulk Deals"
+          },
+          "stock_data": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stock Data"
+          }
+        },
+        "type": "object",
+        "required": [
+          "symbol"
+        ],
+        "title": "SuperstarReconstructRequest"
       },
       "SurveillanceRecord": {
         "properties": {

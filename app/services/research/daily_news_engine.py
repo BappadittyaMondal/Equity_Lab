@@ -23,44 +23,199 @@ from urllib.error import URLError
 logger = logging.getLogger(__name__)
 
 # ─────────────────────────────────────────────────────────────────────────────
-# RSS Source Registry
+# RSS Source Registry — 22-Portal Multi-Tier Network
+# Includes all 20 verified national/global portals + BSE/TradeBrains feeds.
 # ─────────────────────────────────────────────────────────────────────────────
 
 RSS_SOURCES = [
+    # ── Tier 1: Primary Exchange & Global Wires (Weight: 1.00) ──────────────
+    {
+        "name": "BSE_Corp_Announcements",
+        "url": "https://www.bseindia.com/data/xml/corporate_announcements.xml",
+        "category": "REGULATORY",
+        "tier": 1,
+        "authority_weight": 1.00,
+        "description": "SEBI LODR regulatory disclosures & official corporate filings",
+    },
+    {
+        "name": "Reuters_India",
+        "url": "https://www.reutersagency.com/feed/?taxonomy=markets&post_type=best",
+        "category": "GLOBAL_WIRE",
+        "tier": 1,
+        "authority_weight": 1.00,
+        "description": "Global wire service; objective reporting on M&A, GDP, and FII flows (Rank #15)",
+    },
+
+    # ── Tier 2: Premier Institutional Financial Dailies (Weight: 0.90) ──────
+    {
+        "name": "The_Economic_Times",
+        "url": "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms",
+        "category": "BUSINESS_DAILY",
+        "tier": 2,
+        "authority_weight": 0.90,
+        "description": "Top-ranked financial daily; corporate announcements & RBI policy (Rank #2)",
+    },
+    {
+        "name": "Livemint_Markets",
+        "url": "https://www.livemint.com/rss/markets",
+        "category": "BUSINESS_DAILY",
+        "tier": 2,
+        "authority_weight": 0.90,
+        "description": "Sharp macroeconomic analysis and clean data journalism (Rank #3)",
+    },
+    {
+        "name": "Business_Standard",
+        "url": "https://www.business-standard.com/rss/markets-106.rss",
+        "category": "BUSINESS_DAILY",
+        "tier": 2,
+        "authority_weight": 0.90,
+        "description": "High editorial authority; banking, capex, and corporate commentary (Rank #4)",
+    },
+    {
+        "name": "NDTV_Profit",
+        "url": "https://www.ndtvprofit.com/rss/feed",
+        "category": "BROADCAST_DIGITAL",
+        "tier": 2,
+        "authority_weight": 0.90,
+        "description": "Formerly BloombergQuint; institutional-grade equity research (Rank #7)",
+    },
+    {
+        "name": "The_Financial_Express",
+        "url": "https://www.financialexpress.com/market/feed/",
+        "category": "BUSINESS_DAILY",
+        "tier": 2,
+        "authority_weight": 0.85,
+        "description": "Public policy, banking sector health, and Union Budgets (Rank #6)",
+    },
+
+    # ── Tier 3: Real-Time Market Broadcast & Concalls (Weight: 0.85) ────────
+    {
+        "name": "CNBC_TV18",
+        "url": "https://www.cnbctv18.com/commonfeeds/v1/cns/rss/market.xml",
+        "category": "BROADCAST_DIGITAL",
+        "tier": 3,
+        "authority_weight": 0.85,
+        "description": "Live brokerage calls, management interviews, and intraday triggers (Rank #5)",
+    },
+    {
+        "name": "ET_Now",
+        "url": "https://www.timesnownews.com/et-now/rss",
+        "category": "BROADCAST_DIGITAL",
+        "tier": 3,
+        "authority_weight": 0.85,
+        "description": "Times Network business channel; tracks live earnings & global cues (Rank #12)",
+    },
+
+    # ── Tier 4: Market Portals & Aggregators (Weight: 0.80) ──────────────────
     {
         "name": "Moneycontrol_Markets",
         "url": "https://www.moneycontrol.com/rss/marketreports.xml",
-        "category": "MARKET",
+        "category": "MARKET_PORTAL",
+        "tier": 4,
+        "authority_weight": 0.85,
+        "description": "Highest-traffic Indian investing site; NSE/BSE real-time news (Rank #1)",
     },
     {
-        "name": "Moneycontrol_Business",
-        "url": "https://www.moneycontrol.com/rss/business.xml",
-        "category": "BUSINESS",
+        "name": "Pulse_by_Zerodha",
+        "url": "https://pulse.zerodha.com/feed",
+        "category": "AGGREGATOR",
+        "tier": 4,
+        "authority_weight": 0.85,
+        "description": "Curates and deduplicates breaking headlines from all business outlets (Rank #13)",
     },
     {
-        "name": "ET_Markets",
-        "url": "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms",
-        "category": "MARKET",
+        "name": "Investing_com_India",
+        "url": "https://in.investing.com/rss/news_25.rss",
+        "category": "MARKET_DATA",
+        "tier": 4,
+        "authority_weight": 0.80,
+        "description": "Real-time Indian/global indices, commodities, and economic calendar (Rank #14)",
     },
     {
-        "name": "ET_Industry",
-        "url": "https://economictimes.indiatimes.com/industry/rssfeeds/13352306.cms",
-        "category": "INDUSTRY",
+        "name": "The_Hindu_BusinessLine",
+        "url": "https://www.thehindubusinessline.com/markets/feeder/default.rss",
+        "category": "BUSINESS_DAILY",
+        "tier": 4,
+        "authority_weight": 0.80,
+        "description": "Commodities, agriculture, logistics, and traditional manufacturing (Rank #11)",
+    },
+
+    # ── Tier 5: Forensic & Whistleblower Watchdogs (Weight: 0.95 for Governance)
+    {
+        "name": "Moneylife",
+        "url": "https://www.moneylife.in/rss/articles.xml",
+        "category": "FORENSIC_GOVERNANCE",
+        "tier": 5,
+        "authority_weight": 0.95,
+        "description": "Independent digital watchdog; investor protection & corporate scams (Rank #19)",
     },
     {
-        "name": "LiveMint_Markets",
-        "url": "https://www.livemint.com/rss/markets",
-        "category": "MARKET",
+        "name": "Finshots",
+        "url": "https://finshots.in/archive/rss/",
+        "category": "EXPLAINER",
+        "tier": 5,
+        "authority_weight": 0.75,
+        "description": "Daily newsletter breaking down complex financial/economic events (Rank #18)",
+    },
+
+    # ── Tier 6: Dedicated Equity Research & Value Portals (Weight: 0.75) ─────
+    {
+        "name": "Dalal_Street_Journal_DSIJ",
+        "url": "https://www.dsij.in/rss/feed",
+        "category": "EQUITY_RESEARCH",
+        "tier": 6,
+        "authority_weight": 0.75,
+        "description": "Mid-cap/small-cap analysis, IPO reviews, and corporate actions (Rank #17)",
+    },
+    {
+        "name": "Equitymaster",
+        "url": "https://www.equitymaster.com/rss/daily-profit-hunter.xml",
+        "category": "EQUITY_RESEARCH",
+        "tier": 6,
+        "authority_weight": 0.75,
+        "description": "Value investing views, daily market wrap-ups, and sector research (Rank #20)",
+    },
+    {
+        "name": "Business_Today",
+        "url": "https://www.businesstoday.in/rssfeeds/1912952.cms",
+        "category": "BUSINESS_MAGAZINE",
+        "tier": 6,
+        "authority_weight": 0.75,
+        "description": "Corporate leadership, industry trends, and market summaries (Rank #8)",
+    },
+    {
+        "name": "Businessworld",
+        "url": "https://www.businessworld.in/rss/corporate.xml",
+        "category": "BUSINESS_MAGAZINE",
+        "tier": 6,
+        "authority_weight": 0.70,
+        "description": "Corporate strategy, economic policy, startups, and market trends (Rank #16)",
     },
     {
         "name": "TradeBrains_All",
         "url": "https://tradebrains.in/feed/",
         "category": "EQUITY_IDEAS",
+        "tier": 6,
+        "authority_weight": 0.70,
+        "description": "Retail equity research and emerging stock analysis",
+    },
+
+    # ── Tier 7: Retail & Broadcast Alerts (Weight: 0.50 - Strict Clickbait Filter)
+    {
+        "name": "Goodreturns",
+        "url": "https://www.goodreturns.in/rss/money-business-news-fb.xml",
+        "category": "RETAIL_FINANCE",
+        "tier": 7,
+        "authority_weight": 0.50,
+        "description": "Retail gold/silver rates, stock updates, and personal wealth (Rank #9)",
     },
     {
-        "name": "BSE_Corp_Announcements",
-        "url": "https://www.bseindia.com/data/xml/corporate_announcements.xml",
-        "category": "REGULATORY",
+        "name": "Zee_Business",
+        "url": "https://www.zeebiz.com/market-news.xml",
+        "category": "RETAIL_BROADCAST",
+        "tier": 7,
+        "authority_weight": 0.50,
+        "description": "Bilingual stock recommendations, commodity trends, and alerts (Rank #10)",
     },
 ]
 

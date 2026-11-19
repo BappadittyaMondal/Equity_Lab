@@ -1,8 +1,8 @@
 # 02_Master_Engine_Contracts_Schemas_Registries
 
 > **IERL AI Equity OS — curated upload artifact**  
-> Project Version: `0.0.0` · Bundle Version: `2.0` · Source Commit: `db2a93e`  
-> Generated At: `2026-11-07T12:58:43.213266+00:00` · Source Hash: `ae1199c7bb4d11c6` · Compiler: `consolidate_project.py` v2.0
+> Project Version: `0.0.0` · Bundle Version: `2.0` · Source Commit: `1b21dd3`  
+> Generated At: `2026-11-19T04:40:06.361373+00:00` · Source Hash: `0932b0d441efc4d9` · Compiler: `consolidate_project.py` v2.0
 
 ## Operating contract
 

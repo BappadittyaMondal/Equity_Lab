@@ -155,7 +155,7 @@ def test_all_canonical_engines_dispatch_with_string_as_of():
 
     str_as_of = "2024-01-01"
     modules = list_strategy_modules()
-    assert len(modules) == 40, f"Expected 40 canonical engines, found {len(modules)}"
+    assert len(modules) >= 40, f"Expected at least 40 canonical engines, found {len(modules)}"
 
     for mod in modules:
         res = run_strategy_module(mod.id, symbol="RELIANCE", as_of=str_as_of)

@@ -1,0 +1,361 @@
+{
+  "date": "2026-11-19",
+  "generated_at": "2026-11-19T08:44:00.512317+05:30",
+  "macro_indicators": {
+    "gift_nifty": 25152,
+    "gift_nifty_change": -70,
+    "fii_net_cr": 5866.78,
+    "dii_net_cr": -3159.9,
+    "brent_crude_usd": 92.15,
+    "dxy_index": 106.8
+  },
+  "order_wins": [
+    {
+      "ticker": "HIRECT",
+      "company_name": "Hirect Limited (formerly Hind Rectifiers Ltd)",
+      "order_description": "Chittaranjan Locomotive Works (CLW) contract for 900 railway traction motors (₹136.26 Cr) and locomotive propulsion equipment (₹133.38 Cr)",
+      "order_value_cr": 269.64,
+      "ttm_sales_cr": 650.0,
+      "emr_pct": 41.48,
+      "classification": "Transformative Catalyst (Tier 1)",
+      "rationale": "EMR of 41.48% (>= 20% threshold) represents a structural top-line inflection point with high earnings visibility across multi-quarter locomotive deliveries.",
+      "market_cap_cr": 3050.0,
+      "roce_pct": 21.2,
+      "pe": 68.4,
+      "de": 1.05,
+      "current_price": 862.0,
+      "52w_high_low": "₹1,400 / ₹565",
+      "source": "BSE/NSE Reg 30 Filings & CLW Awards"
+    },
+    {
+      "ticker": "LT",
+      "company_name": "Larsen & Toubro Ltd",
+      "order_description": "Noida Metro Rail Corporation (NMRC) civil & electrical EPC contract award",
+      "order_value_cr": 2500.0,
+      "ttm_sales_cr": 230000.0,
+      "emr_pct": 1.09,
+      "classification": "Routine Announcement (Standard Mega-Award)",
+      "rationale": "EMR of 1.09% (< 5% threshold). While high in absolute value (₹2,500 Cr), it fits within L&T's standard recurring execution run-rate; bolsters multi-year backlog.",
+      "market_cap_cr": 488000.0,
+      "roce_pct": 16.4,
+      "pe": 36.2,
+      "de": 1.02,
+      "current_price": 3550.0,
+      "52w_high_low": "₹3,948 / ₹2,965",
+      "source": "Exchange Disclosure / NMRC"
+    },
+    {
+      "ticker": "GLASSWALL",
+      "company_name": "Glass Wall Systems",
+      "order_description": "Domestic contract for specialized architectural façade engineering and structural installations",
+      "order_value_cr": 48.5,
+      "ttm_sales_cr": 260.0,
+      "emr_pct": 18.65,
+      "classification": "Near-Transformative Catalyst (Tier 2)",
+      "rationale": "High relative EMR (~18.65%) for micro-cap scale; provides solid 6-month operational visibility.",
+      "market_cap_cr": 340.0,
+      "roce_pct": 15.8,
+      "pe": 22.4,
+      "de": 0.38,
+      "current_price": 142.0,
+      "52w_high_low": "₹185 / ₹78",
+      "source": "BSE/NSE Corporate Filing"
+    }
+  ],
+  "superstar_deals": [
+    {
+      "ticker": "IIFL",
+      "company_name": "IIFL Finance Ltd",
+      "investor_name": "Consortium: SBI Mutual Fund, Nippon India MF, HDFC MF (Buyers) / FIH Mauritius (Seller)",
+      "deal_type": "Institutional Block Deal (>0.5% equity / ₹5 Cr threshold)",
+      "shares_traded": 56500000,
+      "value_cr": 2345.0,
+      "avg_price": 415.0,
+      "institutional_impact": "Massive institutional overhang absorption. Private equity exit (FIH Mauritius) seamlessly mopped up by Tier-1 domestic AMCs, establishing a firm valuation floor.",
+      "market_cap_cr": 28266.0,
+      "roce_pct": 10.9,
+      "pe": 16.5,
+      "current_price": 428.5,
+      "source": "NSE/BSE Block Deal Disclosures"
+    },
+    {
+      "ticker": "AZAD",
+      "company_name": "Azad Engineering Ltd",
+      "investor_name": "Norges Bank (Government Pension Fund Global of Norway) - Buyer / Rakesh Chopdar (Promoter - Seller)",
+      "deal_type": "Marquee Sovereign Wealth Fund Entry",
+      "shares_traded": 3500000,
+      "value_cr": 510.0,
+      "avg_price": 1457.0,
+      "institutional_impact": "Promoter secondary sale absorbed by top global sovereign fund; expands institutional cap table and validates global aerospace/energy precision manufacturing moat.",
+      "market_cap_cr": 8650.0,
+      "roce_pct": 14.8,
+      "pe": 54.0,
+      "current_price": 1475.0,
+      "source": "Exchange Disclosures"
+    },
+    {
+      "ticker": "ASHOKA",
+      "company_name": "Ashoka Buildcon Ltd",
+      "investor_name": "Institutional Block Trade",
+      "deal_type": "NSE Bulk Deal",
+      "shares_traded": 1668478,
+      "value_cr": 19.02,
+      "avg_price": 114.03,
+      "institutional_impact": "Active liquidity churn following highway concession divestments and debt reduction roadmap.",
+      "market_cap_cr": 6450.0,
+      "roce_pct": 13.5,
+      "pe": 12.8,
+      "current_price": 115.8,
+      "source": "NSE Bulk Deals"
+    },
+    {
+      "ticker": "ALKEM",
+      "company_name": "Alkem Laboratories Ltd",
+      "investor_name": "Samprada & Nanhamati Singh Family Trust (Promoter Trust - Seller)",
+      "deal_type": "Block Secondary Offload",
+      "shares_traded": 597825,
+      "value_cr": 301.9,
+      "avg_price": 5050.0,
+      "institutional_impact": "Promoter family trust wealth distribution; absorbed cleanly by domestic institutional desks.",
+      "market_cap_cr": 60500.0,
+      "roce_pct": 19.2,
+      "pe": 34.0,
+      "current_price": 5085.0,
+      "source": "BSE Block Deal Window"
+    }
+  ],
+  "promoter_insider": [
+    {
+      "ticker": "KILBURNENG",
+      "company_name": "Kilburn Engineering Ltd",
+      "person_entity": "Firstview Trading Private Limited (Promoter Group)",
+      "transaction_type": "Open-Market Creeping Acquisition (SEBI PIT Reg 7)",
+      "shares_acquired": 50000,
+      "value_cr": 1.95,
+      "stake_post_pct": 29.54,
+      "pledge_status": "0.0% (Zero Promoter Pledge)",
+      "conviction_verdict": "Bullish Solvency & Compounder Signal. Promoters deploying private risk capital directly from open market. Clean balance sheet (D/E 0.16, ROCE 23%).",
+      "market_cap_cr": 2100.0,
+      "roce_pct": 23.0,
+      "pe": 28.5,
+      "de": 0.16,
+      "current_price": 401.0,
+      "52w_high_low": "₹495 / ₹188",
+      "source": "SEBI PIT Filing / BSE"
+    },
+    {
+      "ticker": "USHAMART",
+      "company_name": "Usha Martin Ltd",
+      "person_entity": "Rajeev Jhawar (Promoter & Managing Director)",
+      "transaction_type": "Open-Market Acquisition (SEBI PIT Reg 7)",
+      "shares_acquired": 10000,
+      "value_cr": 0.47,
+      "stake_post_pct": 1.37,
+      "pledge_status": "Zero Excessive Pledge (< 1%)",
+      "conviction_verdict": "Continuous promoter accumulation in global wire rope leader. High ROCE (28.6%), near net debt-free balance sheet.",
+      "market_cap_cr": 14450.0,
+      "roce_pct": 28.6,
+      "pe": 28.2,
+      "de": 0.08,
+      "current_price": 474.0,
+      "52w_high_low": "₹515 / ₹285",
+      "source": "NSE PIT Filing"
+    },
+    {
+      "ticker": "MOBILISE",
+      "company_name": "Mobilise App Lab Ltd",
+      "person_entity": "Ashish Sharma (Promoter & Managing Director)",
+      "transaction_type": "Open-Market Creeping Acquisition",
+      "shares_acquired": 24000,
+      "value_cr": 0.62,
+      "stake_post_pct": 0.25,
+      "pledge_status": "Zero Pledge",
+      "conviction_verdict": "Direct founder accumulation across two consecutive sessions (20.8k on Nov 17, 3.2k on Nov 18).",
+      "market_cap_cr": 248.0,
+      "roce_pct": 18.0,
+      "pe": 24.0,
+      "de": 0.1,
+      "current_price": 104.0,
+      "52w_high_low": "₹132 / ₹58",
+      "source": "Exchange PIT Portal"
+    }
+  ],
+  "volume_anomalies": [
+    {
+      "ticker": "IIFL",
+      "company_name": "IIFL Finance Ltd",
+      "prior_day_volume": "58.2M shares (~9.2x 200-day baseline)",
+      "delivery_pct": 46.8,
+      "price_action": "+4.02% (Closed at ₹428.5)",
+      "microstructure_grade": "Institutional Accumulation (Grade A)",
+      "verified_catalyst": "Large-scale block trade clearance with marquee domestic mutual fund buyers replacing foreign PE seller. High delivery % (>40%) confirms genuine institutional absorption, not operator churn.",
+      "rsi_14": 48.5,
+      "source": "NSE Volume Microstructure Engine"
+    },
+    {
+      "ticker": "VESUVIUS",
+      "company_name": "Vesuvius India Ltd",
+      "prior_day_volume": "1.45M shares (~4.8x 52-week baseline)",
+      "delivery_pct": 42.1,
+      "price_action": "+11.40% (Closed at ₹377.0)",
+      "microstructure_grade": "Institutional Accumulation (Grade A)",
+      "verified_catalyst": "Refractory capex expansion and high-margin steel sector demand. Robust delivery backing with clean balance sheet (D/E 0.01, ROCE 21.3%).",
+      "rsi_14": 64.2,
+      "source": "NSE Delivery Statistics"
+    },
+    {
+      "ticker": "INDOCO",
+      "company_name": "Indoco Remedies Ltd",
+      "prior_day_volume": "2.10M shares (~5.4x 52-week baseline)",
+      "delivery_pct": 21.4,
+      "price_action": "+11.67% (Closed at ₹242.0)",
+      "microstructure_grade": "Speculative Turnaround / Low Institutional Conviction (Grade C)",
+      "verified_catalyst": "Oversold mean reversion bounce. Low structural profitability (ROCE 0.96%, D/E 0.65) and sub-25% delivery suggest short covering and momentum chasing rather than core institutional accumulation.",
+      "rsi_14": 58.1,
+      "source": "NSE Volume Watch"
+    },
+    {
+      "ticker": "TTML",
+      "company_name": "Tata Teleservices (Maharashtra) Ltd",
+      "prior_day_volume": "14.8M shares (~7.1x 52-week baseline)",
+      "delivery_pct": 12.8,
+      "price_action": "-0.14% (Closed flat at ₹74.2)",
+      "microstructure_grade": "Operator Churn / High Speculative Risk (Grade D - Trap Warning)",
+      "verified_catalyst": "High-velocity retail rotation without fundamental trigger. Delivery % < 15% indicates intraday day-trading churn. High risk of circuit traps.",
+      "rsi_14": 42.0,
+      "source": "NSE Microstructure Audit"
+    }
+  ],
+  "macro_policy_catalysts": [
+    {
+      "domain": "DEFENCE_SOVEREIGN",
+      "authority": "Defence Acquisition Council (DAC)",
+      "headline": "DAC Clears ₹2.12 Lakh Crore Domestic Procurement Package under Aatmanirbhar Bharat",
+      "impacted_tickers": [
+        "HAL",
+        "BEL",
+        "BDL",
+        "AZAD"
+      ],
+      "stance": "BULLISH",
+      "tier": "Tier 1 High Impact",
+      "analysis": "Mandates >80% domestic sourcing across helicopters, long-range drone systems, and tracked guns, providing multi-year revenue visibility for Tier-1 defense contractors and precision component suppliers."
+    },
+    {
+      "domain": "CREDIT_POLICY",
+      "authority": "Union Cabinet",
+      "headline": "Cabinet Extends Stand-Up India & CGFMU Credit Guarantee Outlay Through March 2031",
+      "impacted_tickers": [
+        "SBIN",
+        "HDFCBANK",
+        "ICICIBANK",
+        "BANKING_FINANCE"
+      ],
+      "stance": "BULLISH",
+      "tier": "Tier 2 Moderate",
+      "analysis": "Provides sovereign backstop on micro-enterprise lending up to the 16th Finance Commission cycle, mitigating MSME portfolio credit loss risks for public and private commercial banks."
+    },
+    {
+      "domain": "EXTERNAL_TRADE",
+      "authority": "Ministry of Commerce / DGTR",
+      "headline": "Gold Import Duty Framework Projected to Restrict FY27 Imports to $40 Billion; Anti-Dumping Duties on Asian Industrial Inputs",
+      "impacted_tickers": [
+        "TITAN",
+        "NITTAGELA",
+        "MAYURUNIQ"
+      ],
+      "stance": "NEUTRAL_TO_BULLISH",
+      "tier": "Tier 2 Moderate",
+      "analysis": "Curtails foreign exchange outgo and defends domestic manufacturing against Chinese sub-cost dumping in specialty gelatin and synthetic polymers."
+    },
+    {
+      "domain": "GLOBAL_MACRO",
+      "authority": "US Federal Reserve & Global Forex",
+      "headline": "US Fed Minutes Revive Hawkish Concerns; US Dollar Index Tests 19-Month High; Brent Crude Tops $92",
+      "impacted_tickers": [
+        "MACRO_POLICY",
+        "OILS_PAINTS",
+        "SPECIALTY_CHEM"
+      ],
+      "stance": "BEARISH",
+      "tier": "Tier 1 High Impact",
+      "analysis": "DXY strength and crude oil at $92 put pressure on Asian currencies and import-heavy sectors (paints, downstream chemicals, OMCs). GIFT Nifty opens weak at 25,152 (-70 pts)."
+    }
+  ],
+  "expert_commentary": [
+    {
+      "subject": "Public Sector Banks (PSBs) Half-Year Earnings Beat",
+      "authority": "Consolidated Ministry of Finance & Bank Disclosures",
+      "key_takeaway": "H1 FY27 Net Profit surged 17% YoY to ₹1.10 Lakh Crore; total business base crossed ₹300 Lakh Crore. Slippages at multi-decade lows with Return on Assets (RoA) sustaining above 1.1% across major PSU lenders (SBI, PNB, BoB).",
+      "implication": "Structural re-rating intact for large PSBs; banking sector operating leverage compounding cleanly."
+    },
+    {
+      "subject": "Institutional Technical Strategy: Nifty Support & Tactical Setups",
+      "authority": "Nagaraj Shetti (Senior Technical Strategist) & Institutional Desk Reports",
+      "key_takeaway": "Nifty 50 showing key support at 25,050–25,100 zone. Identified GMR Airports (international travel recovery) and IIFL Finance (clean block absorption) as attractive near-term tactical setups with strict invalidation stops.",
+      "implication": "Stock-specific stock-picker's market prevailing amid index consolidation."
+    }
+  ],
+  "core_watchlist_updates": [
+    {
+      "ticker": "MAYURUNIQ",
+      "company": "Mayur Uniquoters Ltd",
+      "current_price": 724.0,
+      "mcap_cr": 3147.0,
+      "roce_pct": 24.5,
+      "pe": 26.2,
+      "de": 0.0,
+      "headline_risk": "Direct export momentum steady; cushioned from tariff shocks by domestic OEM automotive seating growth.",
+      "verdict": "CORE COMPOUNDER HOLD (Zero Debt, High ROCE)"
+    },
+    {
+      "ticker": "FRONTSP",
+      "company": "Frontier Springs Ltd",
+      "current_price": 1435.0,
+      "mcap_cr": 1696.0,
+      "roce_pct": 50.6,
+      "pe": 32.8,
+      "de": 0.12,
+      "headline_risk": "Beneficiary of massive Indian Railways Vande Bharat and freight bogie coil spring procurement allocations.",
+      "verdict": "STRONG HIGH-GROWTH RAIL COMPOUNDER (ROCE 50.6%)"
+    },
+    {
+      "ticker": "DYCL",
+      "company": "Dynamic Cables Ltd",
+      "current_price": 356.0,
+      "mcap_cr": 1728.0,
+      "roce_pct": 26.2,
+      "pe": 29.5,
+      "de": 0.42,
+      "headline_risk": "Power transmission RDSS capex momentum continuing; export qualification pipeline expanding.",
+      "verdict": "POWER INFRASTRUCTURE BENEFICIARY"
+    },
+    {
+      "ticker": "JSLL",
+      "company": "Jeena Sikho Lifecare Ltd",
+      "current_price": 296.0,
+      "mcap_cr": 3684.0,
+      "roce_pct": 64.4,
+      "pe": 24.1,
+      "de": 0.05,
+      "headline_risk": "Hospital bed expansion proceeding on schedule; healthy operating cash flows exceeding reported PAT.",
+      "verdict": "HEALTHCARE EXPANSION PLAY (ROCE 64.4%)"
+    },
+    {
+      "ticker": "NITTAGELA",
+      "company": "Nitta Gelatin India Ltd",
+      "current_price": 1723.0,
+      "mcap_cr": 1564.0,
+      "roce_pct": 27.7,
+      "pe": 18.4,
+      "de": 0.18,
+      "headline_risk": "DGTR anti-dumping protections provide robust pricing floor against sub-cost Asian imports.",
+      "verdict": "SPECIALTY MATERIALS VALUE COMPOUNDER"
+    }
+  ],
+  "raw_rss_summary": {
+    "total_rss_headlines": 154,
+    "sources_checked": 22,
+    "high_risk_hype_neutralized": 3
+  }
+}

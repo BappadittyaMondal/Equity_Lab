@@ -25,7 +25,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[3]
 REPORTS_ROOT_DIR_NAME = "Stocks_Analysis_Report"
 QUARANTINE_DIR_NAME = "DELETION_REQUIRED"
 
-# Canonical 9-subfolder taxonomy under Stocks_Analysis_Report/
+# Canonical 12-subfolder taxonomy under Stocks_Analysis_Report/
 CANONICAL_REPORT_SUBFOLDERS: Tuple[str, ...] = (
     "Deadliest_Combo",
     "Pre_Fly",
@@ -36,10 +36,19 @@ CANONICAL_REPORT_SUBFOLDERS: Tuple[str, ...] = (
     "Turnaround",
     "Value_Buying",
     "Comparison_And_Single",
+    "Re_Rating",
+    "Pre_Fly_Swing_10D_Rocket",
+    "All_Re_Rating_Pre_Fly_Rocket",
 )
 
 # Maps canonical intent / alias keys -> (Subfolder Name, Filename Prefix)
 INTENT_TO_FOLDER_AND_PREFIX: Dict[str, Tuple[str, str]] = {
+    "ALL_RE_RATING_PRE_FLY_ROCKET": ("All_Re_Rating_Pre_Fly_Rocket", "ALL_RE_RATING_PRE_FLY_ROCKET"),
+    "PRE_FLY_SWING_10D_ROCKET": ("Pre_Fly_Swing_10D_Rocket", "PRE_FLY_SWING_10D_ROCKET"),
+    "ROCKET_SCAN": ("Pre_Fly_Swing_10D_Rocket", "PRE_FLY_SWING_10D_ROCKET"),
+    "RE_RATING": ("Re_Rating", "RE_RATING"),
+    "RERATING": ("Re_Rating", "RE_RATING"),
+    "RE-RATING": ("Re_Rating", "RE_RATING"),
     "DEADLIEST_COMBO": ("Deadliest_Combo", "DEADLIEST_COMBO"),
     "DEADLIEST": ("Deadliest_Combo", "DEADLIEST_COMBO"),
     "DEDLISTCOMBO": ("Deadliest_Combo", "DEADLIEST_COMBO"),
@@ -106,7 +115,6 @@ CANONICAL_ROOT_FILES: Set[str] = {
     "UPGRADE_ROADMAP_SUMMARY.md",
     "alembic.ini",
     "conformal_calibration_cache.json",
-    "ierl_research.db",
     "pytest.ini",
     "requirements.txt",
     "vercel.json",
@@ -130,6 +138,10 @@ CANONICAL_ROOT_DIRS: Set[str] = {
     "scripts",
     "Stocks_Analysis_Report",
     "Smart_Suparstar_Investor_Selection",
+    "Pending Upgrade",
+    "Pending_Upgrade",
+    "Pending _Upgread",
+    "Pending_Upgread",
 }
 
 
@@ -171,6 +183,12 @@ def resolve_report_subfolder(category_or_query: str) -> Tuple[str, str]:
 
     # Check direct substring keywords for rapid explicit matching
     q_low = raw.lower()
+    if "all_re_rating" in q_low or "all_rerating" in q_low or ("rerating" in q_low and "rocket" in q_low) or ("re-rating" in q_low and "rocket" in q_low):
+        return INTENT_TO_FOLDER_AND_PREFIX["ALL_RE_RATING_PRE_FLY_ROCKET"]
+    if "rocket" in q_low:
+        return INTENT_TO_FOLDER_AND_PREFIX["PRE_FLY_SWING_10D_ROCKET"]
+    if "re-rating" in q_low or "rerating" in q_low or "re_rating" in q_low:
+        return INTENT_TO_FOLDER_AND_PREFIX["RE_RATING"]
     if "deadliest" in q_low or "dedlist" in q_low:
         return INTENT_TO_FOLDER_AND_PREFIX["DEADLIEST_COMBO"]
     if "pre-fly" in q_low or "prefly" in q_low or "pre fly" in q_low:
@@ -290,6 +308,72 @@ def save_stock_list_report(
         symbol=symbol,
     )
     target_path = reports_root / subfolder / filename
+    if isinstance(content, bytes):
+        target_path.write_bytes(content)
+    else:
+        target_path.write_text(content, encoding="utf-8")
+    return target_path
+
+
+PENDING_UPGRADE_ROOT_DIR_NAME = "Pending Upgrade"
+PENDING_UPGRADE_CATEGORIES: Dict[str, str] = {
+    "urgent-upgrade": "urgent-upgrade",
+    "urgent-upgread": "urgent-upgrade",
+    "urgent": "urgent-upgrade",
+    "critical": "urgent-upgrade",
+    "critical-upgrade": "urgent-upgrade",
+    "critical-upgread": "urgent-upgrade",
+    "upgrade": "upgrade",
+    "upgread": "upgrade",
+    "standard": "upgrade",
+    "normal": "upgrade",
+    "optional-upgrade": "optional-upgrade",
+    "optional-upgread": "optional-upgrade",
+    "optional": "optional-upgrade",
+    "low": "optional-upgrade",
+}
+
+
+def ensure_pending_upgrade_directories(base_root: Optional[Path] = None) -> Path:
+    """Ensure `Pending Upgrade/` and its 3 category subfolders exist."""
+    root = base_root or PROJECT_ROOT
+    upg_root = root / PENDING_UPGRADE_ROOT_DIR_NAME
+    upg_root.mkdir(parents=True, exist_ok=True)
+    for cat in ("urgent-upgrade", "upgrade", "optional-upgrade"):
+        sub_dir = upg_root / cat
+        sub_dir.mkdir(parents=True, exist_ok=True)
+        gitkeep = sub_dir / ".gitkeep"
+        if not gitkeep.exists():
+            gitkeep.write_text("", encoding="utf-8")
+    return upg_root
+
+
+def save_pending_upgrade_suggestion(
+    title: str,
+    content: str | bytes,
+    category: str = "upgrade",
+    ext: str = "md",
+    timestamp: Optional[datetime] = None,
+    base_root: Optional[Path] = None,
+) -> Path:
+    """Automatically save an upgrade suggestion into the matching category subfolder under `Pending Upgrade/`.
+
+    Categories:
+    - 'urgent-upgrade': Critical fixes, breaking flaws, security/data integrity repairs.
+    - 'upgrade': Core capability enhancements, dynamic memory expansions, model refinements.
+    - 'optional-upgrade': Experimental features, low-priority backlogs, exploratory scraping.
+    """
+    upg_root = ensure_pending_upgrade_directories(base_root=base_root)
+    cat_clean = (category or "").lower().strip()
+    subfolder = PENDING_UPGRADE_CATEGORIES.get(cat_clean, "upgrade")
+    ts = (timestamp or datetime.now(IST)).astimezone(IST)
+    ts_str = ts.strftime('%Y-%m-%d_%H%M_IST')
+    clean_title = re.sub(r"[^A-Za-z0-9_]+", "_", title.strip().upper()).strip("_")
+    if not clean_title:
+        clean_title = "UPGRADE_SUGGESTION"
+    clean_ext = ext.lstrip(".")
+    filename = f"{clean_title}_{ts_str}.{clean_ext}"
+    target_path = upg_root / subfolder / filename
     if isinstance(content, bytes):
         target_path.write_bytes(content)
     else:

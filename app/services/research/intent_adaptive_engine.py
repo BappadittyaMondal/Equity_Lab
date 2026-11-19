@@ -331,6 +331,76 @@ ARCHETYPE_WEIGHT_PROFILES = {
     },
     # Phase 198 P1-E: SMART_SUPERSTAR_INVESTOR weight profile (was absent; fell to GENERAL)
 
+    "RAAMDEO_QGLP": {
+        "FUNDAMENTAL": 0.35,  # ROCE/ROE > 20%, 3Y sales CAGR >= 15%, durable compounding moat
+        "VALUATION":   0.25,  # PEG ratio <= 1.5, growth at reasonable price
+        "GOVERNANCE":  0.20,  # High promoter holding >= 50%, zero/negligible pledge <= 5%
+        "FORENSIC":    0.15,  # CFO/PAT >= 0.80, low leverage D/E <= 0.35
+        "TECHNICAL":   0.05,
+        "MACRO":       0.00,
+        "OTHER":       0.00,
+        "OPTIONS":     0.00,
+    },
+    "LAMBA_BALANCE_SHEET": {
+        "FORENSIC":    0.40,  # Rule 1 Current Ratio >= 1.33 & Rule 2 ROCE > Cost of Debt spread
+        "FUNDAMENTAL": 0.30,  # Operating profit vs capital employed velocity, positive working capital
+        "VALUATION":   0.15,  # Capital allocation safety margin
+        "GOVERNANCE":  0.15,  # Non-diversion of short-term funds to long-term assets
+        "TECHNICAL":   0.00,
+        "MACRO":       0.00,
+        "OTHER":       0.00,
+        "OPTIONS":     0.00,
+    },
+    "SUSHIL_KEDIA_CYCLE": {
+        "TECHNICAL":   0.60,  # Price > 200 EMA & 50 EMA, Elliott wave impulse, RSI geometry, R:R >= 3:1
+        "MACRO":       0.20,  # Multi-timeframe trend alignment & market cycle regime
+        "FORENSIC":    0.10,  # Liquidity & stop-loss invalidation safety
+        "FUNDAMENTAL": 0.10,  # Baseline operational sanity
+        "VALUATION":   0.00,
+        "GOVERNANCE":  0.00,
+        "OTHER":       0.00,
+        "OPTIONS":     0.00,
+    },
+    "BHANSHALI_CASH": {
+        "FORENSIC":    0.35,  # Net cash fortress, Debt/Equity <= 0.15, CFO >= PAT, FCF positive
+        "FUNDAMENTAL": 0.30,  # High ROCE >= 20% self-funded compounding without equity dilution
+        "GOVERNANCE":  0.20,  # Zero promoter pledge, unencumbered insider conviction
+        "VALUATION":   0.15,  # High reinvestment rate at modest entry multiple
+        "TECHNICAL":   0.00,
+        "MACRO":       0.00,
+        "OTHER":       0.00,
+        "OPTIONS":     0.00,
+    },
+    "KELA_MACRO": {
+        "MACRO":       0.35,  # Government capex, PLI, infrastructure/defense/manufacturing tailwinds
+        "FUNDAMENTAL": 0.30,  # Operating leverage kick, turnaround from cyclical low, expanding OPM
+        "TECHNICAL":   0.20,  # Stage 1/2 base breakout & volume expansion
+        "FORENSIC":    0.15,  # Bounded debt risk D/E <= 0.75
+        "VALUATION":   0.00,
+        "GOVERNANCE":  0.00,
+        "OTHER":       0.00,
+        "OPTIONS":     0.00,
+    },
+    "PRASHANT_JAIN_CONTRARIAN": {
+        "VALUATION":   0.35,  # 3-3-3 rule, contrarian value, P/E <= historical median, anti-FOMO
+        "FUNDAMENTAL": 0.30,  # Moated industry leaders, sustainable cycle-tested ROCE >= 16%
+        "FORENSIC":    0.20,  # Low debt D/E <= 0.40, strong cash flow staying power
+        "GOVERNANCE":  0.15,  # Long-term capital allocation discipline
+        "TECHNICAL":   0.00,
+        "MACRO":       0.00,
+        "OTHER":       0.00,
+        "OPTIONS":     0.00,
+    },
+    "NAREN_CYCLE": {
+        "VALUATION":   0.40,  # Counter-cyclical deep value (P/B <= 2.0x, P/E <= 16x at cyclical trough)
+        "MACRO":       0.25,  # Mean reversion probability & asset allocation cycle timing
+        "FUNDAMENTAL": 0.20,  # Core asset durability
+        "FORENSIC":    0.15,  # Interest coverage >= 3.0x to survive down-cycle trough
+        "TECHNICAL":   0.00,
+        "GOVERNANCE":  0.00,
+        "OTHER":       0.00,
+        "OPTIONS":     0.00,
+    },
     "SMART_SUPERSTAR_INVESTOR": {
 
         "GOVERNANCE":  0.35,  # Superstar holding quality, pledge-free insider conviction
@@ -413,6 +483,27 @@ class QueryAdaptiveConstraintEngine:
         ],
         "AGRAWAL_INFLECTION": [
             "mukul agrawal", "agrawal", "techno funda", "inflection breakout", "param capital"
+        ],
+        "RAAMDEO_QGLP": [
+            "raamdeo agrawal", "raamdeo", "ramdeo", "qglp", "motilal oswal", "wealth creation study", "quality growth longevity price"
+        ],
+        "LAMBA_BALANCE_SHEET": [
+            "anil lamba", "lamba", "romancing the balance sheet", "good money management", "working capital rule", "current ratio rule"
+        ],
+        "SUSHIL_KEDIA_CYCLE": [
+            "sushil kedia", "elliott wave", "atma", "market geometry", "wave impulse", "technical cycle"
+        ],
+        "BHANSHALI_CASH": [
+            "akash bhanshali", "bhanshali", "enam", "cash surplus compounder", "net cash compounder"
+        ],
+        "KELA_MACRO": [
+            "madhusudan kela", "madhu kela", "mkventures", "macro turnaround", "asymmetric turnaround"
+        ],
+        "PRASHANT_JAIN_CONTRARIAN": [
+            "prashant jain", "3p investment", "3-3-3 rule", "contrarian value moat"
+        ],
+        "NAREN_CYCLE": [
+            "sankaran naren", "naren", "icici prudential", "cycle mean reversion", "counter cyclical"
         ],
     }
 
@@ -1476,7 +1567,7 @@ class QueryAdaptiveConstraintEngine:
             if adtv is not None and adtv < adtv_floor_combo:
                 warnings.append(f"CAUTION: Daily turnover (₹{adtv:.1f} Cr) below preferred launchpad liquidity benchmark (₹{adtv_floor_combo:.1f} Cr for {tier_combo}).")
             elif adtv is not None:
-                tightened.append(f"Launchpad liquidity verified (ADTV: ₹{adtv:.1f} Cr >= ₹{adtv_floor_prefly:.1f} Cr for {tier_prefly}).")
+                tightened.append(f"Launchpad liquidity verified (ADTV: ₹{adtv:.1f} Cr >= ₹{adtv_floor_combo:.1f} Cr for {tier_combo}).")
 
             # Anti-operator churn guard
             if vol_z is not None and vol_z >= 3.0 and price_chg is not None and abs(price_chg) <= 0.5:

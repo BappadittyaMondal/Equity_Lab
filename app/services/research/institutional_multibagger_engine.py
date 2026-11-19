@@ -2671,3 +2671,78 @@ class InstitutionalDealFloorSentinel:
 
 
 InstitutionalMultibaggerEngine.evaluate_deal_floor = InstitutionalDealFloorSentinel.evaluate_deal_floor
+
+
+class PromoterDecouplingSentinel:
+    """Phase 208: Dynamic Market-Cap Scaled Governance & Promoter Decoupling Sentinel."""
+
+    @classmethod
+    def evaluate_promoter_decoupling_and_governance(cls, item: Dict[str, Any]) -> Dict[str, Any]:
+        """Evaluates promoter decoupling, key-person risk, and governance scaled dynamically by market capitalization.
+
+        Microcap scaling rule:
+        - Sub-Rs 1,000 Cr: High promoter skin in the game (holding >= 50%, pledge <= 10%) is rewarded. Absence of independent CXO layer is NOT penalized.
+        - Rs 1,000 Cr - Rs 3,000 Cr: Requires emerging tier-2 management or professional CFO.
+        - Above Rs 3,000 Cr: Full institutional CXO delegation and Tier-1 ERP implementation required.
+        """
+        clean_sym = str(item.get("symbol", "UNKNOWN")).upper().strip()
+        mcap = float(item.get("market_cap") or item.get("market_cap_cr") or 500.0)
+        prom_hold = float(item.get("promoter_holding") or item.get("promoter_holding_pct") or 50.0)
+        pledge_pct = float(item.get("pledged_pct") or item.get("promoter_pledge_pct") or 0.0)
+        cxo_count = int(item.get("non_promoter_cxo_count") or item.get("independent_cxo_count") or (1 if mcap < 1000.0 else 0))
+        has_tier1_erp = bool(item.get("tier1_erp_verified") or item.get("has_erp") or (mcap < 1000.0))
+        personal_guarantees = bool(item.get("promoter_personal_guarantees", False))
+
+        flags = []
+
+        if mcap <= 1000.0:
+            if prom_hold >= 50.0 and pledge_pct <= 10.0:
+                score = 85.0
+                status = "HIGH_CONVICTION_FOUNDER_LED_MICROCAP"
+                multiplier = 1.05
+                flags.append(f"Founder Skin in Game: {prom_hold:.1f}% promoter holding with {pledge_pct:.1f}% pledge. Lean operational hierarchy permitted for Mcap Rs {mcap:.0f}Cr.")
+            else:
+                score = 60.0
+                status = "DILUTED_OR_PLEDGED_MICROCAP_CAUTION"
+                multiplier = 0.90
+                flags.append(f"Microcap Governance Caution: Holding {prom_hold:.1f}%, Pledge {pledge_pct:.1f}%.")
+        elif mcap <= 3000.0:
+            score = 70.0
+            if cxo_count >= 1:
+                score += 15.0
+                status = "EMERGING_INSTITUTIONAL_DECOUPLING"
+                multiplier = 1.05
+                flags.append("Emerging Institutionalization: Independent CXO layer active.")
+            else:
+                status = "KEY_PERSON_DEPENDENCY_CAUTION"
+                multiplier = 0.95
+                flags.append(f"Key-Person Caution: Rs {mcap:.0f}Cr firm lacks non-promoter KMP delegation.")
+        else:
+            score = 75.0
+            if cxo_count >= 2 and has_tier1_erp:
+                score += 15.0
+                status = "INSTITUTIONAL_GRADE_DECOUPLED_GOVERNANCE"
+                multiplier = 1.10
+                flags.append("Institutional Governance: Tier-1 ERP and multi-CXO leadership verified.")
+            else:
+                status = "GOVERNANCE_LAG_FOR_SCALE"
+                multiplier = 0.90
+                flags.append(f"Institutionalization Lag: Rs {mcap:.0f}Cr firm lacks complete CXO or ERP decentralization.")
+
+        if personal_guarantees and mcap > 1000.0:
+            multiplier = min(multiplier, 0.90)
+            flags.append("Promoter Personal Guarantees: Bank borrowings backed by founder personal assets.")
+
+        return {
+            "symbol": clean_sym,
+            "market_cap_cr": round(mcap, 1),
+            "decoupling_score": round(min(100.0, max(0.0, score)), 1),
+            "status": status,
+            "governance_multiplier": multiplier,
+            "flags": flags
+        }
+
+
+InstitutionalMultibaggerEngine.evaluate_promoter_decoupling_and_governance = (
+    PromoterDecouplingSentinel.evaluate_promoter_decoupling_and_governance
+)

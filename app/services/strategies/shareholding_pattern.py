@@ -10,7 +10,8 @@ free-float index inclusion catalysts, and ownership concentration risks.
 
 
 
-from typing import Dict, Any, Optional
+import re
+from typing import Dict, Any, Optional, List
 
 from datetime import datetime
 
@@ -1526,5 +1527,318 @@ def track_daily_bulk_deals(
 
         "evidence": evidence
 
+    }
+
+
+
+# ═════════════════════════════════════════════════════════════════════════════
+# PHASE 188 / 205: TRI-TIER SMART MONEY RADAR & DEAL RECONSTRUCTION ENGINE
+# ═════════════════════════════════════════════════════════════════════════════
+
+TRI_TIER_SMART_MONEY_REGISTRY: Dict[str, Dict[str, List[str]]] = {
+    "INDIVIDUAL": {
+        "RADHAKISHAN_DAMANI": ["radhakishan damani", "rk damani", "bright star investments", "damani"],
+        "ASHISH_KACHOLIA": ["ashish kacholia", "lucky investment managers", "lucky securities", "kacholia"],
+        "RAAMDEO_AGRAWAL": ["raamdeo agrawal", "ramdeo agarwal", "motilal oswal financial", "raamdeo agarwal"],
+        "MUKUL_AGRAWAL": ["mukul agrawal", "mukul mahavir agrawal"],
+        "VIJAY_KEDIA": ["vijay kedia", "vijay kishanlal kedia", "kedia securities"],
+        "AKASH_BHANSHALI": ["akash bhanshali", "enam holdings", "akash bhanshali group"],
+        "MADHUSUDAN_KELA": ["madhusudan kela", "mkventures", "madhu kela"],
+        "DOLLY_KHANNA": ["dolly khanna", "rajiv khanna"],
+        "PORINJU_VELIYATH": ["porinju veliyath", "equity intelligence"],
+        "SUNIL_SINGHANIA": ["sunil singhania", "abakkus", "abakkus asset manager", "abakkus growth fund"],
+        "NEMISH_SHAH": ["nemish shah"],
+        "ANIL_KUMAR_GOEL": ["anil kumar goel", "seema goel"],
+        "ASHISH_DHAWAN": ["ashish dhawan", "chrys capital"],
+        "BHAVOOK_TRIPATHI": ["bhavook tripathi"],
+        "RAKESH_JHUNJHUNWALA": ["rakesh jhunjhunwala", "rekha jhunjhunwala", "rare enterprises"],
+        "KENNETH_ANDRADE": ["kenneth andrade", "old bridge capital"],
+    },
+    "DOMESTIC_DII": {
+        "SBI_MUTUAL_FUND": ["sbi mutual fund", "sbi funds management", "sbi magnum", "sbi small cap fund", "sbi fund"],
+        "HDFC_MUTUAL_FUND": ["hdfc mutual fund", "hdfc asset management", "hdfc trustee", "hdfc small cap", "hdfc large", "hdfc mid cap", "hdfc fund"],
+        "ICICI_PRU_MUTUAL_FUND": ["icici prudential mutual fund", "icici pru amc", "icici prudential trust", "icici prudential fund", "icici pru fund"],
+        "NIPPON_INDIA_MUTUAL_FUND": ["nippon india mutual fund", "nippon life india", "nippon india small cap", "nippon india fund"],
+        "KOTAK_MAHINDRA_MUTUAL_FUND": ["kotak mahindra mutual fund", "kotak amc", "kotak funds", "kotak mahindra trustee", "kotak fund"],
+        "QUANT_MUTUAL_FUND": ["quant mutual fund", "quant money managers", "quant active fund", "quant small cap", "quant fund"],
+        "PARAG_PARIKH_PPFAS": ["parag parikh", "ppfas mutual fund", "ppfas asset management", "ppfas fund"],
+        "AXIS_MUTUAL_FUND": ["axis mutual fund", "axis asset management"],
+        "UTI_MUTUAL_FUND": ["uti mutual fund", "uti asset management"],
+        "DSP_MUTUAL_FUND": ["dsp mutual fund", "dsp investment managers"],
+        "MIRAE_ASSET_MUTUAL_FUND": ["mirae asset mutual fund", "mirae asset investment"],
+        "BANDHAN_MUTUAL_FUND": ["bandhan mutual fund", "idfc mutual fund"],
+        "MOTILAL_OSWAL_MUTUAL_FUND": ["motilal oswal mutual fund", "motilal oswal asset management"],
+        "LIFE_INSURANCE_CORP_LIC": ["life insurance corporation of india", "lic of india", "lic"],
+        "PRESIDENT_OF_INDIA_SOVEREIGN": ["president of india", "government of india", "ministry of finance"],
+    },
+    "FOREIGN_FII": {
+        "GOVERNMENT_OF_SINGAPORE_GIC": ["government of singapore", "gic private limited", "monetary authority of singapore", "mas"],
+        "NORGES_BANK_GPFG": ["norges bank", "government pension fund global", "gpfg"],
+        "ABU_DHABI_INV_AUTHORITY_ADIA": ["abu dhabi investment authority", "adia", "platinum jasmine"],
+        "KUWAIT_INVESTMENT_AUTHORITY_KIA": ["kuwait investment authority", "kia"],
+        "VANGUARD_GROUP": ["vanguard", "vanguard emerging markets", "vanguard total international"],
+        "BLACKROCK": ["blackrock", "ishares", "blackrock global"],
+        "MORGAN_STANLEY": ["morgan stanley", "morgan stanley asia", "morgan stanley mauritius"],
+        "GOLDMAN_SACHS": ["goldman sachs", "goldman sachs investments"],
+        "CAPITAL_GROUP": ["capital group", "new world fund", "capital research"],
+        "FIDELITY": ["fidelity", "fidelity investments", "fidelity puritan"],
+        "NOMURA": ["nomura", "nomura india investment fund"],
+        "SOCIETE_GENERALE": ["societe generale"],
+        "CLSA": ["clsa", "clsa global markets"],
+    }
+}
+
+
+def classify_smart_money_entity(name: str) -> Dict[str, Any]:
+    """Classifies a market participant into Individual Whale, Domestic DII, or Foreign FII."""
+    if not name or not isinstance(name, str):
+        return {"matched": False, "canonical_name": None, "tier": "UNCLASSIFIED", "confidence": 0.0}
+
+    clean = name.lower().strip()
+    clean = re.sub(r"[\.,\(\)\[\]]", " ", clean)
+    clean = re.sub(r"\s+", " ", clean).strip()
+
+    # Priority matching
+    for tier, entities in TRI_TIER_SMART_MONEY_REGISTRY.items():
+        for canonical, aliases in entities.items():
+            for alias in aliases:
+                pattern = r"\b" + re.escape(alias) + r"\b"
+                if re.search(pattern, clean):
+                    return {
+                        "matched": True,
+                        "canonical_name": canonical,
+                        "display_name": canonical.replace("_", " ").title(),
+                        "tier": tier,
+                        "confidence": 0.95 if alias in clean else 0.85
+                    }
+
+    return {
+        "matched": False,
+        "canonical_name": None,
+        "display_name": None,
+        "tier": "RETAIL_OTHER",
+        "confidence": 0.0
+    }
+
+
+def reconstruct_superstar_transactions(
+    symbol: str,
+    current_holders: Optional[List[Dict[str, Any]]] = None,
+    historical_holders: Optional[List[Dict[str, Any]]] = None,
+    bulk_deals: Optional[List[Dict[str, Any]]] = None,
+) -> Dict[str, Any]:
+    """Reconstructs exact stock entries, additions, trims, and exits with deal reconciliation."""
+    c_holders = current_holders if isinstance(current_holders, list) else []
+    h_holders = historical_holders if isinstance(historical_holders, list) else []
+    b_deals = bulk_deals if isinstance(bulk_deals, list) else []
+
+    curr_map: Dict[str, Dict[str, Any]] = {}
+    for h in c_holders:
+        if isinstance(h, dict):
+            h_name = str(h.get("holder_name") or h.get("name") or "").strip()
+            pct = float(h.get("holding_pct") or h.get("stake_pct") or 0.0)
+            shares = int(h.get("shares_count") or h.get("shares_held") or h.get("shares") or 0)
+            classified = classify_smart_money_entity(h_name)
+            key = classified["canonical_name"] or h_name.upper()
+            curr_map[key] = {
+                "raw_name": h_name,
+                "canonical_name": classified["canonical_name"],
+                "tier": classified["tier"],
+                "pct": pct,
+                "shares": shares
+            }
+
+    hist_map: Dict[str, Dict[str, Any]] = {}
+    for h in h_holders:
+        if isinstance(h, dict):
+            h_name = str(h.get("holder_name") or h.get("name") or "").strip()
+            pct = float(h.get("holding_pct") or h.get("stake_pct") or 0.0)
+            shares = int(h.get("shares_count") or h.get("shares_held") or h.get("shares") or 0)
+            classified = classify_smart_money_entity(h_name)
+            key = classified["canonical_name"] or h_name.upper()
+            hist_map[key] = {
+                "raw_name": h_name,
+                "canonical_name": classified["canonical_name"],
+                "tier": classified["tier"],
+                "pct": pct,
+                "shares": shares
+            }
+
+    all_keys = set(curr_map.keys()).union(set(hist_map.keys()))
+    reconstructed_events: List[Dict[str, Any]] = []
+
+    for key in sorted(all_keys):
+        c_item = curr_map.get(key)
+        h_item = hist_map.get(key)
+
+        curr_pct = c_item["pct"] if c_item else 0.0
+        hist_pct = h_item["pct"] if h_item else 0.0
+        curr_shares = c_item["shares"] if c_item else 0
+        hist_shares = h_item["shares"] if h_item else 0
+        delta_pct = round(curr_pct - hist_pct, 2)
+        delta_shares = curr_shares - hist_shares
+
+        tier = (c_item["tier"] if c_item else (h_item["tier"] if h_item else "UNCLASSIFIED"))
+        raw_name = (c_item["raw_name"] if c_item else (h_item["raw_name"] if h_item else key))
+        canon_name = (c_item["canonical_name"] if c_item else (h_item["canonical_name"] if h_item else key))
+
+        # Classify transaction type
+        if hist_pct < 0.1 and curr_pct >= 1.0:
+            action = "FRESH_ENTRY"
+        elif curr_pct < 0.1 and hist_pct >= 1.0:
+            action = "EXIT_OR_SUB_1_PCT"
+        elif delta_pct >= 0.15:
+            action = "STAKE_INCREASE"
+        elif delta_pct <= -0.15:
+            action = "STAKE_TRIM"
+        else:
+            action = "POSITION_UNCHANGED"
+
+        # Reconcile with bulk deals if available
+        matched_deals = []
+        for d in b_deals:
+            client = str(d.get("client_name") or d.get("name") or "").lower()
+            if (raw_name and raw_name.lower() in client) or (canon_name and canon_name.lower().replace("_", " ") in client):
+                matched_deals.append(d)
+
+        deal_date = matched_deals[0].get("deal_date") if matched_deals else None
+        trade_price = float(matched_deals[0].get("trade_price") or matched_deals[0].get("trade_price_inr") or 0.0) if matched_deals else None
+        trade_qty = int(matched_deals[0].get("quantity") or 0) if matched_deals else None
+        calc_val_cr = round((trade_price * trade_qty) / 1e7, 2) if trade_price and trade_qty else 0.0
+        trade_val_cr = float(matched_deals[0].get("trade_value_cr") or calc_val_cr) if matched_deals else None
+
+        reconstructed_events.append({
+            "investor_name": raw_name,
+            "canonical_name": canon_name,
+            "tier": tier,
+            "action": action,
+            "current_holding_pct": curr_pct,
+            "previous_holding_pct": hist_pct,
+            "delta_pct": delta_pct,
+            "current_shares": curr_shares,
+            "delta_shares": delta_shares,
+            "deal_date": deal_date,
+            "trade_price_inr": trade_price,
+            "trade_value_cr": trade_val_cr,
+            "is_phantom_exit_risk": (action == "EXIT_OR_SUB_1_PCT" and hist_pct >= 1.0),
+            "sub_1_pct_exit": (action == "EXIT_OR_SUB_1_PCT" and hist_pct >= 1.0),
+            "disclosure_note": "Stake fell below mandatory 1% public reporting threshold; investor may have completely exited or trimmed below 1%." if (action == "EXIT_OR_SUB_1_PCT") else None
+        })
+
+    tier_counts = {
+        "INDIVIDUAL": sum(1 for e in reconstructed_events if e["tier"] == "INDIVIDUAL" and e["current_holding_pct"] > 0),
+        "DOMESTIC_DII": sum(1 for e in reconstructed_events if e["tier"] == "DOMESTIC_DII" and e["current_holding_pct"] > 0),
+        "FOREIGN_FII": sum(1 for e in reconstructed_events if e["tier"] == "FOREIGN_FII" and e["current_holding_pct"] > 0),
+    }
+
+    return {
+        "symbol": symbol.upper().strip(),
+        "total_tracked_investors": len(reconstructed_events),
+        "tier_active_counts": tier_counts,
+        "events": reconstructed_events,
+        "has_recent_fresh_entry": any(e["action"] == "FRESH_ENTRY" for e in reconstructed_events),
+        "has_recent_exit": any(e["action"] == "EXIT_OR_SUB_1_PCT" for e in reconstructed_events),
+    }
+
+
+def attribute_smart_money_action(
+    symbol: str,
+    investor_name: str,
+    action: str,
+    stock_data: Optional[Dict[str, Any]] = None,
+) -> Dict[str, Any]:
+    """Generates forensic reasoning explaining the fundamental, technical, or macro catalyst driving an entry or exit."""
+    data = stock_data or {}
+    pat_growth = float(data.get("pat_growth_latest") or data.get("pat_growth_yoy") or 0.0)
+    opm = float(data.get("operating_margin") or data.get("opm") or 14.0)
+    opm_prev = float(data.get("operating_margin_prev_yr") or opm)
+    pe = float(data.get("pe_ratio") or data.get("pe") or 25.0)
+    cwip = float(data.get("cwip") or data.get("cwip_cr") or 0.0)
+    cap_emp = float(data.get("capital_employed") or 100.0)
+    debt_eq = float(data.get("debt_to_equity") or 0.2)
+    runup_15d = float(data.get("runup_15d_pct") or 0.0)
+    cfo = float(data.get("cfo_last_year") or 0.0)
+
+    clean_action = (action or "").upper().strip()
+    catalysts: List[str] = []
+    hazards: List[str] = []
+
+    if clean_action in ["FRESH_ENTRY", "STAKE_INCREASE", "ACCUMULATION"]:
+        if pat_growth >= 25.0:
+            catalysts.append(f"Operating Leverage Acceleration: Quarterly PAT surged +{pat_growth:.1f}% YoY.")
+        if opm > opm_prev + 1.5:
+            catalysts.append(f"Margin Inflection: Operating margin expanded from {opm_prev:.1f}% to {opm:.1f}%.")
+        if (cwip / max(1.0, cap_emp)) * 100.0 >= 15.0:
+            catalysts.append("Capacity Commercialization Catalyst: Substantial CWIP priming asset-turnover expansion.")
+        if debt_eq <= 0.20:
+            catalysts.append("Solvency Fortress: Virtually debt-free capital structure provides cycle resilience.")
+        if pe <= 20.0 and pat_growth > 15.0:
+            catalysts.append("Valuation Dislocation: High growth available at reasonable multiple (PEG < 1.2).")
+        if not catalysts:
+            catalysts.append("Special Situation / Turnaround Reinvestment: Capital deployed ahead of anticipated sector inflection.")
+
+        return {
+            "symbol": symbol.upper().strip(),
+            "investor_name": investor_name,
+            "action": clean_action,
+            "thesis_type": "GROWTH_INFLECTION_OR_VALUE_RECOVERY",
+            "conviction_level": "HIGH",
+            "primary_catalysts": catalysts,
+            "drivers": catalysts,
+            "risk_considerations": ["Verify execution consistency across subsequent quarterly filings."],
+            "fiduciary_guidance": "Do not chase if stock is already extended >= 25% from base."
+        }
+    else:  # EXIT_OR_SUB_1_PCT, STAKE_TRIM, PHANTOM_EXIT
+        if pe > 60.0:
+            hazards.append(f"Valuation Euphoria De-risking: Multiple expanded to {pe:.1f}x P/E; taking profits into liquidity.")
+        if opm < opm_prev - 3.0:
+            hazards.append(f"Margin Deterioration: Operating margin compressed from {opm_prev:.1f}% to {opm:.1f}%.")
+        if runup_15d >= 25.0:
+            hazards.append(f"Exhaustion Climax Distribution: Stock rallied +{runup_15d:.1f}% in 15 sessions; smart money profit harvesting.")
+        if cfo <= 0.0:
+            hazards.append("Cash Flow Divergence: Negative operating cash flow despite reported accounting profit.")
+        if not hazards:
+            hazards.append("Portfolio Rebalancing / Capital Reallocation: Trimming to redeploy into higher asymmetric opportunities.")
+
+        return {
+            "symbol": symbol.upper().strip(),
+            "investor_name": investor_name,
+            "action": clean_action,
+            "thesis_type": "PROFIT_HARVESTING_OR_RISK_MITIGATION",
+            "conviction_level": "HIGH",
+            "primary_catalysts": hazards,
+            "drivers": hazards,
+            "risk_considerations": ["High probability of retail distribution trap; avoid chasing on lagging headlines."],
+            "fiduciary_guidance": "Hard caution: Do not buy into phantom exits where smart money has departed."
+        }
+
+
+def query_superstar_radar(
+    tier: Optional[str] = None,
+    action: Optional[str] = None,
+    sample_records: Optional[List[Dict[str, Any]]] = None
+) -> Dict[str, Any]:
+    """Filters smart money movements across the 3 canonical tiers: Individual Whales, Domestic DIIs, and Foreign FIIs."""
+    records = sample_records or []
+    tier_filter = (tier or "ALL").upper().strip()
+    action_filter = (action or "ALL").upper().strip()
+
+    filtered = []
+    for r in records:
+        r_tier = str(r.get("tier") or "").upper()
+        r_action = str(r.get("action") or "").upper()
+
+        if tier_filter != "ALL" and r_tier != tier_filter:
+            continue
+        if action_filter != "ALL" and r_action != action_filter:
+            continue
+        filtered.append(r)
+
+    return {
+        "applied_tier_filter": tier_filter,
+        "applied_action_filter": action_filter,
+        "matched_count": len(filtered),
+        "records": filtered,
+        "timestamp": get_ist_now_str() if 'get_ist_now_str' in globals() else "LIVE"
     }
 

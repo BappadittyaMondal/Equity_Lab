@@ -554,6 +554,387 @@ class VirtualInvestmentCommittee:
         )
 
     @classmethod
+    def raamdeo_agrawal_qglp_vector(cls, symbol: str, stock_data: Dict[str, Any]) -> AgentOpinion:
+        """Evaluates Raamdeo Agrawal's QGLP framework: Quality of business & management, Growth, Longevity, and Price."""
+        roce = float(stock_data.get("roce_latest") or stock_data.get("roce_3yr") or stock_data.get("roce") or 15.0)
+        roe = float(stock_data.get("roe_latest") or stock_data.get("roe") or 15.0)
+        sales_3y = float(stock_data.get("sales_growth_3yr") or stock_data.get("sales_growth_5yr") or 12.0)
+        pat_growth = float(stock_data.get("pat_growth_latest") or stock_data.get("pat_growth_3yr") or 15.0)
+        pe = float(stock_data.get("pe_ratio") or stock_data.get("pe") or 25.0)
+        peg = round(pe / max(1.0, pat_growth), 2) if pat_growth > 0 else 99.0
+        prom_hold = float(stock_data.get("promoter_holding") or stock_data.get("promoter_holding_pct") or 50.0)
+        pledge = float(stock_data.get("pledged_pct") or stock_data.get("promoter_pledge_pct") or 0.0)
+        debt_eq = float(stock_data.get("debt_to_equity") or 0.0)
+        cfo = float(stock_data.get("cfo_last_year") or 0.0)
+        pat = float(stock_data.get("net_profit_last_year") or 0.0)
+
+        findings = []
+        concerns = []
+
+        # Q - Quality of Business & Management
+        if roce >= 20.0 and roe >= 18.0:
+            findings.append(f"Moated Capital Efficiency (Q): ROCE {roce:.1f}% & ROE {roe:.1f}% exceed Raamdeo's 20% hurdle.")
+        elif roce < 13.0:
+            concerns.append(f"Subpar Return Ratios (Q): ROCE of {roce:.1f}% indicates weak business moat.")
+
+        if prom_hold >= 50.0 and pledge <= 5.0 and debt_eq <= 0.35:
+            findings.append(f"Quality Management (Q): Promoter holding {prom_hold:.1f}%, near-zero pledge, conservative leverage (D/E {debt_eq:.2f}x).")
+        elif pledge > 15.0 or debt_eq > 0.80:
+            concerns.append(f"Governance/Solvency Drag: Pledge {pledge:.1f}%, D/E {debt_eq:.2f}x.")
+
+        # G - Growth in Earnings
+        if pat_growth >= 18.0 and sales_3y >= 14.0:
+            findings.append(f"Strong Growth Engine (G): Trailing PAT growth +{pat_growth:.1f}% on 3Y sales CAGR {sales_3y:.1f}%.")
+        elif pat_growth < 8.0:
+            concerns.append(f"Sluggish Growth (G): Earnings growth (+{pat_growth:.1f}%) fails compounding benchmark.")
+
+        # L - Longevity & Cash Conversion
+        if pat > 0 and cfo >= 0.80 * pat:
+            findings.append(f"Earnings Longevity (L): CFO/PAT ratio {cfo/max(1.0, pat):.2f}x validates cash compounding.")
+        elif pat > 0 and cfo < 0.50 * pat:
+            concerns.append("Poor Cash Realization (L): High accrual earnings without operating cash flow conversion.")
+
+        # P - Price & PEG
+        if peg <= 1.2:
+            findings.append(f"Attractive Valuation (P): PEG ratio {peg:.2f}x offers significant margin of safety.")
+        elif peg > 2.5 or pe > 70.0:
+            concerns.append(f"Valuation Stretch (P): PEG {peg:.2f}x / P/E {pe:.1f}x prices in multi-year perfection.")
+
+        vote = "REJECT" if (roce < 10.0 or debt_eq > 1.0 or pledge > 25.0) else ("CAUTION" if concerns else "APPROVE")
+        weight = 92.0 if vote == "APPROVE" else (65.0 if vote == "CAUTION" else 30.0)
+
+        return AgentOpinion(
+            agent_name="Raamdeo Agrawal Lens",
+            role="QGLP Framework: Quality, Growth, Longevity & Reasonable Price",
+            vote=vote,
+            conviction_weight=weight,
+            key_findings=findings,
+            risk_concerns=concerns
+        )
+
+    @classmethod
+    def anil_lamba_balance_sheet_vector(cls, symbol: str, stock_data: Dict[str, Any]) -> AgentOpinion:
+        """Evaluates Dr. Anil Lamba's rules: Romancing the Balance Sheet (Working capital discipline & ROCE leverage spread)."""
+        curr_assets = float(stock_data.get("current_assets") or 0.0)
+        curr_liab = float(stock_data.get("current_liabilities") or 0.0)
+        current_ratio = float(stock_data.get("current_ratio") or (curr_assets / max(1.0, curr_liab) if curr_assets and curr_liab else 1.5))
+        roce = float(stock_data.get("roce_latest") or stock_data.get("roce") or 15.0)
+        debt_eq = float(stock_data.get("debt_to_equity") or 0.0)
+        interest_cov = float(stock_data.get("interest_coverage") or 5.0)
+        cfo = float(stock_data.get("cfo_last_year") or 0.0)
+        ebit = float(stock_data.get("ebit") or stock_data.get("operating_profit") or stock_data.get("net_profit_last_year") or 0.0)
+
+        findings = []
+        concerns = []
+
+        # Rule 1: Working Capital Discipline (Current Ratio >= 1.33)
+        if current_ratio >= 1.33:
+            findings.append(f"Lamba Rule 1 Pass: Current ratio {current_ratio:.2f}x >= 1.33 (long-term funds finance working capital).")
+        elif current_ratio < 1.0:
+            concerns.append(f"Lamba Rule 1 Critical Breach: Current ratio {current_ratio:.2f}x < 1.0 (short-term funds diverted into fixed assets/deficit).")
+        else:
+            concerns.append(f"Working Capital Cushion Thin: Current ratio {current_ratio:.2f}x is below ideal 1.33 benchmark.")
+
+        # Rule 2: Operating Return vs Cost of Debt (The Leverage Test)
+        cost_of_debt = float(stock_data.get("cost_of_debt") or 9.5)
+        spread = roce - cost_of_debt
+        if spread >= 5.0:
+            findings.append(f"Lamba Rule 2 Pass (Positive Spread): ROCE ({roce:.1f}%) exceeds cost of debt ({cost_of_debt:.1f}%) by +{spread:.1f}% (leverage creates shareholder wealth).")
+        elif spread < 0.0 and debt_eq > 0.30:
+            concerns.append(f"Lamba Rule 2 Destructive Leverage: ROCE ({roce:.1f}%) is LESS than cost of debt ({cost_of_debt:.1f}%) by {spread:.1f}% on D/E {debt_eq:.2f}x.")
+        else:
+            findings.append(f"Moderate Leverage Spread: ROCE-Debt Cost spread is {spread:.1f}%.")
+
+        # Rule 3: Cash Conversion Tracking
+        if cfo > 0 and (ebit <= 0 or cfo >= 0.70 * ebit):
+            findings.append(f"Clean Operating Cash Realization: CFO (Rs {cfo:.1f} Cr) confirms operating profit velocity.")
+        elif cfo < 0 and ebit > 0:
+            concerns.append("Paper Profit Red Flag: Negative operating cash flow despite positive EBIT (profits trapped in working capital).")
+
+        vote = "REJECT" if (current_ratio < 1.0 or (spread < 0 and debt_eq > 0.60) or interest_cov < 1.5) else ("CAUTION" if concerns else "APPROVE")
+        weight = 95.0 if vote == "APPROVE" else (60.0 if vote == "CAUTION" else 25.0)
+
+        return AgentOpinion(
+            agent_name="Dr. Anil Lamba Lens",
+            role="Romancing the Balance Sheet: Working Capital & Financial Leverage Spread",
+            vote=vote,
+            conviction_weight=weight,
+            key_findings=findings,
+            risk_concerns=concerns
+        )
+
+    @classmethod
+    def sushil_kedia_techno_cycle_vector(cls, symbol: str, stock_data: Dict[str, Any]) -> AgentOpinion:
+        """Evaluates Sushil Kedia's technical geometry: Elliott wave cycles, moving average alignment & risk-reward geometry."""
+        price = float(stock_data.get("current_price") or stock_data.get("price") or 100.0)
+        ema_50 = float(stock_data.get("ema_50") or stock_data.get("ema_20") or price * 0.98)
+        ema_200 = float(stock_data.get("ema_200") or price * 0.92)
+        rsi = float(stock_data.get("rsi_14") or stock_data.get("rsi") or 55.0)
+        vol_z = float(stock_data.get("volume_z_score") or stock_data.get("vol_z") or 1.2)
+        high_52w = float(stock_data.get("high_52w") or price * 1.1)
+        runup_15d = float(stock_data.get("runup_15d_pct") or stock_data.get("runup_pct") or 0.0)
+        stop_loss_val = stock_data.get("stop_loss") or stock_data.get("technical_stop_loss")
+        target_val = stock_data.get("target_price") or stock_data.get("technical_target_1")
+
+        findings = []
+        concerns = []
+
+        # Market Geometry & Elliott Wave Trend Alignment
+        if price >= ema_50 and ema_50 >= ema_200:
+            findings.append(f"Bullish Geometric Alignment: Price (Rs {price:.1f}) > 50 EMA > 200 EMA (Stage 2 / Wave 3-5 Impulse).")
+        elif price < ema_200:
+            concerns.append(f"Broken Market Geometry: Price (Rs {price:.1f}) below 200 EMA (Stage 4 / Wave C Correction).")
+        else:
+            findings.append("Intermediate Consolidation: Price holding between 50 and 200 EMA.")
+
+        # Momentum & Divergence Check
+        if 45.0 <= rsi <= 68.0:
+            findings.append(f"Constructive Wave Momentum: RSI(14) at {rsi:.1f} in healthy impulse accumulation zone.")
+        elif rsi > 78.0:
+            concerns.append(f"Overextended Climax Warning: RSI at {rsi:.1f} (late-stage Wave 5 exhaustion / distribution risk).")
+        elif rsi < 35.0:
+            concerns.append(f"Severe Negative Momentum: RSI at {rsi:.1f} (falling knife / ongoing liquidation).")
+
+        # Exhaustion Runup Gate
+        if runup_15d >= 25.0:
+            concerns.append(f"Exhaustion Climax Warning: Stock extended >25% in 15 sessions (+{runup_15d:.1f}%); late-stage Wave 5 blow-off risk.")
+
+        # Asymmetric Risk-Reward (Reward/Risk >= 3:1)
+        rr_ratio = None
+        if stop_loss_val is not None and target_val is not None:
+            risk = max(0.1, price - float(stop_loss_val))
+            reward = max(0.0, float(target_val) - price)
+            rr_ratio = reward / risk
+            if rr_ratio >= 3.0:
+                findings.append(f"Asymmetric R:R Geometry: Reward/Risk {rr_ratio:.2f}:1 fulfills Kedia 3:1 hurdle.")
+            elif rr_ratio < 1.5:
+                concerns.append(f"Poor Risk-to-Reward Geometry: R:R ratio {rr_ratio:.2f}:1 fails asymmetric 3:1 hurdle.")
+        else:
+            stop_dist = max(0.0, ((price - ema_50) / max(1.0, price)) * 100.0)
+            upside_room = max(0.0, ((high_52w * 1.2 - price) / max(1.0, price)) * 100.0)
+            if stop_dist <= 10.0 and upside_room >= 25.0:
+                findings.append(f"Asymmetric R:R Geometry: Favorable stop distance {stop_dist:.1f}% with upside runway {upside_room:.1f}% (R:R >= 3:1).")
+            elif stop_dist > 18.0:
+                concerns.append(f"Poor Risk Geometry: Stop-loss distance ({stop_dist:.1f}%) exceeds prudent 10% risk budget.")
+
+        if vol_z >= 1.5:
+            findings.append(f"Impulse Volume Footprint: Volume Z-score +{vol_z:.1f}s confirms institutional participation.")
+
+        is_reject = (price < (ema_200 * 0.95)) or (runup_15d >= 30.0) or (rr_ratio is not None and rr_ratio < 1.2)
+        vote = "REJECT" if is_reject else ("CAUTION" if concerns else "APPROVE")
+        weight = 90.0 if vote == "APPROVE" else (65.0 if vote == "CAUTION" else 35.0)
+
+        return AgentOpinion(
+            agent_name="Sushil Kedia Lens",
+            role="Technical Market Geometry, Elliott Waves & Asymmetric Risk-Reward",
+            vote=vote,
+            conviction_weight=weight,
+            key_findings=findings,
+            risk_concerns=concerns
+        )
+
+    @classmethod
+    def akash_bhanshali_cashflow_vector(cls, symbol: str, stock_data: Dict[str, Any]) -> AgentOpinion:
+        """Evaluates Akash Bhanshali's Enam-style high-conviction compounding: Fortress balance sheet, cash surpluses & self-funded reinvestment."""
+        debt_eq = float(stock_data.get("debt_to_equity") or 0.0)
+        cfo = float(stock_data.get("cfo_last_year") or stock_data.get("cfo_cr") or 0.0)
+        pat = float(stock_data.get("net_profit_last_year") or stock_data.get("pat_cr") or 0.0)
+        capex = float(stock_data.get("capex_last_year") or 0.0)
+        fcf = float(stock_data.get("fcf_last_year") or (cfo - capex))
+        roce = float(stock_data.get("roce_latest") or stock_data.get("roce_3yr") or 15.0)
+        prom_hold = float(stock_data.get("promoter_holding") or stock_data.get("promoter_holding_pct") or 55.0)
+        pledge = float(stock_data.get("pledged_pct") or 0.0)
+
+        findings = []
+        concerns = []
+
+        # Solvency Fortress & Net Cash
+        if debt_eq <= 0.15:
+            findings.append(f"Net-Cash Fortress: Debt-to-Equity is {debt_eq:.2f}x (negligible leverage, immune to interest rate hikes).")
+        elif debt_eq > 0.40:
+            concerns.append(f"Leverage Discomfort: Debt/Equity {debt_eq:.2f}x exceeds Bhanshali's conservative threshold.")
+
+        # Cash Compounding & FCF
+        if pat > 0 and cfo >= pat:
+            findings.append(f"Cash Conversion Champion: CFO (Rs {cfo:.1f} Cr) >= PAT (Rs {pat:.1f} Cr) with 100%+ cash conversion.")
+        elif cfo <= 0:
+            concerns.append(f"Cash Drain: Operating CFO (Rs {cfo:.1f} Cr) is negative; cash destruction violates fortress criteria.")
+        elif pat > 0 and cfo < 0.60 * pat:
+            concerns.append("Weak Cash Yield: Operating cash flow conversion trails reported profit.")
+
+        if fcf > 0:
+            findings.append(f"Self-Funded Growth: Generates positive Free Cash Flow (Rs {fcf:.1f} Cr) after funding growth capex.")
+        else:
+            concerns.append("Negative Free Cash Flow: Capex requirements exceed operating cash generation.")
+
+        # High Return on Reinvestment
+        if roce >= 20.0:
+            findings.append(f"High Reinvestment Rate: ROCE {roce:.1f}% ensures rapid internal equity compounding.")
+        elif roce < 12.0:
+            concerns.append(f"Low Asset Productivity: ROCE {roce:.1f}% below hurdle.")
+
+        if prom_hold >= 50.0 and pledge == 0.0:
+            findings.append(f"Unencumbered Skin-in-the-Game: Promoter holding {prom_hold:.1f}% with zero encumbrance.")
+
+        vote = "REJECT" if (debt_eq > 0.80 or roce < 10.0 or pledge > 20.0 or cfo <= 0) else ("CAUTION" if concerns else "APPROVE")
+        weight = 94.0 if vote == "APPROVE" else (65.0 if vote == "CAUTION" else 30.0)
+
+        return AgentOpinion(
+            agent_name="Akash Bhanshali Lens",
+            role="Cash-Surplus Balance Sheet & High-Conviction Reinvestment Compounder",
+            vote=vote,
+            conviction_weight=weight,
+            key_findings=findings,
+            risk_concerns=concerns
+        )
+
+    @classmethod
+    def madhusudan_kela_macro_turnaround_vector(cls, symbol: str, stock_data: Dict[str, Any]) -> AgentOpinion:
+        """Evaluates Madhusudan Kela's MKVentures framework: Macro catalysts, sector tailwinds & asymmetric turnaround inflections."""
+        pat_growth_latest = float(stock_data.get("pat_growth_latest") or stock_data.get("pat_growth_yoy") or 15.0)
+        opm = float(stock_data.get("opm") or stock_data.get("operating_margin") or stock_data.get("operating_margin_latest") or 14.0)
+        opm_prev = stock_data.get("operating_margin_prev_yr")
+        debt_eq = float(stock_data.get("debt_to_equity") or 0.2)
+        cwip = float(stock_data.get("cwip") or stock_data.get("cwip_cr") or 0.0)
+        cap_emp = float(stock_data.get("capital_employed") or 100.0)
+        sector = str(stock_data.get("sector") or stock_data.get("industry") or "").lower()
+        ebitda_momentum = str(stock_data.get("quarterly_ebitda_momentum") or "").upper()
+        has_macro = stock_data.get("has_macro_tailwind")
+
+        findings = []
+        concerns = []
+
+        # Macro Capex Alignment
+        macro_themes = ["capital goods", "defense", "defence", "infrastructure", "infra", "power", "railway", "engineering", "manufacturing", "electronics", "renewable"]
+        is_macro_aligned = (has_macro is True) or (has_macro is None and any(t in sector for t in macro_themes)) or bool(stock_data.get("is_macro_aligned"))
+
+        if is_macro_aligned:
+            findings.append("Macro Priority Alignment: Operating in government capex/PLI priority sector.")
+        else:
+            concerns.append("Lack of Macro Catalyst: Non-priority thematic sector without macro tailwinds.")
+
+        # Capacity Inflection / Operating Leverage Kick
+        cwip_ratio = (cwip / max(1.0, cap_emp)) * 100.0
+        if cwip_ratio >= 15.0:
+            findings.append(f"Upcoming Capacity Catalyst: CWIP is {cwip_ratio:.1f}% of capital base, priming operational expansion.")
+
+        # Operating Margin & EBITDA Inflection Momentum
+        if opm_prev is not None and float(opm_prev) > 0 and opm < float(opm_prev) - 4.0:
+            concerns.append(f"Operating Margin Compression: Margin contracted from {float(opm_prev):.1f}% to {opm:.1f}%.")
+        
+        if ebitda_momentum == "DECELERATING":
+            concerns.append("Operating Deceleration: Quarterly EBITDA momentum is decelerating.")
+
+        if pat_growth_latest >= 25.0:
+            findings.append(f"Operational Leverage Kick: PAT accelerating at +{pat_growth_latest:.1f}% YoY.")
+        elif pat_growth_latest < 5.0:
+            concerns.append(f"Lacking Turnaround Traction: Trailing earnings growth (+{pat_growth_latest:.1f}%) lacks inflection momentum.")
+
+        # Solvency Safety Buffer
+        if debt_eq <= 0.60:
+            findings.append(f"Prudent Solvency Buffer: Debt-to-Equity {debt_eq:.2f}x provides runway to endure cycle fluctuations.")
+        elif debt_eq > 1.10:
+            concerns.append(f"High Financial Overhang: D/E {debt_eq:.2f}x elevates downside risk if cycle turns.")
+
+        is_reject = (debt_eq > 1.40 and pat_growth_latest < 0) or (ebitda_momentum == "DECELERATING" and not is_macro_aligned)
+        vote = "REJECT" if is_reject else ("CAUTION" if concerns else "APPROVE")
+        weight = 90.0 if vote == "APPROVE" else (65.0 if vote == "CAUTION" else 35.0)
+
+        return AgentOpinion(
+            agent_name="Madhusudan Kela Lens",
+            role="Macro Sector Catalysts, Operating Leverage & Asymmetric Turnarounds",
+            vote=vote,
+            conviction_weight=weight,
+            key_findings=findings,
+            risk_concerns=concerns
+        )
+
+    @classmethod
+    def prashant_jain_contrarian_vector(cls, symbol: str, stock_data: Dict[str, Any]) -> AgentOpinion:
+        """Evaluates Prashant Jain's 3-3-3 rule & contrarian value: Durable business moat, low multiple & anti-bubble discipline."""
+        pe = float(stock_data.get("pe_ratio") or stock_data.get("pe") or 20.0)
+        roce = float(stock_data.get("roce_latest") or stock_data.get("roce_3yr") or 16.0)
+        debt_eq = float(stock_data.get("debt_to_equity") or 0.2)
+        cfo = float(stock_data.get("cfo_last_year") or 0.0)
+        has_moat = bool(stock_data.get("has_moat") or stock_data.get("is_market_leader") or roce >= 18.0)
+
+        findings = []
+        concerns = []
+
+        # 3-3-3 Contrarian Valuation Discipline
+        if pe <= 25.0 and has_moat:
+            findings.append(f"Contrarian Value Sweet-Spot: Moated market leader trading at reasonable valuation (P/E {pe:.1f}x).")
+        elif pe > 60.0:
+            concerns.append(f"Euphoric Valuation Bubble: P/E {pe:.1f}x violates Prashant Jain's strict bubble-avoidance discipline.")
+        else:
+            findings.append(f"Fair Valuation Range: P/E {pe:.1f}x within acceptable institutional limits.")
+
+        # Moat & Cycle-Tested ROCE
+        if roce >= 18.0:
+            findings.append(f"Cycle-Tested Moat: ROCE {roce:.1f}% indicates enduring competitive advantage.")
+        elif roce < 12.0:
+            concerns.append(f"Weak Economic Moat: Capital efficiency is only {roce:.1f}%.")
+
+        # Balance Sheet Stamina (3-5 Year Horizon)
+        if debt_eq <= 0.35:
+            findings.append(f"Sturdy Balance Sheet: D/E {debt_eq:.2f}x ensures multi-year staying power.")
+        elif debt_eq > 0.75:
+            concerns.append(f"Debt Load Drag: Debt/Equity {debt_eq:.2f}x dampens long-term compounding.")
+
+        if cfo > 0:
+            findings.append(f"Authentic Cash Generator: Operating cash flow Rs {cfo:.1f} Cr confirms economic value addition.")
+
+        vote = "REJECT" if (pe >= 75.0 or (roce < 10.0 and debt_eq > 0.80)) else ("CAUTION" if concerns else "APPROVE")
+        weight = 92.0 if vote == "APPROVE" else (65.0 if vote == "CAUTION" else 30.0)
+
+        return AgentOpinion(
+            agent_name="Prashant Jain Lens",
+            role="Contrarian Value, 3-3-3 Discipline & Moated Free Cash Flow Compounding",
+            vote=vote,
+            conviction_weight=weight,
+            key_findings=findings,
+            risk_concerns=concerns
+        )
+
+    @classmethod
+    def sankaran_naren_cycle_vector(cls, symbol: str, stock_data: Dict[str, Any]) -> AgentOpinion:
+        """Evaluates Sankaran Naren's contrarian cycle allocation: Mean reversion, deep value percentiles & margin of safety."""
+        pb = float(stock_data.get("pb_ratio") or stock_data.get("price_to_book") or 2.5)
+        pe = float(stock_data.get("pe_ratio") or 20.0)
+        interest_cov = float(stock_data.get("interest_coverage") or 4.5)
+        debt_eq = float(stock_data.get("debt_to_equity") or 0.3)
+
+        findings = []
+        concerns = []
+
+        # Counter-Cyclical Valuation
+        if pb <= 2.0 or pe <= 16.0:
+            findings.append(f"Counter-Cyclical Deep Value: P/B {pb:.2f}x / P/E {pe:.1f}x at historical cyclical discount.")
+        elif pb > 6.0 and pe > 45.0:
+            concerns.append(f"Late-Cycle Euphoria Risk: P/B {pb:.2f}x / P/E {pe:.1f}x vulnerable to sharp mean reversion.")
+        else:
+            findings.append(f"Mid-Cycle Valuation: P/B {pb:.2f}x, P/E {pe:.1f}x.")
+
+        # Staying Power to Survive Downcycle
+        if interest_cov >= 3.5 and debt_eq <= 0.50:
+            findings.append(f"Resilient Cyclical Stamina: Interest coverage {interest_cov:.1f}x with moderate D/E {debt_eq:.2f}x.")
+        elif interest_cov < 2.0:
+            concerns.append(f"Trough Solvency Strain: Interest coverage ({interest_cov:.1f}x) leaves little buffer for downcycles.")
+
+        vote = "REJECT" if ((pb > 7.0 and pe > 50.0) or interest_cov < 1.5) else ("CAUTION" if concerns else "APPROVE")
+        weight = 90.0 if vote == "APPROVE" else (65.0 if vote == "CAUTION" else 35.0)
+
+        return AgentOpinion(
+            agent_name="Sankaran Naren Lens",
+            role="Contrarian Cycle Allocation, Mean Reversion & Multi-Year Valuation Percentiles",
+            vote=vote,
+            conviction_weight=weight,
+            key_findings=findings,
+            risk_concerns=concerns
+        )
+
+
+    @classmethod
     def evaluate_ace_investor_committee(
         cls,
         symbol: str,
@@ -694,5 +1075,174 @@ class VirtualInvestmentCommittee:
             "ic_memo": ic_memo_text,
             "executed_at": get_ist_now_str(),
             "meta": create_meta_header(source=f"Ace Investor Virtual Committee ({clean_sym})")
+        }
+
+    @classmethod
+    def evaluate_master_investor_council(
+        cls,
+        symbol: str,
+        stock_data: Optional[Dict[str, Any]] = None,
+        requested_members: Optional[List[str]] = None
+    ) -> Dict[str, Any]:
+        """Runs the 10-Member Master Investor Council Boardroom debate across superstar investors and top mutual fund managers."""
+        import os
+        is_offline = os.getenv("OFFLINE_TEST_MODE", "false").lower() == "true"
+        norm_sym = normalize_symbol(symbol)
+        clean_sym = norm_sym.replace(".NS", "").replace(".BO", "").upper()
+
+        data = stock_data
+        if not data:
+            try:
+                from app.services.data_ingestion.screener_connector import ScreenerCloudConnector
+                data = ScreenerCloudConnector.get_company_fundamentals(clean_sym)
+            except Exception:
+                data = None
+
+        if not data:
+            if is_offline:
+                data = {
+                    "symbol": clean_sym,
+                    "market_cap": 2500.0,
+                    "promoter_holding": 58.0,
+                    "pledged_pct": 0.0,
+                    "debt_to_equity": 0.15,
+                    "roce_latest": 24.0,
+                    "roce_3yr": 22.0,
+                    "roe_latest": 21.0,
+                    "incremental_roic": 26.0,
+                    "asset_turnover": 1.8,
+                    "sales_growth_3yr": 22.0,
+                    "pat_growth_3yr": 25.0,
+                    "pat_growth_latest": 28.0,
+                    "cfo_last_year": 180.0,
+                    "net_profit_last_year": 140.0,
+                    "capex_last_year": 40.0,
+                    "fcf_last_year": 140.0,
+                    "volume_z_score": 2.2,
+                    "delivery_turnover_5d": 3.1,
+                    "current_price": 450.0,
+                    "high_52w": 475.0,
+                    "pe_ratio": 22.0,
+                    "pb_ratio": 3.5,
+                    "current_assets": 450.0,
+                    "current_liabilities": 250.0,
+                    "current_ratio": 1.80,
+                    "interest_coverage": 10.0,
+                    "sector": "Manufacturing",
+                    "has_moat": True,
+                }
+            else:
+                return {
+                    "symbol": clean_sym,
+                    "council_decision": "ABSTAIN_DATA_INSUFFICIENT",
+                    "consensus_conviction_score": 0.0,
+                    "active_members_count": 0,
+                    "vote_summary": {
+                        "approve": 0,
+                        "caution": 0,
+                        "reject": 0
+                    },
+                    "member_opinions": [],
+                    "council_memo": f"=== MASTER INVESTOR COUNCIL MEMO: {clean_sym} ===\nFINAL DECISION: ABSTAIN_DATA_INSUFFICIENT\n\nAbstaining due to unobserved fundamental data.",
+                    "executed_at": get_ist_now_str(),
+                    "meta": create_meta_header(source="Master Investor Council")
+                }
+
+        # Available 10 council vectors
+        ALL_VECTORS = {
+            "VIJAY_KEDIA": lambda: cls.kedia_smile_vector(clean_sym, data),
+            "ASHISH_KACHOLIA": lambda: cls.kacholia_scalability_vector(clean_sym, data),
+            "MUKUL_AGRAWAL": lambda: cls.agrawal_inflection_vector(clean_sym, data),
+            "RAAMDEO_AGRAWAL": lambda: cls.raamdeo_agrawal_qglp_vector(clean_sym, data),
+            "ANIL_LAMBA": lambda: cls.anil_lamba_balance_sheet_vector(clean_sym, data),
+            "SUSHIL_KEDIA": lambda: cls.sushil_kedia_techno_cycle_vector(clean_sym, data),
+            "AKASH_BHANSHALI": lambda: cls.akash_bhanshali_cashflow_vector(clean_sym, data),
+            "MADHUSUDAN_KELA": lambda: cls.madhusudan_kela_macro_turnaround_vector(clean_sym, data),
+            "PRASHANT_JAIN": lambda: cls.prashant_jain_contrarian_vector(clean_sym, data),
+            "SANKARAN_NAREN": lambda: cls.sankaran_naren_cycle_vector(clean_sym, data),
+        }
+
+        # Filter vectors if requested
+        if requested_members and isinstance(requested_members, list):
+            active_keys = [k.upper().strip() for k in requested_members if k.upper().strip() in ALL_VECTORS]
+            if not active_keys:
+                active_keys = list(ALL_VECTORS.keys())
+        else:
+            active_keys = list(ALL_VECTORS.keys())
+
+        opinions = [ALL_VECTORS[k]() for k in active_keys]
+
+        # Vote and consensus aggregation
+        approve_count = sum(1 for op in opinions if op.vote == "APPROVE")
+        caution_count = sum(1 for op in opinions if op.vote == "CAUTION")
+        reject_count = sum(1 for op in opinions if op.vote == "REJECT")
+        avg_conviction = sum(op.conviction_weight for op in opinions) / len(opinions)
+
+        op_map = {op.agent_name: op for op in opinions}
+
+        # Consensus Decision Resolution
+        if reject_count >= max(2, int(len(opinions) * 0.40)) or avg_conviction < 50.0:
+            council_decision = "REJECT_INVESTMENT"
+        elif approve_count == len(opinions):
+            council_decision = "GRAND_COUNCIL_UNANIMOUS_MULTIBAGGER"
+        elif approve_count >= int(len(opinions) * 0.70):
+            council_decision = "HIGH_CONVICTION_SUPERSTAR_CONSENSUS"
+        elif ("Raamdeo Agrawal Lens" in op_map and op_map["Raamdeo Agrawal Lens"].vote == "APPROVE") and \
+             ("Dr. Anil Lamba Lens" in op_map and op_map["Dr. Anil Lamba Lens"].vote == "APPROVE") and \
+             ("Akash Bhanshali Lens" in op_map and op_map["Akash Bhanshali Lens"].vote == "APPROVE"):
+            council_decision = "FORTRESS_BALANCE_SHEET_COMPOUNDER"
+        elif ("Ashish Kacholia Lens" in op_map and op_map["Ashish Kacholia Lens"].vote == "APPROVE") and \
+             ("Mukul Agrawal Lens" in op_map and op_map["Mukul Agrawal Lens"].vote == "APPROVE"):
+            council_decision = "CAPITAL_SCALABILITY_GROWTH_INFLECTION"
+        elif ("Prashant Jain Lens" in op_map and op_map["Prashant Jain Lens"].vote == "APPROVE") and \
+             ("Sankaran Naren Lens" in op_map and op_map["Sankaran Naren Lens"].vote == "APPROVE"):
+            council_decision = "CONTRARIAN_VALUE_DEEP_SAFETY"
+        elif ("Sushil Kedia Lens" in op_map and op_map["Sushil Kedia Lens"].vote == "APPROVE") and \
+             ("Mukul Agrawal Lens" in op_map and op_map["Mukul Agrawal Lens"].vote == "APPROVE"):
+            council_decision = "TECHNO_CYCLE_MOMENTUM_BREAKOUT"
+        else:
+            council_decision = "SELECTIVE_WATCHLIST_OPPORTUNITY"
+
+        # Boardroom memo
+        memo_lines = [
+            f"=== MASTER INVESTOR COUNCIL BOARDROOM MEMO: {clean_sym} ===",
+            f"FINAL COUNCIL DECISION: {council_decision} (Consensus Conviction: {avg_conviction:.1f}/100)",
+            f"COUNCIL SIZE: {len(opinions)} Active Members | Breakdown: {approve_count} APPROVE | {caution_count} CAUTION | {reject_count} REJECT\n",
+            "--- DELIBERATION FINDINGS BY MEMBER ---"
+        ]
+
+        for op in opinions:
+            memo_lines.append(f"[{op.agent_name} ({op.role})] -> Vote: {op.vote} (Weight: {op.conviction_weight:.0f})")
+            for f in op.key_findings:
+                memo_lines.append(f"  + FINDING: {f}")
+            for r in op.risk_concerns:
+                memo_lines.append(f"  - RISK: {r}")
+
+        memo_text = "\n".join(memo_lines)
+
+        return {
+            "symbol": clean_sym,
+            "council_decision": council_decision,
+            "consensus_conviction_score": round(avg_conviction, 1),
+            "active_members_count": len(opinions),
+            "vote_summary": {
+                "approve": approve_count,
+                "caution": caution_count,
+                "reject": reject_count
+            },
+            "member_opinions": [
+                {
+                    "agent_name": op.agent_name,
+                    "role": op.role,
+                    "vote": op.vote,
+                    "conviction_weight": op.conviction_weight,
+                    "key_findings": op.key_findings,
+                    "risk_concerns": op.risk_concerns
+                }
+                for op in opinions
+            ],
+            "council_memo": memo_text,
+            "executed_at": get_ist_now_str(),
+            "meta": create_meta_header(source=f"Master Investor Council ({clean_sym})")
         }
 

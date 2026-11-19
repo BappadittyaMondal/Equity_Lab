@@ -4,7 +4,7 @@
 
 ## 1. Summary Metrics
 
-- **Total Backend Endpoints**: 112
+- **Total Backend Endpoints**: 116
 - **API Spec Contract File**: `docs/api_contract.json`
 
 ---
