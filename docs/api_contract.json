@@ -4900,7 +4900,7 @@
           "Next-Gen AI Committee & Intelligence"
         ],
         "summary": "Run Master Council Review",
-        "description": "Run Simulated Master Investor Council (10 superstar investors & top fund managers) debate.",
+        "description": "Run Simulated Master Investor Council (10 core + optional extended institutional cohort) debate.",
         "operationId": "run_master_council_review_api_v1_research_ai_committee_master_council_review_post",
         "parameters": [
           {
@@ -5433,6 +5433,62 @@
                   "type": "object",
                   "additionalProperties": true,
                   "title": "Response Audit Insider And Warrants Api V1 Research Ai Committee Insider Warrant Radar Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/research/ai-committee/phase215-sovereign-sieve": {
+      "post": {
+        "tags": [
+          "Next-Gen AI Committee & Intelligence"
+        ],
+        "summary": "Audit Phase215 Sovereign Sieve",
+        "description": "Execute Phase 215 Circuit Liquidity, Concall Earnings Triage, and Export Geopolitical Sieve.",
+        "operationId": "audit_phase215_sovereign_sieve_api_v1_research_ai_committee_phase215_sovereign_sieve_post",
+        "parameters": [
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Phase215SovereignSieveRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Audit Phase215 Sovereign Sieve Api V1 Research Ai Committee Phase215 Sovereign Sieve Post"
                 }
               }
             }
@@ -10601,6 +10657,12 @@
               "ANIL_LAMBA",
               "PRASHANT_JAIN"
             ]
+          },
+          "include_extended_cohort": {
+            "type": "boolean",
+            "title": "Include Extended Cohort",
+            "default": false,
+            "example": false
           }
         },
         "type": "object",
@@ -11741,6 +11803,98 @@
           "ingested_at"
         ],
         "title": "OwnershipSnapshotResponse"
+      },
+      "Phase215SovereignSieveRequest": {
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "title": "Symbol",
+            "example": "VMARC"
+          },
+          "target_position_shares": {
+            "type": "number",
+            "title": "Target Position Shares",
+            "default": 50000.0,
+            "example": 50000.0
+          },
+          "adtv_30d_shares": {
+            "type": "number",
+            "title": "Adtv 30D Shares",
+            "default": 80000.0,
+            "example": 80000.0
+          },
+          "free_float_shares": {
+            "type": "number",
+            "title": "Free Float Shares",
+            "default": 1500000.0,
+            "example": 1500000.0
+          },
+          "volume_30d_shares": {
+            "type": "number",
+            "title": "Volume 30D Shares",
+            "default": 2400000.0,
+            "example": 2400000.0
+          },
+          "market_cap_cr": {
+            "type": "number",
+            "title": "Market Cap Cr",
+            "default": 4000.0,
+            "example": 4000.0
+          },
+          "headline_pat_growth_yoy_pct": {
+            "type": "number",
+            "title": "Headline Pat Growth Yoy Pct",
+            "default": -12.0,
+            "example": -12.0
+          },
+          "ebitda_margin_bps_change": {
+            "type": "number",
+            "title": "Ebitda Margin Bps Change",
+            "default": 120.0,
+            "example": 120.0
+          },
+          "order_inflow_growth_yoy_pct": {
+            "type": "number",
+            "title": "Order Inflow Growth Yoy Pct",
+            "default": 25.0,
+            "example": 25.0
+          },
+          "exceptional_items": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exceptional Items",
+            "example": [
+              "Tax re-assessment",
+              "FX MTM"
+            ]
+          },
+          "export_revenue_pct": {
+            "type": "number",
+            "title": "Export Revenue Pct",
+            "default": 10.0,
+            "example": 10.0
+          },
+          "us_eu_revenue_share_pct": {
+            "type": "number",
+            "title": "Us Eu Revenue Share Pct",
+            "default": 5.0,
+            "example": 5.0
+          }
+        },
+        "type": "object",
+        "required": [
+          "symbol"
+        ],
+        "title": "Phase215SovereignSieveRequest"
       },
       "PhysicalDisruptionGateRequest": {
         "properties": {

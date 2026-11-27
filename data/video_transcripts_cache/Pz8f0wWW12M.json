@@ -1,0 +1,5695 @@
+{
+  "video_id": "Pz8f0wWW12M",
+  "status": "SUCCESS",
+  "source": "NETWORK_FETCH",
+  "language": "en",
+  "language_name": "English (auto-generated)",
+  "is_generated": true,
+  "segment_count": 947,
+  "total_duration_sec": 2465.7599999999998,
+  "segments": [
+    {
+      "start": 0.0,
+      "duration": 4.8,
+      "timestamp": "00:00",
+      "text": "In this video, I will teach you from"
+    },
+    {
+      "start": 2.08,
+      "duration": 4.96,
+      "timestamp": "00:02",
+      "text": "scratch what is order flow and how you"
+    },
+    {
+      "start": 4.8,
+      "duration": 5.84,
+      "timestamp": "00:04",
+      "text": "can use it in your trading. Order flow,"
+    },
+    {
+      "start": 7.04,
+      "duration": 6.72,
+      "timestamp": "00:07",
+      "text": "unlike price action, uses a deeper level"
+    },
+    {
+      "start": 10.64,
+      "duration": 6.0,
+      "timestamp": "00:10",
+      "text": "of information. It uses charts that show"
+    },
+    {
+      "start": 13.76,
+      "duration": 5.8,
+      "timestamp": "00:13",
+      "text": "you the real interaction between buyers"
+    },
+    {
+      "start": 16.64,
+      "duration": 5.28,
+      "timestamp": "00:16",
+      "text": "and sellers and the battle between big"
+    },
+    {
+      "start": 19.56,
+      "duration": 4.92,
+      "timestamp": "00:19",
+      "text": "traders and institutions that happens in"
+    },
+    {
+      "start": 21.92,
+      "duration": 5.96,
+      "timestamp": "00:21",
+      "text": "the market every single day. This is a"
+    },
+    {
+      "start": 24.48,
+      "duration": 5.52,
+      "timestamp": "00:24",
+      "text": "trading style that is widely known and"
+    },
+    {
+      "start": 27.88,
+      "duration": 5.04,
+      "timestamp": "00:27",
+      "text": "used [music] in the institutional"
+    },
+    {
+      "start": 30.0,
+      "duration": 6.2,
+      "timestamp": "00:30",
+      "text": "trading space and that I used to trade"
+    },
+    {
+      "start": 32.92,
+      "duration": 5.36,
+      "timestamp": "00:32",
+      "text": "live in front of millions of people all"
+    },
+    {
+      "start": 36.2,
+      "duration": 4.56,
+      "timestamp": "00:36",
+      "text": "over the internet and to trade"
+    },
+    {
+      "start": 38.28,
+      "duration": 5.32,
+      "timestamp": "00:38",
+      "text": "profitably my personal account over the"
+    },
+    {
+      "start": 40.76,
+      "duration": 5.56,
+      "timestamp": "00:40",
+      "text": "last decade. In this complete guide, we"
+    },
+    {
+      "start": 43.6,
+      "duration": 5.96,
+      "timestamp": "00:43",
+      "text": "will start from what order flow actually"
+    },
+    {
+      "start": 46.32,
+      "duration": 6.16,
+      "timestamp": "00:46",
+      "text": "is, how order flow creates price"
+    },
+    {
+      "start": 49.56,
+      "duration": 5.64,
+      "timestamp": "00:49",
+      "text": "movements, and how you can read order"
+    },
+    {
+      "start": 52.48,
+      "duration": 5.32,
+      "timestamp": "00:52",
+      "text": "flow in real time to find the best"
+    },
+    {
+      "start": 55.2,
+      "duration": 5.6,
+      "timestamp": "00:55",
+      "text": "trading setups. And I will show you my"
+    },
+    {
+      "start": 57.8,
+      "duration": 6.76,
+      "timestamp": "00:57",
+      "text": "favorite order flow tool that allows me"
+    },
+    {
+      "start": 60.8,
+      "duration": 7.08,
+      "timestamp": "01:00",
+      "text": "to filter out only the big traders to"
+    },
+    {
+      "start": 64.56,
+      "duration": 5.88,
+      "timestamp": "01:04",
+      "text": "truly follow the footprint of the smart"
+    },
+    {
+      "start": 67.88,
+      "duration": 4.8,
+      "timestamp": "01:07",
+      "text": "money in the market. Let's get started."
+    },
+    {
+      "start": 70.44,
+      "duration": 4.72,
+      "timestamp": "01:10",
+      "text": "By the way, I will share with you this"
+    },
+    {
+      "start": 72.68,
+      "duration": 5.0,
+      "timestamp": "01:12",
+      "text": "entire map on my Telegram channel. Let's"
+    },
+    {
+      "start": 75.16,
+      "duration": 4.72,
+      "timestamp": "01:15",
+      "text": "start by understanding what the market"
+    },
+    {
+      "start": 77.68,
+      "duration": 5.88,
+      "timestamp": "01:17",
+      "text": "is. So, the market is made by the"
+    },
+    {
+      "start": 79.88,
+      "duration": 6.24,
+      "timestamp": "01:19",
+      "text": "interaction of two forces, the intent to"
+    },
+    {
+      "start": 83.56,
+      "duration": 5.2,
+      "timestamp": "01:23",
+      "text": "buy and the intent to sell, rooted"
+    },
+    {
+      "start": 86.12,
+      "duration": 4.84,
+      "timestamp": "01:26",
+      "text": "through a central exchange for regulated"
+    },
+    {
+      "start": 88.76,
+      "duration": 5.08,
+      "timestamp": "01:28",
+      "text": "markets and represented"
+    },
+    {
+      "start": 90.96,
+      "duration": 5.68,
+      "timestamp": "01:30",
+      "text": "as volume. Now, let's see how this"
+    },
+    {
+      "start": 93.84,
+      "duration": 5.36,
+      "timestamp": "01:33",
+      "text": "interaction unfold. We have two type of"
+    },
+    {
+      "start": 96.64,
+      "duration": 4.8,
+      "timestamp": "01:36",
+      "text": "forces in the markets, the aggressive"
+    },
+    {
+      "start": 99.2,
+      "duration": 4.76,
+      "timestamp": "01:39",
+      "text": "participants and the passive"
+    },
+    {
+      "start": 101.44,
+      "duration": 5.32,
+      "timestamp": "01:41",
+      "text": "participants. And in this example, you"
+    },
+    {
+      "start": 103.96,
+      "duration": 5.52,
+      "timestamp": "01:43",
+      "text": "can see on the right side the order book"
+    },
+    {
+      "start": 106.76,
+      "duration": 5.44,
+      "timestamp": "01:46",
+      "text": "and on the left side the market orders."
+    },
+    {
+      "start": 109.48,
+      "duration": 6.0,
+      "timestamp": "01:49",
+      "text": "Now, let's assume that"
+    },
+    {
+      "start": 112.2,
+      "duration": 5.04,
+      "timestamp": "01:52",
+      "text": "a market order by 25 contracts it's"
+    },
+    {
+      "start": 115.48,
+      "duration": 4.08,
+      "timestamp": "01:55",
+      "text": "about to hit the book. And these"
+    },
+    {
+      "start": 117.24,
+      "duration": 5.4,
+      "timestamp": "01:57",
+      "text": "aggressive buyers are accepting the"
+    },
+    {
+      "start": 119.56,
+      "duration": 5.72,
+      "timestamp": "01:59",
+      "text": "prices by the best ask, the so-called"
+    },
+    {
+      "start": 122.64,
+      "duration": 5.08,
+      "timestamp": "02:02",
+      "text": "passive sellers, the passive forces that"
+    },
+    {
+      "start": 125.28,
+      "duration": 5.8,
+      "timestamp": "02:05",
+      "text": "we saw before, that are providing 33"
+    },
+    {
+      "start": 127.72,
+      "duration": 6.84,
+      "timestamp": "02:07",
+      "text": "units at a price level of 101. Now, the"
+    },
+    {
+      "start": 131.08,
+      "duration": 7.72,
+      "timestamp": "02:11",
+      "text": "33 unit of passive sell orders are"
+    },
+    {
+      "start": 134.56,
+      "duration": 6.72,
+      "timestamp": "02:14",
+      "text": "sufficient to satisfy the 25 buy market"
+    },
+    {
+      "start": 138.8,
+      "duration": 5.44,
+      "timestamp": "02:18",
+      "text": "orders that are the aggressive forces."
+    },
+    {
+      "start": 141.28,
+      "duration": 5.0,
+      "timestamp": "02:21",
+      "text": "And after execution, only eight sell"
+    },
+    {
+      "start": 144.24,
+      "duration": 5.44,
+      "timestamp": "02:24",
+      "text": "orders remain in the best ask, and the"
+    },
+    {
+      "start": 146.28,
+      "duration": 6.56,
+      "timestamp": "02:26",
+      "text": "price moves up to 101. Price is now"
+    },
+    {
+      "start": 149.68,
+      "duration": 5.32,
+      "timestamp": "02:29",
+      "text": "here. Here, we can see a new candle with"
+    },
+    {
+      "start": 152.84,
+      "duration": 5.48,
+      "timestamp": "02:32",
+      "text": "the order flow tool that represented the"
+    },
+    {
+      "start": 155.0,
+      "duration": 5.68,
+      "timestamp": "02:35",
+      "text": "executed order called the footprint and"
+    },
+    {
+      "start": 158.32,
+      "duration": 4.76,
+      "timestamp": "02:38",
+      "text": "a record, a detailed record of what"
+    },
+    {
+      "start": 160.68,
+      "duration": 4.52,
+      "timestamp": "02:40",
+      "text": "occurred on both the bid on the left"
+    },
+    {
+      "start": 163.08,
+      "duration": 4.68,
+      "timestamp": "02:43",
+      "text": "side and the ask on the right. And it"
+    },
+    {
+      "start": 165.2,
+      "duration": 5.24,
+      "timestamp": "02:45",
+      "text": "provide a list of all the aggressive"
+    },
+    {
+      "start": 167.76,
+      "duration": 5.32,
+      "timestamp": "02:47",
+      "text": "sellers who entered the market, and on"
+    },
+    {
+      "start": 170.44,
+      "duration": 7.04,
+      "timestamp": "02:50",
+      "text": "the right of all the aggressive buyers"
+    },
+    {
+      "start": 173.08,
+      "duration": 7.36,
+      "timestamp": "02:53",
+      "text": "that joined the action. Now, the 41"
+    },
+    {
+      "start": 177.48,
+      "duration": 6.64,
+      "timestamp": "02:57",
+      "text": "passive buy orders are sufficient to"
+    },
+    {
+      "start": 180.44,
+      "duration": 6.2,
+      "timestamp": "03:00",
+      "text": "satisfy the interaction of the 25"
+    },
+    {
+      "start": 184.12,
+      "duration": 6.0,
+      "timestamp": "03:04",
+      "text": "sell market orders. And after the"
+    },
+    {
+      "start": 186.64,
+      "duration": 6.28,
+      "timestamp": "03:06",
+      "text": "execution, there are 16 contract year"
+    },
+    {
+      "start": 190.12,
+      "duration": 6.12,
+      "timestamp": "03:10",
+      "text": "buy orders that remain in best bid, and"
+    },
+    {
+      "start": 192.92,
+      "duration": 6.12,
+      "timestamp": "03:12",
+      "text": "the price moves down to 99. The"
+    },
+    {
+      "start": 196.24,
+      "duration": 5.92,
+      "timestamp": "03:16",
+      "text": "footprint, now, have recorded both the"
+    },
+    {
+      "start": 199.04,
+      "duration": 6.16,
+      "timestamp": "03:19",
+      "text": "25 execution that we saw before and the"
+    },
+    {
+      "start": 202.16,
+      "duration": 5.28,
+      "timestamp": "03:22",
+      "text": "sell order that we see executed on the"
+    },
+    {
+      "start": 205.2,
+      "duration": 4.24,
+      "timestamp": "03:25",
+      "text": "horizontal level 99. Now, in the"
+    },
+    {
+      "start": 207.44,
+      "duration": 4.52,
+      "timestamp": "03:27",
+      "text": "previous case, we have seen how the"
+    },
+    {
+      "start": 209.44,
+      "duration": 5.72,
+      "timestamp": "03:29",
+      "text": "price move and interact when the best"
+    },
+    {
+      "start": 211.96,
+      "duration": 5.76,
+      "timestamp": "03:31",
+      "text": "bid and ask are able to satisfy the"
+    },
+    {
+      "start": 215.16,
+      "duration": 5.56,
+      "timestamp": "03:35",
+      "text": "market order that are coming. Now, we"
+    },
+    {
+      "start": 217.72,
+      "duration": 6.88,
+      "timestamp": "03:37",
+      "text": "need to see what happens when the best"
+    },
+    {
+      "start": 220.72,
+      "duration": 6.76,
+      "timestamp": "03:40",
+      "text": "bid and ask are insufficient to fulfill"
+    },
+    {
+      "start": 224.6,
+      "duration": 5.56,
+      "timestamp": "03:44",
+      "text": "the demand. So, when we see 75"
+    },
+    {
+      "start": 227.48,
+      "duration": 5.36,
+      "timestamp": "03:47",
+      "text": "aggressive participants market order"
+    },
+    {
+      "start": 230.16,
+      "duration": 6.52,
+      "timestamp": "03:50",
+      "text": "that enters here, what happens to the"
+    },
+    {
+      "start": 232.84,
+      "duration": 6.88,
+      "timestamp": "03:52",
+      "text": "market? And in this case, the 75 buy"
+    },
+    {
+      "start": 236.68,
+      "duration": 6.8,
+      "timestamp": "03:56",
+      "text": "market order found only eight contract"
+    },
+    {
+      "start": 239.72,
+      "duration": 7.16,
+      "timestamp": "03:59",
+      "text": "on the 101 level, so the best ask. And"
+    },
+    {
+      "start": 243.48,
+      "duration": 6.52,
+      "timestamp": "04:03",
+      "text": "they moved directly to 102"
+    },
+    {
+      "start": 246.88,
+      "duration": 5.48,
+      "timestamp": "04:06",
+      "text": "to fill the remaining 67"
+    },
+    {
+      "start": 250.0,
+      "duration": 5.16,
+      "timestamp": "04:10",
+      "text": "contract. And you have a reflection on"
+    },
+    {
+      "start": 252.36,
+      "duration": 5.6,
+      "timestamp": "04:12",
+      "text": "this on the footprint that shows you the"
+    },
+    {
+      "start": 255.16,
+      "duration": 8.72,
+      "timestamp": "04:15",
+      "text": "executed order of"
+    },
+    {
+      "start": 257.96,
+      "duration": 10.52,
+      "timestamp": "04:17",
+      "text": "25 on the 99 and 32 on the 101. So we"
+    },
+    {
+      "start": 263.88,
+      "duration": 6.76,
+      "timestamp": "04:23",
+      "text": "move to the 102 level with 67 contract"
+    },
+    {
+      "start": 268.48,
+      "duration": 6.16,
+      "timestamp": "04:28",
+      "text": "of aggressive market participants. The"
+    },
+    {
+      "start": 270.64,
+      "duration": 6.88,
+      "timestamp": "04:30",
+      "text": "102 level don't have enough sell limit"
+    },
+    {
+      "start": 274.64,
+      "duration": 5.56,
+      "timestamp": "04:34",
+      "text": "order to be able to satisfy the buy"
+    },
+    {
+      "start": 277.52,
+      "duration": 5.28,
+      "timestamp": "04:37",
+      "text": "market demand. So, considering the order"
+    },
+    {
+      "start": 280.2,
+      "duration": 5.64,
+      "timestamp": "04:40",
+      "text": "matching, execution moved to the next"
+    },
+    {
+      "start": 282.8,
+      "duration": 5.96,
+      "timestamp": "04:42",
+      "text": "level available, that is 103. So we have"
+    },
+    {
+      "start": 285.84,
+      "duration": 6.16,
+      "timestamp": "04:45",
+      "text": "in the end on the footprint, we have 32"
+    },
+    {
+      "start": 288.76,
+      "duration": 6.84,
+      "timestamp": "04:48",
+      "text": "execution on the 101 level and 42"
+    },
+    {
+      "start": 292.0,
+      "duration": 4.88,
+      "timestamp": "04:52",
+      "text": "contract executed on 102 level and we"
+    },
+    {
+      "start": 295.6,
+      "duration": 3.52,
+      "timestamp": "04:55",
+      "text": "are moving"
+    },
+    {
+      "start": 296.88,
+      "duration": 5.8,
+      "timestamp": "04:56",
+      "text": "to the next level, that is 103. In this"
+    },
+    {
+      "start": 299.12,
+      "duration": 5.8,
+      "timestamp": "04:59",
+      "text": "case, the 75 aggressive orders that we"
+    },
+    {
+      "start": 302.68,
+      "duration": 5.32,
+      "timestamp": "05:02",
+      "text": "saw in the beginning received and"
+    },
+    {
+      "start": 304.92,
+      "duration": 7.0,
+      "timestamp": "05:04",
+      "text": "experienced a slippage of three tick"
+    },
+    {
+      "start": 308.0,
+      "duration": 7.44,
+      "timestamp": "05:08",
+      "text": "going to be filled completely at the 103"
+    },
+    {
+      "start": 311.92,
+      "duration": 6.24,
+      "timestamp": "05:11",
+      "text": "level with 31 remaining contract"
+    },
+    {
+      "start": 315.44,
+      "duration": 5.16,
+      "timestamp": "05:15",
+      "text": "available. So to summarize, we have two"
+    },
+    {
+      "start": 318.16,
+      "duration": 5.36,
+      "timestamp": "05:18",
+      "text": "forces that have different features. We"
+    },
+    {
+      "start": 320.6,
+      "duration": 5.52,
+      "timestamp": "05:20",
+      "text": "start with the passive forces, the limit"
+    },
+    {
+      "start": 323.52,
+      "duration": 6.16,
+      "timestamp": "05:23",
+      "text": "order that have pricing authority and"
+    },
+    {
+      "start": 326.12,
+      "duration": 6.4,
+      "timestamp": "05:26",
+      "text": "price certainty because they choose the"
+    },
+    {
+      "start": 329.68,
+      "duration": 5.36,
+      "timestamp": "05:29",
+      "text": "level where they want to be filled, but"
+    },
+    {
+      "start": 332.52,
+      "duration": 4.88,
+      "timestamp": "05:32",
+      "text": "they experience the execution"
+    },
+    {
+      "start": 335.04,
+      "duration": 4.96,
+      "timestamp": "05:35",
+      "text": "uncertainty. So they don't have the"
+    },
+    {
+      "start": 337.4,
+      "duration": 5.16,
+      "timestamp": "05:37",
+      "text": "guarantee to be filled because to be"
+    },
+    {
+      "start": 340.0,
+      "duration": 5.6,
+      "timestamp": "05:40",
+      "text": "filled, someone else need to accept this"
+    },
+    {
+      "start": 342.56,
+      "duration": 5.24,
+      "timestamp": "05:42",
+      "text": "level. The market orders have execution"
+    },
+    {
+      "start": 345.6,
+      "duration": 4.68,
+      "timestamp": "05:45",
+      "text": "authority and execution certainty"
+    },
+    {
+      "start": 347.8,
+      "duration": 4.96,
+      "timestamp": "05:47",
+      "text": "Because when you press buy market, it's"
+    },
+    {
+      "start": 350.28,
+      "duration": 4.68,
+      "timestamp": "05:50",
+      "text": "a guarantee that you will be executed,"
+    },
+    {
+      "start": 352.76,
+      "duration": 5.0,
+      "timestamp": "05:52",
+      "text": "but you don't know where. You don't have"
+    },
+    {
+      "start": 354.96,
+      "duration": 5.6,
+      "timestamp": "05:54",
+      "text": "price certainty because you can be"
+    },
+    {
+      "start": 357.76,
+      "duration": 6.08,
+      "timestamp": "05:57",
+      "text": "filled, for example, you can press buy"
+    },
+    {
+      "start": 360.56,
+      "duration": 5.24,
+      "timestamp": "06:00",
+      "text": "market on the 101 and be filled at 102"
+    },
+    {
+      "start": 363.84,
+      "duration": 4.4,
+      "timestamp": "06:03",
+      "text": "because maybe your order experience"
+    },
+    {
+      "start": 365.8,
+      "duration": 4.72,
+      "timestamp": "06:05",
+      "text": "execution. That's the reason they have"
+    },
+    {
+      "start": 368.24,
+      "duration": 4.36,
+      "timestamp": "06:08",
+      "text": "different features. The market orders"
+    },
+    {
+      "start": 370.52,
+      "duration": 4.72,
+      "timestamp": "06:10",
+      "text": "have price uncertainty and the limit"
+    },
+    {
+      "start": 372.6,
+      "duration": 4.76,
+      "timestamp": "06:12",
+      "text": "order have execution uncertainty. So now"
+    },
+    {
+      "start": 375.24,
+      "duration": 4.6,
+      "timestamp": "06:15",
+      "text": "we are on the Order Flow platform, deep"
+    },
+    {
+      "start": 377.36,
+      "duration": 5.48,
+      "timestamp": "06:17",
+      "text": "charts, and we will watch some live"
+    },
+    {
+      "start": 379.84,
+      "duration": 6.48,
+      "timestamp": "06:19",
+      "text": "interaction between execution, so"
+    },
+    {
+      "start": 382.84,
+      "duration": 8.24,
+      "timestamp": "06:22",
+      "text": "aggressive orders and passive liquidity."
+    },
+    {
+      "start": 386.32,
+      "duration": 7.52,
+      "timestamp": "06:26",
+      "text": "As you can see, now we have 13 executed"
+    },
+    {
+      "start": 391.08,
+      "duration": 5.96,
+      "timestamp": "06:31",
+      "text": "sell market order at this horizontal"
+    },
+    {
+      "start": 393.84,
+      "duration": 5.56,
+      "timestamp": "06:33",
+      "text": "level, 6,841,"
+    },
+    {
+      "start": 397.04,
+      "duration": 5.16,
+      "timestamp": "06:37",
+      "text": "and now the price is rejecting. You can"
+    },
+    {
+      "start": 399.4,
+      "duration": 4.52,
+      "timestamp": "06:39",
+      "text": "see that the level of the price is"
+    },
+    {
+      "start": 402.2,
+      "duration": 5.68,
+      "timestamp": "06:42",
+      "text": "getting lower. This means that"
+    },
+    {
+      "start": 403.92,
+      "duration": 6.88,
+      "timestamp": "06:43",
+      "text": "aggressive sellers are executing order"
+    },
+    {
+      "start": 407.88,
+      "duration": 6.72,
+      "timestamp": "06:47",
+      "text": "at 6,841,"
+    },
+    {
+      "start": 410.8,
+      "duration": 6.52,
+      "timestamp": "06:50",
+      "text": "and they are meeting the liquidity on"
+    },
+    {
+      "start": 414.6,
+      "duration": 5.6,
+      "timestamp": "06:54",
+      "text": "the downside, and they are pushing the"
+    },
+    {
+      "start": 417.32,
+      "duration": 5.08,
+      "timestamp": "06:57",
+      "text": "passive liquidity down. They are eating"
+    },
+    {
+      "start": 420.2,
+      "duration": 4.32,
+      "timestamp": "07:00",
+      "text": "levels on the book on the downside, and"
+    },
+    {
+      "start": 422.4,
+      "duration": 4.6,
+      "timestamp": "07:02",
+      "text": "this is the reason you are watching this"
+    },
+    {
+      "start": 424.52,
+      "duration": 5.36,
+      "timestamp": "07:04",
+      "text": "interaction and price going down."
+    },
+    {
+      "start": 427.0,
+      "duration": 4.64,
+      "timestamp": "07:07",
+      "text": "Because as we saw before in the example,"
+    },
+    {
+      "start": 429.88,
+      "duration": 4.84,
+      "timestamp": "07:09",
+      "text": "and you can see this also from the"
+    },
+    {
+      "start": 431.64,
+      "duration": 5.4,
+      "timestamp": "07:11",
+      "text": "closure of the candle in the footprint,"
+    },
+    {
+      "start": 434.72,
+      "duration": 5.6,
+      "timestamp": "07:14",
+      "text": "the candle it's in the majority"
+    },
+    {
+      "start": 437.04,
+      "duration": 5.8,
+      "timestamp": "07:17",
+      "text": "controlled by aggressive sell orders,"
+    },
+    {
+      "start": 440.32,
+      "duration": 5.24,
+      "timestamp": "07:20",
+      "text": "and is showing you also the level where"
+    },
+    {
+      "start": 442.84,
+      "duration": 5.36,
+      "timestamp": "07:22",
+      "text": "this sell aggressive market order are"
+    },
+    {
+      "start": 445.56,
+      "duration": 5.56,
+      "timestamp": "07:25",
+      "text": "concentrated. That is the horizontal"
+    },
+    {
+      "start": 448.2,
+      "duration": 5.0,
+      "timestamp": "07:28",
+      "text": "level where you see the yellow box and"
+    },
+    {
+      "start": 451.12,
+      "duration": 5.76,
+      "timestamp": "07:31",
+      "text": "the 53"
+    },
+    {
+      "start": 453.2,
+      "duration": 6.48,
+      "timestamp": "07:33",
+      "text": "aggressive order executed. And on the"
+    },
+    {
+      "start": 456.88,
+      "duration": 4.88,
+      "timestamp": "07:36",
+      "text": "book, we can see on the left side that"
+    },
+    {
+      "start": 459.68,
+      "duration": 4.96,
+      "timestamp": "07:39",
+      "text": "the liquidity is more thick on the"
+    },
+    {
+      "start": 461.76,
+      "duration": 5.2,
+      "timestamp": "07:41",
+      "text": "upside. as you can see there are 28 33"
+    },
+    {
+      "start": 464.64,
+      "duration": 5.52,
+      "timestamp": "07:44",
+      "text": "here and only 10. And this is the reason"
+    },
+    {
+      "start": 466.96,
+      "duration": 6.28,
+      "timestamp": "07:46",
+      "text": "we saw exactly in real time the sweeping"
+    },
+    {
+      "start": 470.16,
+      "duration": 5.08,
+      "timestamp": "07:50",
+      "text": "of the book. So, the aggressive orders"
+    },
+    {
+      "start": 473.24,
+      "duration": 4.76,
+      "timestamp": "07:53",
+      "text": "entering on the sell side and eating"
+    },
+    {
+      "start": 475.24,
+      "duration": 5.32,
+      "timestamp": "07:55",
+      "text": "three different level on the book. So,"
+    },
+    {
+      "start": 478.0,
+      "duration": 5.8,
+      "timestamp": "07:58",
+      "text": "the the aggressive orders, the sell"
+    },
+    {
+      "start": 480.56,
+      "duration": 4.92,
+      "timestamp": "08:00",
+      "text": "aggressive order are pushing and eating"
+    },
+    {
+      "start": 483.8,
+      "duration": 4.8,
+      "timestamp": "08:03",
+      "text": "levels of the book. Now you are seeing"
+    },
+    {
+      "start": 485.48,
+      "duration": 7.88,
+      "timestamp": "08:05",
+      "text": "an interaction where we have a maximum"
+    },
+    {
+      "start": 488.6,
+      "duration": 7.48,
+      "timestamp": "08:08",
+      "text": "level of aggression that is the 6 6,840"
+    },
+    {
+      "start": 493.36,
+      "duration": 6.0,
+      "timestamp": "08:13",
+      "text": "where the buyers are in complete control"
+    },
+    {
+      "start": 496.08,
+      "duration": 6.4,
+      "timestamp": "08:16",
+      "text": "and now the auction is changing. Now the"
+    },
+    {
+      "start": 499.36,
+      "duration": 7.08,
+      "timestamp": "08:19",
+      "text": "aggressive market order are pushing the"
+    },
+    {
+      "start": 502.48,
+      "duration": 7.16,
+      "timestamp": "08:22",
+      "text": "passive liquidity up. As you can see."
+    },
+    {
+      "start": 506.44,
+      "duration": 4.84,
+      "timestamp": "08:26",
+      "text": "Sellers again protecting and we are"
+    },
+    {
+      "start": 509.64,
+      "duration": 3.52,
+      "timestamp": "08:29",
+      "text": "watching the live interaction of the"
+    },
+    {
+      "start": 511.28,
+      "duration": 5.44,
+      "timestamp": "08:31",
+      "text": "market. So, every time we go to this"
+    },
+    {
+      "start": 513.16,
+      "duration": 3.56,
+      "timestamp": "08:33",
+      "text": "level, the 6,841.5,"
+    },
+    {
+      "start": 517.0,
+      "duration": 7.72,
+      "timestamp": "08:37",
+      "text": "you can see that the aggressive sell"
+    },
+    {
+      "start": 521.24,
+      "duration": 8.2,
+      "timestamp": "08:41",
+      "text": "order enter back and push the liquidity"
+    },
+    {
+      "start": 524.72,
+      "duration": 7.28,
+      "timestamp": "08:44",
+      "text": "level down. Now we are back to 6,840.5,"
+    },
+    {
+      "start": 529.44,
+      "duration": 5.32,
+      "timestamp": "08:49",
+      "text": "so you can expect that now the buyers"
+    },
+    {
+      "start": 532.0,
+      "duration": 5.84,
+      "timestamp": "08:52",
+      "text": "protect this level and these aggressive"
+    },
+    {
+      "start": 534.76,
+      "duration": 5.36,
+      "timestamp": "08:54",
+      "text": "sellers get absorbed completely on this"
+    },
+    {
+      "start": 537.84,
+      "duration": 4.56,
+      "timestamp": "08:57",
+      "text": "level. Let's see how it goes. As you can"
+    },
+    {
+      "start": 540.12,
+      "duration": 7.2,
+      "timestamp": "09:00",
+      "text": "see, we have only five and 16 here and"
+    },
+    {
+      "start": 542.4,
+      "duration": 7.4,
+      "timestamp": "09:02",
+      "text": "we have 23 25 18 14. So, the path of"
+    },
+    {
+      "start": 547.32,
+      "duration": 3.8,
+      "timestamp": "09:07",
+      "text": "least resistance is on the upside. This"
+    },
+    {
+      "start": 549.8,
+      "duration": 2.68,
+      "timestamp": "09:09",
+      "text": "is what I call the path of least"
+    },
+    {
+      "start": 551.12,
+      "duration": 2.56,
+      "timestamp": "09:11",
+      "text": "resistance. And this is exactly what"
+    },
+    {
+      "start": 552.48,
+      "duration": 3.96,
+      "timestamp": "09:12",
+      "text": "happened. As you can see, the price"
+    },
+    {
+      "start": 553.68,
+      "duration": 4.88,
+      "timestamp": "09:13",
+      "text": "reached this level, rejected, and now"
+    },
+    {
+      "start": 556.44,
+      "duration": 4.36,
+      "timestamp": "09:16",
+      "text": "it's going back to the fair value of"
+    },
+    {
+      "start": 558.56,
+      "duration": 4.92,
+      "timestamp": "09:18",
+      "text": "this range. Now we are watching this"
+    },
+    {
+      "start": 560.8,
+      "duration": 6.16,
+      "timestamp": "09:20",
+      "text": "interaction in the London session, so"
+    },
+    {
+      "start": 563.48,
+      "duration": 5.24,
+      "timestamp": "09:23",
+      "text": "there is not a huge amount of volatility"
+    },
+    {
+      "start": 566.96,
+      "duration": 3.72,
+      "timestamp": "09:26",
+      "text": "and"
+    },
+    {
+      "start": 568.72,
+      "duration": 5.36,
+      "timestamp": "09:28",
+      "text": "interaction between participants, but as"
+    },
+    {
+      "start": 570.68,
+      "duration": 5.36,
+      "timestamp": "09:30",
+      "text": "you can see, we saw the horizontal level"
+    },
+    {
+      "start": 574.08,
+      "duration": 4.72,
+      "timestamp": "09:34",
+      "text": "of control of the sellers that is the"
+    },
+    {
+      "start": 576.04,
+      "duration": 5.0,
+      "timestamp": "09:36",
+      "text": "6,841.5,"
+    },
+    {
+      "start": 578.8,
+      "duration": 5.4,
+      "timestamp": "09:38",
+      "text": "and the horizontal point of control of"
+    },
+    {
+      "start": 581.04,
+      "duration": 5.16,
+      "timestamp": "09:41",
+      "text": "the buyers, that is the 6,840."
+    },
+    {
+      "start": 584.2,
+      "duration": 3.88,
+      "timestamp": "09:44",
+      "text": "And this is the range where they"
+    },
+    {
+      "start": 586.2,
+      "duration": 4.28,
+      "timestamp": "09:46",
+      "text": "interact, and this is the range where"
+    },
+    {
+      "start": 588.08,
+      "duration": 5.48,
+      "timestamp": "09:48",
+      "text": "you see that the interaction between"
+    },
+    {
+      "start": 590.48,
+      "duration": 5.76,
+      "timestamp": "09:50",
+      "text": "aggressive and passive orders shift. So,"
+    },
+    {
+      "start": 593.56,
+      "duration": 5.88,
+      "timestamp": "09:53",
+      "text": "from the example that we saw before, we"
+    },
+    {
+      "start": 596.24,
+      "duration": 5.16,
+      "timestamp": "09:56",
+      "text": "understood the two forces, and we"
+    },
+    {
+      "start": 599.44,
+      "duration": 5.24,
+      "timestamp": "09:59",
+      "text": "understood their role. The role of"
+    },
+    {
+      "start": 601.4,
+      "duration": 6.96,
+      "timestamp": "10:01",
+      "text": "aggressive market forces is creating"
+    },
+    {
+      "start": 604.68,
+      "duration": 7.52,
+      "timestamp": "10:04",
+      "text": "pressure, okay? Moving the market. And"
+    },
+    {
+      "start": 608.36,
+      "duration": 7.0,
+      "timestamp": "10:08",
+      "text": "the role of passive orders is creating"
+    },
+    {
+      "start": 612.2,
+      "duration": 4.76,
+      "timestamp": "10:12",
+      "text": "resistance. And you can see this by"
+    },
+    {
+      "start": 615.36,
+      "duration": 4.84,
+      "timestamp": "10:15",
+      "text": "observing the book. Let's make this"
+    },
+    {
+      "start": 616.96,
+      "duration": 5.36,
+      "timestamp": "10:16",
+      "text": "example, okay? We have 122 total"
+    },
+    {
+      "start": 620.2,
+      "duration": 5.16,
+      "timestamp": "10:20",
+      "text": "contract on this"
+    },
+    {
+      "start": 622.32,
+      "duration": 6.88,
+      "timestamp": "10:22",
+      "text": "block here [snorts] on the book, and we"
+    },
+    {
+      "start": 625.36,
+      "duration": 6.92,
+      "timestamp": "10:25",
+      "text": "have a total of 273"
+    },
+    {
+      "start": 629.2,
+      "duration": 7.16,
+      "timestamp": "10:29",
+      "text": "on this part, okay? Which part do you"
+    },
+    {
+      "start": 632.28,
+      "duration": 6.24,
+      "timestamp": "10:32",
+      "text": "think will be more difficult to pierce"
+    },
+    {
+      "start": 636.36,
+      "duration": 5.6,
+      "timestamp": "10:36",
+      "text": "from the side of aggressive market"
+    },
+    {
+      "start": 638.52,
+      "duration": 7.44,
+      "timestamp": "10:38",
+      "text": "participants? Of course, this one is the"
+    },
+    {
+      "start": 641.96,
+      "duration": 6.92,
+      "timestamp": "10:41",
+      "text": "easier side to pierce. This one is the"
+    },
+    {
+      "start": 645.96,
+      "duration": 6.72,
+      "timestamp": "10:45",
+      "text": "more difficult. Why? Because this one"
+    },
+    {
+      "start": 648.88,
+      "duration": 5.64,
+      "timestamp": "10:48",
+      "text": "hold more resistance from passive market"
+    },
+    {
+      "start": 652.68,
+      "duration": 4.6,
+      "timestamp": "10:52",
+      "text": "participants. So, you need a lot more"
+    },
+    {
+      "start": 654.52,
+      "duration": 5.28,
+      "timestamp": "10:54",
+      "text": "aggression to pierce through this. Let's"
+    },
+    {
+      "start": 657.28,
+      "duration": 6.12,
+      "timestamp": "10:57",
+      "text": "go on, and let's understand in this"
+    },
+    {
+      "start": 659.8,
+      "duration": 8.16,
+      "timestamp": "10:59",
+      "text": "example that from the concept of path of"
+    },
+    {
+      "start": 663.4,
+      "duration": 9.08,
+      "timestamp": "11:03",
+      "text": "least resistance, it's easier for the"
+    },
+    {
+      "start": 667.96,
+      "duration": 7.44,
+      "timestamp": "11:07",
+      "text": "market to continue higher here and"
+    },
+    {
+      "start": 672.48,
+      "duration": 7.12,
+      "timestamp": "11:12",
+      "text": "pierce through these passive orders"
+    },
+    {
+      "start": 675.4,
+      "duration": 7.08,
+      "timestamp": "11:15",
+      "text": "instead of breaching through this level."
+    },
+    {
+      "start": 679.6,
+      "duration": 6.0,
+      "timestamp": "11:19",
+      "text": "The concept of probability and the"
+    },
+    {
+      "start": 682.48,
+      "duration": 4.92,
+      "timestamp": "11:22",
+      "text": "concept of what's easier doesn't mean"
+    },
+    {
+      "start": 685.6,
+      "duration": 4.44,
+      "timestamp": "11:25",
+      "text": "that it's always like this, but it's an"
+    },
+    {
+      "start": 687.4,
+      "duration": 4.84,
+      "timestamp": "11:27",
+      "text": "information that we can use. In this"
+    },
+    {
+      "start": 690.04,
+      "duration": 6.16,
+      "timestamp": "11:30",
+      "text": "example that we have here, we have a"
+    },
+    {
+      "start": 692.24,
+      "duration": 6.12,
+      "timestamp": "11:32",
+      "text": "breakdown of forces. We have buyers on"
+    },
+    {
+      "start": 696.2,
+      "duration": 5.64,
+      "timestamp": "11:36",
+      "text": "the right side and the sellers on the"
+    },
+    {
+      "start": 698.36,
+      "duration": 6.68,
+      "timestamp": "11:38",
+      "text": "left side. And here we can see a huge"
+    },
+    {
+      "start": 701.84,
+      "duration": 6.16,
+      "timestamp": "11:41",
+      "text": "effort on the top from the buyers to"
+    },
+    {
+      "start": 705.04,
+      "duration": 6.4,
+      "timestamp": "11:45",
+      "text": "break this level that got completely"
+    },
+    {
+      "start": 708.0,
+      "duration": 6.44,
+      "timestamp": "11:48",
+      "text": "absorbed by passive forces. The sellers"
+    },
+    {
+      "start": 711.44,
+      "duration": 6.6,
+      "timestamp": "11:51",
+      "text": "on the other side received a lot of"
+    },
+    {
+      "start": 714.44,
+      "duration": 5.52,
+      "timestamp": "11:54",
+      "text": "result more because they did less effort"
+    },
+    {
+      "start": 718.04,
+      "duration": 4.8,
+      "timestamp": "11:58",
+      "text": "to achieve more results. The candle"
+    },
+    {
+      "start": 719.96,
+      "duration": 5.64,
+      "timestamp": "11:59",
+      "text": "closed sell here. So we have a short"
+    },
+    {
+      "start": 722.84,
+      "duration": 5.2,
+      "timestamp": "12:02",
+      "text": "candle with left less effort from the"
+    },
+    {
+      "start": 725.6,
+      "duration": 5.88,
+      "timestamp": "12:05",
+      "text": "sellers and a lot of effort from the"
+    },
+    {
+      "start": 728.04,
+      "duration": 7.16,
+      "timestamp": "12:08",
+      "text": "buyers that received zero reward. This"
+    },
+    {
+      "start": 731.48,
+      "duration": 7.52,
+      "timestamp": "12:11",
+      "text": "is the perfect case of absorption. Why?"
+    },
+    {
+      "start": 735.2,
+      "duration": 5.48,
+      "timestamp": "12:15",
+      "text": "Because you have no reward for buyers"
+    },
+    {
+      "start": 739.0,
+      "duration": 3.56,
+      "timestamp": "12:19",
+      "text": "and you have a lot of buy pressure."
+    },
+    {
+      "start": 740.68,
+      "duration": 5.04,
+      "timestamp": "12:20",
+      "text": "Probably this candle will have positive"
+    },
+    {
+      "start": 742.56,
+      "duration": 6.28,
+      "timestamp": "12:22",
+      "text": "delta but negative closure. This is the"
+    },
+    {
+      "start": 745.72,
+      "duration": 6.36,
+      "timestamp": "12:25",
+      "text": "textbook example for absorption. Let's"
+    },
+    {
+      "start": 748.84,
+      "duration": 6.12,
+      "timestamp": "12:28",
+      "text": "see now an an example of aggression. So"
+    },
+    {
+      "start": 752.08,
+      "duration": 4.68,
+      "timestamp": "12:32",
+      "text": "I have word and high results. You have"
+    },
+    {
+      "start": 754.96,
+      "duration": 4.68,
+      "timestamp": "12:34",
+      "text": "the same breakdowns on the right of the"
+    },
+    {
+      "start": 756.76,
+      "duration": 4.48,
+      "timestamp": "12:36",
+      "text": "candle you can see the aggressive market"
+    },
+    {
+      "start": 759.64,
+      "duration": 4.72,
+      "timestamp": "12:39",
+      "text": "participants"
+    },
+    {
+      "start": 761.24,
+      "duration": 6.68,
+      "timestamp": "12:41",
+      "text": "on the buy side and you can see that"
+    },
+    {
+      "start": 764.36,
+      "duration": 6.64,
+      "timestamp": "12:44",
+      "text": "this strong move on the upside had a lot"
+    },
+    {
+      "start": 767.92,
+      "duration": 5.72,
+      "timestamp": "12:47",
+      "text": "of effort backing it and they got also"
+    },
+    {
+      "start": 771.0,
+      "duration": 6.6,
+      "timestamp": "12:51",
+      "text": "rewarded. Probably here we see a lot of"
+    },
+    {
+      "start": 773.64,
+      "duration": 6.52,
+      "timestamp": "12:53",
+      "text": "levels from the book that got swept and"
+    },
+    {
+      "start": 777.6,
+      "duration": 5.24,
+      "timestamp": "12:57",
+      "text": "we managed to close with a full green"
+    },
+    {
+      "start": 780.16,
+      "duration": 6.56,
+      "timestamp": "13:00",
+      "text": "candle. It means that in this case the"
+    },
+    {
+      "start": 782.84,
+      "duration": 6.8,
+      "timestamp": "13:02",
+      "text": "big buy effort got rewarded and you have"
+    },
+    {
+      "start": 786.72,
+      "duration": 4.88,
+      "timestamp": "13:06",
+      "text": "what we call an initiative auction and a"
+    },
+    {
+      "start": 789.64,
+      "duration": 5.36,
+      "timestamp": "13:09",
+      "text": "confirmation of the aggression of the"
+    },
+    {
+      "start": 791.6,
+      "duration": 6.92,
+      "timestamp": "13:11",
+      "text": "buyers. So in this case you can probably"
+    },
+    {
+      "start": 795.0,
+      "duration": 7.16,
+      "timestamp": "13:15",
+      "text": "guess that in the balance of forces"
+    },
+    {
+      "start": 798.52,
+      "duration": 6.52,
+      "timestamp": "13:18",
+      "text": "buyers won the battle and it's more it's"
+    },
+    {
+      "start": 802.16,
+      "duration": 4.96,
+      "timestamp": "13:22",
+      "text": "higher probability to see a continuation"
+    },
+    {
+      "start": 805.04,
+      "duration": 5.6,
+      "timestamp": "13:25",
+      "text": "on the next candles. Now let's go"
+    },
+    {
+      "start": 807.12,
+      "duration": 6.48,
+      "timestamp": "13:27",
+      "text": "through an example of book sweeping. So,"
+    },
+    {
+      "start": 810.64,
+      "duration": 5.64,
+      "timestamp": "13:30",
+      "text": "low effort and high result. In this"
+    },
+    {
+      "start": 813.6,
+      "duration": 5.0,
+      "timestamp": "13:33",
+      "text": "case, we see a lot of executed orders on"
+    },
+    {
+      "start": 816.28,
+      "duration": 3.84,
+      "timestamp": "13:36",
+      "text": "the bottom side of the candle, and then"
+    },
+    {
+      "start": 818.6,
+      "duration": 3.84,
+      "timestamp": "13:38",
+      "text": "we see a candle that closed with an"
+    },
+    {
+      "start": 820.12,
+      "duration": 4.68,
+      "timestamp": "13:40",
+      "text": "amazing reward. So, there is movement of"
+    },
+    {
+      "start": 822.44,
+      "duration": 4.08,
+      "timestamp": "13:42",
+      "text": "the candle, but there is an absence of"
+    },
+    {
+      "start": 824.8,
+      "duration": 4.8,
+      "timestamp": "13:44",
+      "text": "participants. So, we can see that there"
+    },
+    {
+      "start": 826.52,
+      "duration": 5.24,
+      "timestamp": "13:46",
+      "text": "are no sell limit players in all this"
+    },
+    {
+      "start": 829.6,
+      "duration": 4.76,
+      "timestamp": "13:49",
+      "text": "area. There are, but they are few, and"
+    },
+    {
+      "start": 831.76,
+      "duration": 4.76,
+      "timestamp": "13:51",
+      "text": "price moves, but not the money. So, in"
+    },
+    {
+      "start": 834.36,
+      "duration": 4.88,
+      "timestamp": "13:54",
+      "text": "this case, we show an example where the"
+    },
+    {
+      "start": 836.52,
+      "duration": 6.24,
+      "timestamp": "13:56",
+      "text": "effort is low and the result is high"
+    },
+    {
+      "start": 839.24,
+      "duration": 7.04,
+      "timestamp": "13:59",
+      "text": "because in this case, in this area that"
+    },
+    {
+      "start": 842.76,
+      "duration": 6.48,
+      "timestamp": "14:02",
+      "text": "I'm lining up for you, there were no"
+    },
+    {
+      "start": 846.28,
+      "duration": 5.8,
+      "timestamp": "14:06",
+      "text": "sell limit player. So, a small"
+    },
+    {
+      "start": 849.24,
+      "duration": 5.16,
+      "timestamp": "14:09",
+      "text": "aggression from the buyers swept"
+    },
+    {
+      "start": 852.08,
+      "duration": 4.92,
+      "timestamp": "14:12",
+      "text": "multiple levels of the book. Now, let's"
+    },
+    {
+      "start": 854.4,
+      "duration": 5.76,
+      "timestamp": "14:14",
+      "text": "introduce a new concept that is called"
+    },
+    {
+      "start": 857.0,
+      "duration": 5.92,
+      "timestamp": "14:17",
+      "text": "delta. Delta is the difference between"
+    },
+    {
+      "start": 860.16,
+      "duration": 4.56,
+      "timestamp": "14:20",
+      "text": "aggressive market participants on the"
+    },
+    {
+      "start": 862.92,
+      "duration": 3.52,
+      "timestamp": "14:22",
+      "text": "buy side and aggressive market"
+    },
+    {
+      "start": 864.72,
+      "duration": 4.12,
+      "timestamp": "14:24",
+      "text": "participants on the sell side. So, it's"
+    },
+    {
+      "start": 866.44,
+      "duration": 5.56,
+      "timestamp": "14:26",
+      "text": "the different on the horizontal level"
+    },
+    {
+      "start": 868.84,
+      "duration": 5.48,
+      "timestamp": "14:28",
+      "text": "from aggressive sell and aggressive buy"
+    },
+    {
+      "start": 872.0,
+      "duration": 3.96,
+      "timestamp": "14:32",
+      "text": "market participants. And we can have two"
+    },
+    {
+      "start": 874.32,
+      "duration": 4.8,
+      "timestamp": "14:34",
+      "text": "different representation of this"
+    },
+    {
+      "start": 875.96,
+      "duration": 5.4,
+      "timestamp": "14:35",
+      "text": "information. We can have an horizontal"
+    },
+    {
+      "start": 879.12,
+      "duration": 4.92,
+      "timestamp": "14:39",
+      "text": "visualization, and we can have a"
+    },
+    {
+      "start": 881.36,
+      "duration": 5.08,
+      "timestamp": "14:41",
+      "text": "vertical reference for the delta. On the"
+    },
+    {
+      "start": 884.04,
+      "duration": 5.88,
+      "timestamp": "14:44",
+      "text": "left side, what we are seeing here, it's"
+    },
+    {
+      "start": 886.44,
+      "duration": 5.48,
+      "timestamp": "14:46",
+      "text": "a delta footprint profile, and we can"
+    },
+    {
+      "start": 889.92,
+      "duration": 4.6,
+      "timestamp": "14:49",
+      "text": "see, for example, that the delta it's"
+    },
+    {
+      "start": 891.92,
+      "duration": 4.8,
+      "timestamp": "14:51",
+      "text": "really high from the point of view of"
+    },
+    {
+      "start": 894.52,
+      "duration": 5.08,
+      "timestamp": "14:54",
+      "text": "the sellers on the downside, but the"
+    },
+    {
+      "start": 896.72,
+      "duration": 6.04,
+      "timestamp": "14:56",
+      "text": "candle closed by. This is the perfect"
+    },
+    {
+      "start": 899.6,
+      "duration": 5.24,
+      "timestamp": "14:59",
+      "text": "absorption example that you can see from"
+    },
+    {
+      "start": 902.76,
+      "duration": 3.76,
+      "timestamp": "15:02",
+      "text": "delta footprint profile. On the right"
+    },
+    {
+      "start": 904.84,
+      "duration": 4.68,
+      "timestamp": "15:04",
+      "text": "side, if you want to use the vertical"
+    },
+    {
+      "start": 906.52,
+      "duration": 4.84,
+      "timestamp": "15:06",
+      "text": "delta information, we have"
+    },
+    {
+      "start": 909.52,
+      "duration": 4.92,
+      "timestamp": "15:09",
+      "text": "a market that is in a consolidation"
+    },
+    {
+      "start": 911.36,
+      "duration": 4.96,
+      "timestamp": "15:11",
+      "text": "phase here, and we can spot that all"
+    },
+    {
+      "start": 914.44,
+      "duration": 5.12,
+      "timestamp": "15:14",
+      "text": "these aggressive market participants"
+    },
+    {
+      "start": 916.32,
+      "duration": 5.96,
+      "timestamp": "15:16",
+      "text": "here got absorbed and the candle closed"
+    },
+    {
+      "start": 919.56,
+      "duration": 5.2,
+      "timestamp": "15:19",
+      "text": "green. This is a potential continuation"
+    },
+    {
+      "start": 922.28,
+      "duration": 5.36,
+      "timestamp": "15:22",
+      "text": "of the move and an absorption pattern"
+    },
+    {
+      "start": 924.76,
+      "duration": 6.72,
+      "timestamp": "15:24",
+      "text": "that you can spot using the delta per"
+    },
+    {
+      "start": 927.64,
+      "duration": 6.68,
+      "timestamp": "15:27",
+      "text": "candle in a vertical pack of data that"
+    },
+    {
+      "start": 931.48,
+      "duration": 5.76,
+      "timestamp": "15:31",
+      "text": "it's available on deep charts. And this"
+    },
+    {
+      "start": 934.32,
+      "duration": 6.08,
+      "timestamp": "15:34",
+      "text": "one needs to be set because usually you"
+    },
+    {
+      "start": 937.24,
+      "duration": 5.56,
+      "timestamp": "15:37",
+      "text": "will find the footprint on the left side"
+    },
+    {
+      "start": 940.4,
+      "duration": 4.64,
+      "timestamp": "15:40",
+      "text": "that is showing you the bid and ask. You"
+    },
+    {
+      "start": 942.8,
+      "duration": 4.16,
+      "timestamp": "15:42",
+      "text": "can set by choosing the difference"
+    },
+    {
+      "start": 945.04,
+      "duration": 4.48,
+      "timestamp": "15:45",
+      "text": "between them and it's called"
+    },
+    {
+      "start": 946.96,
+      "duration": 5.12,
+      "timestamp": "15:46",
+      "text": "specifically delta footprint. Now, let's"
+    },
+    {
+      "start": 949.52,
+      "duration": 4.32,
+      "timestamp": "15:49",
+      "text": "see an example of initiative auction."
+    },
+    {
+      "start": 952.08,
+      "duration": 4.56,
+      "timestamp": "15:52",
+      "text": "So, a concept that is usually"
+    },
+    {
+      "start": 953.84,
+      "duration": 5.28,
+      "timestamp": "15:53",
+      "text": "representing follow-up and reward. In"
+    },
+    {
+      "start": 956.64,
+      "duration": 4.72,
+      "timestamp": "15:56",
+      "text": "this case, we can see from the executed"
+    },
+    {
+      "start": 959.12,
+      "duration": 5.04,
+      "timestamp": "15:59",
+      "text": "order a constant aggression of the"
+    },
+    {
+      "start": 961.36,
+      "duration": 5.32,
+      "timestamp": "16:01",
+      "text": "buyers. So, there is consistent pressure"
+    },
+    {
+      "start": 964.16,
+      "duration": 5.0,
+      "timestamp": "16:04",
+      "text": "on the upside. One side print that is"
+    },
+    {
+      "start": 966.68,
+      "duration": 5.44,
+      "timestamp": "16:06",
+      "text": "also called imbalance and you can use as"
+    },
+    {
+      "start": 969.16,
+      "duration": 4.6,
+      "timestamp": "16:09",
+      "text": "a really strong point to join the trend"
+    },
+    {
+      "start": 972.12,
+      "duration": 4.12,
+      "timestamp": "16:12",
+      "text": "when it's developing and you have a"
+    },
+    {
+      "start": 973.76,
+      "duration": 4.96,
+      "timestamp": "16:13",
+      "text": "strong delta. So, you have coherence of"
+    },
+    {
+      "start": 976.24,
+      "duration": 5.04,
+      "timestamp": "16:16",
+      "text": "information. A strong delta and a candle"
+    },
+    {
+      "start": 978.72,
+      "duration": 5.2,
+      "timestamp": "16:18",
+      "text": "that close on the upside. And in this"
+    },
+    {
+      "start": 981.28,
+      "duration": 5.2,
+      "timestamp": "16:21",
+      "text": "case, you can see that is the delta that"
+    },
+    {
+      "start": 983.92,
+      "duration": 5.16,
+      "timestamp": "16:23",
+      "text": "is leading the price on the upside. This"
+    },
+    {
+      "start": 986.48,
+      "duration": 5.88,
+      "timestamp": "16:26",
+      "text": "is the best example that you can have of"
+    },
+    {
+      "start": 989.08,
+      "duration": 6.2,
+      "timestamp": "16:29",
+      "text": "aggressive momentum and it's represented"
+    },
+    {
+      "start": 992.36,
+      "duration": 5.32,
+      "timestamp": "16:32",
+      "text": "by what we call initiative auction that"
+    },
+    {
+      "start": 995.28,
+      "duration": 5.2,
+      "timestamp": "16:35",
+      "text": "can also be spotted when you have an"
+    },
+    {
+      "start": 997.68,
+      "duration": 6.04,
+      "timestamp": "16:37",
+      "text": "outline from the vertical volume with a"
+    },
+    {
+      "start": 1000.48,
+      "duration": 5.08,
+      "timestamp": "16:40",
+      "text": "reward from the close of the candle. So,"
+    },
+    {
+      "start": 1003.72,
+      "duration": 3.64,
+      "timestamp": "16:43",
+      "text": "the market is telling you the price is"
+    },
+    {
+      "start": 1005.56,
+      "duration": 4.08,
+      "timestamp": "16:45",
+      "text": "closing on the upside. So, you have an"
+    },
+    {
+      "start": 1007.36,
+      "duration": 5.56,
+      "timestamp": "16:47",
+      "text": "actual result and the volume is"
+    },
+    {
+      "start": 1009.64,
+      "duration": 6.64,
+      "timestamp": "16:49",
+      "text": "supporting this movement closing above"
+    },
+    {
+      "start": 1012.92,
+      "duration": 5.88,
+      "timestamp": "16:52",
+      "text": "the average. This is aggressive market"
+    },
+    {
+      "start": 1016.28,
+      "duration": 5.12,
+      "timestamp": "16:56",
+      "text": "participants putting the feet on the gas"
+    },
+    {
+      "start": 1018.8,
+      "duration": 5.28,
+      "timestamp": "16:58",
+      "text": "and joining the trend on the upside and"
+    },
+    {
+      "start": 1021.4,
+      "duration": 4.88,
+      "timestamp": "17:01",
+      "text": "it's usually an amazing signal if you"
+    },
+    {
+      "start": 1024.08,
+      "duration": 5.52,
+      "timestamp": "17:04",
+      "text": "are a trend following trader. Now, let's"
+    },
+    {
+      "start": 1026.28,
+      "duration": 4.92,
+      "timestamp": "17:06",
+      "text": "go through an example of absorption and"
+    },
+    {
+      "start": 1029.6,
+      "duration": 4.2,
+      "timestamp": "17:09",
+      "text": "we can see here that we have an"
+    },
+    {
+      "start": 1031.2,
+      "duration": 5.52,
+      "timestamp": "17:11",
+      "text": "absorption in the middle of the candle."
+    },
+    {
+      "start": 1033.8,
+      "duration": 5.72,
+      "timestamp": "17:13",
+      "text": "Okay? And we have value. So, an"
+    },
+    {
+      "start": 1036.72,
+      "duration": 4.6,
+      "timestamp": "17:16",
+      "text": "efficiency and the price is the white"
+    },
+    {
+      "start": 1039.52,
+      "duration": 5.52,
+      "timestamp": "17:19",
+      "text": "line that we can see here and we have a"
+    },
+    {
+      "start": 1041.32,
+      "duration": 7.04,
+      "timestamp": "17:21",
+      "text": "sudden drop in the delta when this big"
+    },
+    {
+      "start": 1045.04,
+      "duration": 4.68,
+      "timestamp": "17:25",
+      "text": "aggression arrive from the market orders"
+    },
+    {
+      "start": 1048.36,
+      "duration": 3.28,
+      "timestamp": "17:28",
+      "text": "or the aggressive participant on the"
+    },
+    {
+      "start": 1049.72,
+      "duration": 5.24,
+      "timestamp": "17:29",
+      "text": "sell side and it got completely"
+    },
+    {
+      "start": 1051.64,
+      "duration": 5.88,
+      "timestamp": "17:31",
+      "text": "absorbed, got run through and"
+    },
+    {
+      "start": 1054.96,
+      "duration": 4.2,
+      "timestamp": "17:34",
+      "text": "this market order got completely"
+    },
+    {
+      "start": 1057.52,
+      "duration": 3.32,
+      "timestamp": "17:37",
+      "text": "absorbed on this horizontal level and"
+    },
+    {
+      "start": 1059.16,
+      "duration": 3.6,
+      "timestamp": "17:39",
+      "text": "the price continued to push it down and"
+    },
+    {
+      "start": 1060.84,
+      "duration": 5.16,
+      "timestamp": "17:40",
+      "text": "close the candle long. So you have the"
+    },
+    {
+      "start": 1062.76,
+      "duration": 6.24,
+      "timestamp": "17:42",
+      "text": "price going up like ignoring this small"
+    },
+    {
+      "start": 1066.0,
+      "duration": 4.56,
+      "timestamp": "17:46",
+      "text": "inefficiency in delta and the delta"
+    },
+    {
+      "start": 1069.0,
+      "duration": 4.24,
+      "timestamp": "17:49",
+      "text": "followed through the price and the"
+    },
+    {
+      "start": 1070.56,
+      "duration": 5.76,
+      "timestamp": "17:50",
+      "text": "candle closed long. This example here is"
+    },
+    {
+      "start": 1073.24,
+      "duration": 5.6,
+      "timestamp": "17:53",
+      "text": "the reason I always watch the matching"
+    },
+    {
+      "start": 1076.32,
+      "duration": 5.4,
+      "timestamp": "17:56",
+      "text": "of value and the matching of volume"
+    },
+    {
+      "start": 1078.84,
+      "duration": 4.6,
+      "timestamp": "17:58",
+      "text": "here. So what the volume is doing, what"
+    },
+    {
+      "start": 1081.72,
+      "duration": 4.4,
+      "timestamp": "18:01",
+      "text": "the aggressive market participants are"
+    },
+    {
+      "start": 1083.44,
+      "duration": 5.12,
+      "timestamp": "18:03",
+      "text": "doing and what is the result, so the"
+    },
+    {
+      "start": 1086.12,
+      "duration": 4.68,
+      "timestamp": "18:06",
+      "text": "correlation between the effort and the"
+    },
+    {
+      "start": 1088.56,
+      "duration": 4.68,
+      "timestamp": "18:08",
+      "text": "results of the player. If we go on the"
+    },
+    {
+      "start": 1090.8,
+      "duration": 4.68,
+      "timestamp": "18:10",
+      "text": "right, this one can be seen as a general"
+    },
+    {
+      "start": 1093.24,
+      "duration": 4.36,
+      "timestamp": "18:13",
+      "text": "absorption because from the horizontal"
+    },
+    {
+      "start": 1095.48,
+      "duration": 4.24,
+      "timestamp": "18:15",
+      "text": "volume you can see a lot of effort here,"
+    },
+    {
+      "start": 1097.6,
+      "duration": 4.8,
+      "timestamp": "18:17",
+      "text": "but the candle closed green. So what is"
+    },
+    {
+      "start": 1099.72,
+      "duration": 5.52,
+      "timestamp": "18:19",
+      "text": "telling us that all this input of volume"
+    },
+    {
+      "start": 1102.4,
+      "duration": 4.92,
+      "timestamp": "18:22",
+      "text": "delta got absorbed and probably this"
+    },
+    {
+      "start": 1105.24,
+      "duration": 4.72,
+      "timestamp": "18:25",
+      "text": "absorption happened here and we will"
+    },
+    {
+      "start": 1107.32,
+      "duration": 4.44,
+      "timestamp": "18:27",
+      "text": "continue on the upside. The next example"
+    },
+    {
+      "start": 1109.96,
+      "duration": 3.44,
+      "timestamp": "18:29",
+      "text": "that we can have is an exhaustion. In"
+    },
+    {
+      "start": 1111.76,
+      "duration": 4.12,
+      "timestamp": "18:31",
+      "text": "this case we can see that there is a"
+    },
+    {
+      "start": 1113.4,
+      "duration": 4.84,
+      "timestamp": "18:33",
+      "text": "decreasing volume, so the aggression of"
+    },
+    {
+      "start": 1115.88,
+      "duration": 4.92,
+      "timestamp": "18:35",
+      "text": "the market participants from the volume"
+    },
+    {
+      "start": 1118.24,
+      "duration": 4.76,
+      "timestamp": "18:38",
+      "text": "standpoint is getting lower and lower"
+    },
+    {
+      "start": 1120.8,
+      "duration": 5.04,
+      "timestamp": "18:40",
+      "text": "and we have also a contrarian imbalance,"
+    },
+    {
+      "start": 1123.0,
+      "duration": 5.08,
+      "timestamp": "18:43",
+      "text": "so we have an imbalance at the top from"
+    },
+    {
+      "start": 1125.84,
+      "duration": 5.48,
+      "timestamp": "18:45",
+      "text": "the sellers. So you have the price going"
+    },
+    {
+      "start": 1128.08,
+      "duration": 6.32,
+      "timestamp": "18:48",
+      "text": "up up up up up not being followed by the"
+    },
+    {
+      "start": 1131.32,
+      "duration": 6.08,
+      "timestamp": "18:51",
+      "text": "volume, so you have this divergence and"
+    },
+    {
+      "start": 1134.4,
+      "duration": 5.52,
+      "timestamp": "18:54",
+      "text": "the price snap back to the value, to the"
+    },
+    {
+      "start": 1137.4,
+      "duration": 4.48,
+      "timestamp": "18:57",
+      "text": "efficiency of the market and you can see"
+    },
+    {
+      "start": 1139.92,
+      "duration": 4.2,
+      "timestamp": "18:59",
+      "text": "that you have a rejection here. This"
+    },
+    {
+      "start": 1141.88,
+      "duration": 5.08,
+      "timestamp": "19:01",
+      "text": "These signals are usually amazing"
+    },
+    {
+      "start": 1144.12,
+      "duration": 6.4,
+      "timestamp": "19:04",
+      "text": "opportunities to capitalize on a"
+    },
+    {
+      "start": 1146.96,
+      "duration": 5.64,
+      "timestamp": "19:06",
+      "text": "reversal trade. And from the concept of"
+    },
+    {
+      "start": 1150.52,
+      "duration": 3.56,
+      "timestamp": "19:10",
+      "text": "vertical volume you can find an"
+    },
+    {
+      "start": 1152.6,
+      "duration": 3.08,
+      "timestamp": "19:12",
+      "text": "exhaustion where you can see that the"
+    },
+    {
+      "start": 1154.08,
+      "duration": 3.28,
+      "timestamp": "19:14",
+      "text": "market is pushing really strong,"
+    },
+    {
+      "start": 1155.68,
+      "duration": 3.6,
+      "timestamp": "19:15",
+      "text": "printing another green candle, but the"
+    },
+    {
+      "start": 1157.36,
+      "duration": 4.88,
+      "timestamp": "19:17",
+      "text": "volume is getting lower and lower. This"
+    },
+    {
+      "start": 1159.28,
+      "duration": 4.96,
+      "timestamp": "19:19",
+      "text": "is a dry up in volume, and usually what"
+    },
+    {
+      "start": 1162.24,
+      "duration": 4.08,
+      "timestamp": "19:22",
+      "text": "you see this in a pattern order flow is"
+    },
+    {
+      "start": 1164.24,
+      "duration": 3.96,
+      "timestamp": "19:24",
+      "text": "that you have a sudden reversal in"
+    },
+    {
+      "start": 1166.32,
+      "duration": 4.36,
+      "timestamp": "19:26",
+      "text": "price. Now, let's go through the volume"
+    },
+    {
+      "start": 1168.2,
+      "duration": 4.4,
+      "timestamp": "19:28",
+      "text": "profile. Every time a limit order is"
+    },
+    {
+      "start": 1170.68,
+      "duration": 3.76,
+      "timestamp": "19:30",
+      "text": "matched with a market order, we have a"
+    },
+    {
+      "start": 1172.6,
+      "duration": 5.76,
+      "timestamp": "19:32",
+      "text": "transaction. Every successful"
+    },
+    {
+      "start": 1174.44,
+      "duration": 6.52,
+      "timestamp": "19:34",
+      "text": "transaction, we can visualize in a way"
+    },
+    {
+      "start": 1178.36,
+      "duration": 5.08,
+      "timestamp": "19:38",
+      "text": "that is distributed for each tick. And"
+    },
+    {
+      "start": 1180.96,
+      "duration": 5.2,
+      "timestamp": "19:40",
+      "text": "what comes out from this point of view"
+    },
+    {
+      "start": 1183.44,
+      "duration": 4.84,
+      "timestamp": "19:43",
+      "text": "is this distribution. This distribution"
+    },
+    {
+      "start": 1186.16,
+      "duration": 4.2,
+      "timestamp": "19:46",
+      "text": "is the volume profile. Now, when we are"
+    },
+    {
+      "start": 1188.28,
+      "duration": 4.36,
+      "timestamp": "19:48",
+      "text": "watching the volume profile, we are not"
+    },
+    {
+      "start": 1190.36,
+      "duration": 4.56,
+      "timestamp": "19:50",
+      "text": "extracting from the market information"
+    },
+    {
+      "start": 1192.64,
+      "duration": 3.8,
+      "timestamp": "19:52",
+      "text": "related to imbalance, not information"
+    },
+    {
+      "start": 1194.92,
+      "duration": 4.52,
+      "timestamp": "19:54",
+      "text": "related to aggression, but we are"
+    },
+    {
+      "start": 1196.44,
+      "duration": 5.68,
+      "timestamp": "19:56",
+      "text": "watching how market participants are"
+    },
+    {
+      "start": 1199.44,
+      "duration": 4.72,
+      "timestamp": "19:59",
+      "text": "interacting from an horizontal point of"
+    },
+    {
+      "start": 1202.12,
+      "duration": 5.0,
+      "timestamp": "20:02",
+      "text": "view. If we go on the right, we can see"
+    },
+    {
+      "start": 1204.16,
+      "duration": 5.72,
+      "timestamp": "20:04",
+      "text": "that what the volume profile gave us,"
+    },
+    {
+      "start": 1207.12,
+      "duration": 4.64,
+      "timestamp": "20:07",
+      "text": "it's a Gaussian distribution, where we"
+    },
+    {
+      "start": 1209.88,
+      "duration": 4.6,
+      "timestamp": "20:09",
+      "text": "have the majority of the volume being"
+    },
+    {
+      "start": 1211.76,
+      "duration": 5.24,
+      "timestamp": "20:11",
+      "text": "exchanged in this 68%"
+    },
+    {
+      "start": 1214.48,
+      "duration": 4.64,
+      "timestamp": "20:14",
+      "text": "and as we move from the mean, we have a"
+    },
+    {
+      "start": 1217.0,
+      "duration": 4.8,
+      "timestamp": "20:17",
+      "text": "condition that is called imbalance"
+    },
+    {
+      "start": 1219.12,
+      "duration": 5.8,
+      "timestamp": "20:19",
+      "text": "market. And if we manage to go out from"
+    },
+    {
+      "start": 1221.8,
+      "duration": 5.96,
+      "timestamp": "20:21",
+      "text": "the value area, usually it's where trend"
+    },
+    {
+      "start": 1224.92,
+      "duration": 5.04,
+      "timestamp": "20:24",
+      "text": "start. Now, going on the concept of"
+    },
+    {
+      "start": 1227.76,
+      "duration": 4.28,
+      "timestamp": "20:27",
+      "text": "value area, value area is where the"
+    },
+    {
+      "start": 1229.96,
+      "duration": 3.92,
+      "timestamp": "20:29",
+      "text": "majority of the volume for the volume"
+    },
+    {
+      "start": 1232.04,
+      "duration": 4.32,
+      "timestamp": "20:32",
+      "text": "profile that you are visualizing it's"
+    },
+    {
+      "start": 1233.88,
+      "duration": 5.08,
+      "timestamp": "20:33",
+      "text": "exchange. And the value area is clearly"
+    },
+    {
+      "start": 1236.36,
+      "duration": 4.8,
+      "timestamp": "20:36",
+      "text": "defined by value area high and value"
+    },
+    {
+      "start": 1238.96,
+      "duration": 5.52,
+      "timestamp": "20:38",
+      "text": "area low. They are the points where the"
+    },
+    {
+      "start": 1241.16,
+      "duration": 5.2,
+      "timestamp": "20:41",
+      "text": "68% of the volume of the distribution"
+    },
+    {
+      "start": 1244.48,
+      "duration": 4.36,
+      "timestamp": "20:44",
+      "text": "took place. The point where you can see"
+    },
+    {
+      "start": 1246.36,
+      "duration": 4.12,
+      "timestamp": "20:46",
+      "text": "the maximum level of transaction,"
+    },
+    {
+      "start": 1248.84,
+      "duration": 4.56,
+      "timestamp": "20:48",
+      "text": "example, if we take this level here, we"
+    },
+    {
+      "start": 1250.48,
+      "duration": 4.88,
+      "timestamp": "20:50",
+      "text": "can see 90 transaction happening at this"
+    },
+    {
+      "start": 1253.4,
+      "duration": 5.6,
+      "timestamp": "20:53",
+      "text": "level. This one takes the name of the"
+    },
+    {
+      "start": 1255.36,
+      "duration": 5.88,
+      "timestamp": "20:55",
+      "text": "POC, the so-called point of control. Why"
+    },
+    {
+      "start": 1259.0,
+      "duration": 4.56,
+      "timestamp": "20:59",
+      "text": "point of control? Because from a fair"
+    },
+    {
+      "start": 1261.24,
+      "duration": 5.24,
+      "timestamp": "21:01",
+      "text": "value standpoint and from a concept"
+    },
+    {
+      "start": 1263.56,
+      "duration": 5.28,
+      "timestamp": "21:03",
+      "text": "related to single transaction, this one"
+    },
+    {
+      "start": 1266.48,
+      "duration": 4.84,
+      "timestamp": "21:06",
+      "text": "is the level that hold the most amount"
+    },
+    {
+      "start": 1268.84,
+      "duration": 5.96,
+      "timestamp": "21:08",
+      "text": "of transaction of the day if we are"
+    },
+    {
+      "start": 1271.32,
+      "duration": 5.88,
+      "timestamp": "21:11",
+      "text": "talking about the daily volume profile"
+    },
+    {
+      "start": 1274.8,
+      "duration": 5.32,
+      "timestamp": "21:14",
+      "text": "distribution. Now, we can see that the"
+    },
+    {
+      "start": 1277.2,
+      "duration": 5.88,
+      "timestamp": "21:17",
+      "text": "highest density of executed transaction"
+    },
+    {
+      "start": 1280.12,
+      "duration": 5.08,
+      "timestamp": "21:20",
+      "text": "take place here between the value area"
+    },
+    {
+      "start": 1283.08,
+      "duration": 5.44,
+      "timestamp": "21:23",
+      "text": "high and the value area low. And high"
+    },
+    {
+      "start": 1285.2,
+      "duration": 5.8,
+      "timestamp": "21:25",
+      "text": "execution mean strong price acceptance."
+    },
+    {
+      "start": 1288.52,
+      "duration": 5.76,
+      "timestamp": "21:28",
+      "text": "So, institutions are really happy"
+    },
+    {
+      "start": 1291.0,
+      "duration": 6.44,
+      "timestamp": "21:31",
+      "text": "to transact in this area. And big"
+    },
+    {
+      "start": 1294.28,
+      "duration": 6.36,
+      "timestamp": "21:34",
+      "text": "players can find a counterparty. This is"
+    },
+    {
+      "start": 1297.44,
+      "duration": 5.76,
+      "timestamp": "21:37",
+      "text": "the so-called balance market condition."
+    },
+    {
+      "start": 1300.64,
+      "duration": 4.52,
+      "timestamp": "21:40",
+      "text": "Now, going on, this type of market can"
+    },
+    {
+      "start": 1303.2,
+      "duration": 5.24,
+      "timestamp": "21:43",
+      "text": "be traded with multiple strategy."
+    },
+    {
+      "start": 1305.16,
+      "duration": 5.8,
+      "timestamp": "21:45",
+      "text": "Usually, strategy that fade the top and"
+    },
+    {
+      "start": 1308.44,
+      "duration": 5.16,
+      "timestamp": "21:48",
+      "text": "the bottom using order flow. And this"
+    },
+    {
+      "start": 1310.96,
+      "duration": 5.96,
+      "timestamp": "21:50",
+      "text": "market takes the name of range bound or"
+    },
+    {
+      "start": 1313.6,
+      "duration": 6.04,
+      "timestamp": "21:53",
+      "text": "compression or consolidation. And is the"
+    },
+    {
+      "start": 1316.92,
+      "duration": 5.68,
+      "timestamp": "21:56",
+      "text": "driver of the trend that is coming"
+    },
+    {
+      "start": 1319.64,
+      "duration": 5.04,
+      "timestamp": "21:59",
+      "text": "after. Why you need to understand this?"
+    },
+    {
+      "start": 1322.6,
+      "duration": 4.52,
+      "timestamp": "22:02",
+      "text": "Because if you want to join the trend"
+    },
+    {
+      "start": 1324.68,
+      "duration": 4.64,
+      "timestamp": "22:04",
+      "text": "early in its development, you need to"
+    },
+    {
+      "start": 1327.12,
+      "duration": 5.12,
+      "timestamp": "22:07",
+      "text": "understand that the when the the price"
+    },
+    {
+      "start": 1329.32,
+      "duration": 5.0,
+      "timestamp": "22:09",
+      "text": "accept and the volume accept below the"
+    },
+    {
+      "start": 1332.24,
+      "duration": 4.28,
+      "timestamp": "22:12",
+      "text": "value area low or the value area high,"
+    },
+    {
+      "start": 1334.32,
+      "duration": 4.32,
+      "timestamp": "22:14",
+      "text": "the market participants are telling you"
+    },
+    {
+      "start": 1336.52,
+      "duration": 4.32,
+      "timestamp": "22:16",
+      "text": "that we are in a situation of out of"
+    },
+    {
+      "start": 1338.64,
+      "duration": 4.24,
+      "timestamp": "22:18",
+      "text": "balance. So, the accumulation or the"
+    },
+    {
+      "start": 1340.84,
+      "duration": 5.04,
+      "timestamp": "22:20",
+      "text": "distribution is finished and you are"
+    },
+    {
+      "start": 1342.88,
+      "duration": 5.72,
+      "timestamp": "22:22",
+      "text": "ready for the real move of the price."
+    },
+    {
+      "start": 1345.88,
+      "duration": 5.36,
+      "timestamp": "22:25",
+      "text": "Now, let's go through the concept of low"
+    },
+    {
+      "start": 1348.6,
+      "duration": 4.52,
+      "timestamp": "22:28",
+      "text": "volume node. In our distribution of the"
+    },
+    {
+      "start": 1351.24,
+      "duration": 3.96,
+      "timestamp": "22:31",
+      "text": "profile, we will have some point where"
+    },
+    {
+      "start": 1353.12,
+      "duration": 4.28,
+      "timestamp": "22:33",
+      "text": "you can see that the price is really"
+    },
+    {
+      "start": 1355.2,
+      "duration": 5.92,
+      "timestamp": "22:35",
+      "text": "low. So, on this level, the transaction"
+    },
+    {
+      "start": 1357.4,
+      "duration": 5.68,
+      "timestamp": "22:37",
+      "text": "was not so efficient, okay? The delivery"
+    },
+    {
+      "start": 1361.12,
+      "duration": 4.36,
+      "timestamp": "22:41",
+      "text": "was not so efficient. So, the price"
+    },
+    {
+      "start": 1363.08,
+      "duration": 4.64,
+      "timestamp": "22:43",
+      "text": "probably jumped from one level to the"
+    },
+    {
+      "start": 1365.48,
+      "duration": 5.12,
+      "timestamp": "22:45",
+      "text": "other with really low volume. And this"
+    },
+    {
+      "start": 1367.72,
+      "duration": 5.2,
+      "timestamp": "22:47",
+      "text": "is the levels where the interaction"
+    },
+    {
+      "start": 1370.6,
+      "duration": 4.88,
+      "timestamp": "22:50",
+      "text": "inefficient. You have poor fills, you"
+    },
+    {
+      "start": 1372.92,
+      "duration": 5.56,
+      "timestamp": "22:52",
+      "text": "have dissatisfied market participants,"
+    },
+    {
+      "start": 1375.48,
+      "duration": 5.28,
+      "timestamp": "22:55",
+      "text": "and you have low execution. So, no price"
+    },
+    {
+      "start": 1378.48,
+      "duration": 5.72,
+      "timestamp": "22:58",
+      "text": "acceptance. In this case, there is an"
+    },
+    {
+      "start": 1380.76,
+      "duration": 5.92,
+      "timestamp": "23:00",
+      "text": "absence of transaction. These levels are"
+    },
+    {
+      "start": 1384.2,
+      "duration": 5.64,
+      "timestamp": "23:04",
+      "text": "usually the most important levels if you"
+    },
+    {
+      "start": 1386.68,
+      "duration": 6.88,
+      "timestamp": "23:06",
+      "text": "want to hop in in an imbalance level"
+    },
+    {
+      "start": 1389.84,
+      "duration": 5.8,
+      "timestamp": "23:09",
+      "text": "that is acting as a rejection. So, let's"
+    },
+    {
+      "start": 1393.56,
+      "duration": 4.88,
+      "timestamp": "23:13",
+      "text": "say that we are balanced inside this"
+    },
+    {
+      "start": 1395.64,
+      "duration": 4.84,
+      "timestamp": "23:15",
+      "text": "condition and we manage to break and we"
+    },
+    {
+      "start": 1398.44,
+      "duration": 4.12,
+      "timestamp": "23:18",
+      "text": "create an imbalance here in the profile."
+    },
+    {
+      "start": 1400.48,
+      "duration": 4.76,
+      "timestamp": "23:20",
+      "text": "Usually, the market like to rebalance"
+    },
+    {
+      "start": 1402.56,
+      "duration": 4.36,
+      "timestamp": "23:22",
+      "text": "the low volume node before continuing in"
+    },
+    {
+      "start": 1405.24,
+      "duration": 4.44,
+      "timestamp": "23:25",
+      "text": "the direction of the trend. So, these"
+    },
+    {
+      "start": 1406.92,
+      "duration": 4.76,
+      "timestamp": "23:26",
+      "text": "area are really important area from a"
+    },
+    {
+      "start": 1409.68,
+      "duration": 5.24,
+      "timestamp": "23:29",
+      "text": "volume point of view because it's an"
+    },
+    {
+      "start": 1411.68,
+      "duration": 5.48,
+      "timestamp": "23:31",
+      "text": "area where you don't have high density"
+    },
+    {
+      "start": 1414.92,
+      "duration": 4.28,
+      "timestamp": "23:34",
+      "text": "of executed transaction. So, you don't"
+    },
+    {
+      "start": 1417.16,
+      "duration": 4.08,
+      "timestamp": "23:37",
+      "text": "have a price acceptance and big players"
+    },
+    {
+      "start": 1419.2,
+      "duration": 4.92,
+      "timestamp": "23:39",
+      "text": "cannot find counterparty there. So, it's"
+    },
+    {
+      "start": 1421.24,
+      "duration": 4.96,
+      "timestamp": "23:41",
+      "text": "areas where you usually see a ceiling or"
+    },
+    {
+      "start": 1424.12,
+      "duration": 3.92,
+      "timestamp": "23:44",
+      "text": "a bottom before resuming to the"
+    },
+    {
+      "start": 1426.2,
+      "duration": 4.4,
+      "timestamp": "23:46",
+      "text": "direction of the auction. Now, price"
+    },
+    {
+      "start": 1428.04,
+      "duration": 5.08,
+      "timestamp": "23:48",
+      "text": "discovery, bullish move, buy side"
+    },
+    {
+      "start": 1430.6,
+      "duration": 4.96,
+      "timestamp": "23:50",
+      "text": "intent, unfilled buyers due to low"
+    },
+    {
+      "start": 1433.12,
+      "duration": 4.32,
+      "timestamp": "23:53",
+      "text": "volume. Now, let's go through an example"
+    },
+    {
+      "start": 1435.56,
+      "duration": 3.96,
+      "timestamp": "23:55",
+      "text": "of what I was telling you here. When you"
+    },
+    {
+      "start": 1437.44,
+      "duration": 4.88,
+      "timestamp": "23:57",
+      "text": "have a low volume node and the market"
+    },
+    {
+      "start": 1439.52,
+      "duration": 5.68,
+      "timestamp": "23:59",
+      "text": "goes in price discovery, you can clearly"
+    },
+    {
+      "start": 1442.32,
+      "duration": 5.84,
+      "timestamp": "24:02",
+      "text": "see a lot of days the price coming back"
+    },
+    {
+      "start": 1445.2,
+      "duration": 5.96,
+      "timestamp": "24:05",
+      "text": "to rebalance in this low volume node and"
+    },
+    {
+      "start": 1448.16,
+      "duration": 4.68,
+      "timestamp": "24:08",
+      "text": "using this as a pivot before resuming"
+    },
+    {
+      "start": 1451.16,
+      "duration": 4.0,
+      "timestamp": "24:11",
+      "text": "the direction of the auction. In this"
+    },
+    {
+      "start": 1452.84,
+      "duration": 4.96,
+      "timestamp": "24:12",
+      "text": "case, you have a lot of unfilled buyers"
+    },
+    {
+      "start": 1455.16,
+      "duration": 5.12,
+      "timestamp": "24:15",
+      "text": "due to the low volume node. This one"
+    },
+    {
+      "start": 1457.8,
+      "duration": 4.96,
+      "timestamp": "24:17",
+      "text": "it's where you can use confluence and"
+    },
+    {
+      "start": 1460.28,
+      "duration": 4.48,
+      "timestamp": "24:20",
+      "text": "order flow pattern to join the market"
+    },
+    {
+      "start": 1462.76,
+      "duration": 4.28,
+      "timestamp": "24:22",
+      "text": "direction. Now, going to the auction"
+    },
+    {
+      "start": 1464.76,
+      "duration": 5.64,
+      "timestamp": "24:24",
+      "text": "market theory and market structure. How"
+    },
+    {
+      "start": 1467.04,
+      "duration": 6.04,
+      "timestamp": "24:27",
+      "text": "can you define where institutions, hedge"
+    },
+    {
+      "start": 1470.4,
+      "duration": 5.4,
+      "timestamp": "24:30",
+      "text": "fund, banks are building value. So, big"
+    },
+    {
+      "start": 1473.08,
+      "duration": 5.84,
+      "timestamp": "24:33",
+      "text": "market participants by watching what for"
+    },
+    {
+      "start": 1475.8,
+      "duration": 5.44,
+      "timestamp": "24:35",
+      "text": "them is accepted as value. You can see"
+    },
+    {
+      "start": 1478.92,
+      "duration": 4.68,
+      "timestamp": "24:38",
+      "text": "from here the value accepted was this."
+    },
+    {
+      "start": 1481.24,
+      "duration": 4.8,
+      "timestamp": "24:41",
+      "text": "When they go in a situation of out of"
+    },
+    {
+      "start": 1483.6,
+      "duration": 5.08,
+      "timestamp": "24:43",
+      "text": "balance, they come back and they go in"
+    },
+    {
+      "start": 1486.04,
+      "duration": 5.44,
+      "timestamp": "24:46",
+      "text": "price discovery on the downside and we"
+    },
+    {
+      "start": 1488.68,
+      "duration": 5.16,
+      "timestamp": "24:48",
+      "text": "can mark the low volume node of this"
+    },
+    {
+      "start": 1491.48,
+      "duration": 5.36,
+      "timestamp": "24:51",
+      "text": "previous distribution and this is"
+    },
+    {
+      "start": 1493.84,
+      "duration": 5.72,
+      "timestamp": "24:53",
+      "text": "exactly where the price likes to come"
+    },
+    {
+      "start": 1496.84,
+      "duration": 4.88,
+      "timestamp": "24:56",
+      "text": "back in the future. We are stationary"
+    },
+    {
+      "start": 1499.56,
+      "duration": 4.6,
+      "timestamp": "24:59",
+      "text": "here, so we accept the value on the"
+    },
+    {
+      "start": 1501.72,
+      "duration": 5.04,
+      "timestamp": "25:01",
+      "text": "downside. So, this value area high"
+    },
+    {
+      "start": 1504.16,
+      "duration": 4.48,
+      "timestamp": "25:04",
+      "text": "becomes for us a strong rejection point"
+    },
+    {
+      "start": 1506.76,
+      "duration": 4.16,
+      "timestamp": "25:06",
+      "text": "that paired with the low volume node"
+    },
+    {
+      "start": 1508.64,
+      "duration": 5.44,
+      "timestamp": "25:08",
+      "text": "gives us all the market condition to"
+    },
+    {
+      "start": 1510.92,
+      "duration": 5.48,
+      "timestamp": "25:10",
+      "text": "join the trend using order flow pattern"
+    },
+    {
+      "start": 1514.08,
+      "duration": 4.68,
+      "timestamp": "25:14",
+      "text": "on this level. After this, we can see"
+    },
+    {
+      "start": 1516.4,
+      "duration": 4.92,
+      "timestamp": "25:16",
+      "text": "that we have also a continuation setup."
+    },
+    {
+      "start": 1518.76,
+      "duration": 5.0,
+      "timestamp": "25:18",
+      "text": "So, when the price goes above the fair"
+    },
+    {
+      "start": 1521.32,
+      "duration": 4.44,
+      "timestamp": "25:21",
+      "text": "value, that is this horizontal line, and"
+    },
+    {
+      "start": 1523.76,
+      "duration": 4.56,
+      "timestamp": "25:23",
+      "text": "you can use also the merge of this"
+    },
+    {
+      "start": 1525.76,
+      "duration": 4.52,
+      "timestamp": "25:25",
+      "text": "profile, the market slides back inside"
+    },
+    {
+      "start": 1528.32,
+      "duration": 4.16,
+      "timestamp": "25:28",
+      "text": "the value area, and you have the setup"
+    },
+    {
+      "start": 1530.28,
+      "duration": 4.04,
+      "timestamp": "25:30",
+      "text": "that brings the price from one side of"
+    },
+    {
+      "start": 1532.48,
+      "duration": 4.72,
+      "timestamp": "25:32",
+      "text": "the value area to the other side. You"
+    },
+    {
+      "start": 1534.32,
+      "duration": 5.24,
+      "timestamp": "25:34",
+      "text": "can also try to go in price discovery if"
+    },
+    {
+      "start": 1537.2,
+      "duration": 4.76,
+      "timestamp": "25:37",
+      "text": "the price is strongly directional. After"
+    },
+    {
+      "start": 1539.56,
+      "duration": 4.24,
+      "timestamp": "25:39",
+      "text": "this, we go aggressively down, and we"
+    },
+    {
+      "start": 1541.96,
+      "duration": 3.6,
+      "timestamp": "25:41",
+      "text": "created another value area on the"
+    },
+    {
+      "start": 1543.8,
+      "duration": 3.08,
+      "timestamp": "25:43",
+      "text": "downside, and the market start to"
+    },
+    {
+      "start": 1545.56,
+      "duration": 4.28,
+      "timestamp": "25:45",
+      "text": "accumulate."
+    },
+    {
+      "start": 1546.88,
+      "duration": 5.64,
+      "timestamp": "25:46",
+      "text": "After this, we have an acceptance day,"
+    },
+    {
+      "start": 1549.84,
+      "duration": 5.6,
+      "timestamp": "25:49",
+      "text": "so we have a market shift in value, and"
+    },
+    {
+      "start": 1552.52,
+      "duration": 4.96,
+      "timestamp": "25:52",
+      "text": "we print multiple levels of low volume"
+    },
+    {
+      "start": 1555.44,
+      "duration": 4.72,
+      "timestamp": "25:55",
+      "text": "node here. That is where the price will"
+    },
+    {
+      "start": 1557.48,
+      "duration": 5.8,
+      "timestamp": "25:57",
+      "text": "likely come to rebalance because these"
+    },
+    {
+      "start": 1560.16,
+      "duration": 5.84,
+      "timestamp": "26:00",
+      "text": "levels are inefficient price and volume"
+    },
+    {
+      "start": 1563.28,
+      "duration": 4.76,
+      "timestamp": "26:03",
+      "text": "delivery from institutions. We accept"
+    },
+    {
+      "start": 1566.0,
+      "duration": 5.04,
+      "timestamp": "26:06",
+      "text": "the value area here, and we have our"
+    },
+    {
+      "start": 1568.04,
+      "duration": 5.44,
+      "timestamp": "26:08",
+      "text": "setup below the value area low joined"
+    },
+    {
+      "start": 1571.04,
+      "duration": 4.84,
+      "timestamp": "26:11",
+      "text": "with low volume node, and here is where"
+    },
+    {
+      "start": 1573.48,
+      "duration": 4.92,
+      "timestamp": "26:13",
+      "text": "we want to see what the market is"
+    },
+    {
+      "start": 1575.88,
+      "duration": 5.0,
+      "timestamp": "26:15",
+      "text": "telling us. After this, we continue the"
+    },
+    {
+      "start": 1578.4,
+      "duration": 5.48,
+      "timestamp": "26:18",
+      "text": "price delivery on the upside. We have"
+    },
+    {
+      "start": 1580.88,
+      "duration": 5.24,
+      "timestamp": "26:20",
+      "text": "horizontal value being built, and when"
+    },
+    {
+      "start": 1583.88,
+      "duration": 5.76,
+      "timestamp": "26:23",
+      "text": "we go back"
+    },
+    {
+      "start": 1586.12,
+      "duration": 5.52,
+      "timestamp": "26:26",
+      "text": "to the value area low and down, we do"
+    },
+    {
+      "start": 1589.64,
+      "duration": 3.64,
+      "timestamp": "26:29",
+      "text": "what we call the hook. So, they do a"
+    },
+    {
+      "start": 1591.64,
+      "duration": 4.16,
+      "timestamp": "26:31",
+      "text": "failed auction, they try to break, they"
+    },
+    {
+      "start": 1593.28,
+      "duration": 4.24,
+      "timestamp": "26:33",
+      "text": "get rejected. So, all this it's a"
+    },
+    {
+      "start": 1595.8,
+      "duration": 3.48,
+      "timestamp": "26:35",
+      "text": "rejection area, and when you go back"
+    },
+    {
+      "start": 1597.52,
+      "duration": 4.64,
+      "timestamp": "26:37",
+      "text": "inside, you have your continuation"
+    },
+    {
+      "start": 1599.28,
+      "duration": 6.24,
+      "timestamp": "26:39",
+      "text": "trade, and so on. Now, let's see how"
+    },
+    {
+      "start": 1602.16,
+      "duration": 6.52,
+      "timestamp": "26:42",
+      "text": "institutions are accepting this delivery"
+    },
+    {
+      "start": 1605.52,
+      "duration": 5.44,
+      "timestamp": "26:45",
+      "text": "of volume. We have the value building on"
+    },
+    {
+      "start": 1608.68,
+      "duration": 4.28,
+      "timestamp": "26:48",
+      "text": "the upside. This is what we call the P"
+    },
+    {
+      "start": 1610.96,
+      "duration": 3.56,
+      "timestamp": "26:50",
+      "text": "shape. It's where the buyers are really"
+    },
+    {
+      "start": 1612.96,
+      "duration": 4.08,
+      "timestamp": "26:52",
+      "text": "aggressive and you close the cash"
+    },
+    {
+      "start": 1614.52,
+      "duration": 4.48,
+      "timestamp": "26:54",
+      "text": "session on the upside, so you can expect"
+    },
+    {
+      "start": 1617.04,
+      "duration": 5.92,
+      "timestamp": "26:57",
+      "text": "a directional move also on the day"
+    },
+    {
+      "start": 1619.0,
+      "duration": 7.52,
+      "timestamp": "26:59",
+      "text": "after. And we see another acceptance of"
+    },
+    {
+      "start": 1622.96,
+      "duration": 5.72,
+      "timestamp": "27:02",
+      "text": "the value. We have the profile closing"
+    },
+    {
+      "start": 1626.52,
+      "duration": 5.24,
+      "timestamp": "27:06",
+      "text": "on the upside, so we expect another"
+    },
+    {
+      "start": 1628.68,
+      "duration": 6.32,
+      "timestamp": "27:08",
+      "text": "fading of the value area low to go high"
+    },
+    {
+      "start": 1631.76,
+      "duration": 5.08,
+      "timestamp": "27:11",
+      "text": "or a continuation trade where we break"
+    },
+    {
+      "start": 1635.0,
+      "duration": 4.6,
+      "timestamp": "27:15",
+      "text": "the value area high of the previous day."
+    },
+    {
+      "start": 1636.84,
+      "duration": 5.28,
+      "timestamp": "27:16",
+      "text": "And when the the day close, as you can"
+    },
+    {
+      "start": 1639.6,
+      "duration": 6.24,
+      "timestamp": "27:19",
+      "text": "see, we continue to accept value, so we"
+    },
+    {
+      "start": 1642.12,
+      "duration": 6.48,
+      "timestamp": "27:22",
+      "text": "only consider long position here. After"
+    },
+    {
+      "start": 1645.84,
+      "duration": 5.32,
+      "timestamp": "27:25",
+      "text": "price having a hard time breaking the"
+    },
+    {
+      "start": 1648.6,
+      "duration": 4.68,
+      "timestamp": "27:28",
+      "text": "previous value area low, you can see"
+    },
+    {
+      "start": 1651.16,
+      "duration": 4.08,
+      "timestamp": "27:31",
+      "text": "that it also hook [snorts]"
+    },
+    {
+      "start": 1653.28,
+      "duration": 4.16,
+      "timestamp": "27:33",
+      "text": "the value area high from the downside."
+    },
+    {
+      "start": 1655.24,
+      "duration": 4.52,
+      "timestamp": "27:35",
+      "text": "And this is what we like to call a fake"
+    },
+    {
+      "start": 1657.44,
+      "duration": 5.0,
+      "timestamp": "27:37",
+      "text": "out, a failed auction, trap traders, and"
+    },
+    {
+      "start": 1659.76,
+      "duration": 4.72,
+      "timestamp": "27:39",
+      "text": "you can use all the tools of order flow"
+    },
+    {
+      "start": 1662.44,
+      "duration": 4.64,
+      "timestamp": "27:42",
+      "text": "to understand this in real time. And"
+    },
+    {
+      "start": 1664.48,
+      "duration": 4.52,
+      "timestamp": "27:44",
+      "text": "when you have this, usually the price"
+    },
+    {
+      "start": 1667.08,
+      "duration": 5.24,
+      "timestamp": "27:47",
+      "text": "slice through the value area high to go"
+    },
+    {
+      "start": 1669.0,
+      "duration": 6.08,
+      "timestamp": "27:49",
+      "text": "to seek orders on the value area low."
+    },
+    {
+      "start": 1672.32,
+      "duration": 4.68,
+      "timestamp": "27:52",
+      "text": "This is one really profitable setup with"
+    },
+    {
+      "start": 1675.08,
+      "duration": 4.2,
+      "timestamp": "27:55",
+      "text": "high win rate. And when you shift the"
+    },
+    {
+      "start": 1677.0,
+      "duration": 5.68,
+      "timestamp": "27:57",
+      "text": "auction again, you have the shift here,"
+    },
+    {
+      "start": 1679.28,
+      "duration": 6.0,
+      "timestamp": "27:59",
+      "text": "you continue to search for position"
+    },
+    {
+      "start": 1682.68,
+      "duration": 4.28,
+      "timestamp": "28:02",
+      "text": "lining with the general direction of the"
+    },
+    {
+      "start": 1685.28,
+      "duration": 3.64,
+      "timestamp": "28:05",
+      "text": "market when the market gives you a"
+    },
+    {
+      "start": 1686.96,
+      "duration": 4.24,
+      "timestamp": "28:06",
+      "text": "premium. This is the real concept of"
+    },
+    {
+      "start": 1688.92,
+      "duration": 4.36,
+      "timestamp": "28:08",
+      "text": "premium and discount. When you are going"
+    },
+    {
+      "start": 1691.2,
+      "duration": 3.88,
+      "timestamp": "28:11",
+      "text": "lower with the value and the market"
+    },
+    {
+      "start": 1693.28,
+      "duration": 3.92,
+      "timestamp": "28:13",
+      "text": "gives you the opportunity to join the"
+    },
+    {
+      "start": 1695.08,
+      "duration": 4.64,
+      "timestamp": "28:15",
+      "text": "trend from a point that is considered"
+    },
+    {
+      "start": 1697.2,
+      "duration": 5.08,
+      "timestamp": "28:17",
+      "text": "expensive in the distribution of the"
+    },
+    {
+      "start": 1699.72,
+      "duration": 5.12,
+      "timestamp": "28:19",
+      "text": "volume. You have a trade that you can"
+    },
+    {
+      "start": 1702.28,
+      "duration": 5.48,
+      "timestamp": "28:22",
+      "text": "join bringing heat to the value area low"
+    },
+    {
+      "start": 1704.84,
+      "duration": 5.4,
+      "timestamp": "28:24",
+      "text": "or projecting it for additional price"
+    },
+    {
+      "start": 1707.76,
+      "duration": 5.28,
+      "timestamp": "28:27",
+      "text": "discovery on the downside. This is the"
+    },
+    {
+      "start": 1710.24,
+      "duration": 6.48,
+      "timestamp": "28:30",
+      "text": "institutional reference on how to"
+    },
+    {
+      "start": 1713.04,
+      "duration": 7.16,
+      "timestamp": "28:33",
+      "text": "analyze the bias using volume, so actual"
+    },
+    {
+      "start": 1716.72,
+      "duration": 6.2,
+      "timestamp": "28:36",
+      "text": "executed orders, not theory. And this"
+    },
+    {
+      "start": 1720.2,
+      "duration": 5.32,
+      "timestamp": "28:40",
+      "text": "should be your starting point to build"
+    },
+    {
+      "start": 1722.92,
+      "duration": 5.96,
+      "timestamp": "28:42",
+      "text": "your bias to confirm with all the order"
+    },
+    {
+      "start": 1725.52,
+      "duration": 6.0,
+      "timestamp": "28:45",
+      "text": "flow tools. So now let's go in the chart"
+    },
+    {
+      "start": 1728.88,
+      "duration": 5.04,
+      "timestamp": "28:48",
+      "text": "of Nasdaq. We are using a template of"
+    },
+    {
+      "start": 1731.52,
+      "duration": 4.88,
+      "timestamp": "28:51",
+      "text": "deep charts that is representing the"
+    },
+    {
+      "start": 1733.92,
+      "duration": 4.44,
+      "timestamp": "28:53",
+      "text": "volume profile, specifically the cash"
+    },
+    {
+      "start": 1736.4,
+      "duration": 3.8,
+      "timestamp": "28:56",
+      "text": "session of the volume profile because"
+    },
+    {
+      "start": 1738.36,
+      "duration": 4.56,
+      "timestamp": "28:58",
+      "text": "it's giving us the majority of the"
+    },
+    {
+      "start": 1740.2,
+      "duration": 5.28,
+      "timestamp": "29:00",
+      "text": "volume of the day, and I only trade in"
+    },
+    {
+      "start": 1742.92,
+      "duration": 4.16,
+      "timestamp": "29:02",
+      "text": "the New York session for US indices"
+    },
+    {
+      "start": 1745.48,
+      "duration": 4.84,
+      "timestamp": "29:05",
+      "text": "because it's where the majority of the"
+    },
+    {
+      "start": 1747.08,
+      "duration": 5.32,
+      "timestamp": "29:07",
+      "text": "volume get traded, and I find it from"
+    },
+    {
+      "start": 1750.32,
+      "duration": 5.36,
+      "timestamp": "29:10",
+      "text": "statistical validation, the London"
+    },
+    {
+      "start": 1752.4,
+      "duration": 5.96,
+      "timestamp": "29:12",
+      "text": "session to be usually for US indices not"
+    },
+    {
+      "start": 1755.68,
+      "duration": 4.88,
+      "timestamp": "29:15",
+      "text": "so valuable to add to the profile. So, I"
+    },
+    {
+      "start": 1758.36,
+      "duration": 4.4,
+      "timestamp": "29:18",
+      "text": "only use the cash session profile. Now,"
+    },
+    {
+      "start": 1760.56,
+      "duration": 4.24,
+      "timestamp": "29:20",
+      "text": "going through single example, I want to"
+    },
+    {
+      "start": 1762.76,
+      "duration": 4.76,
+      "timestamp": "29:22",
+      "text": "break down for you everything that we"
+    },
+    {
+      "start": 1764.8,
+      "duration": 6.12,
+      "timestamp": "29:24",
+      "text": "saw live with the students of deep"
+    },
+    {
+      "start": 1767.52,
+      "duration": 6.72,
+      "timestamp": "29:27",
+      "text": "charts from a profile framing approach."
+    },
+    {
+      "start": 1770.92,
+      "duration": 6.44,
+      "timestamp": "29:30",
+      "text": "And we will go through the last 2 months"
+    },
+    {
+      "start": 1774.24,
+      "duration": 5.52,
+      "timestamp": "29:34",
+      "text": "of volume and price, so from the 20th of"
+    },
+    {
+      "start": 1777.36,
+      "duration": 4.76,
+      "timestamp": "29:37",
+      "text": "November to the actual price action, so"
+    },
+    {
+      "start": 1779.76,
+      "duration": 4.04,
+      "timestamp": "29:39",
+      "text": "the full 2 months from the point of view"
+    },
+    {
+      "start": 1782.12,
+      "duration": 4.96,
+      "timestamp": "29:42",
+      "text": "of profile, and we will see what"
+    },
+    {
+      "start": 1783.8,
+      "duration": 6.12,
+      "timestamp": "29:43",
+      "text": "information was this volume distribution"
+    },
+    {
+      "start": 1787.08,
+      "duration": 5.4,
+      "timestamp": "29:47",
+      "text": "giving us in terms of bias. We'll start"
+    },
+    {
+      "start": 1789.92,
+      "duration": 4.44,
+      "timestamp": "29:49",
+      "text": "from here, and we can see that we will"
+    },
+    {
+      "start": 1792.48,
+      "duration": 4.32,
+      "timestamp": "29:52",
+      "text": "take this as the first reference, okay?"
+    },
+    {
+      "start": 1794.36,
+      "duration": 5.0,
+      "timestamp": "29:54",
+      "text": "We have a value area here, so the"
+    },
+    {
+      "start": 1796.8,
+      "duration": 4.96,
+      "timestamp": "29:56",
+      "text": "majority of the volume gets traded here,"
+    },
+    {
+      "start": 1799.36,
+      "duration": 5.0,
+      "timestamp": "29:59",
+      "text": "and we will treat this as a neutral"
+    },
+    {
+      "start": 1801.76,
+      "duration": 5.28,
+      "timestamp": "30:01",
+      "text": "information, okay? Now, after this, the"
+    },
+    {
+      "start": 1804.36,
+      "duration": 4.72,
+      "timestamp": "30:04",
+      "text": "market tell us they accept value. We"
+    },
+    {
+      "start": 1807.04,
+      "duration": 5.08,
+      "timestamp": "30:07",
+      "text": "have a strong move up. This is a"
+    },
+    {
+      "start": 1809.08,
+      "duration": 5.84,
+      "timestamp": "30:09",
+      "text": "P-shape, so the buyers from daily point"
+    },
+    {
+      "start": 1812.12,
+      "duration": 5.6,
+      "timestamp": "30:12",
+      "text": "of view are in control of the movement."
+    },
+    {
+      "start": 1814.92,
+      "duration": 5.56,
+      "timestamp": "30:14",
+      "text": "You can see that also the POC is higher."
+    },
+    {
+      "start": 1817.72,
+      "duration": 4.92,
+      "timestamp": "30:17",
+      "text": "It's located above the 50%. This means"
+    },
+    {
+      "start": 1820.48,
+      "duration": 4.76,
+      "timestamp": "30:20",
+      "text": "that this movement is really aggressive,"
+    },
+    {
+      "start": 1822.64,
+      "duration": 5.84,
+      "timestamp": "30:22",
+      "text": "and you have a clearly defined value"
+    },
+    {
+      "start": 1825.24,
+      "duration": 5.72,
+      "timestamp": "30:25",
+      "text": "area low with all these rejection on the"
+    },
+    {
+      "start": 1828.48,
+      "duration": 4.28,
+      "timestamp": "30:28",
+      "text": "downside. The gray area is all the"
+    },
+    {
+      "start": 1830.96,
+      "duration": 4.08,
+      "timestamp": "30:30",
+      "text": "rejection, so where the price never"
+    },
+    {
+      "start": 1832.76,
+      "duration": 5.04,
+      "timestamp": "30:32",
+      "text": "accepted, and this part is below the"
+    },
+    {
+      "start": 1835.04,
+      "duration": 6.12,
+      "timestamp": "30:35",
+      "text": "value area low. This usually act as"
+    },
+    {
+      "start": 1837.8,
+      "duration": 6.44,
+      "timestamp": "30:37",
+      "text": "support, so we want to mark it in green."
+    },
+    {
+      "start": 1841.16,
+      "duration": 5.84,
+      "timestamp": "30:41",
+      "text": "The bias is long, it's clear. We have a"
+    },
+    {
+      "start": 1844.24,
+      "duration": 5.04,
+      "timestamp": "30:44",
+      "text": "clear rejection area that is the value"
+    },
+    {
+      "start": 1847.0,
+      "duration": 5.48,
+      "timestamp": "30:47",
+      "text": "area low and all this absorption that"
+    },
+    {
+      "start": 1849.28,
+      "duration": 5.76,
+      "timestamp": "30:49",
+      "text": "happened during the cash session of this"
+    },
+    {
+      "start": 1852.48,
+      "duration": 5.68,
+      "timestamp": "30:52",
+      "text": "day, okay? The day after, the market"
+    },
+    {
+      "start": 1855.04,
+      "duration": 6.92,
+      "timestamp": "30:55",
+      "text": "tried to break from the downside but"
+    },
+    {
+      "start": 1858.16,
+      "duration": 6.84,
+      "timestamp": "30:58",
+      "text": "reject exactly below the value area low"
+    },
+    {
+      "start": 1861.96,
+      "duration": 5.64,
+      "timestamp": "31:01",
+      "text": "in the rejection point, so the gray area"
+    },
+    {
+      "start": 1865.0,
+      "duration": 5.2,
+      "timestamp": "31:05",
+      "text": "where they accumulated and absorbed the"
+    },
+    {
+      "start": 1867.6,
+      "duration": 4.68,
+      "timestamp": "31:07",
+      "text": "movement the day before. Closing exactly"
+    },
+    {
+      "start": 1870.2,
+      "duration": 5.48,
+      "timestamp": "31:10",
+      "text": "at the same level. So, these two profile"
+    },
+    {
+      "start": 1872.28,
+      "duration": 5.96,
+      "timestamp": "31:12",
+      "text": "can be merged. You can merge them"
+    },
+    {
+      "start": 1875.68,
+      "duration": 4.56,
+      "timestamp": "31:15",
+      "text": "and you can see one piece of information"
+    },
+    {
+      "start": 1878.24,
+      "duration": 4.48,
+      "timestamp": "31:18",
+      "text": "because when they are overlapping on the"
+    },
+    {
+      "start": 1880.24,
+      "duration": 4.92,
+      "timestamp": "31:20",
+      "text": "same level, they are just telling you"
+    },
+    {
+      "start": 1882.72,
+      "duration": 4.72,
+      "timestamp": "31:22",
+      "text": "that they stayed in this balance area"
+    },
+    {
+      "start": 1885.16,
+      "duration": 5.28,
+      "timestamp": "31:25",
+      "text": "for two days. After this, we have an"
+    },
+    {
+      "start": 1887.44,
+      "duration": 6.16,
+      "timestamp": "31:27",
+      "text": "acceptance the day after, okay? We have"
+    },
+    {
+      "start": 1890.44,
+      "duration": 4.8,
+      "timestamp": "31:30",
+      "text": "a higher POC, higher value area high and"
+    },
+    {
+      "start": 1893.6,
+      "duration": 3.52,
+      "timestamp": "31:33",
+      "text": "we have a really strong movement. As you"
+    },
+    {
+      "start": 1895.24,
+      "duration": 4.08,
+      "timestamp": "31:35",
+      "text": "can see, this is a double distribution"
+    },
+    {
+      "start": 1897.12,
+      "duration": 4.92,
+      "timestamp": "31:37",
+      "text": "profile where you have a really thin"
+    },
+    {
+      "start": 1899.32,
+      "duration": 4.44,
+      "timestamp": "31:39",
+      "text": "low. The first point that is interesting"
+    },
+    {
+      "start": 1902.04,
+      "duration": 3.92,
+      "timestamp": "31:42",
+      "text": "is where the value area low is located"
+    },
+    {
+      "start": 1903.76,
+      "duration": 4.08,
+      "timestamp": "31:43",
+      "text": "and then you have a big profile on the"
+    },
+    {
+      "start": 1905.96,
+      "duration": 5.36,
+      "timestamp": "31:45",
+      "text": "upside that where the majority of the"
+    },
+    {
+      "start": 1907.84,
+      "duration": 5.8,
+      "timestamp": "31:47",
+      "text": "volume got traded. So, you can mark all"
+    },
+    {
+      "start": 1911.32,
+      "duration": 4.28,
+      "timestamp": "31:51",
+      "text": "these rejection area"
+    },
+    {
+      "start": 1913.64,
+      "duration": 4.24,
+      "timestamp": "31:53",
+      "text": "from the downside and as you can see,"
+    },
+    {
+      "start": 1915.6,
+      "duration": 4.44,
+      "timestamp": "31:55",
+      "text": "the price stays stationary the day"
+    },
+    {
+      "start": 1917.88,
+      "duration": 6.36,
+      "timestamp": "31:57",
+      "text": "after. It stays inside. So, what you can"
+    },
+    {
+      "start": 1920.04,
+      "duration": 7.36,
+      "timestamp": "32:00",
+      "text": "do, you can do from here merge and do a"
+    },
+    {
+      "start": 1924.24,
+      "duration": 6.36,
+      "timestamp": "32:04",
+      "text": "double day profile on a single level and"
+    },
+    {
+      "start": 1927.4,
+      "duration": 6.32,
+      "timestamp": "32:07",
+      "text": "you can have a really precise value area"
+    },
+    {
+      "start": 1930.6,
+      "duration": 6.6,
+      "timestamp": "32:10",
+      "text": "low point. The day after, the market"
+    },
+    {
+      "start": 1933.72,
+      "duration": 6.0,
+      "timestamp": "32:13",
+      "text": "accept higher and comes to rebalance"
+    },
+    {
+      "start": 1937.2,
+      "duration": 5.68,
+      "timestamp": "32:17",
+      "text": "from the horizontal level here exactly"
+    },
+    {
+      "start": 1939.72,
+      "duration": 5.56,
+      "timestamp": "32:19",
+      "text": "on this level, the 25,500"
+    },
+    {
+      "start": 1942.88,
+      "duration": 5.04,
+      "timestamp": "32:22",
+      "text": "that is a psychological level and these"
+    },
+    {
+      "start": 1945.28,
+      "duration": 5.0,
+      "timestamp": "32:25",
+      "text": "two profile that you can see here are on"
+    },
+    {
+      "start": 1947.92,
+      "duration": 4.8,
+      "timestamp": "32:27",
+      "text": "the horizontal level. So, you can also"
+    },
+    {
+      "start": 1950.28,
+      "duration": 4.76,
+      "timestamp": "32:30",
+      "text": "merge both of them."
+    },
+    {
+      "start": 1952.72,
+      "duration": 4.56,
+      "timestamp": "32:32",
+      "text": "Okay? And as you can see, the auction is"
+    },
+    {
+      "start": 1955.04,
+      "duration": 5.08,
+      "timestamp": "32:35",
+      "text": "really clear. This was amazing long"
+    },
+    {
+      "start": 1957.28,
+      "duration": 6.4,
+      "timestamp": "32:37",
+      "text": "trade. After this, you have three"
+    },
+    {
+      "start": 1960.12,
+      "duration": 6.28,
+      "timestamp": "32:40",
+      "text": "profile on an horizontal level. Also, we"
+    },
+    {
+      "start": 1963.68,
+      "duration": 5.8,
+      "timestamp": "32:43",
+      "text": "can merge them and you can identify how"
+    },
+    {
+      "start": 1966.4,
+      "duration": 5.72,
+      "timestamp": "32:46",
+      "text": "much it was beautiful the rejection that"
+    },
+    {
+      "start": 1969.48,
+      "duration": 5.32,
+      "timestamp": "32:49",
+      "text": "we saw from the value area low. All this"
+    },
+    {
+      "start": 1972.12,
+      "duration": 5.88,
+      "timestamp": "32:52",
+      "text": "information can be paired with order"
+    },
+    {
+      "start": 1974.8,
+      "duration": 5.4,
+      "timestamp": "32:54",
+      "text": "flow pattern to take precision trade."
+    },
+    {
+      "start": 1978.0,
+      "duration": 3.64,
+      "timestamp": "32:58",
+      "text": "After this, we have an acceptance and"
+    },
+    {
+      "start": 1980.2,
+      "duration": 4.64,
+      "timestamp": "33:00",
+      "text": "then we start to notice something"
+    },
+    {
+      "start": 1981.64,
+      "duration": 7.08,
+      "timestamp": "33:01",
+      "text": "interesting. For two day, they reject"
+    },
+    {
+      "start": 1984.84,
+      "duration": 6.56,
+      "timestamp": "33:04",
+      "text": "the top here and they go lower in the"
+    },
+    {
+      "start": 1988.72,
+      "duration": 4.96,
+      "timestamp": "33:08",
+      "text": "POC and the value area. So, they don't"
+    },
+    {
+      "start": 1991.4,
+      "duration": 4.32,
+      "timestamp": "33:11",
+      "text": "have the value area I matching, but they"
+    },
+    {
+      "start": 1993.68,
+      "duration": 4.32,
+      "timestamp": "33:13",
+      "text": "go down. So, they are starting to"
+    },
+    {
+      "start": 1995.72,
+      "duration": 4.92,
+      "timestamp": "33:15",
+      "text": "distribute. So, what you can do is"
+    },
+    {
+      "start": 1998.0,
+      "duration": 4.48,
+      "timestamp": "33:18",
+      "text": "noticing and putting this as a warning"
+    },
+    {
+      "start": 2000.64,
+      "duration": 4.28,
+      "timestamp": "33:20",
+      "text": "because you already rejected for today"
+    },
+    {
+      "start": 2002.48,
+      "duration": 4.8,
+      "timestamp": "33:22",
+      "text": "on the same level. This one could be a"
+    },
+    {
+      "start": 2004.92,
+      "duration": 4.72,
+      "timestamp": "33:24",
+      "text": "market shift. Okay, so you can put"
+    },
+    {
+      "start": 2007.28,
+      "duration": 4.44,
+      "timestamp": "33:27",
+      "text": "orange because you want to monitor this"
+    },
+    {
+      "start": 2009.64,
+      "duration": 4.64,
+      "timestamp": "33:29",
+      "text": "properly. The market tries to go back up"
+    },
+    {
+      "start": 2011.72,
+      "duration": 4.44,
+      "timestamp": "33:31",
+      "text": "again and failed. It stays still inside"
+    },
+    {
+      "start": 2014.28,
+      "duration": 3.6,
+      "timestamp": "33:34",
+      "text": "the same area. So, you can decide to"
+    },
+    {
+      "start": 2016.16,
+      "duration": 4.28,
+      "timestamp": "33:36",
+      "text": "merge"
+    },
+    {
+      "start": 2017.88,
+      "duration": 5.92,
+      "timestamp": "33:37",
+      "text": "these two profile and you can see that"
+    },
+    {
+      "start": 2020.44,
+      "duration": 5.08,
+      "timestamp": "33:40",
+      "text": "again the third day you have an amazing"
+    },
+    {
+      "start": 2023.8,
+      "duration": 4.44,
+      "timestamp": "33:43",
+      "text": "rejection. So, the market is telling you"
+    },
+    {
+      "start": 2025.52,
+      "duration": 5.8,
+      "timestamp": "33:45",
+      "text": "that this is a strong wall and you have"
+    },
+    {
+      "start": 2028.24,
+      "duration": 5.72,
+      "timestamp": "33:48",
+      "text": "a breakout of the previous value area"
+    },
+    {
+      "start": 2031.32,
+      "duration": 4.48,
+      "timestamp": "33:51",
+      "text": "low. So, this day here is telling you,"
+    },
+    {
+      "start": 2033.96,
+      "duration": 3.88,
+      "timestamp": "33:53",
+      "text": "\"Look, they are rejecting again.\" When"
+    },
+    {
+      "start": 2035.8,
+      "duration": 3.72,
+      "timestamp": "33:55",
+      "text": "you exit from this whole area of"
+    },
+    {
+      "start": 2037.84,
+      "duration": 4.44,
+      "timestamp": "33:57",
+      "text": "balance, you will have a trend. And this"
+    },
+    {
+      "start": 2039.52,
+      "duration": 5.48,
+      "timestamp": "33:59",
+      "text": "is our confirmation day."
+    },
+    {
+      "start": 2042.28,
+      "duration": 5.04,
+      "timestamp": "34:02",
+      "text": "Look how much it was clear that they are"
+    },
+    {
+      "start": 2045.0,
+      "duration": 4.04,
+      "timestamp": "34:05",
+      "text": "continuing to push the low without"
+    },
+    {
+      "start": 2047.32,
+      "duration": 4.2,
+      "timestamp": "34:07",
+      "text": "accepting the high. You have a"
+    },
+    {
+      "start": 2049.04,
+      "duration": 5.04,
+      "timestamp": "34:09",
+      "text": "rejection, an amazing rejection here. It"
+    },
+    {
+      "start": 2051.52,
+      "duration": 5.04,
+      "timestamp": "34:11",
+      "text": "gives us a clear trend. And as you can"
+    },
+    {
+      "start": 2054.08,
+      "duration": 4.96,
+      "timestamp": "34:14",
+      "text": "see from here, another test of the value"
+    },
+    {
+      "start": 2056.56,
+      "duration": 4.32,
+      "timestamp": "34:16",
+      "text": "area high, amazing short here. Another"
+    },
+    {
+      "start": 2059.04,
+      "duration": 4.52,
+      "timestamp": "34:19",
+      "text": "test of the value area high, amazing"
+    },
+    {
+      "start": 2060.88,
+      "duration": 4.76,
+      "timestamp": "34:20",
+      "text": "short here. Another test of the value"
+    },
+    {
+      "start": 2063.56,
+      "duration": 4.36,
+      "timestamp": "34:23",
+      "text": "area high, amazing short. And another"
+    },
+    {
+      "start": 2065.64,
+      "duration": 3.96,
+      "timestamp": "34:25",
+      "text": "test and an amazing short. After this,"
+    },
+    {
+      "start": 2067.92,
+      "duration": 4.0,
+      "timestamp": "34:27",
+      "text": "what we have? We have the market"
+    },
+    {
+      "start": 2069.6,
+      "duration": 4.24,
+      "timestamp": "34:29",
+      "text": "shifting the auction. So, from a down"
+    },
+    {
+      "start": 2071.92,
+      "duration": 4.44,
+      "timestamp": "34:31",
+      "text": "profile, you go in an up profile. It's"
+    },
+    {
+      "start": 2073.84,
+      "duration": 5.52,
+      "timestamp": "34:33",
+      "text": "not a P-shape, so it's still balanced."
+    },
+    {
+      "start": 2076.36,
+      "duration": 4.84,
+      "timestamp": "34:36",
+      "text": "You can use this as indecision. You can"
+    },
+    {
+      "start": 2079.36,
+      "duration": 4.16,
+      "timestamp": "34:39",
+      "text": "put blue instead of green, and then you"
+    },
+    {
+      "start": 2081.2,
+      "duration": 4.76,
+      "timestamp": "34:41",
+      "text": "have our P-shape. Low volume on the"
+    },
+    {
+      "start": 2083.52,
+      "duration": 5.24,
+      "timestamp": "34:43",
+      "text": "downside, completely absorbed, and we"
+    },
+    {
+      "start": 2085.96,
+      "duration": 4.64,
+      "timestamp": "34:45",
+      "text": "have a strong P. What can we expect?"
+    },
+    {
+      "start": 2088.76,
+      "duration": 5.16,
+      "timestamp": "34:48",
+      "text": "That we will have the following days of"
+    },
+    {
+      "start": 2090.6,
+      "duration": 5.92,
+      "timestamp": "34:50",
+      "text": "strong trend up. And we have 1 2 3 and 4"
+    },
+    {
+      "start": 2093.92,
+      "duration": 5.24,
+      "timestamp": "34:53",
+      "text": "days of strong trend up. Notice also how"
+    },
+    {
+      "start": 2096.52,
+      "duration": 5.36,
+      "timestamp": "34:56",
+      "text": "much is precise the value area low"
+    },
+    {
+      "start": 2099.16,
+      "duration": 5.04,
+      "timestamp": "34:59",
+      "text": "as a rejection in the cash session. Also"
+    },
+    {
+      "start": 2101.88,
+      "duration": 5.72,
+      "timestamp": "35:01",
+      "text": "here, after this, you have a clear"
+    },
+    {
+      "start": 2104.2,
+      "duration": 5.8,
+      "timestamp": "35:04",
+      "text": "shift. Here, you can see up and down."
+    },
+    {
+      "start": 2107.6,
+      "duration": 4.56,
+      "timestamp": "35:07",
+      "text": "And again, from here, you want to start"
+    },
+    {
+      "start": 2110.0,
+      "duration": 4.32,
+      "timestamp": "35:10",
+      "text": "noticing the rejection area. Okay, so"
+    },
+    {
+      "start": 2112.16,
+      "duration": 4.08,
+      "timestamp": "35:12",
+      "text": "you want to start noticing the market"
+    },
+    {
+      "start": 2114.32,
+      "duration": 4.04,
+      "timestamp": "35:14",
+      "text": "joining the trend on the downside"
+    },
+    {
+      "start": 2116.24,
+      "duration": 3.84,
+      "timestamp": "35:16",
+      "text": "because you are going down with the"
+    },
+    {
+      "start": 2118.36,
+      "duration": 4.04,
+      "timestamp": "35:18",
+      "text": "auction. So, you have one trade, you"
+    },
+    {
+      "start": 2120.08,
+      "duration": 4.08,
+      "timestamp": "35:20",
+      "text": "have down, you have all these"
+    },
+    {
+      "start": 2122.4,
+      "duration": 3.48,
+      "timestamp": "35:22",
+      "text": "rejections. See, they try to break the"
+    },
+    {
+      "start": 2124.16,
+      "duration": 3.48,
+      "timestamp": "35:24",
+      "text": "value area low, this two value area low,"
+    },
+    {
+      "start": 2125.88,
+      "duration": 3.68,
+      "timestamp": "35:25",
+      "text": "and all this was a fake out. They got"
+    },
+    {
+      "start": 2127.64,
+      "duration": 4.28,
+      "timestamp": "35:27",
+      "text": "rejected, and the market goes back down"
+    },
+    {
+      "start": 2129.56,
+      "duration": 6.2,
+      "timestamp": "35:29",
+      "text": "after this shift. So, this one is an"
+    },
+    {
+      "start": 2131.92,
+      "duration": 3.84,
+      "timestamp": "35:31",
+      "text": "indecision day, okay?"
+    },
+    {
+      "start": 2136.0,
+      "duration": 3.52,
+      "timestamp": "35:36",
+      "text": "Where the market changed the auction"
+    },
+    {
+      "start": 2137.8,
+      "duration": 4.12,
+      "timestamp": "35:37",
+      "text": "Sorry, not an indecision day. A change"
+    },
+    {
+      "start": 2139.52,
+      "duration": 5.04,
+      "timestamp": "35:39",
+      "text": "of the auction here. And here, you can"
+    },
+    {
+      "start": 2141.92,
+      "duration": 5.48,
+      "timestamp": "35:41",
+      "text": "see how they sustain this movement for"
+    },
+    {
+      "start": 2144.56,
+      "duration": 5.92,
+      "timestamp": "35:44",
+      "text": "three following days. After this, they"
+    },
+    {
+      "start": 2147.4,
+      "duration": 4.76,
+      "timestamp": "35:47",
+      "text": "tried to shift down, they failed because"
+    },
+    {
+      "start": 2150.48,
+      "duration": 3.36,
+      "timestamp": "35:50",
+      "text": "this one, if you try a short, would have"
+    },
+    {
+      "start": 2152.16,
+      "duration": 4.0,
+      "timestamp": "35:52",
+      "text": "been a stop loss, the first stop loss in"
+    },
+    {
+      "start": 2153.84,
+      "duration": 4.88,
+      "timestamp": "35:53",
+      "text": "all these days, and they bring the"
+    },
+    {
+      "start": 2156.16,
+      "duration": 5.0,
+      "timestamp": "35:56",
+      "text": "auction up. And this is a setup that we"
+    },
+    {
+      "start": 2158.72,
+      "duration": 5.6,
+      "timestamp": "35:58",
+      "text": "saw in the live community together. This"
+    },
+    {
+      "start": 2161.16,
+      "duration": 5.32,
+      "timestamp": "36:01",
+      "text": "long, okay? Also, this long was a setup"
+    },
+    {
+      "start": 2164.32,
+      "duration": 4.64,
+      "timestamp": "36:04",
+      "text": "that we saw till the moment we shifted."
+    },
+    {
+      "start": 2166.48,
+      "duration": 5.04,
+      "timestamp": "36:06",
+      "text": "And when we shift, we start to see the"
+    },
+    {
+      "start": 2168.96,
+      "duration": 4.8,
+      "timestamp": "36:08",
+      "text": "rejection on the upside, and the market"
+    },
+    {
+      "start": 2171.52,
+      "duration": 4.24,
+      "timestamp": "36:11",
+      "text": "collapsed, as you can see here. [snorts]"
+    },
+    {
+      "start": 2173.76,
+      "duration": 4.76,
+      "timestamp": "36:13",
+      "text": "I took this short from here. Then, it"
+    },
+    {
+      "start": 2175.76,
+      "duration": 5.04,
+      "timestamp": "36:15",
+      "text": "shifted again, and then you go down,"
+    },
+    {
+      "start": 2178.52,
+      "duration": 4.08,
+      "timestamp": "36:18",
+      "text": "okay? So, here, if you try to short this"
+    },
+    {
+      "start": 2180.8,
+      "duration": 3.96,
+      "timestamp": "36:20",
+      "text": "value area you would have taken a stop"
+    },
+    {
+      "start": 2182.6,
+      "duration": 4.44,
+      "timestamp": "36:22",
+      "text": "loss. You have a shift again, and these"
+    },
+    {
+      "start": 2184.76,
+      "duration": 3.8,
+      "timestamp": "36:24",
+      "text": "two trades would pay you out. But why"
+    },
+    {
+      "start": 2187.04,
+      "duration": 3.56,
+      "timestamp": "36:27",
+      "text": "the market when it reached this"
+    },
+    {
+      "start": 2188.56,
+      "duration": 4.96,
+      "timestamp": "36:28",
+      "text": "sensitive level is having a stronger"
+    },
+    {
+      "start": 2190.6,
+      "duration": 5.64,
+      "timestamp": "36:30",
+      "text": "rejection? Because we are on the upper"
+    },
+    {
+      "start": 2193.52,
+      "duration": 5.56,
+      "timestamp": "36:33",
+      "text": "part of the distribution. So, this one"
+    },
+    {
+      "start": 2196.24,
+      "duration": 5.04,
+      "timestamp": "36:36",
+      "text": "was completely predictable. And this is"
+    },
+    {
+      "start": 2199.08,
+      "duration": 5.0,
+      "timestamp": "36:39",
+      "text": "the level that I gave to the community"
+    },
+    {
+      "start": 2201.28,
+      "duration": 6.16,
+      "timestamp": "36:41",
+      "text": "multiple times to try the long. Also,"
+    },
+    {
+      "start": 2204.08,
+      "duration": 5.44,
+      "timestamp": "36:44",
+      "text": "this one this long was anticipated. I"
+    },
+    {
+      "start": 2207.44,
+      "duration": 5.88,
+      "timestamp": "36:47",
+      "text": "explained to them that they will see a"
+    },
+    {
+      "start": 2209.52,
+      "duration": 6.4,
+      "timestamp": "36:49",
+      "text": "rejection from the 25,200, 180,"
+    },
+    {
+      "start": 2213.32,
+      "duration": 4.68,
+      "timestamp": "36:53",
+      "text": "200 that will be really strong to go on"
+    },
+    {
+      "start": 2215.92,
+      "duration": 4.32,
+      "timestamp": "36:55",
+      "text": "the upside. And this is exactly what"
+    },
+    {
+      "start": 2218.0,
+      "duration": 4.52,
+      "timestamp": "36:58",
+      "text": "happened again. Now, we are going back"
+    },
+    {
+      "start": 2220.24,
+      "duration": 4.48,
+      "timestamp": "37:00",
+      "text": "to the fair value of the distribution."
+    },
+    {
+      "start": 2222.52,
+      "duration": 4.4,
+      "timestamp": "37:02",
+      "text": "Now that we saw all the logic related to"
+    },
+    {
+      "start": 2224.72,
+      "duration": 4.32,
+      "timestamp": "37:04",
+      "text": "the profile framing, we can go to the"
+    },
+    {
+      "start": 2226.92,
+      "duration": 4.36,
+      "timestamp": "37:06",
+      "text": "execution part and the order flow"
+    },
+    {
+      "start": 2229.04,
+      "duration": 3.84,
+      "timestamp": "37:09",
+      "text": "pattern. So, we saw the absorption, we"
+    },
+    {
+      "start": 2231.28,
+      "duration": 4.04,
+      "timestamp": "37:11",
+      "text": "saw the exhaustion, we saw the"
+    },
+    {
+      "start": 2232.88,
+      "duration": 4.8,
+      "timestamp": "37:12",
+      "text": "initiative auction. And for my first"
+    },
+    {
+      "start": 2235.32,
+      "duration": 4.92,
+      "timestamp": "37:15",
+      "text": "year of order flow trading, I was using"
+    },
+    {
+      "start": 2237.68,
+      "duration": 5.28,
+      "timestamp": "37:17",
+      "text": "the full profile footprint. Then, after"
+    },
+    {
+      "start": 2240.24,
+      "duration": 5.96,
+      "timestamp": "37:20",
+      "text": "I became a scalper, so I have the"
+    },
+    {
+      "start": 2242.96,
+      "duration": 5.76,
+      "timestamp": "37:22",
+      "text": "necessity to visualize information in a"
+    },
+    {
+      "start": 2246.2,
+      "duration": 4.92,
+      "timestamp": "37:26",
+      "text": "fast and efficient way. To take fast"
+    },
+    {
+      "start": 2248.72,
+      "duration": 4.72,
+      "timestamp": "37:28",
+      "text": "decision, I created this template. This"
+    },
+    {
+      "start": 2251.12,
+      "duration": 6.04,
+      "timestamp": "37:31",
+      "text": "is the deep trades view and is giving"
+    },
+    {
+      "start": 2253.44,
+      "duration": 6.04,
+      "timestamp": "37:33",
+      "text": "you a filter on executed orders based on"
+    },
+    {
+      "start": 2257.16,
+      "duration": 4.68,
+      "timestamp": "37:37",
+      "text": "the sides. So, I only want to see big"
+    },
+    {
+      "start": 2259.48,
+      "duration": 5.04,
+      "timestamp": "37:39",
+      "text": "market participants. And in this case,"
+    },
+    {
+      "start": 2261.84,
+      "duration": 4.96,
+      "timestamp": "37:41",
+      "text": "for example, this was an area qualified"
+    },
+    {
+      "start": 2264.52,
+      "duration": 5.16,
+      "timestamp": "37:44",
+      "text": "for the short that you can qualified as"
+    },
+    {
+      "start": 2266.8,
+      "duration": 4.6,
+      "timestamp": "37:46",
+      "text": "I show you previously using the profile,"
+    },
+    {
+      "start": 2269.68,
+      "duration": 4.6,
+      "timestamp": "37:49",
+      "text": "using your technical analysis"
+    },
+    {
+      "start": 2271.4,
+      "duration": 5.08,
+      "timestamp": "37:51",
+      "text": "strategies, using everything. What I"
+    },
+    {
+      "start": 2274.28,
+      "duration": 4.48,
+      "timestamp": "37:54",
+      "text": "watch is the interaction between my"
+    },
+    {
+      "start": 2276.48,
+      "duration": 4.68,
+      "timestamp": "37:56",
+      "text": "level and the market participants, the"
+    },
+    {
+      "start": 2278.76,
+      "duration": 4.8,
+      "timestamp": "37:58",
+      "text": "big market participants. In this case"
+    },
+    {
+      "start": 2281.16,
+      "duration": 7.04,
+      "timestamp": "38:01",
+      "text": "here, I can see that all these effort"
+    },
+    {
+      "start": 2283.56,
+      "duration": 7.44,
+      "timestamp": "38:03",
+      "text": "effort 72, 61, 60, 62. So, a total of"
+    },
+    {
+      "start": 2288.2,
+      "duration": 5.12,
+      "timestamp": "38:08",
+      "text": "300 contract on this horizontal level"
+    },
+    {
+      "start": 2291.0,
+      "duration": 5.64,
+      "timestamp": "38:11",
+      "text": "where also the aggressive sellers"
+    },
+    {
+      "start": 2293.32,
+      "duration": 5.72,
+      "timestamp": "38:13",
+      "text": "already show their strong aggression"
+    },
+    {
+      "start": 2296.64,
+      "duration": 5.04,
+      "timestamp": "38:16",
+      "text": "with result showing me that all this"
+    },
+    {
+      "start": 2299.04,
+      "duration": 5.16,
+      "timestamp": "38:19",
+      "text": "effort is being absorbed. So, this is a"
+    },
+    {
+      "start": 2301.68,
+      "duration": 5.6,
+      "timestamp": "38:21",
+      "text": "perfect example of absorption. This is a"
+    },
+    {
+      "start": 2304.2,
+      "duration": 6.28,
+      "timestamp": "38:24",
+      "text": "confirmation for me to start building my"
+    },
+    {
+      "start": 2307.28,
+      "duration": 5.12,
+      "timestamp": "38:27",
+      "text": "position on the downside and the"
+    },
+    {
+      "start": 2310.48,
+      "duration": 4.16,
+      "timestamp": "38:30",
+      "text": "information for me that I can put my"
+    },
+    {
+      "start": 2312.4,
+      "duration": 4.16,
+      "timestamp": "38:32",
+      "text": "position at risk-free comes immediately"
+    },
+    {
+      "start": 2314.64,
+      "duration": 3.6,
+      "timestamp": "38:34",
+      "text": "3 minutes after when the market is"
+    },
+    {
+      "start": 2316.56,
+      "duration": 4.52,
+      "timestamp": "38:36",
+      "text": "telling me, \"Look at that. They are"
+    },
+    {
+      "start": 2318.24,
+      "duration": 5.0,
+      "timestamp": "38:38",
+      "text": "adding short position.\" And the result"
+    },
+    {
+      "start": 2321.08,
+      "duration": 5.12,
+      "timestamp": "38:41",
+      "text": "of the candle is really strong. So, I"
+    },
+    {
+      "start": 2323.24,
+      "duration": 5.4,
+      "timestamp": "38:43",
+      "text": "can capitalize on this movement. Here,"
+    },
+    {
+      "start": 2326.2,
+      "duration": 4.6,
+      "timestamp": "38:46",
+      "text": "you can see what we saw in the example"
+    },
+    {
+      "start": 2328.64,
+      "duration": 4.12,
+      "timestamp": "38:48",
+      "text": "before. So, an absorption mid candle."
+    },
+    {
+      "start": 2330.8,
+      "duration": 4.64,
+      "timestamp": "38:50",
+      "text": "So, buyers try to enter aggressively"
+    },
+    {
+      "start": 2332.76,
+      "duration": 4.72,
+      "timestamp": "38:52",
+      "text": "here, but got completely absorbed and"
+    },
+    {
+      "start": 2335.44,
+      "duration": 4.84,
+      "timestamp": "38:55",
+      "text": "the candle closed sell. Now, let's go on"
+    },
+    {
+      "start": 2337.48,
+      "duration": 5.52,
+      "timestamp": "38:57",
+      "text": "the up example that I took on the long"
+    },
+    {
+      "start": 2340.28,
+      "duration": 5.72,
+      "timestamp": "39:00",
+      "text": "side on my account. It was a qualified"
+    },
+    {
+      "start": 2343.0,
+      "duration": 5.04,
+      "timestamp": "39:03",
+      "text": "area to search for longs and the market"
+    },
+    {
+      "start": 2346.0,
+      "duration": 4.6,
+      "timestamp": "39:06",
+      "text": "comes back to this area the first time."
+    },
+    {
+      "start": 2348.04,
+      "duration": 4.6,
+      "timestamp": "39:08",
+      "text": "It comes back and you can see 105"
+    },
+    {
+      "start": 2350.6,
+      "duration": 4.28,
+      "timestamp": "39:10",
+      "text": "executed order on Nasdaq on this"
+    },
+    {
+      "start": 2352.64,
+      "duration": 4.36,
+      "timestamp": "39:12",
+      "text": "horizontal level on the week. So, it"
+    },
+    {
+      "start": 2354.88,
+      "duration": 4.96,
+      "timestamp": "39:14",
+      "text": "means that these aggressive orders got"
+    },
+    {
+      "start": 2357.0,
+      "duration": 5.0,
+      "timestamp": "39:17",
+      "text": "rejected. They didn't add a result. They"
+    },
+    {
+      "start": 2359.84,
+      "duration": 4.84,
+      "timestamp": "39:19",
+      "text": "got completely absorbed. The market"
+    },
+    {
+      "start": 2362.0,
+      "duration": 5.2,
+      "timestamp": "39:22",
+      "text": "tried again. Fail. The market tried"
+    },
+    {
+      "start": 2364.68,
+      "duration": 4.96,
+      "timestamp": "39:24",
+      "text": "again another time and the last time"
+    },
+    {
+      "start": 2367.2,
+      "duration": 4.48,
+      "timestamp": "39:27",
+      "text": "that it tried, it tried with 101"
+    },
+    {
+      "start": 2369.64,
+      "duration": 4.4,
+      "timestamp": "39:29",
+      "text": "contract always on the same horizontal"
+    },
+    {
+      "start": 2371.68,
+      "duration": 5.0,
+      "timestamp": "39:31",
+      "text": "level. So, let's do a summary. You have"
+    },
+    {
+      "start": 2374.04,
+      "duration": 5.44,
+      "timestamp": "39:34",
+      "text": "a method of qualifying important areas"
+    },
+    {
+      "start": 2376.68,
+      "duration": 4.96,
+      "timestamp": "39:36",
+      "text": "that it can be volume profile, it can be"
+    },
+    {
+      "start": 2379.48,
+      "duration": 3.72,
+      "timestamp": "39:39",
+      "text": "view up, it can be anything you like to"
+    },
+    {
+      "start": 2381.64,
+      "duration": 4.04,
+      "timestamp": "39:41",
+      "text": "use supply and demand. And then you have"
+    },
+    {
+      "start": 2383.2,
+      "duration": 4.8,
+      "timestamp": "39:43",
+      "text": "an information from the execution point"
+    },
+    {
+      "start": 2385.68,
+      "duration": 5.28,
+      "timestamp": "39:45",
+      "text": "of view of the market participants. And"
+    },
+    {
+      "start": 2388.0,
+      "duration": 5.44,
+      "timestamp": "39:48",
+      "text": "you can see here that also the buyers"
+    },
+    {
+      "start": 2390.96,
+      "duration": 4.44,
+      "timestamp": "39:50",
+      "text": "had an hard time having a result because"
+    },
+    {
+      "start": 2393.44,
+      "duration": 4.24,
+      "timestamp": "39:53",
+      "text": "they got completely absorbed. So, now we"
+    },
+    {
+      "start": 2395.4,
+      "duration": 4.6,
+      "timestamp": "39:55",
+      "text": "are stuck here. You can do this ping"
+    },
+    {
+      "start": 2397.68,
+      "duration": 4.16,
+      "timestamp": "39:57",
+      "text": "pong till here. And when you break this"
+    },
+    {
+      "start": 2400.0,
+      "duration": 3.44,
+      "timestamp": "40:00",
+      "text": "level, you can decide to put your stop"
+    },
+    {
+      "start": 2401.84,
+      "duration": 5.2,
+      "timestamp": "40:01",
+      "text": "loss to break even. So, if you decide to"
+    },
+    {
+      "start": 2403.44,
+      "duration": 6.64,
+      "timestamp": "40:03",
+      "text": "enter here like this with a target here,"
+    },
+    {
+      "start": 2407.04,
+      "duration": 5.8,
+      "timestamp": "40:07",
+      "text": "okay, you can decide to go from 1 to 2"
+    },
+    {
+      "start": 2410.08,
+      "duration": 4.72,
+      "timestamp": "40:10",
+      "text": "to 1 to 5 and put your stop loss to"
+    },
+    {
+      "start": 2412.84,
+      "duration": 4.0,
+      "timestamp": "40:12",
+      "text": "break even. What happened yesterday was"
+    },
+    {
+      "start": 2414.8,
+      "duration": 4.0,
+      "timestamp": "40:14",
+      "text": "the following. So, you have another"
+    },
+    {
+      "start": 2416.84,
+      "duration": 4.8,
+      "timestamp": "40:16",
+      "text": "attempt after breaking out of the"
+    },
+    {
+      "start": 2418.8,
+      "duration": 5.16,
+      "timestamp": "40:18",
+      "text": "sellers of breaking complete absorption"
+    },
+    {
+      "start": 2421.64,
+      "duration": 4.6,
+      "timestamp": "40:21",
+      "text": "and you have an amazing explosion on the"
+    },
+    {
+      "start": 2423.96,
+      "duration": 4.08,
+      "timestamp": "40:23",
+      "text": "upside where you can trail and this for"
+    },
+    {
+      "start": 2426.24,
+      "duration": 4.8,
+      "timestamp": "40:26",
+      "text": "example is my momentum model that you"
+    },
+    {
+      "start": 2428.04,
+      "duration": 5.72,
+      "timestamp": "40:28",
+      "text": "saw live for 1,000 time. You can trail"
+    },
+    {
+      "start": 2431.04,
+      "duration": 4.68,
+      "timestamp": "40:31",
+      "text": "your position following the aggression"
+    },
+    {
+      "start": 2433.76,
+      "duration": 4.16,
+      "timestamp": "40:33",
+      "text": "of the market. So, this one print a new"
+    },
+    {
+      "start": 2435.72,
+      "duration": 4.84,
+      "timestamp": "40:35",
+      "text": "one, you bring your stop loss here and"
+    },
+    {
+      "start": 2437.92,
+      "duration": 5.52,
+      "timestamp": "40:37",
+      "text": "you continue, okay? And yesterday was an"
+    },
+    {
+      "start": 2440.56,
+      "duration": 5.56,
+      "timestamp": "40:40",
+      "text": "amazing move on the market was really"
+    },
+    {
+      "start": 2443.44,
+      "duration": 4.36,
+      "timestamp": "40:43",
+      "text": "aggressive and this is how I merge the"
+    },
+    {
+      "start": 2446.12,
+      "duration": 4.0,
+      "timestamp": "40:46",
+      "text": "information that I get from volume"
+    },
+    {
+      "start": 2447.8,
+      "duration": 4.52,
+      "timestamp": "40:47",
+      "text": "analysis, the information that I get"
+    },
+    {
+      "start": 2450.12,
+      "duration": 4.44,
+      "timestamp": "40:50",
+      "text": "from order flow analysis and the"
+    },
+    {
+      "start": 2452.32,
+      "duration": 4.8,
+      "timestamp": "40:52",
+      "text": "information that I get from result, so"
+    },
+    {
+      "start": 2454.56,
+      "duration": 4.52,
+      "timestamp": "40:54",
+      "text": "from price. So, if you enjoy this video,"
+    },
+    {
+      "start": 2457.12,
+      "duration": 4.24,
+      "timestamp": "40:57",
+      "text": "you will find this full map on my"
+    },
+    {
+      "start": 2459.08,
+      "duration": 3.96,
+      "timestamp": "40:59",
+      "text": "Telegram and don't forget to subscribe"
+    },
+    {
+      "start": 2461.36,
+      "duration": 4.4,
+      "timestamp": "41:01",
+      "text": "to the channel. I will see you in the"
+    },
+    {
+      "start": 2463.04,
+      "duration": 2.72,
+      "timestamp": "41:03",
+      "text": "next video."
+    }
+  ],
+  "full_text": "In this video, I will teach you from scratch what is order flow and how you can use it in your trading. Order flow, unlike price action, uses a deeper level of information. It uses charts that show you the real interaction between buyers and sellers and the battle between big traders and institutions that happens in the market every single day. This is a trading style that is widely known and used [music] in the institutional trading space and that I used to trade live in front of millions of people all over the internet and to trade profitably my personal account over the last decade. In this complete guide, we will start from what order flow actually is, how order flow creates price movements, and how you can read order flow in real time to find the best trading setups. And I will show you my favorite order flow tool that allows me to filter out only the big traders to truly follow the footprint of the smart money in the market. Let's get started. By the way, I will share with you this entire map on my Telegram channel. Let's start by understanding what the market is. So, the market is made by the interaction of two forces, the intent to buy and the intent to sell, rooted through a central exchange for regulated markets and represented as volume. Now, let's see how this interaction unfold. We have two type of forces in the markets, the aggressive participants and the passive participants. And in this example, you can see on the right side the order book and on the left side the market orders. Now, let's assume that a market order by 25 contracts it's about to hit the book. And these aggressive buyers are accepting the prices by the best ask, the so-called passive sellers, the passive forces that we saw before, that are providing 33 units at a price level of 101. Now, the 33 unit of passive sell orders are sufficient to satisfy the 25 buy market orders that are the aggressive forces. And after execution, only eight sell orders remain in the best ask, and the price moves up to 101. Price is now here. Here, we can see a new candle with the order flow tool that represented the executed order called the footprint and a record, a detailed record of what occurred on both the bid on the left side and the ask on the right. And it provide a list of all the aggressive sellers who entered the market, and on the right of all the aggressive buyers that joined the action. Now, the 41 passive buy orders are sufficient to satisfy the interaction of the 25 sell market orders. And after the execution, there are 16 contract year buy orders that remain in best bid, and the price moves down to 99. The footprint, now, have recorded both the 25 execution that we saw before and the sell order that we see executed on the horizontal level 99. Now, in the previous case, we have seen how the price move and interact when the best bid and ask are able to satisfy the market order that are coming. Now, we need to see what happens when the best bid and ask are insufficient to fulfill the demand. So, when we see 75 aggressive participants market order that enters here, what happens to the market? And in this case, the 75 buy market order found only eight contract on the 101 level, so the best ask. And they moved directly to 102 to fill the remaining 67 contract. And you have a reflection on this on the footprint that shows you the executed order of 25 on the 99 and 32 on the 101. So we move to the 102 level with 67 contract of aggressive market participants. The 102 level don't have enough sell limit order to be able to satisfy the buy market demand. So, considering the order matching, execution moved to the next level available, that is 103. So we have in the end on the footprint, we have 32 execution on the 101 level and 42 contract executed on 102 level and we are moving to the next level, that is 103. In this case, the 75 aggressive orders that we saw in the beginning received and experienced a slippage of three tick going to be filled completely at the 103 level with 31 remaining contract available. So to summarize, we have two forces that have different features. We start with the passive forces, the limit order that have pricing authority and price certainty because they choose the level where they want to be filled, but they experience the execution uncertainty. So they don't have the guarantee to be filled because to be filled, someone else need to accept this level. The market orders have execution authority and execution certainty Because when you press buy market, it's a guarantee that you will be executed, but you don't know where. You don't have price certainty because you can be filled, for example, you can press buy market on the 101 and be filled at 102 because maybe your order experience execution. That's the reason they have different features. The market orders have price uncertainty and the limit order have execution uncertainty. So now we are on the Order Flow platform, deep charts, and we will watch some live interaction between execution, so aggressive orders and passive liquidity. As you can see, now we have 13 executed sell market order at this horizontal level, 6,841, and now the price is rejecting. You can see that the level of the price is getting lower. This means that aggressive sellers are executing order at 6,841, and they are meeting the liquidity on the downside, and they are pushing the passive liquidity down. They are eating levels on the book on the downside, and this is the reason you are watching this interaction and price going down. Because as we saw before in the example, and you can see this also from the closure of the candle in the footprint, the candle it's in the majority controlled by aggressive sell orders, and is showing you also the level where this sell aggressive market order are concentrated. That is the horizontal level where you see the yellow box and the 53 aggressive order executed. And on the book, we can see on the left side that the liquidity is more thick on the upside. as you can see there are 28 33 here and only 10. And this is the reason we saw exactly in real time the sweeping of the book. So, the aggressive orders entering on the sell side and eating three different level on the book. So, the the aggressive orders, the sell aggressive order are pushing and eating levels of the book. Now you are seeing an interaction where we have a maximum level of aggression that is the 6 6,840 where the buyers are in complete control and now the auction is changing. Now the aggressive market order are pushing the passive liquidity up. As you can see. Sellers again protecting and we are watching the live interaction of the market. So, every time we go to this level, the 6,841.5, you can see that the aggressive sell order enter back and push the liquidity level down. Now we are back to 6,840.5, so you can expect that now the buyers protect this level and these aggressive sellers get absorbed completely on this level. Let's see how it goes. As you can see, we have only five and 16 here and we have 23 25 18 14. So, the path of least resistance is on the upside. This is what I call the path of least resistance. And this is exactly what happened. As you can see, the price reached this level, rejected, and now it's going back to the fair value of this range. Now we are watching this interaction in the London session, so there is not a huge amount of volatility and interaction between participants, but as you can see, we saw the horizontal level of control of the sellers that is the 6,841.5, and the horizontal point of control of the buyers, that is the 6,840. And this is the range where they interact, and this is the range where you see that the interaction between aggressive and passive orders shift. So, from the example that we saw before, we understood the two forces, and we understood their role. The role of aggressive market forces is creating pressure, okay? Moving the market. And the role of passive orders is creating resistance. And you can see this by observing the book. Let's make this example, okay? We have 122 total contract on this block here [snorts] on the book, and we have a total of 273 on this part, okay? Which part do you think will be more difficult to pierce from the side of aggressive market participants? Of course, this one is the easier side to pierce. This one is the more difficult. Why? Because this one hold more resistance from passive market participants. So, you need a lot more aggression to pierce through this. Let's go on, and let's understand in this example that from the concept of path of least resistance, it's easier for the market to continue higher here and pierce through these passive orders instead of breaching through this level. The concept of probability and the concept of what's easier doesn't mean that it's always like this, but it's an information that we can use. In this example that we have here, we have a breakdown of forces. We have buyers on the right side and the sellers on the left side. And here we can see a huge effort on the top from the buyers to break this level that got completely absorbed by passive forces. The sellers on the other side received a lot of result more because they did less effort to achieve more results. The candle closed sell here. So we have a short candle with left less effort from the sellers and a lot of effort from the buyers that received zero reward. This is the perfect case of absorption. Why? Because you have no reward for buyers and you have a lot of buy pressure. Probably this candle will have positive delta but negative closure. This is the textbook example for absorption. Let's see now an an example of aggression. So I have word and high results. You have the same breakdowns on the right of the candle you can see the aggressive market participants on the buy side and you can see that this strong move on the upside had a lot of effort backing it and they got also rewarded. Probably here we see a lot of levels from the book that got swept and we managed to close with a full green candle. It means that in this case the big buy effort got rewarded and you have what we call an initiative auction and a confirmation of the aggression of the buyers. So in this case you can probably guess that in the balance of forces buyers won the battle and it's more it's higher probability to see a continuation on the next candles. Now let's go through an example of book sweeping. So, low effort and high result. In this case, we see a lot of executed orders on the bottom side of the candle, and then we see a candle that closed with an amazing reward. So, there is movement of the candle, but there is an absence of participants. So, we can see that there are no sell limit players in all this area. There are, but they are few, and price moves, but not the money. So, in this case, we show an example where the effort is low and the result is high because in this case, in this area that I'm lining up for you, there were no sell limit player. So, a small aggression from the buyers swept multiple levels of the book. Now, let's introduce a new concept that is called delta. Delta is the difference between aggressive market participants on the buy side and aggressive market participants on the sell side. So, it's the different on the horizontal level from aggressive sell and aggressive buy market participants. And we can have two different representation of this information. We can have an horizontal visualization, and we can have a vertical reference for the delta. On the left side, what we are seeing here, it's a delta footprint profile, and we can see, for example, that the delta it's really high from the point of view of the sellers on the downside, but the candle closed by. This is the perfect absorption example that you can see from delta footprint profile. On the right side, if you want to use the vertical delta information, we have a market that is in a consolidation phase here, and we can spot that all these aggressive market participants here got absorbed and the candle closed green. This is a potential continuation of the move and an absorption pattern that you can spot using the delta per candle in a vertical pack of data that it's available on deep charts. And this one needs to be set because usually you will find the footprint on the left side that is showing you the bid and ask. You can set by choosing the difference between them and it's called specifically delta footprint. Now, let's see an example of initiative auction. So, a concept that is usually representing follow-up and reward. In this case, we can see from the executed order a constant aggression of the buyers. So, there is consistent pressure on the upside. One side print that is also called imbalance and you can use as a really strong point to join the trend when it's developing and you have a strong delta. So, you have coherence of information. A strong delta and a candle that close on the upside. And in this case, you can see that is the delta that is leading the price on the upside. This is the best example that you can have of aggressive momentum and it's represented by what we call initiative auction that can also be spotted when you have an outline from the vertical volume with a reward from the close of the candle. So, the market is telling you the price is closing on the upside. So, you have an actual result and the volume is supporting this movement closing above the average. This is aggressive market participants putting the feet on the gas and joining the trend on the upside and it's usually an amazing signal if you are a trend following trader. Now, let's go through an example of absorption and we can see here that we have an absorption in the middle of the candle. Okay? And we have value. So, an efficiency and the price is the white line that we can see here and we have a sudden drop in the delta when this big aggression arrive from the market orders or the aggressive participant on the sell side and it got completely absorbed, got run through and this market order got completely absorbed on this horizontal level and the price continued to push it down and close the candle long. So you have the price going up like ignoring this small inefficiency in delta and the delta followed through the price and the candle closed long. This example here is the reason I always watch the matching of value and the matching of volume here. So what the volume is doing, what the aggressive market participants are doing and what is the result, so the correlation between the effort and the results of the player. If we go on the right, this one can be seen as a general absorption because from the horizontal volume you can see a lot of effort here, but the candle closed green. So what is telling us that all this input of volume delta got absorbed and probably this absorption happened here and we will continue on the upside. The next example that we can have is an exhaustion. In this case we can see that there is a decreasing volume, so the aggression of the market participants from the volume standpoint is getting lower and lower and we have also a contrarian imbalance, so we have an imbalance at the top from the sellers. So you have the price going up up up up up not being followed by the volume, so you have this divergence and the price snap back to the value, to the efficiency of the market and you can see that you have a rejection here. This These signals are usually amazing opportunities to capitalize on a reversal trade. And from the concept of vertical volume you can find an exhaustion where you can see that the market is pushing really strong, printing another green candle, but the volume is getting lower and lower. This is a dry up in volume, and usually what you see this in a pattern order flow is that you have a sudden reversal in price. Now, let's go through the volume profile. Every time a limit order is matched with a market order, we have a transaction. Every successful transaction, we can visualize in a way that is distributed for each tick. And what comes out from this point of view is this distribution. This distribution is the volume profile. Now, when we are watching the volume profile, we are not extracting from the market information related to imbalance, not information related to aggression, but we are watching how market participants are interacting from an horizontal point of view. If we go on the right, we can see that what the volume profile gave us, it's a Gaussian distribution, where we have the majority of the volume being exchanged in this 68% and as we move from the mean, we have a condition that is called imbalance market. And if we manage to go out from the value area, usually it's where trend start. Now, going on the concept of value area, value area is where the majority of the volume for the volume profile that you are visualizing it's exchange. And the value area is clearly defined by value area high and value area low. They are the points where the 68% of the volume of the distribution took place. The point where you can see the maximum level of transaction, example, if we take this level here, we can see 90 transaction happening at this level. This one takes the name of the POC, the so-called point of control. Why point of control? Because from a fair value standpoint and from a concept related to single transaction, this one is the level that hold the most amount of transaction of the day if we are talking about the daily volume profile distribution. Now, we can see that the highest density of executed transaction take place here between the value area high and the value area low. And high execution mean strong price acceptance. So, institutions are really happy to transact in this area. And big players can find a counterparty. This is the so-called balance market condition. Now, going on, this type of market can be traded with multiple strategy. Usually, strategy that fade the top and the bottom using order flow. And this market takes the name of range bound or compression or consolidation. And is the driver of the trend that is coming after. Why you need to understand this? Because if you want to join the trend early in its development, you need to understand that the when the the price accept and the volume accept below the value area low or the value area high, the market participants are telling you that we are in a situation of out of balance. So, the accumulation or the distribution is finished and you are ready for the real move of the price. Now, let's go through the concept of low volume node. In our distribution of the profile, we will have some point where you can see that the price is really low. So, on this level, the transaction was not so efficient, okay? The delivery was not so efficient. So, the price probably jumped from one level to the other with really low volume. And this is the levels where the interaction inefficient. You have poor fills, you have dissatisfied market participants, and you have low execution. So, no price acceptance. In this case, there is an absence of transaction. These levels are usually the most important levels if you want to hop in in an imbalance level that is acting as a rejection. So, let's say that we are balanced inside this condition and we manage to break and we create an imbalance here in the profile. Usually, the market like to rebalance the low volume node before continuing in the direction of the trend. So, these area are really important area from a volume point of view because it's an area where you don't have high density of executed transaction. So, you don't have a price acceptance and big players cannot find counterparty there. So, it's areas where you usually see a ceiling or a bottom before resuming to the direction of the auction. Now, price discovery, bullish move, buy side intent, unfilled buyers due to low volume. Now, let's go through an example of what I was telling you here. When you have a low volume node and the market goes in price discovery, you can clearly see a lot of days the price coming back to rebalance in this low volume node and using this as a pivot before resuming the direction of the auction. In this case, you have a lot of unfilled buyers due to the low volume node. This one it's where you can use confluence and order flow pattern to join the market direction. Now, going to the auction market theory and market structure. How can you define where institutions, hedge fund, banks are building value. So, big market participants by watching what for them is accepted as value. You can see from here the value accepted was this. When they go in a situation of out of balance, they come back and they go in price discovery on the downside and we can mark the low volume node of this previous distribution and this is exactly where the price likes to come back in the future. We are stationary here, so we accept the value on the downside. So, this value area high becomes for us a strong rejection point that paired with the low volume node gives us all the market condition to join the trend using order flow pattern on this level. After this, we can see that we have also a continuation setup. So, when the price goes above the fair value, that is this horizontal line, and you can use also the merge of this profile, the market slides back inside the value area, and you have the setup that brings the price from one side of the value area to the other side. You can also try to go in price discovery if the price is strongly directional. After this, we go aggressively down, and we created another value area on the downside, and the market start to accumulate. After this, we have an acceptance day, so we have a market shift in value, and we print multiple levels of low volume node here. That is where the price will likely come to rebalance because these levels are inefficient price and volume delivery from institutions. We accept the value area here, and we have our setup below the value area low joined with low volume node, and here is where we want to see what the market is telling us. After this, we continue the price delivery on the upside. We have horizontal value being built, and when we go back to the value area low and down, we do what we call the hook. So, they do a failed auction, they try to break, they get rejected. So, all this it's a rejection area, and when you go back inside, you have your continuation trade, and so on. Now, let's see how institutions are accepting this delivery of volume. We have the value building on the upside. This is what we call the P shape. It's where the buyers are really aggressive and you close the cash session on the upside, so you can expect a directional move also on the day after. And we see another acceptance of the value. We have the profile closing on the upside, so we expect another fading of the value area low to go high or a continuation trade where we break the value area high of the previous day. And when the the day close, as you can see, we continue to accept value, so we only consider long position here. After price having a hard time breaking the previous value area low, you can see that it also hook [snorts] the value area high from the downside. And this is what we like to call a fake out, a failed auction, trap traders, and you can use all the tools of order flow to understand this in real time. And when you have this, usually the price slice through the value area high to go to seek orders on the value area low. This is one really profitable setup with high win rate. And when you shift the auction again, you have the shift here, you continue to search for position lining with the general direction of the market when the market gives you a premium. This is the real concept of premium and discount. When you are going lower with the value and the market gives you the opportunity to join the trend from a point that is considered expensive in the distribution of the volume. You have a trade that you can join bringing heat to the value area low or projecting it for additional price discovery on the downside. This is the institutional reference on how to analyze the bias using volume, so actual executed orders, not theory. And this should be your starting point to build your bias to confirm with all the order flow tools. So now let's go in the chart of Nasdaq. We are using a template of deep charts that is representing the volume profile, specifically the cash session of the volume profile because it's giving us the majority of the volume of the day, and I only trade in the New York session for US indices because it's where the majority of the volume get traded, and I find it from statistical validation, the London session to be usually for US indices not so valuable to add to the profile. So, I only use the cash session profile. Now, going through single example, I want to break down for you everything that we saw live with the students of deep charts from a profile framing approach. And we will go through the last 2 months of volume and price, so from the 20th of November to the actual price action, so the full 2 months from the point of view of profile, and we will see what information was this volume distribution giving us in terms of bias. We'll start from here, and we can see that we will take this as the first reference, okay? We have a value area here, so the majority of the volume gets traded here, and we will treat this as a neutral information, okay? Now, after this, the market tell us they accept value. We have a strong move up. This is a P-shape, so the buyers from daily point of view are in control of the movement. You can see that also the POC is higher. It's located above the 50%. This means that this movement is really aggressive, and you have a clearly defined value area low with all these rejection on the downside. The gray area is all the rejection, so where the price never accepted, and this part is below the value area low. This usually act as support, so we want to mark it in green. The bias is long, it's clear. We have a clear rejection area that is the value area low and all this absorption that happened during the cash session of this day, okay? The day after, the market tried to break from the downside but reject exactly below the value area low in the rejection point, so the gray area where they accumulated and absorbed the movement the day before. Closing exactly at the same level. So, these two profile can be merged. You can merge them and you can see one piece of information because when they are overlapping on the same level, they are just telling you that they stayed in this balance area for two days. After this, we have an acceptance the day after, okay? We have a higher POC, higher value area high and we have a really strong movement. As you can see, this is a double distribution profile where you have a really thin low. The first point that is interesting is where the value area low is located and then you have a big profile on the upside that where the majority of the volume got traded. So, you can mark all these rejection area from the downside and as you can see, the price stays stationary the day after. It stays inside. So, what you can do, you can do from here merge and do a double day profile on a single level and you can have a really precise value area low point. The day after, the market accept higher and comes to rebalance from the horizontal level here exactly on this level, the 25,500 that is a psychological level and these two profile that you can see here are on the horizontal level. So, you can also merge both of them. Okay? And as you can see, the auction is really clear. This was amazing long trade. After this, you have three profile on an horizontal level. Also, we can merge them and you can identify how much it was beautiful the rejection that we saw from the value area low. All this information can be paired with order flow pattern to take precision trade. After this, we have an acceptance and then we start to notice something interesting. For two day, they reject the top here and they go lower in the POC and the value area. So, they don't have the value area I matching, but they go down. So, they are starting to distribute. So, what you can do is noticing and putting this as a warning because you already rejected for today on the same level. This one could be a market shift. Okay, so you can put orange because you want to monitor this properly. The market tries to go back up again and failed. It stays still inside the same area. So, you can decide to merge these two profile and you can see that again the third day you have an amazing rejection. So, the market is telling you that this is a strong wall and you have a breakout of the previous value area low. So, this day here is telling you, \"Look, they are rejecting again.\" When you exit from this whole area of balance, you will have a trend. And this is our confirmation day. Look how much it was clear that they are continuing to push the low without accepting the high. You have a rejection, an amazing rejection here. It gives us a clear trend. And as you can see from here, another test of the value area high, amazing short here. Another test of the value area high, amazing short here. Another test of the value area high, amazing short. And another test and an amazing short. After this, what we have? We have the market shifting the auction. So, from a down profile, you go in an up profile. It's not a P-shape, so it's still balanced. You can use this as indecision. You can put blue instead of green, and then you have our P-shape. Low volume on the downside, completely absorbed, and we have a strong P. What can we expect? That we will have the following days of strong trend up. And we have 1 2 3 and 4 days of strong trend up. Notice also how much is precise the value area low as a rejection in the cash session. Also here, after this, you have a clear shift. Here, you can see up and down. And again, from here, you want to start noticing the rejection area. Okay, so you want to start noticing the market joining the trend on the downside because you are going down with the auction. So, you have one trade, you have down, you have all these rejections. See, they try to break the value area low, this two value area low, and all this was a fake out. They got rejected, and the market goes back down after this shift. So, this one is an indecision day, okay? Where the market changed the auction Sorry, not an indecision day. A change of the auction here. And here, you can see how they sustain this movement for three following days. After this, they tried to shift down, they failed because this one, if you try a short, would have been a stop loss, the first stop loss in all these days, and they bring the auction up. And this is a setup that we saw in the live community together. This long, okay? Also, this long was a setup that we saw till the moment we shifted. And when we shift, we start to see the rejection on the upside, and the market collapsed, as you can see here. [snorts] I took this short from here. Then, it shifted again, and then you go down, okay? So, here, if you try to short this value area you would have taken a stop loss. You have a shift again, and these two trades would pay you out. But why the market when it reached this sensitive level is having a stronger rejection? Because we are on the upper part of the distribution. So, this one was completely predictable. And this is the level that I gave to the community multiple times to try the long. Also, this one this long was anticipated. I explained to them that they will see a rejection from the 25,200, 180, 200 that will be really strong to go on the upside. And this is exactly what happened again. Now, we are going back to the fair value of the distribution. Now that we saw all the logic related to the profile framing, we can go to the execution part and the order flow pattern. So, we saw the absorption, we saw the exhaustion, we saw the initiative auction. And for my first year of order flow trading, I was using the full profile footprint. Then, after I became a scalper, so I have the necessity to visualize information in a fast and efficient way. To take fast decision, I created this template. This is the deep trades view and is giving you a filter on executed orders based on the sides. So, I only want to see big market participants. And in this case, for example, this was an area qualified for the short that you can qualified as I show you previously using the profile, using your technical analysis strategies, using everything. What I watch is the interaction between my level and the market participants, the big market participants. In this case here, I can see that all these effort effort 72, 61, 60, 62. So, a total of 300 contract on this horizontal level where also the aggressive sellers already show their strong aggression with result showing me that all this effort is being absorbed. So, this is a perfect example of absorption. This is a confirmation for me to start building my position on the downside and the information for me that I can put my position at risk-free comes immediately 3 minutes after when the market is telling me, \"Look at that. They are adding short position.\" And the result of the candle is really strong. So, I can capitalize on this movement. Here, you can see what we saw in the example before. So, an absorption mid candle. So, buyers try to enter aggressively here, but got completely absorbed and the candle closed sell. Now, let's go on the up example that I took on the long side on my account. It was a qualified area to search for longs and the market comes back to this area the first time. It comes back and you can see 105 executed order on Nasdaq on this horizontal level on the week. So, it means that these aggressive orders got rejected. They didn't add a result. They got completely absorbed. The market tried again. Fail. The market tried again another time and the last time that it tried, it tried with 101 contract always on the same horizontal level. So, let's do a summary. You have a method of qualifying important areas that it can be volume profile, it can be view up, it can be anything you like to use supply and demand. And then you have an information from the execution point of view of the market participants. And you can see here that also the buyers had an hard time having a result because they got completely absorbed. So, now we are stuck here. You can do this ping pong till here. And when you break this level, you can decide to put your stop loss to break even. So, if you decide to enter here like this with a target here, okay, you can decide to go from 1 to 2 to 1 to 5 and put your stop loss to break even. What happened yesterday was the following. So, you have another attempt after breaking out of the sellers of breaking complete absorption and you have an amazing explosion on the upside where you can trail and this for example is my momentum model that you saw live for 1,000 time. You can trail your position following the aggression of the market. So, this one print a new one, you bring your stop loss here and you continue, okay? And yesterday was an amazing move on the market was really aggressive and this is how I merge the information that I get from volume analysis, the information that I get from order flow analysis and the information that I get from result, so from price. So, if you enjoy this video, you will find this full map on my Telegram and don't forget to subscribe to the channel. I will see you in the next video."
+}

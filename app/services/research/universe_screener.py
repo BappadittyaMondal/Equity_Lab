@@ -279,6 +279,7 @@ def run_technical_universe_screener(
         total_cands = len(tier2_candidates)
         from app.services.ml.statistical_fdr import benjamini_hochberg_fdr
         import math
+        import numpy as np
         tss_scores = [float(c.get("tss_score", 50.0)) for c in tier2_candidates]
         mean_tss = float(np.mean(tss_scores)) if total_cands > 1 else 50.0
         std_tss = float(np.std(tss_scores)) if total_cands > 1 else 15.0

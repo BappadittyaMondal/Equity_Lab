@@ -1,8 +1,8 @@
 # 05_Workflow_Skills_10_to_25
 
 > **IERL AI Equity OS — curated upload artifact**  
-> Project Version: `0.0.0` · Bundle Version: `2.0` · Source Commit: `1b21dd3`  
-> Generated At: `2026-11-19T04:40:06.361373+00:00` · Source Hash: `0932b0d441efc4d9` · Compiler: `consolidate_project.py` v2.0
+> Project Version: `0.0.0` · Bundle Version: `2.0` · Source Commit: `957e7fb`  
+> Generated At: `2026-11-27T06:09:27.610786+00:00` · Source Hash: `cd45b42abbf7a663` · Compiler: `consolidate_project.py` v2.0
 
 ## Operating contract
 

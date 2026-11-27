@@ -1,8 +1,8 @@
 # 02_Master_Engine_Contracts_Schemas_Registries
 
 > **IERL AI Equity OS — curated upload artifact**  
-> Project Version: `0.0.0` · Bundle Version: `2.0` · Source Commit: `1b21dd3`  
-> Generated At: `2026-11-19T04:40:06.361373+00:00` · Source Hash: `0932b0d441efc4d9` · Compiler: `consolidate_project.py` v2.0
+> Project Version: `0.0.0` · Bundle Version: `2.0` · Source Commit: `957e7fb`  
+> Generated At: `2026-11-27T06:09:27.610786+00:00` · Source Hash: `cd45b42abbf7a663` · Compiler: `consolidate_project.py` v2.0
 
 ## Operating contract
 
@@ -45,7 +45,7 @@ The SHA-256 values cover the exact UTF-8 source payload, not this wrapper. Use t
 | 7 | `AI_Object_Schemas_v_0_0.md` | 16,613 | `5bc5a1416017a5155fd4601041dcdd634da513f6c41d120c32ddcc47e9fa9e65` |
 | 8 | `AI_Dependency_Map_v_0_0.md` | 20,172 | `f8f34ad7b854b3e45396ca96976440e3a5f06fced916374c834521e7a9c4a6f3` |
 | 9 | `AI_Unified_Pattern_Taxonomy_v_0_0.md` | 8,039 | `186781e4e56abc0e73116bdbbc928e6370a809a2eea48d1a0bba2524b666195e` |
-| 10 | `AI_Module_Registry_v_0_0.md` | 18,207 | `d021aa44bb210aecb887268a8a82aff807ffe3435a39b7adaee75d838d3a80e9` |
+| 10 | `AI_Module_Registry_v_0_0.md` | 19,616 | `1c07b58e8a131f5f9676417c91beb0e29d61da87de35d18a3af54bfe54fe8599` |
 | 11 | `AI_Framework_Registry_v_0_0.md` | 9,689 | `f4e6af682e8e43484b09b8e6292c4cb619f77afa5852bb73ffa1fd632b627dd2` |
 | 12 | `AI_Conformance_Matrix_v_0_0.md` | 6,482 | `53aeb4b117858cebd43bfb84429ae25f1c217002afcd63589f0760389ec05519` |
 | 13 | `AI_E6_Quality_Growth_Screener_v_0_0.md` | 2,114 | `e951bc9256aaadd04b1cc04940577228e0397f3693291c0ecaba7e145789706e` |
@@ -7693,7 +7693,7 @@ This is a single-line addition per file — no restructuring of any existing dom
 
 ---
 
-<!-- BEGIN SYSTEM FILE 10: AI_Module_Registry_v_0_0.md | SHA256: d021aa44bb210aecb887268a8a82aff807ffe3435a39b7adaee75d838d3a80e9 -->
+<!-- BEGIN SYSTEM FILE 10: AI_Module_Registry_v_0_0.md | SHA256: 1c07b58e8a131f5f9676417c91beb0e29d61da87de35d18a3af54bfe54fe8599 -->
 ## Embedded source 10: AI Module Registry
 
 <!-- IERL-CANONICAL-METADATA v1.2 -->
@@ -8960,6 +8960,13 @@ It standardizes:
 The registry is metadata-only and never performs execution, reasoning, research, or output generation.
 
 This design provides a scalable, extensible, and maintainable execution ecosystem while remaining fully compatible with AI_Object_Schemas_v_0.0.
+
+---
+
+## Institutional Smart-Money & Extended Investor Council Registry (Phase 216 Harmonization)
+
+- **Unified Entity Matcher (`shareholding_pattern.py`):** Token-safe, word-boundary (`\b`) smart-money classification across Individual Superstar Whales (Kedia, Kacholia, Mukul Agrawal, Raamdeo Agrawal, Radhakishan Damani, Ramesh Damani, Akash Bhanshali, Madhusudan Kela, Sunil Singhania, Kenneth Andrade, Ashish Dhawan, Ajay Upadhyaya, Vikas Khemani, Prashant Jain 3P), hidden family-office filing aliases (`Prazim Trading`/`Hasham Investment` for Azim Premji, `Jwalamukhi Investment` for WestBridge, `Aranda Investments` for Temasek, `FIH Mauritius` for Fairfax), Domestic DIIs (`Quant MF`, `Motilal Oswal MF`, `SBI MF`, `HDFC MF`, `PPFAS`, `WhiteOak`, `Nippon`, `Kotak`), Foreign FIIs (`Nalanda`, `GQG Partners`, `Helios`, `Wasatch`, `Baillie Gifford`, `Norges Bank`), and operator FPI quarantine (`GRAYZONE_FPI_CAUTION`: `Elara India`, `Albula`, `Cresta`, `Craft Emerging`).
+- **Cohort-Isolated Master Investor Council (`investment_committee.py`):** Preserves the 10-vector Core Council by default while exposing 8 orthogonal institutional lenses (`QUANT_MF`, `MOTILAL_MF`, `HDFC_MF`, `SBI_MF`, `SUNIL_SINGHANIA`, `KENNETH_ANDRADE`, `PULAK_PRASAD`, `RAJEEV_THAKKAR`) via `include_extended_cohort=True` or `requested_members`, isolating `< Rs 5,000 Cr` micro/small-caps from large-cap DII liquidity vetoes.
 
 ---
 

@@ -1265,6 +1265,13 @@ This design provides a scalable, extensible, and maintainable execution ecosyste
 
 ---
 
+## Institutional Smart-Money & Extended Investor Council Registry (Phase 216 Harmonization)
+
+- **Unified Entity Matcher (`shareholding_pattern.py`):** Token-safe, word-boundary (`\b`) smart-money classification across Individual Superstar Whales (Kedia, Kacholia, Mukul Agrawal, Raamdeo Agrawal, Radhakishan Damani, Ramesh Damani, Akash Bhanshali, Madhusudan Kela, Sunil Singhania, Kenneth Andrade, Ashish Dhawan, Ajay Upadhyaya, Vikas Khemani, Prashant Jain 3P), hidden family-office filing aliases (`Prazim Trading`/`Hasham Investment` for Azim Premji, `Jwalamukhi Investment` for WestBridge, `Aranda Investments` for Temasek, `FIH Mauritius` for Fairfax), Domestic DIIs (`Quant MF`, `Motilal Oswal MF`, `SBI MF`, `HDFC MF`, `PPFAS`, `WhiteOak`, `Nippon`, `Kotak`), Foreign FIIs (`Nalanda`, `GQG Partners`, `Helios`, `Wasatch`, `Baillie Gifford`, `Norges Bank`), and operator FPI quarantine (`GRAYZONE_FPI_CAUTION`: `Elara India`, `Albula`, `Cresta`, `Craft Emerging`).
+- **Cohort-Isolated Master Investor Council (`investment_committee.py`):** Preserves the 10-vector Core Council by default while exposing 8 orthogonal institutional lenses (`QUANT_MF`, `MOTILAL_MF`, `HDFC_MF`, `SBI_MF`, `SUNIL_SINGHANIA`, `KENNETH_ANDRADE`, `PULAK_PRASAD`, `RAJEEV_THAKKAR`) via `include_extended_cohort=True` or `requested_members`, isolating `< Rs 5,000 Cr` micro/small-caps from large-cap DII liquidity vetoes.
+
+---
+
 # Document Information
 
 **Document:** AI_Module_Registry_v_0.0.md

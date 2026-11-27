@@ -22,6 +22,7 @@ class MasterCouncilReviewRequest(BaseModel):
     symbol: str = Field(..., json_schema_extra={"example": "SHILCHAR"})
     stock_data: Optional[Dict[str, Any]] = None
     requested_members: Optional[List[str]] = Field(None, json_schema_extra={"example": ["RAAMDEO_AGRAWAL", "ANIL_LAMBA", "PRASHANT_JAIN"]})
+    include_extended_cohort: bool = Field(False, json_schema_extra={"example": False})
 
 
 class NLQueryRequest(BaseModel):
@@ -77,11 +78,12 @@ def run_ace_investor_review(payload: ICReviewRequest) -> Dict[str, Any]:
 
 @router.post("/master-council-review", response_model=Dict[str, Any])
 def run_master_council_review(payload: MasterCouncilReviewRequest) -> Dict[str, Any]:
-    """Run Simulated Master Investor Council (10 superstar investors & top fund managers) debate."""
+    """Run Simulated Master Investor Council (10 core + optional extended institutional cohort) debate."""
     return VirtualInvestmentCommittee.evaluate_master_investor_council(
         symbol=payload.symbol,
         stock_data=payload.stock_data,
-        requested_members=payload.requested_members
+        requested_members=payload.requested_members,
+        include_extended_cohort=payload.include_extended_cohort,
     )
 
 
@@ -200,5 +202,59 @@ def audit_insider_and_warrants(payload: InsiderWarrantRequest) -> Dict[str, Any]
         current_market_price=payload.current_market_price,
         debt_to_equity=payload.debt_to_equity,
     )
+
+
+class Phase215SovereignSieveRequest(BaseModel):
+    symbol: str = Field(..., json_schema_extra={"example": "VMARC"})
+    target_position_shares: float = Field(50000.0, json_schema_extra={"example": 50000.0})
+    adtv_30d_shares: float = Field(80000.0, json_schema_extra={"example": 80000.0})
+    free_float_shares: float = Field(1500000.0, json_schema_extra={"example": 1500000.0})
+    volume_30d_shares: float = Field(2400000.0, json_schema_extra={"example": 2400000.0})
+    market_cap_cr: float = Field(4000.0, json_schema_extra={"example": 4000.0})
+    headline_pat_growth_yoy_pct: float = Field(-12.0, json_schema_extra={"example": -12.0})
+    ebitda_margin_bps_change: float = Field(120.0, json_schema_extra={"example": 120.0})
+    order_inflow_growth_yoy_pct: float = Field(25.0, json_schema_extra={"example": 25.0})
+    exceptional_items: Optional[List[str]] = Field(None, json_schema_extra={"example": ["Tax re-assessment", "FX MTM"]})
+    export_revenue_pct: float = Field(10.0, json_schema_extra={"example": 10.0})
+    us_eu_revenue_share_pct: float = Field(5.0, json_schema_extra={"example": 5.0})
+
+
+@router.post("/phase215-sovereign-sieve", response_model=Dict[str, Any])
+def audit_phase215_sovereign_sieve(payload: Phase215SovereignSieveRequest) -> Dict[str, Any]:
+    """Execute Phase 215 Circuit Liquidity, Concall Earnings Triage, and Export Geopolitical Sieve."""
+    from app.services.microstructure.circuit_liquidity_sieve import CircuitLiquiditySieve
+    from app.services.forensic.concall_earnings_triage import ConcallEarningsTriage
+    from app.services.macro.export_geopolitical_sieve import ExportGeopoliticalSieve
+
+    circuit_result = CircuitLiquiditySieve.evaluate_circuit_risk(
+        symbol=payload.symbol,
+        target_position_shares=payload.target_position_shares,
+        adtv_30d_shares=payload.adtv_30d_shares,
+        free_float_shares=payload.free_float_shares,
+        volume_30d_shares=payload.volume_30d_shares,
+        market_cap_cr=payload.market_cap_cr,
+    )
+    earnings_result = ConcallEarningsTriage.audit_earnings_reaction(
+        symbol=payload.symbol,
+        headline_pat_growth_yoy_pct=payload.headline_pat_growth_yoy_pct,
+        ebitda_margin_bps_change=payload.ebitda_margin_bps_change,
+        order_inflow_growth_yoy_pct=payload.order_inflow_growth_yoy_pct,
+        exceptional_items_detected=payload.exceptional_items,
+    )
+    geopolitical_result = ExportGeopoliticalSieve.audit_geopolitical_vulnerability(
+        symbol=payload.symbol,
+        export_revenue_pct=payload.export_revenue_pct,
+        us_eu_revenue_share_pct=payload.us_eu_revenue_share_pct,
+    )
+
+    return {
+        "status": "success",
+        "symbol": payload.symbol.upper(),
+        "phase": "PHASE_215_SOVEREIGN_LIQUIDITY_TRIAGE",
+        "circuit_liquidity": circuit_result,
+        "concall_earnings_triage": earnings_result,
+        "export_geopolitical": geopolitical_result,
+    }
+
 
 

@@ -1,0 +1,2431 @@
+{
+  "video_id": "RGdCgiqVdsA",
+  "status": "SUCCESS",
+  "source": "NETWORK_FETCH",
+  "language": "hi",
+  "language_name": "Hindi",
+  "is_generated": false,
+  "segment_count": 403,
+  "total_duration_sec": 1924.02,
+  "segments": [
+    {
+      "start": 0.0,
+      "duration": 3.74,
+      "timestamp": "00:00",
+      "text": "Your breakouts fail, your breakdowns fail, where"
+    },
+    {
+      "start": 3.74,
+      "duration": 3.48,
+      "timestamp": "00:03",
+      "text": "you need to catch a reversal, you cannot exactly identify it,"
+    },
+    {
+      "start": 7.92,
+      "duration": 4.54,
+      "timestamp": "00:07",
+      "text": "why does all this happen, that is because you are trading based"
+    },
+    {
+      "start": 12.46,
+      "duration": 3.9,
+      "timestamp": "00:12",
+      "text": "on incomplete data, look, the market can only and only"
+    },
+    {
+      "start": 16.36,
+      "duration": 3.4,
+      "timestamp": "00:16",
+      "text": "move because of buyers and sellers, apart from this"
+    },
+    {
+      "start": 19.76,
+      "duration": 3.48,
+      "timestamp": "00:19",
+      "text": "nothing else exists in the market, the market runs on a kind of dual reality"
+    },
+    {
+      "start": 23.24,
+      "duration": 4.34,
+      "timestamp": "00:23",
+      "text": "buyer and seller, supply and demand, support and resistance,"
+    },
+    {
+      "start": 27.92,
+      "duration": 3.74,
+      "timestamp": "00:27",
+      "text": "and today, the part we will focus on, is limit order"
+    },
+    {
+      "start": 31.66,
+      "duration": 4.54,
+      "timestamp": "00:31",
+      "text": "and market order, so before we begin, what's up guys, I am"
+    },
+    {
+      "start": 36.2,
+      "duration": 4.38,
+      "timestamp": "00:36",
+      "text": "Sidhant, you are watching Trading with Sidhant, welcome to a video about advanced"
+    },
+    {
+      "start": 40.58,
+      "duration": 6.28,
+      "timestamp": "00:40",
+      "text": "footprint analysis, let's start from the basics, what most people look at,"
+    },
+    {
+      "start": 46.86,
+      "duration": 4.0,
+      "timestamp": "00:46",
+      "text": "which I have also shown you in a previous video, on whose"
+    },
+    {
+      "start": 50.86,
+      "duration": 2.42,
+      "timestamp": "00:50",
+      "text": "basis everyone studies charts, and that is"
+    },
+    {
+      "start": 53.28,
+      "duration": 7.0,
+      "timestamp": "00:53",
+      "text": "simple candlestick, now a candlestick is a very good thing in itself, it is the basics"
+    },
+    {
+      "start": 60.28,
+      "duration": 3.58,
+      "timestamp": "01:00",
+      "text": "of the market, anyone who comes into the stock market, reading this"
+    },
+    {
+      "start": 63.86,
+      "duration": 3.42,
+      "timestamp": "01:03",
+      "text": "is very important, you need to understand that this green candle is forming,"
+    },
+    {
+      "start": 67.28,
+      "duration": 6.48,
+      "timestamp": "01:07",
+      "text": "what does it mean, a small candle is forming,"
+    },
+    {
+      "start": 73.76,
+      "duration": 4.08,
+      "timestamp": "01:13",
+      "text": "what does it mean, what do the wicks mean, all these concepts need to be"
+    },
+    {
+      "start": 77.84,
+      "duration": 3.82,
+      "timestamp": "01:17",
+      "text": "understood, and all of these in detail, in depth I have taught,"
+    },
+    {
+      "start": 81.8,
+      "duration": 3.06,
+      "timestamp": "01:21",
+      "text": "go check that video above, candlesticks in"
+    },
+    {
+      "start": 84.86,
+      "duration": 5.44,
+      "timestamp": "01:24",
+      "text": "detail, but in simple terms, what does a candlestick show you, whenever"
+    },
+    {
+      "start": 90.3,
+      "duration": 3.68,
+      "timestamp": "01:30",
+      "text": "you look at it, let's say there is a green candle, open is at the bottom,"
+    },
+    {
+      "start": 93.98,
+      "duration": 4.78,
+      "timestamp": "01:33",
+      "text": "close is at the top, and this is its high, and this is"
+    },
+    {
+      "start": 98.76,
+      "duration": 4.92,
+      "timestamp": "01:38",
+      "text": "its low, that means, this only and only denotes price,"
+    },
+    {
+      "start": 103.68,
+      "duration": 4.9,
+      "timestamp": "01:43",
+      "text": "in a certain time, if this is a 5 minute candle,"
+    },
+    {
+      "start": 108.58,
+      "duration": 3.28,
+      "timestamp": "01:48",
+      "text": "then it represents the price movement over 5 minutes,"
+    },
+    {
+      "start": 111.86,
+      "duration": 2.5,
+      "timestamp": "01:51",
+      "text": "if this is a 1 hour candle, then this candle, in 1 hour"
+    },
+    {
+      "start": 114.36,
+      "duration": 3.1,
+      "timestamp": "01:54",
+      "text": "of time how much price has moved,"
+    },
+    {
+      "start": 117.72,
+      "duration": 9.08,
+      "timestamp": "01:57",
+      "text": "it is representing that, that's it, how much price moved, just that much"
+    },
+    {
+      "start": 126.8,
+      "duration": 3.6,
+      "timestamp": "02:06",
+      "text": "it is representing, now if we want to go one step further,"
+    },
+    {
+      "start": 130.46,
+      "duration": 4.2,
+      "timestamp": "02:10",
+      "text": "we add volume, you would know about this too,"
+    },
+    {
+      "start": 134.66,
+      "duration": 4.38,
+      "timestamp": "02:14",
+      "text": "so you have added the candlestick, along with the candle's stick"
+    },
+    {
+      "start": 139.04,
+      "duration": 2.86,
+      "timestamp": "02:19",
+      "text": "you look below at one thing, volume is coming, that if"
+    },
+    {
+      "start": 141.9,
+      "duration": 8.2,
+      "timestamp": "02:21",
+      "text": "high volume is there, that means, there is strength in the move, if low volume"
+    },
+    {
+      "start": 150.1,
+      "duration": 4.74,
+      "timestamp": "02:30",
+      "text": "is there, then there is no strength in the move, just this basic thing"
+    },
+    {
+      "start": 154.84,
+      "duration": 5.06,
+      "timestamp": "02:34",
+      "text": "we have understood, but does the candlestick show you the complete picture,"
+    },
+    {
+      "start": 160.16,
+      "duration": 3.7,
+      "timestamp": "02:40",
+      "text": "a green candle is telling you this, that open happened here,"
+    },
+    {
+      "start": 163.98,
+      "duration": 3.3,
+      "timestamp": "02:43",
+      "text": "close happened here, you can look at it on 5 minutes, 1 hour,"
+    },
+    {
+      "start": 167.28,
+      "duration": 2.44,
+      "timestamp": "02:47",
+      "text": "1 day, whatever time frame"
+    },
+    {
+      "start": 169.72,
+      "duration": 12.76,
+      "timestamp": "02:49",
+      "text": "you want to look at, look at it, 1 minute look at it, if"
+    },
+    {
+      "start": 182.48,
+      "duration": 4.08,
+      "timestamp": "03:02",
+      "text": "activity has happened, it tells you this, that here some"
+    },
+    {
+      "start": 186.56,
+      "duration": 6.96,
+      "timestamp": "03:06",
+      "text": "trap is happening or not, look, this you can learn with experience,"
+    },
+    {
+      "start": 193.52,
+      "duration": 3.58,
+      "timestamp": "03:13",
+      "text": "but what if I tell you that brother, inbuilt, ready"
+    },
+    {
+      "start": 197.1,
+      "duration": 5.34,
+      "timestamp": "03:17",
+      "text": "made data exists, through which you can get all this information,"
+    },
+    {
+      "start": 202.44,
+      "duration": 4.88,
+      "timestamp": "03:22",
+      "text": "and with more confirmation, so let's, first let's understand,"
+    },
+    {
+      "start": 207.32,
+      "duration": 3.42,
+      "timestamp": "03:27",
+      "text": "first concept of all these things, what did I tell you, we have"
+    },
+    {
+      "start": 210.74,
+      "duration": 4.58,
+      "timestamp": "03:30",
+      "text": "looked at buy and sell, supply, demand, support, resistance, all seen,"
+    },
+    {
+      "start": 215.32,
+      "duration": 5.48,
+      "timestamp": "03:35",
+      "text": "but movement in the market, comes from only and only one thing,"
+    },
+    {
+      "start": 220.8,
+      "duration": 5.8,
+      "timestamp": "03:40",
+      "text": "and that is, market order, if you are trading on any platform,"
+    },
+    {
+      "start": 226.6,
+      "duration": 3.66,
+      "timestamp": "03:46",
+      "text": "you will see two major types of orders,"
+    },
+    {
+      "start": 230.38,
+      "duration": 5.76,
+      "timestamp": "03:50",
+      "text": "one is limit, and one is market, what does this mean, whoever"
+    },
+    {
+      "start": 236.14,
+      "duration": 4.08,
+      "timestamp": "03:56",
+      "text": "places a limit order, places an order at a pre-decided price,"
+    },
+    {
+      "start": 240.22,
+      "duration": 5.66,
+      "timestamp": "04:00",
+      "text": "whoever places a market order, accepts the order at any"
+    },
+    {
+      "start": 245.88,
+      "duration": 6.56,
+      "timestamp": "04:05",
+      "text": "price, understand this fundamental difference,"
+    },
+    {
+      "start": 252.94,
+      "duration": 4.86,
+      "timestamp": "04:12",
+      "text": "whoever places a limit order, has a guarantee of price,"
+    },
+    {
+      "start": 258.38,
+      "duration": 5.32,
+      "timestamp": "04:18",
+      "text": "whoever places a market order, has a guarantee of the order,"
+    },
+    {
+      "start": 263.74,
+      "duration": 7.54,
+      "timestamp": "04:23",
+      "text": "and conversely, whoever places a limit order, their order is not guaranteed,"
+    },
+    {
+      "start": 271.28,
+      "duration": 6.18,
+      "timestamp": "04:31",
+      "text": "not guaranteed, meaning, that it will trigger, there is no guarantee of this,"
+    },
+    {
+      "start": 277.78,
+      "duration": 3.76,
+      "timestamp": "04:37",
+      "text": "let's say market, let me give an example, market is currently at 100 rupees,"
+    },
+    {
+      "start": 281.54,
+      "duration": 3.64,
+      "timestamp": "04:41",
+      "text": "okay, it is moving like this, if"
+    },
+    {
+      "start": 285.18,
+      "duration": 5.54,
+      "timestamp": "04:45",
+      "text": "a buyer has placed a limit order at 98, then there is no guarantee"
+    },
+    {
+      "start": 290.72,
+      "duration": 3.54,
+      "timestamp": "04:50",
+      "text": "that market will come, take this order and go, but market is moving at 100"
+    },
+    {
+      "start": 294.26,
+      "duration": 4.3,
+      "timestamp": "04:54",
+      "text": "only, someone placed a market order, so there is a guarantee of order placement,"
+    },
+    {
+      "start": 298.56,
+      "duration": 4.12,
+      "timestamp": "04:58",
+      "text": "but what is the thing they don't have a guarantee of,"
+    },
+    {
+      "start": 303.22,
+      "duration": 6.0,
+      "timestamp": "05:03",
+      "text": "there is no guarantee of price, meaning if they place a market order at 100,"
+    },
+    {
+      "start": 309.22,
+      "duration": 3.16,
+      "timestamp": "05:09",
+      "text": "then they might get price at 100, it may become 101,"
+    },
+    {
+      "start": 312.38,
+      "duration": 5.04,
+      "timestamp": "05:12",
+      "text": "102, this is what we call slippage, okay, let me show you"
+    },
+    {
+      "start": 317.42,
+      "duration": 2.54,
+      "timestamp": "05:17",
+      "text": "how it works in real time,"
+    },
+    {
+      "start": 320.12,
+      "duration": 3.66,
+      "timestamp": "05:20",
+      "text": "everyone will get a bit more clarity, and then we will understand, what"
+    },
+    {
+      "start": 323.78,
+      "duration": 3.54,
+      "timestamp": "05:23",
+      "text": "footprint is and how it works, so if anyone on any chart"
+    },
+    {
+      "start": 327.32,
+      "duration": 3.32,
+      "timestamp": "05:27",
+      "text": "everyone just places limit orders, one is at 100, limit order"
+    },
+    {
+      "start": 330.64,
+      "duration": 5.66,
+      "timestamp": "05:30",
+      "text": "one is at 95, only limit orders are there, based on limit orders"
+    },
+    {
+      "start": 336.3,
+      "duration": 3.6,
+      "timestamp": "05:36",
+      "text": "neither will market go up, nor will market go down, nothing is possible,"
+    },
+    {
+      "start": 339.9,
+      "duration": 10.2,
+      "timestamp": "05:39",
+      "text": "market will only move, when someone bought at 95, that means, whoever"
+    },
+    {
+      "start": 350.1,
+      "duration": 4.38,
+      "timestamp": "05:50",
+      "text": "buys at whatever prices are available, then market can go up,"
+    },
+    {
+      "start": 354.48,
+      "duration": 4.08,
+      "timestamp": "05:54",
+      "text": "now let's understand this with one more specific number,"
+    },
+    {
+      "start": 358.62,
+      "duration": 13.22,
+      "timestamp": "05:58",
+      "text": "let's take this same example, here is the chart, 95, 96, 99, 98,"
+    },
+    {
+      "start": 372.38,
+      "duration": 7.72,
+      "timestamp": "06:12",
+      "text": "97, now everywhere there will be limit and market, okay, so, here at"
+    },
+    {
+      "start": 380.1,
+      "duration": 8.8,
+      "timestamp": "06:20",
+      "text": "95, there is a limit buy order, how much, 10 quantity, okay, market is coming"
+    },
+    {
+      "start": 388.9,
+      "duration": 2.94,
+      "timestamp": "06:28",
+      "text": "from below, from somewhere below, like this, like this, like this, like this, okay, coming"
+    },
+    {
+      "start": 391.84,
+      "duration": 5.84,
+      "timestamp": "06:31",
+      "text": "up, now at every place, here, if market is coming from below"
+    },
+    {
+      "start": 397.68,
+      "duration": 2.4,
+      "timestamp": "06:37",
+      "text": "to above, then it can only trigger the limit sell above,"
+    },
+    {
+      "start": 400.08,
+      "duration": 3.9,
+      "timestamp": "06:40",
+      "text": "no one can place a limit buy at 100 above,"
+    },
+    {
+      "start": 403.98,
+      "duration": 3.22,
+      "timestamp": "06:43",
+      "text": "now if someone comes from below, then that won't be a limit buy,"
+    },
+    {
+      "start": 407.2,
+      "duration": 4.36,
+      "timestamp": "06:47",
+      "text": "it will be a market buy, okay, I'll explain that later, but you"
+    },
+    {
+      "start": 411.56,
+      "duration": 5.24,
+      "timestamp": "06:51",
+      "text": "understand this, here limit is, 10 quantity is there, of sell, here"
+    },
+    {
+      "start": 416.8,
+      "duration": 3.2,
+      "timestamp": "06:56",
+      "text": "1 quantity is there, here 1 is there, here 1 is there, here 1 is there,"
+    },
+    {
+      "start": 420.16,
+      "duration": 5.36,
+      "timestamp": "07:00",
+      "text": "meaning, 1, 2, 3, 4, here, these are quantities, now let's say,"
+    },
+    {
+      "start": 425.86,
+      "duration": 4.36,
+      "timestamp": "07:05",
+      "text": "market has come to 95, here limit 10 quantity is there,"
+    },
+    {
+      "start": 430.5,
+      "duration": 8.28,
+      "timestamp": "07:10",
+      "text": "suddenly, one player placed 5 market buy, in fact, if"
+    },
+    {
+      "start": 438.78,
+      "duration": 5.94,
+      "timestamp": "07:18",
+      "text": "coming from below, here we consider, 10 limit"
+    },
+    {
+      "start": 444.72,
+      "duration": 13.0,
+      "timestamp": "07:24",
+      "text": "sell, okay, now, any market buy order, will come out from a limit sell,"
+    },
+    {
+      "start": 457.72,
+      "duration": 7.66,
+      "timestamp": "07:37",
+      "text": "any market sell order, will come out from a limit buy, now"
+    },
+    {
+      "start": 465.38,
+      "duration": 3.7,
+      "timestamp": "07:45",
+      "text": "let's consider, bullish market and how market goes up, now"
+    },
+    {
+      "start": 469.08,
+      "duration": 5.32,
+      "timestamp": "07:49",
+      "text": "look, here at 95 there are 10 sell limit placed, now"
+    },
+    {
+      "start": 474.4,
+      "duration": 3.6,
+      "timestamp": "07:54",
+      "text": "as soon as someone placed a market order when market came here,"
+    },
+    {
+      "start": 478.24,
+      "duration": 8.22,
+      "timestamp": "07:58",
+      "text": "market order for 5 buy, what will happen here, this needs to buy 5 quantity,"
+    },
+    {
+      "start": 486.46,
+      "duration": 2.86,
+      "timestamp": "08:06",
+      "text": "so this 5 quantity will be deducted from these 10, so"
+    },
+    {
+      "start": 489.32,
+      "duration": 4.88,
+      "timestamp": "08:09",
+      "text": "the person remaining here, they will hold that position,"
+    },
+    {
+      "start": 494.2,
+      "duration": 3.24,
+      "timestamp": "08:14",
+      "text": "and the 10 that were here, have now reduced to 5,"
+    },
+    {
+      "start": 497.44,
+      "duration": 4.16,
+      "timestamp": "08:17",
+      "text": "now let's say, someone suddenly, but, but, but,"
+    },
+    {
+      "start": 501.6,
+      "duration": 3.64,
+      "timestamp": "08:21",
+      "text": "but, at this time market is still at 95, market hasn't gone anywhere,"
+    },
+    {
+      "start": 505.32,
+      "duration": 6.2,
+      "timestamp": "08:25",
+      "text": "because last hold position 95, last triggered price is 95, that is"
+    },
+    {
+      "start": 511.52,
+      "duration": 2.92,
+      "timestamp": "08:31",
+      "text": "what we are seeing, in the candlestick too, an order at 95"
+    },
+    {
+      "start": 514.44,
+      "duration": 3.88,
+      "timestamp": "08:34",
+      "text": "will be printed there, okay, think about it, so here"
+    },
+    {
+      "start": 518.32,
+      "duration": 3.96,
+      "timestamp": "08:38",
+      "text": "5 are left, now someone placed a market order, for 10"
+    },
+    {
+      "start": 522.28,
+      "duration": 4.4,
+      "timestamp": "08:42",
+      "text": "quantity, now what will happen, these 5 will be cut, how many remaining, 5"
+    },
+    {
+      "start": 526.68,
+      "duration": 4.58,
+      "timestamp": "08:46",
+      "text": "quantity, what will happen to 5 quantity, now market will go up, to get 5 quantity,"
+    },
+    {
+      "start": 531.26,
+      "duration": 5.98,
+      "timestamp": "08:51",
+      "text": "first it will cut this, 1 gone, 2 quantity gone, 3 quantity gone,"
+    },
+    {
+      "start": 537.5,
+      "duration": 4.76,
+      "timestamp": "08:57",
+      "text": "4 quantity gone, now coming here 5 quantity will trigger, at that"
+    },
+    {
+      "start": 542.26,
+      "duration": 11.9,
+      "timestamp": "09:02",
+      "text": "time when aggressive market orders are placed more than limit orders,"
+    },
+    {
+      "start": 554.4,
+      "duration": 4.04,
+      "timestamp": "09:14",
+      "text": "only then does market catch a direction, and these are big"
+    },
+    {
+      "start": 558.44,
+      "duration": 2.2,
+      "timestamp": "09:18",
+      "text": "moves we are seeing, we are seeing a rally,"
+    },
+    {
+      "start": 561.06,
+      "duration": 5.06,
+      "timestamp": "09:21",
+      "text": "this same thing, in small moves, happens every single time, to"
+    },
+    {
+      "start": 566.12,
+      "duration": 2.42,
+      "timestamp": "09:26",
+      "text": "understand this well once, let me show you one"
+    },
+    {
+      "start": 568.54,
+      "duration": 4.14,
+      "timestamp": "09:28",
+      "text": "more thing, now look at this order book carefully guys, market"
+    },
+    {
+      "start": 572.68,
+      "duration": 5.04,
+      "timestamp": "09:32",
+      "text": "is currently running at 50,000, assume that, okay, at 49,999 there are 5 orders,"
+    },
+    {
+      "start": 577.72,
+      "duration": 4.82,
+      "timestamp": "09:37",
+      "text": "at 49,998 there are 11 orders, at"
+    },
+    {
+      "start": 582.54,
+      "duration": 3.84,
+      "timestamp": "09:42",
+      "text": "49,997 there are 8 orders, at 49,996 there are 4 orders,"
+    },
+    {
+      "start": 586.38,
+      "duration": 4.52,
+      "timestamp": "09:46",
+      "text": "at 49,999 there are 13 orders, okay, and above at 50,001"
+    },
+    {
+      "start": 590.9,
+      "duration": 3.78,
+      "timestamp": "09:50",
+      "text": "there are 6, at 50,002 there are 15, this way you"
+    },
+    {
+      "start": 594.68,
+      "duration": 3.96,
+      "timestamp": "09:54",
+      "text": "will see the order book, this you get in Indian stocks, in crypto,"
+    },
+    {
+      "start": 598.64,
+      "duration": 2.48,
+      "timestamp": "09:58",
+      "text": "in forex, everywhere there is an order book,"
+    },
+    {
+      "start": 601.12,
+      "duration": 4.96,
+      "timestamp": "10:01",
+      "text": "let's say, the current price that is running, okay,"
+    },
+    {
+      "start": 606.22,
+      "duration": 3.72,
+      "timestamp": "10:06",
+      "text": "and there we saw an interesting thing, this is called spread, the difference"
+    },
+    {
+      "start": 609.94,
+      "duration": 6.3,
+      "timestamp": "10:09",
+      "text": "between bid and ask, this is what we call spread, the simple meaning of bid and"
+    },
+    {
+      "start": 616.24,
+      "duration": 4.18,
+      "timestamp": "10:16",
+      "text": "ask is, at what price the buyer is ready to buy,"
+    },
+    {
+      "start": 620.42,
+      "duration": 3.58,
+      "timestamp": "10:20",
+      "text": "and at what price the seller is ready to sell,"
+    },
+    {
+      "start": 624.0,
+      "duration": 3.22,
+      "timestamp": "10:24",
+      "text": "that is called bid and ask spread, so the smaller the spread,"
+    },
+    {
+      "start": 627.22,
+      "duration": 4.72,
+      "timestamp": "10:27",
+      "text": "the better it is for a trader, okay, now let's say,"
+    },
+    {
+      "start": 631.94,
+      "duration": 4.48,
+      "timestamp": "10:31",
+      "text": "a market buy has come, if a market buy comes, then where"
+    },
+    {
+      "start": 636.42,
+      "duration": 5.2,
+      "timestamp": "10:36",
+      "text": "will it come from, when a buyer buys, will they buy from a seller,"
+    },
+    {
+      "start": 641.78,
+      "duration": 3.88,
+      "timestamp": "10:41",
+      "text": "or will a buyer buy from a buyer itself, tell me in the chat friends,"
+    },
+    {
+      "start": 645.86,
+      "duration": 12.0,
+      "timestamp": "10:45",
+      "text": "this part is important, if you are watching this on a live premiere,"
+    },
+    {
+      "start": 657.86,
+      "duration": 6.06,
+      "timestamp": "10:57",
+      "text": "okay, tell me, if it happened, who will give, right, if"
+    },
+    {
+      "start": 663.92,
+      "duration": 2.92,
+      "timestamp": "11:03",
+      "text": "you said seller, you are right, so we do market buy 3,"
+    },
+    {
+      "start": 666.92,
+      "duration": 3.72,
+      "timestamp": "11:06",
+      "text": "look, 3 orders have decreased from here, okay, and where did market go,"
+    },
+    {
+      "start": 670.64,
+      "duration": 3.16,
+      "timestamp": "11:10",
+      "text": "to 50,001, all of a sudden market moved to"
+    },
+    {
+      "start": 673.8,
+      "duration": 4.62,
+      "timestamp": "11:13",
+      "text": "50,001, now from here and let's say, I placed an aggressive market order"
+    },
+    {
+      "start": 678.42,
+      "duration": 4.42,
+      "timestamp": "11:18",
+      "text": "of 8, so first these 3 will be cut, and then,"
+    },
+    {
+      "start": 682.84,
+      "duration": 3.78,
+      "timestamp": "11:22",
+      "text": "it will be cut from 15 here, okay, market buy 8, look at this, now,"
+    },
+    {
+      "start": 686.94,
+      "duration": 3.36,
+      "timestamp": "11:26",
+      "text": "whatever was at 50,001, has disappeared, okay, now"
+    },
+    {
+      "start": 690.3,
+      "duration": 5.22,
+      "timestamp": "11:30",
+      "text": "ideally in a normal market, immediately replacing buyers come at 50,001,"
+    },
+    {
+      "start": 695.52,
+      "duration": 3.04,
+      "timestamp": "11:35",
+      "text": "but for this example, let's see, now tell me, in chat,"
+    },
+    {
+      "start": 699.04,
+      "duration": 4.28,
+      "timestamp": "11:39",
+      "text": "if I did market sell 3, then where will it sell from,"
+    },
+    {
+      "start": 703.86,
+      "duration": 4.4,
+      "timestamp": "11:43",
+      "text": "will it sell at 50,002, will it sell from the seller itself,"
+    },
+    {
+      "start": 708.32,
+      "duration": 4.44,
+      "timestamp": "11:48",
+      "text": "or will it sell at 49,999, where"
+    },
+    {
+      "start": 712.76,
+      "duration": 6.3,
+      "timestamp": "11:52",
+      "text": "buyers want to buy, from there it will happen, tell me, great,"
+    },
+    {
+      "start": 719.46,
+      "duration": 4.34,
+      "timestamp": "11:59",
+      "text": "it will happen from here, now if I sell 3 quantity on market,"
+    },
+    {
+      "start": 723.86,
+      "duration": 2.96,
+      "timestamp": "12:03",
+      "text": "then the buyer has only 2 quantity, but I am aggressively"
+    },
+    {
+      "start": 726.82,
+      "duration": 6.14,
+      "timestamp": "12:06",
+      "text": "selling 3, so what will the price be, it will go down"
+    },
+    {
+      "start": 732.96,
+      "duration": 4.4,
+      "timestamp": "12:12",
+      "text": "and this same thing keeps happening rapidly in the market, this"
+    },
+    {
+      "start": 737.36,
+      "duration": 5.0,
+      "timestamp": "12:17",
+      "text": "bid ask spread automatically keeps running in the market, I will put the link"
+    },
+    {
+      "start": 742.36,
+      "duration": 3.6,
+      "timestamp": "12:22",
+      "text": "of this demo below, you can check it out if you want,"
+    },
+    {
+      "start": 745.96,
+      "duration": 2.42,
+      "timestamp": "12:25",
+      "text": "look, you can practice in this, that aggressive"
+    },
+    {
+      "start": 748.38,
+      "duration": 2.54,
+      "timestamp": "12:28",
+      "text": "buyers are coming, aggressive sellers are coming, so what is"
+    },
+    {
+      "start": 750.92,
+      "duration": 3.6,
+      "timestamp": "12:30",
+      "text": "happening, right, what does absorption look like, all these things"
+    },
+    {
+      "start": 754.52,
+      "duration": 3.18,
+      "timestamp": "12:34",
+      "text": "you will learn, I will teach you everything ahead, all of"
+    },
+    {
+      "start": 757.7,
+      "duration": 3.16,
+      "timestamp": "12:37",
+      "text": "this you can simulate and see yourself, so that you get practice,"
+    },
+    {
+      "start": 760.86,
+      "duration": 3.06,
+      "timestamp": "12:40",
+      "text": "but for now, once again, I want to ask you again,"
+    },
+    {
+      "start": 763.92,
+      "duration": 4.3,
+      "timestamp": "12:43",
+      "text": "that here let's say, at 50,001 there are 12, at"
+    },
+    {
+      "start": 768.22,
+      "duration": 4.76,
+      "timestamp": "12:48",
+      "text": "50,000 there are 14, tell me, if I aggressively sell"
+    },
+    {
+      "start": 772.98,
+      "duration": 6.1,
+      "timestamp": "12:52",
+      "text": "here, 25 quantity, then where will market go, if I aggressively"
+    },
+    {
+      "start": 779.08,
+      "duration": 5.14,
+      "timestamp": "12:59",
+      "text": "sell 25 quantity, where will it go, will it go this way, go down, or go up,"
+    },
+    {
+      "start": 784.22,
+      "duration": 4.52,
+      "timestamp": "13:04",
+      "text": "don't be confused, whenever aggressive sellers come, aggressive sellers push"
+    },
+    {
+      "start": 788.74,
+      "duration": 6.04,
+      "timestamp": "13:08",
+      "text": "the market down, boom, finished, went down, okay, this"
+    },
+    {
+      "start": 794.78,
+      "duration": 3.74,
+      "timestamp": "13:14",
+      "text": "is one concept, so that's one, now this same thing, if I show you"
+    },
+    {
+      "start": 798.52,
+      "duration": 5.9,
+      "timestamp": "13:18",
+      "text": "in a candle, then, as soon as, now here you are looking at one by one price,"
+    },
+    {
+      "start": 804.42,
+      "duration": 2.1,
+      "timestamp": "13:24",
+      "text": "what is happening, look at this,"
+    },
+    {
+      "start": 807.38,
+      "duration": 4.18,
+      "timestamp": "13:27",
+      "text": "price is still stuck at one place, right, 799, 791,"
+    },
+    {
+      "start": 811.56,
+      "duration": 5.32,
+      "timestamp": "13:31",
+      "text": "0.8, to go up, there needs to be aggressive buyers, to go"
+    },
+    {
+      "start": 816.88,
+      "duration": 2.64,
+      "timestamp": "13:36",
+      "text": "down, there needs to be aggressive sellers, so let's see,"
+    },
+    {
+      "start": 819.6,
+      "duration": 6.44,
+      "timestamp": "13:39",
+      "text": "who comes, let's take Ethereum's chart, it is at 282.59,"
+    },
+    {
+      "start": 826.7,
+      "duration": 3.26,
+      "timestamp": "13:46",
+      "text": "wherever it is moving up and down, watch it carefully,"
+    },
+    {
+      "start": 830.74,
+      "duration": 4.58,
+      "timestamp": "13:50",
+      "text": "and tell me in chat, again, the more you comment, the more you"
+    },
+    {
+      "start": 835.32,
+      "duration": 3.34,
+      "timestamp": "13:55",
+      "text": "will learn, the more you interact below, the better it is, I"
+    },
+    {
+      "start": 838.66,
+      "duration": 3.82,
+      "timestamp": "13:58",
+      "text": "am teaching slowly, because these concepts need to be inside your"
+    },
+    {
+      "start": 842.48,
+      "duration": 3.52,
+      "timestamp": "14:02",
+      "text": "head, don't look at the candle's color, just tell me this, when market"
+    },
+    {
+      "start": 846.0,
+      "duration": 4.5,
+      "timestamp": "14:06",
+      "text": "is going up, when market is going down,"
+    },
+    {
+      "start": 850.74,
+      "duration": 2.92,
+      "timestamp": "14:10",
+      "text": "who is becoming aggressive, comment one thing, do another, it"
+    },
+    {
+      "start": 853.66,
+      "duration": 2.84,
+      "timestamp": "14:13",
+      "text": "is very important that you learn, now what happened here, 228,"
+    },
+    {
+      "start": 856.54,
+      "duration": 4.12,
+      "timestamp": "14:16",
+      "text": "2.08, now from here to go down who will come"
+    },
+    {
+      "start": 860.66,
+      "duration": 4.32,
+      "timestamp": "14:20",
+      "text": "aggressively, look, 0.06 went, 0.07 went up again, that means,"
+    },
+    {
+      "start": 865.64,
+      "duration": 5.72,
+      "timestamp": "14:25",
+      "text": "whatever limit orders are below here, okay, now look"
+    },
+    {
+      "start": 871.36,
+      "duration": 5.78,
+      "timestamp": "14:31",
+      "text": "both of these have limit orders, for market, for market to go down,"
+    },
+    {
+      "start": 877.14,
+      "duration": 3.9,
+      "timestamp": "14:37",
+      "text": "it has to consume the limit orders below, for market"
+    },
+    {
+      "start": 881.04,
+      "duration": 3.62,
+      "timestamp": "14:41",
+      "text": "to go up, it has to consume the limit orders above,"
+    },
+    {
+      "start": 884.98,
+      "duration": 7.3,
+      "timestamp": "14:44",
+      "text": "this we call absorption, these orders have been absorbed,"
+    },
+    {
+      "start": 892.54,
+      "duration": 3.42,
+      "timestamp": "14:52",
+      "text": "okay, and when orders keep getting absorbed in a flow,"
+    },
+    {
+      "start": 896.1,
+      "duration": 5.24,
+      "timestamp": "14:56",
+      "text": "our trend gets formed, if someone very aggressive came"
+    },
+    {
+      "start": 901.34,
+      "duration": 3.9,
+      "timestamp": "15:01",
+      "text": "and orders got absorbed, that becomes our trend, now"
+    },
+    {
+      "start": 905.24,
+      "duration": 5.42,
+      "timestamp": "15:05",
+      "text": "let's understand a second concept for you, you would have noticed that"
+    },
+    {
+      "start": 910.66,
+      "duration": 8.16,
+      "timestamp": "15:10",
+      "text": "I made support and resistance the other way, let me take a second, you all"
+    },
+    {
+      "start": 918.82,
+      "duration": 4.94,
+      "timestamp": "15:18",
+      "text": "would know about the concept of resistance and support, if you don't know,"
+    },
+    {
+      "start": 923.76,
+      "duration": 3.88,
+      "timestamp": "15:23",
+      "text": "there is a very brilliant detailed video, how to identify how to mark, supply, demand support,"
+    },
+    {
+      "start": 927.78,
+      "duration": 4.02,
+      "timestamp": "15:27",
+      "text": "resistance, it's a brilliant must watch video, if you are a trader and don't know this,"
+    },
+    {
+      "start": 931.8,
+      "duration": 2.48,
+      "timestamp": "15:31",
+      "text": "then you can't do trading, whatever technique"
+    },
+    {
+      "start": 934.28,
+      "duration": 4.44,
+      "timestamp": "15:34",
+      "text": "you have, okay how do these get formed, what did I tell you,"
+    },
+    {
+      "start": 938.72,
+      "duration": 9.9,
+      "timestamp": "15:38",
+      "text": "market is made from limit and market order, resistance"
+    },
+    {
+      "start": 948.62,
+      "duration": 8.38,
+      "timestamp": "15:48",
+      "text": "is nothing but lots of limit sell, that's it, and support is nothing"
+    },
+    {
+      "start": 957.0,
+      "duration": 9.5,
+      "timestamp": "15:57",
+      "text": "but lots of limit buy, just lots of it, that much, let's say"
+    },
+    {
+      "start": 966.5,
+      "duration": 3.9,
+      "timestamp": "16:06",
+      "text": "there are one lakh orders here, at whatever price, whatever area,"
+    },
+    {
+      "start": 970.46,
+      "duration": 3.32,
+      "timestamp": "16:10",
+      "text": "there are one lakh limit orders,"
+    },
+    {
+      "start": 973.78,
+      "duration": 6.94,
+      "timestamp": "16:13",
+      "text": "so brother, until a market sell order of one lakh quantity"
+    },
+    {
+      "start": 980.72,
+      "duration": 31.46,
+      "timestamp": "16:20",
+      "text": "is placed here, the market will not go down, what we just"
+    },
+    {
+      "start": 1012.18,
+      "duration": 4.94,
+      "timestamp": "16:52",
+      "text": "told you, when the limit ones absorb the market ones,"
+    },
+    {
+      "start": 1017.34,
+      "duration": 6.58,
+      "timestamp": "16:57",
+      "text": "that becomes an area of importance, which in that framework"
+    },
+    {
+      "start": 1023.92,
+      "duration": 4.88,
+      "timestamp": "17:03",
+      "text": "whoever knows it, in it the second part, direction, area trigger, area of importance,"
+    },
+    {
+      "start": 1029.06,
+      "duration": 5.08,
+      "timestamp": "17:09",
+      "text": "gets formed this way, now you have understood these concepts, now we"
+    },
+    {
+      "start": 1034.14,
+      "duration": 5.34,
+      "timestamp": "17:14",
+      "text": "look at what to see, so from this we have understood that market is"
+    },
+    {
+      "start": 1040.52,
+      "duration": 10.38,
+      "timestamp": "17:20",
+      "text": "moved by aggressive orders only, so can we say that if we"
+    },
+    {
+      "start": 1050.9,
+      "duration": 7.9,
+      "timestamp": "17:30",
+      "text": "study their orders then we will be able to take a much more informed decision,"
+    },
+    {
+      "start": 1058.8,
+      "duration": 5.66,
+      "timestamp": "17:38",
+      "text": "yes, the study of this is what we call footprint chart,"
+    },
+    {
+      "start": 1064.46,
+      "duration": 5.26,
+      "timestamp": "17:44",
+      "text": "this study we do on the footprint chart, candle only shows"
+    },
+    {
+      "start": 1069.72,
+      "duration": 11.44,
+      "timestamp": "17:49",
+      "text": "you price movement, footprint shows you buyer and seller activity also, not just"
+    },
+    {
+      "start": 1081.16,
+      "duration": 2.1,
+      "timestamp": "18:01",
+      "text": "where it is opening, where it is closing,"
+    },
+    {
+      "start": 1083.26,
+      "duration": 8.2,
+      "timestamp": "18:03",
+      "text": "but also that in every move, who was aggressive, who"
+    },
+    {
+      "start": 1091.46,
+      "duration": 5.34,
+      "timestamp": "18:11",
+      "text": "was not aggressive, who got trapped, all these things are seen through"
+    },
+    {
+      "start": 1096.8,
+      "duration": 5.76,
+      "timestamp": "18:16",
+      "text": "the footprint chart, so if you look at the footprint chart, the normal candle"
+    },
+    {
+      "start": 1102.56,
+      "duration": 6.2,
+      "timestamp": "18:22",
+      "text": "will remain as is, along with it you will see some data like this,"
+    },
+    {
+      "start": 1108.76,
+      "duration": 5.16,
+      "timestamp": "18:28",
+      "text": "like this there will be a chart, there will be full boxes here,"
+    },
+    {
+      "start": 1113.92,
+      "duration": 6.48,
+      "timestamp": "18:33",
+      "text": "here there will be maybe 25 and here there will be maybe"
+    },
+    {
+      "start": 1120.4,
+      "duration": 3.9,
+      "timestamp": "18:40",
+      "text": "30, here it could be 0, here 25, like this"
+    },
+    {
+      "start": 1124.3,
+      "duration": 5.42,
+      "timestamp": "18:44",
+      "text": "numbers will be there, footprint is never compared with this and this,"
+    },
+    {
+      "start": 1129.72,
+      "duration": 4.84,
+      "timestamp": "18:49",
+      "text": "you never cross reference this, what does this mean,"
+    },
+    {
+      "start": 1134.56,
+      "duration": 4.36,
+      "timestamp": "18:54",
+      "text": "on the left side you can see, if you are using trading view,"
+    },
+    {
+      "start": 1138.92,
+      "duration": 2.16,
+      "timestamp": "18:58",
+      "text": "then on the left side you"
+    },
+    {
+      "start": 1141.08,
+      "duration": 10.46,
+      "timestamp": "19:01",
+      "text": "see aggressive seller volume, on the right side aggressive buyer volume, this"
+    },
+    {
+      "start": 1151.54,
+      "duration": 9.6,
+      "timestamp": "19:11",
+      "text": "means here if 25 is written, that means 25 aggressive sellers placed"
+    },
+    {
+      "start": 1161.14,
+      "duration": 4.68,
+      "timestamp": "19:21",
+      "text": "their order here, now understand this carefully, whatever"
+    },
+    {
+      "start": 1165.82,
+      "duration": 6.78,
+      "timestamp": "19:25",
+      "text": "price is here, there were 25 aggressive sellers, and then at this price"
+    },
+    {
+      "start": 1172.6,
+      "duration": 4.86,
+      "timestamp": "19:32",
+      "text": "30 aggressive buyers came, here 25 aggressive sellers were there, then here"
+    },
+    {
+      "start": 1177.46,
+      "duration": 2.76,
+      "timestamp": "19:37",
+      "text": "whatever aggressive buyers, aggressive sellers, how much aggressive seller, how much aggressive seller,"
+    },
+    {
+      "start": 1180.22,
+      "duration": 2.34,
+      "timestamp": "19:40",
+      "text": "how much aggressive seller, how much aggressive seller, how much aggressive buyer, how much, and one interesting thing notice,"
+    },
+    {
+      "start": 1182.56,
+      "duration": 7.04,
+      "timestamp": "19:42",
+      "text": "despite aggressive sellers being below, market pushed up,"
+    },
+    {
+      "start": 1189.6,
+      "duration": 5.54,
+      "timestamp": "19:49",
+      "text": "what does that tell you, quickly tell me in chat, quickly, this is the whole"
+    },
+    {
+      "start": 1195.14,
+      "duration": 2.4,
+      "timestamp": "19:55",
+      "text": "concept, and this is what I am trying to teach you,"
+    },
+    {
+      "start": 1197.54,
+      "duration": 3.62,
+      "timestamp": "19:57",
+      "text": "think about this, and tell me, let me take a sip,"
+    },
+    {
+      "start": 1202.66,
+      "duration": 10.9,
+      "timestamp": "20:02",
+      "text": "this my friend is data backed trap analysis, here the data"
+    },
+    {
+      "start": 1213.56,
+      "duration": 3.94,
+      "timestamp": "20:13",
+      "text": "is telling you that below the seller got trapped, aggressive sellers came,"
+    },
+    {
+      "start": 1217.5,
+      "duration": 5.58,
+      "timestamp": "20:17",
+      "text": "market still went up, what does trap mean, someone sells at the bottom"
+    },
+    {
+      "start": 1223.08,
+      "duration": 6.38,
+      "timestamp": "20:23",
+      "text": "or buys at the top, that's all that matters, okay,"
+    },
+    {
+      "start": 1229.46,
+      "duration": 4.38,
+      "timestamp": "20:29",
+      "text": "so this is seen in footprint, and one more thing is seen,"
+    },
+    {
+      "start": 1233.84,
+      "duration": 5.38,
+      "timestamp": "20:33",
+      "text": "below you will get a number, that is delta, it will be written below,"
+    },
+    {
+      "start": 1239.22,
+      "duration": 3.54,
+      "timestamp": "20:39",
+      "text": "I will show you on an example a little while later,"
+    },
+    {
+      "start": 1242.76,
+      "duration": 4.36,
+      "timestamp": "20:42",
+      "text": "delta will be written below, what does delta mean? delta could be plus"
+    },
+    {
+      "start": 1247.12,
+      "duration": 8.22,
+      "timestamp": "20:47",
+      "text": "hundred, minus thousand, this means that in this candle who was more aggressive,"
+    },
+    {
+      "start": 1255.34,
+      "duration": 7.3,
+      "timestamp": "20:55",
+      "text": "at every place it's not necessary that limit and market are the same,"
+    },
+    {
+      "start": 1262.64,
+      "duration": 5.44,
+      "timestamp": "21:02",
+      "text": "here whatever limit orders are there, all of them might have"
+    },
+    {
+      "start": 1268.08,
+      "duration": 4.8,
+      "timestamp": "21:08",
+      "text": "very few aggressive sellers sitting, few aggressive sellers sitting, so"
+    },
+    {
+      "start": 1272.88,
+      "duration": 4.8,
+      "timestamp": "21:12",
+      "text": "to blow them all away, that much strong market buying is not needed,"
+    },
+    {
+      "start": 1277.68,
+      "duration": 5.54,
+      "timestamp": "21:17",
+      "text": "but here there will be such strong limit buyers, that to break this"
+    },
+    {
+      "start": 1283.22,
+      "duration": 2.94,
+      "timestamp": "21:23",
+      "text": "a lot of selling is needed, okay?"
+    },
+    {
+      "start": 1286.28,
+      "duration": 3.78,
+      "timestamp": "21:26",
+      "text": "so here in delta we calculate, that its total"
+    },
+    {
+      "start": 1291.02,
+      "duration": 6.52,
+      "timestamp": "21:31",
+      "text": "minus its total, here let's say 1000 quantity came aggressively, and"
+    },
+    {
+      "start": 1297.54,
+      "duration": 5.76,
+      "timestamp": "21:37",
+      "text": "here 1200 came, so here you will have plus 200 delta,"
+    },
+    {
+      "start": 1303.3,
+      "duration": 3.74,
+      "timestamp": "21:43",
+      "text": "here 10,000 happened and here still 1200 is there,"
+    },
+    {
+      "start": 1307.04,
+      "duration": 4.6,
+      "timestamp": "21:47",
+      "text": "so minus 8,800 will be there, okay?"
+    },
+    {
+      "start": 1311.78,
+      "duration": 4.96,
+      "timestamp": "21:51",
+      "text": "now let's look at one candle and identify and explain things to you,"
+    },
+    {
+      "start": 1316.74,
+      "duration": 3.78,
+      "timestamp": "21:56",
+      "text": "I will put a slightly bigger time frame so that we"
+    },
+    {
+      "start": 1320.52,
+      "duration": 4.58,
+      "timestamp": "22:00",
+      "text": "can identify it comfortably, look, whatever you are about to do,"
+    },
+    {
+      "start": 1325.1,
+      "duration": 3.16,
+      "timestamp": "22:05",
+      "text": "you have to do it along with supply demand,"
+    },
+    {
+      "start": 1328.26,
+      "duration": 3.7,
+      "timestamp": "22:08",
+      "text": "so you will go to the chart on trading view, select here, then"
+    },
+    {
+      "start": 1331.96,
+      "duration": 4.48,
+      "timestamp": "22:11",
+      "text": "along with candles you will get volume footprint, now look, on trading"
+    },
+    {
+      "start": 1336.44,
+      "duration": 3.72,
+      "timestamp": "22:16",
+      "text": "view this is a paid feature, you can also do it on MMT"
+    },
+    {
+      "start": 1340.16,
+      "duration": 3.68,
+      "timestamp": "22:20",
+      "text": "which is a free version, if this video gets 10,000 likes then"
+    },
+    {
+      "start": 1343.84,
+      "duration": 4.1,
+      "timestamp": "22:23",
+      "text": "I will come and give you a full tutorial of the free version MMT as well,"
+    },
+    {
+      "start": 1347.94,
+      "duration": 3.34,
+      "timestamp": "22:27",
+      "text": "go into settings here,"
+    },
+    {
+      "start": 1352.06,
+      "duration": 4.32,
+      "timestamp": "22:32",
+      "text": "its default settings, keep it on auto, it stays at 14 by default,"
+    },
+    {
+      "start": 1356.38,
+      "duration": 3.26,
+      "timestamp": "22:36",
+      "text": "do the default settings and leave it, here enable POC,"
+    },
+    {
+      "start": 1359.64,
+      "duration": 4.42,
+      "timestamp": "22:39",
+      "text": "keep show summary info, remove stacked levels, we don't"
+    },
+    {
+      "start": 1364.06,
+      "duration": 5.2,
+      "timestamp": "22:44",
+      "text": "need it, imbalance at 300% is pretty good, and show summary info"
+    },
+    {
+      "start": 1369.26,
+      "duration": 4.54,
+      "timestamp": "22:49",
+      "text": "yes we need that, we will remove unfinished auction, we don't"
+    },
+    {
+      "start": 1373.8,
+      "duration": 2.88,
+      "timestamp": "22:53",
+      "text": "need this, and we will now okay it, now let's"
+    },
+    {
+      "start": 1376.68,
+      "duration": 6.08,
+      "timestamp": "22:56",
+      "text": "identify one candle, let's identify this one candle,"
+    },
+    {
+      "start": 1382.76,
+      "duration": 4.6,
+      "timestamp": "23:02",
+      "text": "let's identify the top candle, now see what is happening at the top,"
+    },
+    {
+      "start": 1387.36,
+      "duration": 4.42,
+      "timestamp": "23:07",
+      "text": "look at each number, market reversed from the top, I said what,"
+    },
+    {
+      "start": 1391.78,
+      "duration": 8.26,
+      "timestamp": "23:11",
+      "text": "reversing means someone got trapped, who got trapped, buyers, aggressive"
+    },
+    {
+      "start": 1400.04,
+      "duration": 6.4,
+      "timestamp": "23:20",
+      "text": "buyers at the top, that's how you identify the top, okay,"
+    },
+    {
+      "start": 1407.04,
+      "duration": 3.3,
+      "timestamp": "23:27",
+      "text": "that's how you identify the top, aggressive sellers coming at the top"
+    },
+    {
+      "start": 1410.34,
+      "duration": 4.24,
+      "timestamp": "23:30",
+      "text": "means, that is good for us, aggressive sellers at the top with"
+    },
+    {
+      "start": 1414.58,
+      "duration": 5.62,
+      "timestamp": "23:34",
+      "text": "aggressive buyers at the top, that means aggressive sellers will win, that"
+    },
+    {
+      "start": 1420.2,
+      "duration": 3.02,
+      "timestamp": "23:40",
+      "text": "is based on your supply and demand area, now let's understand what"
+    },
+    {
+      "start": 1423.22,
+      "duration": 1.82,
+      "timestamp": "23:43",
+      "text": "is happening, first you look what is the delta"
+    },
+    {
+      "start": 1425.04,
+      "duration": 3.1,
+      "timestamp": "23:45",
+      "text": "of this candle, looking at a closed candle, delta is"
+    },
+    {
+      "start": 1428.14,
+      "duration": 5.92,
+      "timestamp": "23:48",
+      "text": "minus 2.49 million, so at first glance, what magic has been done,"
+    },
+    {
+      "start": 1434.06,
+      "duration": 4.9,
+      "timestamp": "23:54",
+      "text": "at first glance we are understanding that this"
+    },
+    {
+      "start": 1438.96,
+      "duration": 12.32,
+      "timestamp": "23:58",
+      "text": "candle has been controlled and dominated by aggressive sellers, first clue, what"
+    },
+    {
+      "start": 1451.28,
+      "duration": 6.14,
+      "timestamp": "24:11",
+      "text": "does this mean, that means there were more aggressive sellers throughout this"
+    },
+    {
+      "start": 1457.42,
+      "duration": 6.68,
+      "timestamp": "24:17",
+      "text": "candle in the one hour time frame, the first thing this shows us"
+    },
+    {
+      "start": 1464.1,
+      "duration": 3.84,
+      "timestamp": "24:24",
+      "text": "is that sellers are now getting interested, second, now let's"
+    },
+    {
+      "start": 1467.94,
+      "duration": 4.54,
+      "timestamp": "24:27",
+      "text": "identify this step by step, look at its volumes here, what did we"
+    },
+    {
+      "start": 1472.48,
+      "duration": 4.4,
+      "timestamp": "24:32",
+      "text": "say, you have to cross reference, below sellers were not interested,"
+    },
+    {
+      "start": 1476.88,
+      "duration": 4.62,
+      "timestamp": "24:36",
+      "text": "below aggressive buy came, market pushed up, now this number, as"
+    },
+    {
+      "start": 1481.5,
+      "duration": 2.22,
+      "timestamp": "24:41",
+      "text": "the candle keeps forming, it changes, we are looking at a done"
+    },
+    {
+      "start": 1483.72,
+      "duration": 2.96,
+      "timestamp": "24:43",
+      "text": "candle, so we study it, understand the story,"
+    },
+    {
+      "start": 1486.68,
+      "duration": 3.4,
+      "timestamp": "24:46",
+      "text": "what is happening, here so many buyers came, market pushed"
+    },
+    {
+      "start": 1490.08,
+      "duration": 5.52,
+      "timestamp": "24:50",
+      "text": "up, here aggressive sellers tried, but immediately buyers considered"
+    },
+    {
+      "start": 1495.6,
+      "duration": 3.04,
+      "timestamp": "24:55",
+      "text": "this as a support, because these things happen in real time"
+    },
+    {
+      "start": 1498.64,
+      "duration": 4.02,
+      "timestamp": "24:58",
+      "text": "friends, right, as soon as market goes up, immediately"
+    },
+    {
+      "start": 1502.66,
+      "duration": 3.14,
+      "timestamp": "25:02",
+      "text": "limit orders come at the levels below, because what did people think,"
+    },
+    {
+      "start": 1505.8,
+      "duration": 2.82,
+      "timestamp": "25:05",
+      "text": "now that a breakout has happened, now as soon as support"
+    },
+    {
+      "start": 1508.62,
+      "duration": 3.82,
+      "timestamp": "25:08",
+      "text": "comes I will buy, so even though at this price aggressive sellers"
+    },
+    {
+      "start": 1512.44,
+      "duration": 3.7,
+      "timestamp": "25:12",
+      "text": "tried to push at that time, market couldn't push"
+    },
+    {
+      "start": 1516.14,
+      "duration": 6.06,
+      "timestamp": "25:16",
+      "text": "down, market did what, pushed up with just this many buyers, then immediately again sellers tried, again couldn't go,"
+    },
+    {
+      "start": 1522.2,
+      "duration": 3.66,
+      "timestamp": "25:22",
+      "text": "again buyers pushed up, again sellers came, again couldn't go,"
+    },
+    {
+      "start": 1525.86,
+      "duration": 4.76,
+      "timestamp": "25:25",
+      "text": "again market pushed up, after that the problem became that here"
+    },
+    {
+      "start": 1530.62,
+      "duration": 8.4,
+      "timestamp": "25:30",
+      "text": "the limit seller had grown, aggressive meaning heavy limit seller, so buyers tried"
+    },
+    {
+      "start": 1539.02,
+      "duration": 4.16,
+      "timestamp": "25:39",
+      "text": "to push it up and push higher and push higher,"
+    },
+    {
+      "start": 1543.18,
+      "duration": 8.26,
+      "timestamp": "25:43",
+      "text": "didn't happen, and immediately these volumes of aggressive sellers brought it down,"
+    },
+    {
+      "start": 1551.44,
+      "duration": 2.96,
+      "timestamp": "25:51",
+      "text": "so currently it's 1.2, in the closed candle,"
+    },
+    {
+      "start": 1554.4,
+      "duration": 4.34,
+      "timestamp": "25:54",
+      "text": "when the candle was forming, it would have been less here naturally, and"
+    },
+    {
+      "start": 1558.74,
+      "duration": 3.96,
+      "timestamp": "25:58",
+      "text": "it would have been growing here, and then eventually coming here, at higher"
+    },
+    {
+      "start": 1562.7,
+      "duration": 3.22,
+      "timestamp": "26:02",
+      "text": "volumes, when sellers saw that buyer is not winning here,"
+    },
+    {
+      "start": 1565.92,
+      "duration": 3.68,
+      "timestamp": "26:05",
+      "text": "then multiple aggressive sellers came and pushed it down,"
+    },
+    {
+      "start": 1569.6,
+      "duration": 4.48,
+      "timestamp": "26:09",
+      "text": "and notice two things in this, first, it's a green candle,"
+    },
+    {
+      "start": 1574.08,
+      "duration": 6.02,
+      "timestamp": "26:14",
+      "text": "open below, close above, despite being a green candle, this"
+    },
+    {
+      "start": 1580.1,
+      "duration": 3.5,
+      "timestamp": "26:20",
+      "text": "acted as a reversal candle, anyway this is pin bar etc etc"
+    },
+    {
+      "start": 1583.6,
+      "duration": 2.68,
+      "timestamp": "26:23",
+      "text": "etc let's not worry about that, the candlestick tutorial you"
+    },
+    {
+      "start": 1586.28,
+      "duration": 4.64,
+      "timestamp": "26:26",
+      "text": "already watch, more importantly, see in this that highest selling"
+    },
+    {
+      "start": 1590.92,
+      "duration": 3.66,
+      "timestamp": "26:30",
+      "text": "volume, where did it come, it came at the top, and higher buying volumes"
+    },
+    {
+      "start": 1594.58,
+      "duration": 3.78,
+      "timestamp": "26:34",
+      "text": "where are they, they are also at the top, despite that market closed"
+    },
+    {
+      "start": 1598.36,
+      "duration": 8.8,
+      "timestamp": "26:38",
+      "text": "below the highest buying aggression, that means despite buyers being aggressive,"
+    },
+    {
+      "start": 1607.16,
+      "duration": 2.78,
+      "timestamp": "26:47",
+      "text": "they couldn't win, and in this you are seeing two lines"
+    },
+    {
+      "start": 1609.94,
+      "duration": 2.26,
+      "timestamp": "26:49",
+      "text": "here, there will be two dotted lines you will be seeing,"
+    },
+    {
+      "start": 1612.2,
+      "duration": 5.18,
+      "timestamp": "26:52",
+      "text": "this is known as the value area high and value area low"
+    },
+    {
+      "start": 1617.38,
+      "duration": 5.54,
+      "timestamp": "26:57",
+      "text": "of the footprint candle, meaning in this candle, maximum transactions happened here,"
+    },
+    {
+      "start": 1622.92,
+      "duration": 6.18,
+      "timestamp": "27:02",
+      "text": "in this candle maximum transactions happened here, and"
+    },
+    {
+      "start": 1629.1,
+      "duration": 4.34,
+      "timestamp": "27:09",
+      "text": "by continuously studying this you understand how the market's"
+    },
+    {
+      "start": 1633.44,
+      "duration": 3.72,
+      "timestamp": "27:13",
+      "text": "trend is going to be, as the value area low keeps shifting,"
+    },
+    {
+      "start": 1637.16,
+      "duration": 3.44,
+      "timestamp": "27:17",
+      "text": "value areas shift, look at this, what are the value areas,"
+    },
+    {
+      "start": 1640.6,
+      "duration": 4.16,
+      "timestamp": "27:20",
+      "text": "here look, here this big one made resistance here, why? immediate top with sellers,"
+    },
+    {
+      "start": 1644.76,
+      "duration": 4.28,
+      "timestamp": "27:24",
+      "text": "top with sellers in the downtrend"
+    },
+    {
+      "start": 1649.04,
+      "duration": 4.12,
+      "timestamp": "27:29",
+      "text": "is great for us, it shows continuation of the trend, when does"
+    },
+    {
+      "start": 1653.16,
+      "duration": 3.3,
+      "timestamp": "27:33",
+      "text": "the death of trend become understood to us, when buyers start coming at the bottom,"
+    },
+    {
+      "start": 1656.46,
+      "duration": 3.68,
+      "timestamp": "27:36",
+      "text": "when a lot of buyers come at the bottom, the death of continuation"
+    },
+    {
+      "start": 1660.14,
+      "duration": 4.72,
+      "timestamp": "27:40",
+      "text": "becomes understood, on this basis we streamed on Friday 8th"
+    },
+    {
+      "start": 1664.86,
+      "duration": 3.7,
+      "timestamp": "27:44",
+      "text": "May, and we also captured a very good trade in this,"
+    },
+    {
+      "start": 1668.56,
+      "duration": 2.5,
+      "timestamp": "27:48",
+      "text": "now go and watch our live stream, do join,"
+    },
+    {
+      "start": 1671.06,
+      "duration": 3.44,
+      "timestamp": "27:51",
+      "text": "you can learn more about these things over there, now let's go into the current"
+    },
+    {
+      "start": 1674.5,
+      "duration": 2.78,
+      "timestamp": "27:54",
+      "text": "market and let's try and identify what is happening,"
+    },
+    {
+      "start": 1677.28,
+      "duration": 4.92,
+      "timestamp": "27:57",
+      "text": "now look what the market is doing, see what is happening here,"
+    },
+    {
+      "start": 1682.86,
+      "duration": 4.08,
+      "timestamp": "28:02",
+      "text": "again, tell me this in chat, I don't know about the trend right now,"
+    },
+    {
+      "start": 1686.94,
+      "duration": 3.8,
+      "timestamp": "28:06",
+      "text": "let's not even consider trend, just see that what is happening"
+    },
+    {
+      "start": 1690.74,
+      "duration": 2.58,
+      "timestamp": "28:10",
+      "text": "in the auction, let me make the time frame a bit smaller,"
+    },
+    {
+      "start": 1693.32,
+      "duration": 4.4,
+      "timestamp": "28:13",
+      "text": "auction means trading is nothing but auction of buyer"
+    },
+    {
+      "start": 1697.72,
+      "duration": 4.06,
+      "timestamp": "28:17",
+      "text": "versus seller, someone is aggressively buying, someone is waiting to buy,"
+    },
+    {
+      "start": 1701.78,
+      "duration": 2.24,
+      "timestamp": "28:21",
+      "text": "no brother, if I get this price then I will buy, that's the game,"
+    },
+    {
+      "start": 1704.92,
+      "duration": 2.82,
+      "timestamp": "28:24",
+      "text": "let's look at the smaller time frame, just look at one current candle"
+    },
+    {
+      "start": 1707.74,
+      "duration": 2.98,
+      "timestamp": "28:27",
+      "text": "and study its behavior, in fact let's drop down furthermore,"
+    },
+    {
+      "start": 1711.94,
+      "duration": 4.3,
+      "timestamp": "28:31",
+      "text": "okay now study its behavior, keep watching, watch carefully,"
+    },
+    {
+      "start": 1716.24,
+      "duration": 5.0,
+      "timestamp": "28:36",
+      "text": "what is happening, no sell volume, no aggressive sellers, only aggressive"
+    },
+    {
+      "start": 1721.24,
+      "duration": 4.5,
+      "timestamp": "28:41",
+      "text": "buyers pushed it, aggressive sellers tried above, and market stopped there"
+    },
+    {
+      "start": 1725.74,
+      "duration": 2.86,
+      "timestamp": "28:45",
+      "text": "and closed, now we are waiting for the next candle"
+    },
+    {
+      "start": 1728.6,
+      "duration": 2.84,
+      "timestamp": "28:48",
+      "text": "to form, I think this is some bug of trading view,"
+    },
+    {
+      "start": 1731.44,
+      "duration": 4.58,
+      "timestamp": "28:51",
+      "text": "don't worry about that, look at the previous candle, a few aggressive sellers"
+    },
+    {
+      "start": 1736.02,
+      "duration": 3.58,
+      "timestamp": "28:56",
+      "text": "came, but many more aggressive buyers came at this same price,"
+    },
+    {
+      "start": 1739.6,
+      "duration": 3.22,
+      "timestamp": "28:59",
+      "text": "aggressive sellers tried again, then aggressive buyers pushed up again,"
+    },
+    {
+      "start": 1742.82,
+      "duration": 10.16,
+      "timestamp": "29:02",
+      "text": "but sellers, in this 5 minute, you need to do confluence,"
+    },
+    {
+      "start": 1752.98,
+      "duration": 3.66,
+      "timestamp": "29:12",
+      "text": "that is known as the DAT framework, direction, area, and trigger, again"
+    },
+    {
+      "start": 1756.64,
+      "duration": 2.88,
+      "timestamp": "29:16",
+      "text": "if you want a video on this, do 10,000 likes, I will bring both videos,"
+    },
+    {
+      "start": 1759.52,
+      "duration": 3.3,
+      "timestamp": "29:19",
+      "text": "on MMT also and will bring one on DAT framework too, on"
+    },
+    {
+      "start": 1762.82,
+      "duration": 3.02,
+      "timestamp": "29:22",
+      "text": "how to trade using this, but the most important"
+    },
+    {
+      "start": 1765.84,
+      "duration": 5.64,
+      "timestamp": "29:25",
+      "text": "things we are looking for is seller trap at support area, and"
+    },
+    {
+      "start": 1772.88,
+      "duration": 5.9,
+      "timestamp": "29:32",
+      "text": "hopefully buyer trap at resistance area, and you say that sir, this"
+    },
+    {
+      "start": 1778.78,
+      "duration": 2.88,
+      "timestamp": "29:38",
+      "text": "resistance was made later, no sir, resistance was made before this,"
+    },
+    {
+      "start": 1781.66,
+      "duration": 2.32,
+      "timestamp": "29:41",
+      "text": "this was the retest area on the candle, look,"
+    },
+    {
+      "start": 1784.72,
+      "duration": 3.04,
+      "timestamp": "29:44",
+      "text": "this same area from where the retest happened, we will mark this as our resistance,"
+    },
+    {
+      "start": 1788.26,
+      "duration": 2.74,
+      "timestamp": "29:48",
+      "text": "and look at that, we will go on the footprint and we will"
+    },
+    {
+      "start": 1791.0,
+      "duration": 4.08,
+      "timestamp": "29:51",
+      "text": "notice that on the footprint, is it trapping buyer or seller"
+    },
+    {
+      "start": 1795.08,
+      "duration": 6.26,
+      "timestamp": "29:55",
+      "text": "or not, look at that, these all aggressive buyers that were there, were"
+    },
+    {
+      "start": 1801.34,
+      "duration": 4.36,
+      "timestamp": "30:01",
+      "text": "trapped, market went down, that is how you use footprint, and"
+    },
+    {
+      "start": 1805.7,
+      "duration": 2.8,
+      "timestamp": "30:05",
+      "text": "below is delta, are there more things worth knowing in this,"
+    },
+    {
+      "start": 1808.5,
+      "duration": 4.0,
+      "timestamp": "30:08",
+      "text": "of course, in this if you want to grow more and learn more, this is"
+    },
+    {
+      "start": 1812.5,
+      "duration": 3.82,
+      "timestamp": "30:12",
+      "text": "an endless possibility of learning, so many more things, and this same thing you"
+    },
+    {
+      "start": 1816.32,
+      "duration": 2.36,
+      "timestamp": "30:16",
+      "text": "can use on gold, you can use on silver,"
+    },
+    {
+      "start": 1818.9,
+      "duration": 3.24,
+      "timestamp": "30:18",
+      "text": "you can use on American stocks, you can use on NASDAQ,"
+    },
+    {
+      "start": 1822.14,
+      "duration": 3.94,
+      "timestamp": "30:22",
+      "text": "you can probably use on Nifty too, on Nifty also"
+    },
+    {
+      "start": 1826.08,
+      "duration": 2.32,
+      "timestamp": "30:26",
+      "text": "if you look, so let's see what would have happened at the top, okay,"
+    },
+    {
+      "start": 1828.46,
+      "duration": 4.02,
+      "timestamp": "30:28",
+      "text": "let's let's go on the 15 minute and let's just see, that"
+    },
+    {
+      "start": 1832.48,
+      "duration": 4.08,
+      "timestamp": "30:32",
+      "text": "what happened in Nifty at the top, and this resistance and support"
+    },
+    {
+      "start": 1836.56,
+      "duration": 2.68,
+      "timestamp": "30:36",
+      "text": "we had already marked, based on standard price action"
+    },
+    {
+      "start": 1839.24,
+      "duration": 5.12,
+      "timestamp": "30:39",
+      "text": "told to you in the video, look at that, look at aggressive"
+    },
+    {
+      "start": 1844.36,
+      "duration": 4.34,
+      "timestamp": "30:44",
+      "text": "sellers entering and buyers being trapped at the top here, look, aggressive"
+    },
+    {
+      "start": 1848.7,
+      "duration": 5.34,
+      "timestamp": "30:48",
+      "text": "buyers came, but market became negative from here, again aggressive buyers"
+    },
+    {
+      "start": 1854.04,
+      "duration": 4.56,
+      "timestamp": "30:54",
+      "text": "came, the more green this is, the more it points towards aggression,"
+    },
+    {
+      "start": 1858.6,
+      "duration": 3.32,
+      "timestamp": "30:58",
+      "text": "okay, in this there is one more thing called imbalance,"
+    },
+    {
+      "start": 1861.98,
+      "duration": 2.28,
+      "timestamp": "31:01",
+      "text": "but we'll leave that for some other video because that gets too"
+    },
+    {
+      "start": 1864.26,
+      "duration": 7.64,
+      "timestamp": "31:04",
+      "text": "advanced, and look here, how aggressively, how aggressively the sellers have"
+    },
+    {
+      "start": 1871.9,
+      "duration": 5.46,
+      "timestamp": "31:11",
+      "text": "consumed all these buyers, all these aggressive buyers that were there,"
+    },
+    {
+      "start": 1877.36,
+      "duration": 4.28,
+      "timestamp": "31:17",
+      "text": "couldn't push it above the resistance, showed a little aggression,"
+    },
+    {
+      "start": 1881.64,
+      "duration": 6.32,
+      "timestamp": "31:21",
+      "text": "went slightly, no sustenance, market gone down, okay so this"
+    },
+    {
+      "start": 1887.96,
+      "duration": 4.32,
+      "timestamp": "31:27",
+      "text": "was footprint guys, price, what you see in a candle,"
+    },
+    {
+      "start": 1892.28,
+      "duration": 3.56,
+      "timestamp": "31:32",
+      "text": "it just tells you this, what happened in 5 minutes, in"
+    },
+    {
+      "start": 1895.84,
+      "duration": 3.82,
+      "timestamp": "31:35",
+      "text": "15 minutes, but footprint tells you that at every moment,"
+    },
+    {
+      "start": 1899.82,
+      "duration": 4.22,
+      "timestamp": "31:39",
+      "text": "at every price, what happened, who is becoming aggressive where, who"
+    },
+    {
+      "start": 1904.04,
+      "duration": 3.86,
+      "timestamp": "31:44",
+      "text": "is winning where, and that my friend, is how you win"
+    },
+    {
+      "start": 1907.9,
+      "duration": 4.32,
+      "timestamp": "31:47",
+      "text": "at the game of trading, again, if you like this video, smash"
+    },
+    {
+      "start": 1912.22,
+      "duration": 2.48,
+      "timestamp": "31:52",
+      "text": "that like button friends, to get more such videos, don't forget to subscribe"
+    },
+    {
+      "start": 1914.7,
+      "duration": 3.18,
+      "timestamp": "31:54",
+      "text": "to the channel, I'll keep coming up with some amazing topics for"
+    },
+    {
+      "start": 1917.88,
+      "duration": 3.18,
+      "timestamp": "31:57",
+      "text": "you guys, thank you so much for watching guys, we'll meet"
+    },
+    {
+      "start": 1921.06,
+      "duration": 2.4,
+      "timestamp": "32:01",
+      "text": "in the next video, and if you have any doubts, let me know"
+    },
+    {
+      "start": 1923.46,
+      "duration": 0.56,
+      "timestamp": "32:03",
+      "text": "them in the comments"
+    }
+  ],
+  "full_text": "Your breakouts fail, your breakdowns fail, where you need to catch a reversal, you cannot exactly identify it, why does all this happen, that is because you are trading based on incomplete data, look, the market can only and only move because of buyers and sellers, apart from this nothing else exists in the market, the market runs on a kind of dual reality buyer and seller, supply and demand, support and resistance, and today, the part we will focus on, is limit order and market order, so before we begin, what's up guys, I am Sidhant, you are watching Trading with Sidhant, welcome to a video about advanced footprint analysis, let's start from the basics, what most people look at, which I have also shown you in a previous video, on whose basis everyone studies charts, and that is simple candlestick, now a candlestick is a very good thing in itself, it is the basics of the market, anyone who comes into the stock market, reading this is very important, you need to understand that this green candle is forming, what does it mean, a small candle is forming, what does it mean, what do the wicks mean, all these concepts need to be understood, and all of these in detail, in depth I have taught, go check that video above, candlesticks in detail, but in simple terms, what does a candlestick show you, whenever you look at it, let's say there is a green candle, open is at the bottom, close is at the top, and this is its high, and this is its low, that means, this only and only denotes price, in a certain time, if this is a 5 minute candle, then it represents the price movement over 5 minutes, if this is a 1 hour candle, then this candle, in 1 hour of time how much price has moved, it is representing that, that's it, how much price moved, just that much it is representing, now if we want to go one step further, we add volume, you would know about this too, so you have added the candlestick, along with the candle's stick you look below at one thing, volume is coming, that if high volume is there, that means, there is strength in the move, if low volume is there, then there is no strength in the move, just this basic thing we have understood, but does the candlestick show you the complete picture, a green candle is telling you this, that open happened here, close happened here, you can look at it on 5 minutes, 1 hour, 1 day, whatever time frame you want to look at, look at it, 1 minute look at it, if activity has happened, it tells you this, that here some trap is happening or not, look, this you can learn with experience, but what if I tell you that brother, inbuilt, ready made data exists, through which you can get all this information, and with more confirmation, so let's, first let's understand, first concept of all these things, what did I tell you, we have looked at buy and sell, supply, demand, support, resistance, all seen, but movement in the market, comes from only and only one thing, and that is, market order, if you are trading on any platform, you will see two major types of orders, one is limit, and one is market, what does this mean, whoever places a limit order, places an order at a pre-decided price, whoever places a market order, accepts the order at any price, understand this fundamental difference, whoever places a limit order, has a guarantee of price, whoever places a market order, has a guarantee of the order, and conversely, whoever places a limit order, their order is not guaranteed, not guaranteed, meaning, that it will trigger, there is no guarantee of this, let's say market, let me give an example, market is currently at 100 rupees, okay, it is moving like this, if a buyer has placed a limit order at 98, then there is no guarantee that market will come, take this order and go, but market is moving at 100 only, someone placed a market order, so there is a guarantee of order placement, but what is the thing they don't have a guarantee of, there is no guarantee of price, meaning if they place a market order at 100, then they might get price at 100, it may become 101, 102, this is what we call slippage, okay, let me show you how it works in real time, everyone will get a bit more clarity, and then we will understand, what footprint is and how it works, so if anyone on any chart everyone just places limit orders, one is at 100, limit order one is at 95, only limit orders are there, based on limit orders neither will market go up, nor will market go down, nothing is possible, market will only move, when someone bought at 95, that means, whoever buys at whatever prices are available, then market can go up, now let's understand this with one more specific number, let's take this same example, here is the chart, 95, 96, 99, 98, 97, now everywhere there will be limit and market, okay, so, here at 95, there is a limit buy order, how much, 10 quantity, okay, market is coming from below, from somewhere below, like this, like this, like this, like this, okay, coming up, now at every place, here, if market is coming from below to above, then it can only trigger the limit sell above, no one can place a limit buy at 100 above, now if someone comes from below, then that won't be a limit buy, it will be a market buy, okay, I'll explain that later, but you understand this, here limit is, 10 quantity is there, of sell, here 1 quantity is there, here 1 is there, here 1 is there, here 1 is there, meaning, 1, 2, 3, 4, here, these are quantities, now let's say, market has come to 95, here limit 10 quantity is there, suddenly, one player placed 5 market buy, in fact, if coming from below, here we consider, 10 limit sell, okay, now, any market buy order, will come out from a limit sell, any market sell order, will come out from a limit buy, now let's consider, bullish market and how market goes up, now look, here at 95 there are 10 sell limit placed, now as soon as someone placed a market order when market came here, market order for 5 buy, what will happen here, this needs to buy 5 quantity, so this 5 quantity will be deducted from these 10, so the person remaining here, they will hold that position, and the 10 that were here, have now reduced to 5, now let's say, someone suddenly, but, but, but, but, at this time market is still at 95, market hasn't gone anywhere, because last hold position 95, last triggered price is 95, that is what we are seeing, in the candlestick too, an order at 95 will be printed there, okay, think about it, so here 5 are left, now someone placed a market order, for 10 quantity, now what will happen, these 5 will be cut, how many remaining, 5 quantity, what will happen to 5 quantity, now market will go up, to get 5 quantity, first it will cut this, 1 gone, 2 quantity gone, 3 quantity gone, 4 quantity gone, now coming here 5 quantity will trigger, at that time when aggressive market orders are placed more than limit orders, only then does market catch a direction, and these are big moves we are seeing, we are seeing a rally, this same thing, in small moves, happens every single time, to understand this well once, let me show you one more thing, now look at this order book carefully guys, market is currently running at 50,000, assume that, okay, at 49,999 there are 5 orders, at 49,998 there are 11 orders, at 49,997 there are 8 orders, at 49,996 there are 4 orders, at 49,999 there are 13 orders, okay, and above at 50,001 there are 6, at 50,002 there are 15, this way you will see the order book, this you get in Indian stocks, in crypto, in forex, everywhere there is an order book, let's say, the current price that is running, okay, and there we saw an interesting thing, this is called spread, the difference between bid and ask, this is what we call spread, the simple meaning of bid and ask is, at what price the buyer is ready to buy, and at what price the seller is ready to sell, that is called bid and ask spread, so the smaller the spread, the better it is for a trader, okay, now let's say, a market buy has come, if a market buy comes, then where will it come from, when a buyer buys, will they buy from a seller, or will a buyer buy from a buyer itself, tell me in the chat friends, this part is important, if you are watching this on a live premiere, okay, tell me, if it happened, who will give, right, if you said seller, you are right, so we do market buy 3, look, 3 orders have decreased from here, okay, and where did market go, to 50,001, all of a sudden market moved to 50,001, now from here and let's say, I placed an aggressive market order of 8, so first these 3 will be cut, and then, it will be cut from 15 here, okay, market buy 8, look at this, now, whatever was at 50,001, has disappeared, okay, now ideally in a normal market, immediately replacing buyers come at 50,001, but for this example, let's see, now tell me, in chat, if I did market sell 3, then where will it sell from, will it sell at 50,002, will it sell from the seller itself, or will it sell at 49,999, where buyers want to buy, from there it will happen, tell me, great, it will happen from here, now if I sell 3 quantity on market, then the buyer has only 2 quantity, but I am aggressively selling 3, so what will the price be, it will go down and this same thing keeps happening rapidly in the market, this bid ask spread automatically keeps running in the market, I will put the link of this demo below, you can check it out if you want, look, you can practice in this, that aggressive buyers are coming, aggressive sellers are coming, so what is happening, right, what does absorption look like, all these things you will learn, I will teach you everything ahead, all of this you can simulate and see yourself, so that you get practice, but for now, once again, I want to ask you again, that here let's say, at 50,001 there are 12, at 50,000 there are 14, tell me, if I aggressively sell here, 25 quantity, then where will market go, if I aggressively sell 25 quantity, where will it go, will it go this way, go down, or go up, don't be confused, whenever aggressive sellers come, aggressive sellers push the market down, boom, finished, went down, okay, this is one concept, so that's one, now this same thing, if I show you in a candle, then, as soon as, now here you are looking at one by one price, what is happening, look at this, price is still stuck at one place, right, 799, 791, 0.8, to go up, there needs to be aggressive buyers, to go down, there needs to be aggressive sellers, so let's see, who comes, let's take Ethereum's chart, it is at 282.59, wherever it is moving up and down, watch it carefully, and tell me in chat, again, the more you comment, the more you will learn, the more you interact below, the better it is, I am teaching slowly, because these concepts need to be inside your head, don't look at the candle's color, just tell me this, when market is going up, when market is going down, who is becoming aggressive, comment one thing, do another, it is very important that you learn, now what happened here, 228, 2.08, now from here to go down who will come aggressively, look, 0.06 went, 0.07 went up again, that means, whatever limit orders are below here, okay, now look both of these have limit orders, for market, for market to go down, it has to consume the limit orders below, for market to go up, it has to consume the limit orders above, this we call absorption, these orders have been absorbed, okay, and when orders keep getting absorbed in a flow, our trend gets formed, if someone very aggressive came and orders got absorbed, that becomes our trend, now let's understand a second concept for you, you would have noticed that I made support and resistance the other way, let me take a second, you all would know about the concept of resistance and support, if you don't know, there is a very brilliant detailed video, how to identify how to mark, supply, demand support, resistance, it's a brilliant must watch video, if you are a trader and don't know this, then you can't do trading, whatever technique you have, okay how do these get formed, what did I tell you, market is made from limit and market order, resistance is nothing but lots of limit sell, that's it, and support is nothing but lots of limit buy, just lots of it, that much, let's say there are one lakh orders here, at whatever price, whatever area, there are one lakh limit orders, so brother, until a market sell order of one lakh quantity is placed here, the market will not go down, what we just told you, when the limit ones absorb the market ones, that becomes an area of importance, which in that framework whoever knows it, in it the second part, direction, area trigger, area of importance, gets formed this way, now you have understood these concepts, now we look at what to see, so from this we have understood that market is moved by aggressive orders only, so can we say that if we study their orders then we will be able to take a much more informed decision, yes, the study of this is what we call footprint chart, this study we do on the footprint chart, candle only shows you price movement, footprint shows you buyer and seller activity also, not just where it is opening, where it is closing, but also that in every move, who was aggressive, who was not aggressive, who got trapped, all these things are seen through the footprint chart, so if you look at the footprint chart, the normal candle will remain as is, along with it you will see some data like this, like this there will be a chart, there will be full boxes here, here there will be maybe 25 and here there will be maybe 30, here it could be 0, here 25, like this numbers will be there, footprint is never compared with this and this, you never cross reference this, what does this mean, on the left side you can see, if you are using trading view, then on the left side you see aggressive seller volume, on the right side aggressive buyer volume, this means here if 25 is written, that means 25 aggressive sellers placed their order here, now understand this carefully, whatever price is here, there were 25 aggressive sellers, and then at this price 30 aggressive buyers came, here 25 aggressive sellers were there, then here whatever aggressive buyers, aggressive sellers, how much aggressive seller, how much aggressive seller, how much aggressive seller, how much aggressive seller, how much aggressive buyer, how much, and one interesting thing notice, despite aggressive sellers being below, market pushed up, what does that tell you, quickly tell me in chat, quickly, this is the whole concept, and this is what I am trying to teach you, think about this, and tell me, let me take a sip, this my friend is data backed trap analysis, here the data is telling you that below the seller got trapped, aggressive sellers came, market still went up, what does trap mean, someone sells at the bottom or buys at the top, that's all that matters, okay, so this is seen in footprint, and one more thing is seen, below you will get a number, that is delta, it will be written below, I will show you on an example a little while later, delta will be written below, what does delta mean? delta could be plus hundred, minus thousand, this means that in this candle who was more aggressive, at every place it's not necessary that limit and market are the same, here whatever limit orders are there, all of them might have very few aggressive sellers sitting, few aggressive sellers sitting, so to blow them all away, that much strong market buying is not needed, but here there will be such strong limit buyers, that to break this a lot of selling is needed, okay? so here in delta we calculate, that its total minus its total, here let's say 1000 quantity came aggressively, and here 1200 came, so here you will have plus 200 delta, here 10,000 happened and here still 1200 is there, so minus 8,800 will be there, okay? now let's look at one candle and identify and explain things to you, I will put a slightly bigger time frame so that we can identify it comfortably, look, whatever you are about to do, you have to do it along with supply demand, so you will go to the chart on trading view, select here, then along with candles you will get volume footprint, now look, on trading view this is a paid feature, you can also do it on MMT which is a free version, if this video gets 10,000 likes then I will come and give you a full tutorial of the free version MMT as well, go into settings here, its default settings, keep it on auto, it stays at 14 by default, do the default settings and leave it, here enable POC, keep show summary info, remove stacked levels, we don't need it, imbalance at 300% is pretty good, and show summary info yes we need that, we will remove unfinished auction, we don't need this, and we will now okay it, now let's identify one candle, let's identify this one candle, let's identify the top candle, now see what is happening at the top, look at each number, market reversed from the top, I said what, reversing means someone got trapped, who got trapped, buyers, aggressive buyers at the top, that's how you identify the top, okay, that's how you identify the top, aggressive sellers coming at the top means, that is good for us, aggressive sellers at the top with aggressive buyers at the top, that means aggressive sellers will win, that is based on your supply and demand area, now let's understand what is happening, first you look what is the delta of this candle, looking at a closed candle, delta is minus 2.49 million, so at first glance, what magic has been done, at first glance we are understanding that this candle has been controlled and dominated by aggressive sellers, first clue, what does this mean, that means there were more aggressive sellers throughout this candle in the one hour time frame, the first thing this shows us is that sellers are now getting interested, second, now let's identify this step by step, look at its volumes here, what did we say, you have to cross reference, below sellers were not interested, below aggressive buy came, market pushed up, now this number, as the candle keeps forming, it changes, we are looking at a done candle, so we study it, understand the story, what is happening, here so many buyers came, market pushed up, here aggressive sellers tried, but immediately buyers considered this as a support, because these things happen in real time friends, right, as soon as market goes up, immediately limit orders come at the levels below, because what did people think, now that a breakout has happened, now as soon as support comes I will buy, so even though at this price aggressive sellers tried to push at that time, market couldn't push down, market did what, pushed up with just this many buyers, then immediately again sellers tried, again couldn't go, again buyers pushed up, again sellers came, again couldn't go, again market pushed up, after that the problem became that here the limit seller had grown, aggressive meaning heavy limit seller, so buyers tried to push it up and push higher and push higher, didn't happen, and immediately these volumes of aggressive sellers brought it down, so currently it's 1.2, in the closed candle, when the candle was forming, it would have been less here naturally, and it would have been growing here, and then eventually coming here, at higher volumes, when sellers saw that buyer is not winning here, then multiple aggressive sellers came and pushed it down, and notice two things in this, first, it's a green candle, open below, close above, despite being a green candle, this acted as a reversal candle, anyway this is pin bar etc etc etc let's not worry about that, the candlestick tutorial you already watch, more importantly, see in this that highest selling volume, where did it come, it came at the top, and higher buying volumes where are they, they are also at the top, despite that market closed below the highest buying aggression, that means despite buyers being aggressive, they couldn't win, and in this you are seeing two lines here, there will be two dotted lines you will be seeing, this is known as the value area high and value area low of the footprint candle, meaning in this candle, maximum transactions happened here, in this candle maximum transactions happened here, and by continuously studying this you understand how the market's trend is going to be, as the value area low keeps shifting, value areas shift, look at this, what are the value areas, here look, here this big one made resistance here, why? immediate top with sellers, top with sellers in the downtrend is great for us, it shows continuation of the trend, when does the death of trend become understood to us, when buyers start coming at the bottom, when a lot of buyers come at the bottom, the death of continuation becomes understood, on this basis we streamed on Friday 8th May, and we also captured a very good trade in this, now go and watch our live stream, do join, you can learn more about these things over there, now let's go into the current market and let's try and identify what is happening, now look what the market is doing, see what is happening here, again, tell me this in chat, I don't know about the trend right now, let's not even consider trend, just see that what is happening in the auction, let me make the time frame a bit smaller, auction means trading is nothing but auction of buyer versus seller, someone is aggressively buying, someone is waiting to buy, no brother, if I get this price then I will buy, that's the game, let's look at the smaller time frame, just look at one current candle and study its behavior, in fact let's drop down furthermore, okay now study its behavior, keep watching, watch carefully, what is happening, no sell volume, no aggressive sellers, only aggressive buyers pushed it, aggressive sellers tried above, and market stopped there and closed, now we are waiting for the next candle to form, I think this is some bug of trading view, don't worry about that, look at the previous candle, a few aggressive sellers came, but many more aggressive buyers came at this same price, aggressive sellers tried again, then aggressive buyers pushed up again, but sellers, in this 5 minute, you need to do confluence, that is known as the DAT framework, direction, area, and trigger, again if you want a video on this, do 10,000 likes, I will bring both videos, on MMT also and will bring one on DAT framework too, on how to trade using this, but the most important things we are looking for is seller trap at support area, and hopefully buyer trap at resistance area, and you say that sir, this resistance was made later, no sir, resistance was made before this, this was the retest area on the candle, look, this same area from where the retest happened, we will mark this as our resistance, and look at that, we will go on the footprint and we will notice that on the footprint, is it trapping buyer or seller or not, look at that, these all aggressive buyers that were there, were trapped, market went down, that is how you use footprint, and below is delta, are there more things worth knowing in this, of course, in this if you want to grow more and learn more, this is an endless possibility of learning, so many more things, and this same thing you can use on gold, you can use on silver, you can use on American stocks, you can use on NASDAQ, you can probably use on Nifty too, on Nifty also if you look, so let's see what would have happened at the top, okay, let's let's go on the 15 minute and let's just see, that what happened in Nifty at the top, and this resistance and support we had already marked, based on standard price action told to you in the video, look at that, look at aggressive sellers entering and buyers being trapped at the top here, look, aggressive buyers came, but market became negative from here, again aggressive buyers came, the more green this is, the more it points towards aggression, okay, in this there is one more thing called imbalance, but we'll leave that for some other video because that gets too advanced, and look here, how aggressively, how aggressively the sellers have consumed all these buyers, all these aggressive buyers that were there, couldn't push it above the resistance, showed a little aggression, went slightly, no sustenance, market gone down, okay so this was footprint guys, price, what you see in a candle, it just tells you this, what happened in 5 minutes, in 15 minutes, but footprint tells you that at every moment, at every price, what happened, who is becoming aggressive where, who is winning where, and that my friend, is how you win at the game of trading, again, if you like this video, smash that like button friends, to get more such videos, don't forget to subscribe to the channel, I'll keep coming up with some amazing topics for you guys, thank you so much for watching guys, we'll meet in the next video, and if you have any doubts, let me know them in the comments"
+}

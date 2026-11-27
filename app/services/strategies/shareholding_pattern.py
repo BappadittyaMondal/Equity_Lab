@@ -450,17 +450,19 @@ def calculate_reporting_lag_risk(
 
 
 
+SUPERSTAR_REGISTRY_VERIFIED_QUARTER = "Q2_FY27"
+
 TRACKED_SMART_MONEY_PATTERNS: Dict[str, list[str]] = {
 
-    "VIJAY_KEDIA": ["kedia"],
+    "VIJAY_KEDIA": ["vijay kedia", "vijay kishanchand kedia", "vijay kishanlal kedia", "kedia securities"],
 
-    "ASHISH_KACHOLIA": ["kacholia", "lucky investment"],
+    "ASHISH_KACHOLIA": ["ashish kacholia", "kacholia ashish", "kacholia", "lucky investment"],
 
-    "MUKUL_AGRAWAL": ["mukul agrawal", "mukul agarwal", "param capital"],
+    "MUKUL_AGRAWAL": ["mukul agrawal", "mukul agarwal", "mukul mahavir agrawal", "param capital"],
 
     "REKHA_JHUNJHUNWALA": ["rekha jhunjhunwala", "rakesh jhunjhunwala", "rare enterprises"],
 
-    "RAMESH_DAMANI": ["ramesh damani"],
+    "RAMESH_DAMANI": ["ramesh damani", "ramesh s damani"],
 
     "SUNIL_SINGHANIA": ["sunil singhania", "abakkus"],
 
@@ -470,29 +472,67 @@ TRACKED_SMART_MONEY_PATTERNS: Dict[str, list[str]] = {
 
     "NIKHIL_KAMATH": ["nikhil kamath", "kamath associates", "nksquared"],
 
-    "KENNETH_ANDRADE": ["andrade", "old bridge"],
+    "KENNETH_ANDRADE": ["kenneth andrade", "old bridge"],
 
-    "RAAMDEO_AGRAWAL": ["raamdeo agrawal", "ramdeo agarwal", "motilal oswal", "passion for investing"],
+    "RAAMDEO_AGRAWAL": ["raamdeo agrawal", "ramdeo agarwal", "passion for investing"],
 
-    "RADHAKISHAN_DAMANI": ["damani", "derive trading", "gopikishan damani"],
+    "RADHAKISHAN_DAMANI": ["radhakishan damani", "rk damani", "bright star investments", "derive trading", "gopikishan damani"],
+
+    "AKASH_BHANSHALI": ["akash bhanshali", "enam holdings", "akash bhanshali group"],
+
+    "MADHUSUDAN_KELA": ["madhusudan kela", "mkventures", "madhu kela"],
+
+    "ASHISH_DHAWAN": ["ashish dhawan", "chrys capital", "chryscapital"],
+
+    "AJAY_UPADHYAYA": ["ajay upadhyaya", "ajay suryakant upadhyaya"],
+
+    "VIKAS_KHEMANI": ["vikas khemani", "carnelian asset", "carnelian structural"],
+
+    "PRASHANT_JAIN_3P": ["prashant jain", "3p investment managers", "3p india equity"],
+
+    "AZIM_PREMJI_FAMILY_OFFICE": ["prazim trading", "hasham investment", "zash traders", "azim premji"],
+
+    "WESTBRIDGE_CAPITAL": ["jwalamukhi investment", "westbridge crossover", "konark trust", "westbridge capital"],
+
+    "FAIRFAX_INDIA_PREM_WATSA": ["fih mauritius", "fairfax india", "hwic asia", "prem watsa"],
+
+    "PULAK_PRASAD_NALANDA": ["nalanda india fund", "nalanda india equity", "pulak prasad"],
+
+    "RAJIV_JAIN_GQG": ["gqg partners", "goldman sachs gqg", "rajiv jain"],
+
+    "SAMIR_ARORA_HELIOS": ["helios capital", "samir arora"],
 
     "LIC_INDIA": ["life insurance corporation", "lic of india"],
 
-    "SBI_MUTUAL_FUND": ["sbi mutual fund", "sbi mf"],
+    "SBI_MUTUAL_FUND": ["sbi mutual fund", "sbi mf", "sbi funds management"],
 
-    "HDFC_MUTUAL_FUND": ["hdfc mutual fund", "hdfc trustee", "hdfc mf"],
+    "HDFC_MUTUAL_FUND": ["hdfc mutual fund", "hdfc trustee", "hdfc mf", "hdfc asset management"],
+
+    "QUANT_MUTUAL_FUND": ["quant mutual fund", "quant money managers", "quant active fund", "quant small cap"],
+
+    "MOTILAL_OSWAL_MUTUAL_FUND": ["motilal oswal mutual fund", "motilal oswal midcap", "motilal oswal small cap", "motilal oswal asset management"],
+
+    "PARAG_PARIKH_PPFAS": ["parag parikh", "ppfas mutual fund", "ppfas asset management"],
+
+    "WHITEOAK_CAPITAL": ["whiteoak capital", "white oak capital", "prashant khemka"],
 
     "NORGES_BANK": ["norges bank", "government pension fund"],
 
-    "MARQUEE_DOMESTIC_INSTITUTION": ["nippon india", "kotak mutual", "icici prudential", "mirae asset", "uti mutual"],
+    "MARQUEE_DOMESTIC_INSTITUTION": ["nippon india", "kotak mutual", "icici prudential", "mirae asset", "uti mutual", "canara robeco"],
 
-    "SOVEREIGN_GLOBAL_FII": ["vanguard", "blackrock", "gqg partners", "fidelity"]
+    "TEMASEK_HOLDINGS": ["aranda investments", "dunearn investments", "temasek holdings"],
+
+    "WASATCH_ADVISORS": ["wasatch emerging india", "wasatch micro cap", "wasatch advisors"],
+
+    "BAILLIE_GIFFORD": ["baillie gifford", "scottish mortgage"],
+
+    "SOVEREIGN_GLOBAL_FII": ["vanguard", "blackrock", "fidelity"]
 
 }
 
 
 
-# Phase 180: Curated Superstar Portfolio Holdings Registry from public BSE/NSE filings
+# Phase 180 / Phase 216: Verified Active Superstar Portfolio Holdings Registry (Q2 FY27 Audit — Ghost Exits Pruned)
 
 SUPERSTAR_PORTFOLIO_REGISTRY: Dict[str, list[str]] = {
 
@@ -500,7 +540,7 @@ SUPERSTAR_PORTFOLIO_REGISTRY: Dict[str, list[str]] = {
 
         "PATELENG", "TALBROSAUTO", "TAJGVK", "NEULANDLAB", "ATALREAL",
 
-        "SUDARSHAN", "VAIBHAVGBL", "AFFLE", "ELECON", "REPRO"
+        "SUDARSHAN", "VAIBHAVGBL", "AFFLE", "ELECON", "IWARE", "ZAGGLE", "WEBELSOLAR"
 
     ],
 
@@ -508,7 +548,7 @@ SUPERSTAR_PORTFOLIO_REGISTRY: Dict[str, list[str]] = {
 
         "SAFARI", "SHIVALIK", "GRAVITA", "AMIORG", "ADFFOODS",
 
-        "REPRO", "YASHOPTICS", "GENUSPOWER", "TARC", "VINDHYATEL"
+        "YASHOPTICS", "TARC", "VINDHYATEL", "ARDEE", "SGFIN", "INDOSMC", "ACLD", "STOVEKRAFT"
 
     ],
 
@@ -516,7 +556,7 @@ SUPERSTAR_PORTFOLIO_REGISTRY: Dict[str, list[str]] = {
 
         "ZENITH", "NEOGEN", "PARAS", "RADICO", "DREAMFOLKS",
 
-        "TAJGVK", "DISHTV", "PTC", "RAYMOND", "DYNAMIC"
+        "TAJGVK", "DISHTV", "PTC", "RAYMOND", "DYNAMIC", "E2ERAIL", "ESDS", "TEGA", "SARDAEN"
 
     ],
 
@@ -528,7 +568,7 @@ SUPERSTAR_PORTFOLIO_REGISTRY: Dict[str, list[str]] = {
 
     "RAAMDEO_AGRAWAL": [
 
-        "MOTILALOFS", "APARINDS", "MAHABANK", "ZOMATO", "GLOBAL", "POLYMED"
+        "MOTILALOFS", "MAHSCOOTER", "APARINDS", "MAHABANK", "ZOMATO", "POLYMED"
 
     ],
 
@@ -541,6 +581,24 @@ SUPERSTAR_PORTFOLIO_REGISTRY: Dict[str, list[str]] = {
     "SUNIL_SINGHANIA": [
 
         "HGINFRA", "ROUTE", "MASTEK", "KPITTECH", "IONEXCHANG", "STYRENIX"
+
+    ],
+
+    "AKASH_BHANSHALI": [
+
+        "GREENLAM", "DBL", "GENUSPOWER", "IDFCFIRSTB", "WELCORP"
+
+    ],
+
+    "MADHUSUDAN_KELA": [
+
+        "MVELECTRO", "EMKAY", "RPTECH", "REPRO", "NIYOGIN", "BOMDYEING"
+
+    ],
+
+    "PULAK_PRASAD_NALANDA": [
+
+        "RATNAMANI", "PAGEIND", "HAVELLS", "BERGEPAINT"
 
     ],
 
@@ -574,27 +632,65 @@ def get_superstar_portfolio_symbols(superstar_name: str) -> list[str]:
 
 def match_smart_money_entity(name: str) -> Optional[str]:
 
-    """Matches a client or holder name against tracked ace investors and marquee institutions."""
+    """Matches a client or holder name against tracked ace investors and marquee institutions without collisions."""
 
-    clean_name = str(name or "").lower().strip()
+    clean_name = re.sub(r"[\.,\(\)\[\]]", " ", str(name or "").lower()).strip()
+
+    clean_name = re.sub(r"\s+", " ", clean_name)
 
     if not clean_name:
 
         return None
 
+    # 1. Prevent Grayzone/Operator FPIs from masquerading as bullish smart money
+
+    tri = classify_smart_money_entity(name)
+
+    if tri.get("tier") == "GRAYZONE_FPI_CAUTION":
+
+        return None
+
+    # 2. Match institutional Motilal Oswal Mutual Fund BEFORE individual Raamdeo Agrawal
+
+    if "motilal oswal" in clean_name and any(k in clean_name for k in ("mutual fund", "midcap", "small cap", "asset management", "mf")):
+
+        return "MOTILAL_OSWAL_MUTUAL_FUND"
+
     if ("raamdeo" in clean_name) or ("ramdeo" in clean_name and "agrawal" in clean_name) or ("motilal oswal" in clean_name):
 
         return "RAAMDEO_AGRAWAL"
 
-    if "mukul" in clean_name and ("agrawal" in clean_name or "agarwal" in clean_name):
+    # 3. Token-safe Vijay Kedia match (handles middle names e.g. Kishanchand/Kishanlal while rejecting Sushil Kedia)
+
+    tokens = set(clean_name.split())
+
+    if ("vijay" in tokens and "kedia" in tokens) or ("kedia securities" in clean_name):
+
+        return "VIJAY_KEDIA"
+
+    if "mukul" in tokens and ("agrawal" in tokens or "agarwal" in tokens):
 
         return "MUKUL_AGRAWAL"
 
+    if "sushil" in tokens and "kedia" in tokens:
+
+        return None
+
+    # 4. Word-boundary matching against TRACKED_SMART_MONEY_PATTERNS
+
     for entity, patterns in TRACKED_SMART_MONEY_PATTERNS.items():
 
-        if any(p in clean_name for p in patterns):
+        for p in patterns:
 
-            return entity
+            if re.search(r"\b" + re.escape(p) + r"\b", clean_name):
+
+                return entity
+
+    # 5. Fallback to unified Tri-Tier entity classification for newly added DIIs/FIIs/Whales
+
+    if tri.get("matched") and tri.get("canonical_name"):
+
+        return str(tri["canonical_name"])
 
     return None
 
@@ -1536,23 +1632,13 @@ def track_daily_bulk_deals(
 # ═════════════════════════════════════════════════════════════════════════════
 
 TRI_TIER_SMART_MONEY_REGISTRY: Dict[str, Dict[str, List[str]]] = {
-    "INDIVIDUAL": {
-        "RADHAKISHAN_DAMANI": ["radhakishan damani", "rk damani", "bright star investments", "damani"],
-        "ASHISH_KACHOLIA": ["ashish kacholia", "lucky investment managers", "lucky securities", "kacholia"],
-        "RAAMDEO_AGRAWAL": ["raamdeo agrawal", "ramdeo agarwal", "motilal oswal financial", "raamdeo agarwal"],
-        "MUKUL_AGRAWAL": ["mukul agrawal", "mukul mahavir agrawal"],
-        "VIJAY_KEDIA": ["vijay kedia", "vijay kishanlal kedia", "kedia securities"],
-        "AKASH_BHANSHALI": ["akash bhanshali", "enam holdings", "akash bhanshali group"],
-        "MADHUSUDAN_KELA": ["madhusudan kela", "mkventures", "madhu kela"],
-        "DOLLY_KHANNA": ["dolly khanna", "rajiv khanna"],
-        "PORINJU_VELIYATH": ["porinju veliyath", "equity intelligence"],
-        "SUNIL_SINGHANIA": ["sunil singhania", "abakkus", "abakkus asset manager", "abakkus growth fund"],
-        "NEMISH_SHAH": ["nemish shah"],
-        "ANIL_KUMAR_GOEL": ["anil kumar goel", "seema goel"],
-        "ASHISH_DHAWAN": ["ashish dhawan", "chrys capital"],
-        "BHAVOOK_TRIPATHI": ["bhavook tripathi"],
-        "RAKESH_JHUNJHUNWALA": ["rakesh jhunjhunwala", "rekha jhunjhunwala", "rare enterprises"],
-        "KENNETH_ANDRADE": ["kenneth andrade", "old bridge capital"],
+    "GRAYZONE_FPI_CAUTION": {
+        "ELARA_INDIA_OPPORTUNITIES": ["elara india opportunities", "elara capital mauritius"],
+        "ALBULA_INVESTMENT_FUND": ["albula investment fund"],
+        "CRESTA_FUND": ["cresta fund ltd", "cresta fund"],
+        "APMS_INVESTMENT_FUND": ["apms investment fund"],
+        "CRAFT_EMERGING_MARKET_FUND": ["craft emerging market fund"],
+        "MINERVA_VENTURES_FUND": ["minerva ventures fund"],
     },
     "DOMESTIC_DII": {
         "SBI_MUTUAL_FUND": ["sbi mutual fund", "sbi funds management", "sbi magnum", "sbi small cap fund", "sbi fund"],
@@ -1567,15 +1653,63 @@ TRI_TIER_SMART_MONEY_REGISTRY: Dict[str, Dict[str, List[str]]] = {
         "DSP_MUTUAL_FUND": ["dsp mutual fund", "dsp investment managers"],
         "MIRAE_ASSET_MUTUAL_FUND": ["mirae asset mutual fund", "mirae asset investment"],
         "BANDHAN_MUTUAL_FUND": ["bandhan mutual fund", "idfc mutual fund"],
-        "MOTILAL_OSWAL_MUTUAL_FUND": ["motilal oswal mutual fund", "motilal oswal asset management"],
-        "LIFE_INSURANCE_CORP_LIC": ["life insurance corporation of india", "lic of india", "lic"],
+        "MOTILAL_OSWAL_MUTUAL_FUND": ["motilal oswal mutual fund", "motilal oswal midcap", "motilal oswal small cap", "motilal oswal asset management"],
+        "WHITEOAK_CAPITAL": ["whiteoak capital", "white oak capital", "prashant khemka"],
+        "CANARA_ROBECO_MF": ["canara robeco mutual fund", "canara robeco asset"],
+        "360_ONE_ASSET": ["360 one asset", "360 one focused", "iifl asset management"],
+        "EDELWEISS_MF": ["edelweiss mutual fund", "edelweiss asset management"],
+        "TATA_MUTUAL_FUND": ["tata mutual fund", "tata asset management"],
+        "ADITYA_BIRLA_SUN_LIFE_MF": ["aditya birla sun life mutual fund", "birla sun life trustee"],
+        "LIFE_INSURANCE_CORP_LIC": ["life insurance corporation of india", "lic of india", "life insurance corporation"],
+        "SBI_LIFE_INSURANCE": ["sbi life insurance"],
+        "HDFC_LIFE_INSURANCE": ["hdfc life insurance"],
+        "ICICI_PRU_LIFE_INSURANCE": ["icici prudential life insurance"],
         "PRESIDENT_OF_INDIA_SOVEREIGN": ["president of india", "government of india", "ministry of finance"],
     },
+    "INDIVIDUAL": {
+        "RADHAKISHAN_DAMANI": ["radhakishan damani", "rk damani", "bright star investments", "derive trading", "gopikishan damani"],
+        "RAMESH_DAMANI": ["ramesh damani", "ramesh s damani"],
+        "ASHISH_KACHOLIA": ["ashish kacholia", "lucky investment managers", "lucky securities", "kacholia"],
+        "RAAMDEO_AGRAWAL": ["raamdeo agrawal", "ramdeo agarwal", "motilal oswal financial", "raamdeo agarwal"],
+        "MUKUL_AGRAWAL": ["mukul agrawal", "mukul agarwal", "mukul mahavir agrawal", "param capital"],
+        "VIJAY_KEDIA": ["vijay kedia", "vijay kishanchand kedia", "vijay kishanlal kedia", "kedia securities"],
+        "AKASH_BHANSHALI": ["akash bhanshali", "enam holdings", "akash bhanshali group"],
+        "MADHUSUDAN_KELA": ["madhusudan kela", "mkventures", "madhu kela"],
+        "DOLLY_KHANNA": ["dolly khanna", "rajiv khanna"],
+        "PORINJU_VELIYATH": ["porinju veliyath", "equity intelligence"],
+        "SUNIL_SINGHANIA": ["sunil singhania", "abakkus", "abakkus asset manager", "abakkus growth fund"],
+        "NEMISH_SHAH": ["nemish shah"],
+        "ANIL_KUMAR_GOEL": ["anil kumar goel", "seema goel"],
+        "ASHISH_DHAWAN": ["ashish dhawan", "chrys capital", "chryscapital"],
+        "BHAVOOK_TRIPATHI": ["bhavook tripathi"],
+        "RAKESH_JHUNJHUNWALA": ["rakesh jhunjhunwala", "rekha jhunjhunwala", "rare enterprises"],
+        "KENNETH_ANDRADE": ["kenneth andrade", "old bridge capital"],
+        "AJAY_UPADHYAYA": ["ajay upadhyaya", "ajay suryakant upadhyaya"],
+        "VIKAS_KHEMANI_CARNELIAN": ["vikas khemani", "carnelian asset", "carnelian structural"],
+        "PRASHANT_JAIN_3P": ["prashant jain", "3p investment managers", "3p india equity"],
+        "AZIM_PREMJI_FAMILY_OFFICE": ["prazim trading", "hasham investment", "zash traders", "azim premji"],
+        "WESTBRIDGE_CAPITAL": ["jwalamukhi investment", "westbridge crossover", "konark trust", "westbridge capital"],
+        "FAIRFAX_INDIA_PREM_WATSA": ["fih mauritius", "fairfax india", "hwic asia", "prem watsa"],
+        "MOHNISH_PABRAI": ["pabrai investment fund", "dalal street llc", "mohnish pabrai"],
+        "MALABAR_INVESTMENTS": ["malabar india fund", "malabar select fund", "sumeet nagar"],
+        "AUTHUM_SANJAY_DANGI": ["authum investment", "mentor capital", "sanjay dangi"],
+        "ALCHEMY_HIREN_VED": ["alchemy india long term", "alchemy capital", "hiren ved"],
+        "MARCELLUS_INVESTMENT": ["marcellus investment", "saurabh mukherjea"],
+        "BASANT_MAHESHWARI": ["basant maheshwari", "bm equity fund"],
+    },
     "FOREIGN_FII": {
-        "GOVERNMENT_OF_SINGAPORE_GIC": ["government of singapore", "gic private limited", "monetary authority of singapore", "mas"],
+        "PULAK_PRASAD_NALANDA": ["nalanda india fund", "nalanda india equity", "pulak prasad"],
+        "RAJIV_JAIN_GQG": ["gqg partners", "goldman sachs gqg", "rajiv jain"],
+        "SAMIR_ARORA_HELIOS": ["helios capital", "samir arora"],
+        "TEMASEK_HOLDINGS": ["aranda investments", "dunearn investments", "temasek holdings"],
+        "CPPIB_CANADA_PENSION": ["canada pension plan investment board", "cppib", "cdpq"],
+        "WASATCH_ADVISORS": ["wasatch emerging india", "wasatch micro cap", "wasatch advisors"],
+        "BAILLIE_GIFFORD": ["baillie gifford", "scottish mortgage"],
+        "STEADVIEW_CAPITAL": ["steadview capital"],
+        "GOVERNMENT_OF_SINGAPORE_GIC": ["government of singapore", "gic private limited", "monetary authority of singapore"],
         "NORGES_BANK_GPFG": ["norges bank", "government pension fund global", "gpfg"],
         "ABU_DHABI_INV_AUTHORITY_ADIA": ["abu dhabi investment authority", "adia", "platinum jasmine"],
-        "KUWAIT_INVESTMENT_AUTHORITY_KIA": ["kuwait investment authority", "kia"],
+        "KUWAIT_INVESTMENT_AUTHORITY_KIA": ["kuwait investment authority"],
         "VANGUARD_GROUP": ["vanguard", "vanguard emerging markets", "vanguard total international"],
         "BLACKROCK": ["blackrock", "ishares", "blackrock global"],
         "MORGAN_STANLEY": ["morgan stanley", "morgan stanley asia", "morgan stanley mauritius"],
@@ -1590,7 +1724,7 @@ TRI_TIER_SMART_MONEY_REGISTRY: Dict[str, Dict[str, List[str]]] = {
 
 
 def classify_smart_money_entity(name: str) -> Dict[str, Any]:
-    """Classifies a market participant into Individual Whale, Domestic DII, or Foreign FII."""
+    """Classifies a market participant into Individual Whale, Domestic DII, Foreign FII, or Grayzone Caution."""
     if not name or not isinstance(name, str):
         return {"matched": False, "canonical_name": None, "tier": "UNCLASSIFIED", "confidence": 0.0}
 
@@ -1598,7 +1732,18 @@ def classify_smart_money_entity(name: str) -> Dict[str, Any]:
     clean = re.sub(r"[\.,\(\)\[\]]", " ", clean)
     clean = re.sub(r"\s+", " ", clean).strip()
 
-    # Priority matching
+    # Token-safe Vijay Kedia match supporting arbitrary middle names while blocking Sushil Kedia
+    tokens = set(clean.split())
+    if ("vijay" in tokens and "kedia" in tokens) or ("kedia securities" in clean):
+        return {
+            "matched": True,
+            "canonical_name": "VIJAY_KEDIA",
+            "display_name": "Vijay Kedia",
+            "tier": "INDIVIDUAL",
+            "confidence": 0.95,
+        }
+
+    # Priority matching (Grayzone Caution & Domestic Institutional funds checked BEFORE individual surnames)
     for tier, entities in TRI_TIER_SMART_MONEY_REGISTRY.items():
         for canonical, aliases in entities.items():
             for alias in aliases:
@@ -1609,7 +1754,8 @@ def classify_smart_money_entity(name: str) -> Dict[str, Any]:
                         "canonical_name": canonical,
                         "display_name": canonical.replace("_", " ").title(),
                         "tier": tier,
-                        "confidence": 0.95 if alias in clean else 0.85
+                        "confidence": 0.95 if alias in clean else 0.85,
+                        "is_caution_fpi": tier == "GRAYZONE_FPI_CAUTION",
                     }
 
     return {

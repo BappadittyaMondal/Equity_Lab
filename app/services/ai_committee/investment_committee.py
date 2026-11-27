@@ -889,11 +889,244 @@ class VirtualInvestmentCommittee:
 
         return AgentOpinion(
             agent_name="Prashant Jain Lens",
-            role="Contrarian Value, 3-3-3 Discipline & Moated Free Cash Flow Compounding",
+            role="3P Investment Managers (Ex-HDFC AMC) — Contrarian Value, 3-3-3 Discipline & Moated FCF",
             vote=vote,
             conviction_weight=weight,
             key_findings=findings,
             risk_concerns=concerns
+        )
+
+    @classmethod
+    def quant_mf_vlrt_vector(cls, symbol: str, stock_data: Dict[str, Any]) -> AgentOpinion:
+        """Evaluates Quant MF (Sandeep Tandon) VLRT Framework: Valuation, Liquidity Z-score, Risk & Timing inflection."""
+        pe = float(stock_data.get("pe_ratio") or 24.0)
+        vol_z = float(stock_data.get("volume_z_score") or 1.2)
+        deliv_turn = float(stock_data.get("delivery_turnover_5d") or 1.5)
+        debt_eq = float(stock_data.get("debt_to_equity") or 0.3)
+        price = float(stock_data.get("current_price") or 100.0)
+        high_52w = float(stock_data.get("high_52w") or 120.0)
+        proximity = (price / high_52w) if high_52w > 0 else 0.85
+
+        findings, concerns = [], []
+        if vol_z >= 1.5 or deliv_turn >= 2.0:
+            findings.append(f"VLRT Liquidity Expansion: Volume Z={vol_z:.1f}, Delivery Turnover={deliv_turn:.1f}x signals institutional accumulation.")
+        else:
+            concerns.append(f"Muted Liquidity Impulse: Volume Z={vol_z:.1f} awaits VLRT liquidity ignition.")
+        if pe <= 35.0 and debt_eq <= 0.60:
+            findings.append(f"Balanced Risk & Valuation: P/E {pe:.1f}x with D/E {debt_eq:.2f}x.")
+        elif pe > 65.0:
+            concerns.append(f"VLRT Valuation Stretch: P/E {pe:.1f}x raises euphoric timing risk.")
+        if proximity >= 0.80:
+            findings.append(f"Adaptive Timing Strength: Trading at {proximity*100:.0f}% of 52W high.")
+
+        vote = "REJECT" if (pe > 75.0 and vol_z < 0.5) else ("CAUTION" if concerns else "APPROVE")
+        weight = 87.0 if vote == "APPROVE" else (62.0 if vote == "CAUTION" else 34.0)
+        return AgentOpinion(
+            agent_name="Quant MF (VLRT) Lens",
+            role="Quant Mutual Fund (Sandeep Tandon) — Adaptive Valuation, Liquidity, Risk & Timing",
+            vote=vote,
+            conviction_weight=weight,
+            key_findings=findings,
+            risk_concerns=concerns,
+        )
+
+    @classmethod
+    def motilal_mf_higrowth_vector(cls, symbol: str, stock_data: Dict[str, Any]) -> AgentOpinion:
+        """Evaluates Motilal Oswal MF Active Desk: Hi-Quality Hi-Growth earnings compounding (>20%)."""
+        sales_g = float(stock_data.get("sales_growth_3yr") or 18.0)
+        pat_g = float(stock_data.get("pat_growth_3yr") or 20.0)
+        roce = float(stock_data.get("roce_latest") or stock_data.get("roce_3yr") or 18.0)
+        pe = float(stock_data.get("pe_ratio") or 28.0)
+
+        findings, concerns = [], []
+        if pat_g >= 20.0 and sales_g >= 15.0:
+            findings.append(f"Hi-Growth Compounding: 3Y Sales +{sales_g:.1f}%, PAT +{pat_g:.1f}%.")
+        else:
+            concerns.append(f"Sub-Threshold Growth: Sales {sales_g:.1f}% / PAT {pat_g:.1f}% below 20% momentum hurdle.")
+        if roce >= 18.0:
+            findings.append(f"Quality Capital Efficiency: ROCE {roce:.1f}% validates durable economic profit.")
+        else:
+            concerns.append(f"Modest ROCE ({roce:.1f}%) below Hi-Quality threshold.")
+
+        vote = "REJECT" if (pat_g < 8.0 and roce < 12.0) else ("CAUTION" if concerns or pe > 80.0 else "APPROVE")
+        weight = 88.0 if vote == "APPROVE" else (63.0 if vote == "CAUTION" else 35.0)
+        return AgentOpinion(
+            agent_name="Motilal Oswal MF Lens",
+            role="Motilal Oswal MF Active Desk (Niket Shah / Ajay Khandelwal) — Hi-Quality Hi-Growth",
+            vote=vote,
+            conviction_weight=weight,
+            key_findings=findings,
+            risk_concerns=concerns,
+        )
+
+    @classmethod
+    def hdfc_mf_active_garp_vector(cls, symbol: str, stock_data: Dict[str, Any]) -> AgentOpinion:
+        """Evaluates Active HDFC MF Desk (Chirag Setalvad / Roshi Jain): Disciplined GARP & balance sheet durability."""
+        pe = float(stock_data.get("pe_ratio") or 22.0)
+        pat_g = float(stock_data.get("pat_growth_3yr") or 18.0)
+        roce = float(stock_data.get("roce_latest") or 18.0)
+        debt_eq = float(stock_data.get("debt_to_equity") or 0.25)
+        peg = (pe / pat_g) if pat_g > 0 else 3.0
+
+        findings, concerns = [], []
+        if peg <= 1.5 and roce >= 16.0:
+            findings.append(f"HDFC Active GARP Sweet-Spot: PEG {peg:.2f}x with ROCE {roce:.1f}%.")
+        elif peg > 2.5 or pe > 55.0:
+            concerns.append(f"Valuation Margin Eroded: PEG {peg:.2f}x / P/E {pe:.1f}x leaves thin margin of safety.")
+        if debt_eq <= 0.45:
+            findings.append(f"Prudent Leverage: D/E {debt_eq:.2f}x.")
+        else:
+            concerns.append(f"Balance Sheet Leverage ({debt_eq:.2f}x) raises cycle risk.")
+
+        vote = "REJECT" if (pe > 75.0 or (roce < 10.0 and debt_eq > 0.8)) else ("CAUTION" if concerns else "APPROVE")
+        weight = 89.0 if vote == "APPROVE" else (64.0 if vote == "CAUTION" else 34.0)
+        return AgentOpinion(
+            agent_name="HDFC MF Active GARP Lens",
+            role="HDFC Mutual Fund Active Desk (Chirag Setalvad / Roshi Jain) — Disciplined GARP",
+            vote=vote,
+            conviction_weight=weight,
+            key_findings=findings,
+            risk_concerns=concerns,
+        )
+
+    @classmethod
+    def sbi_mf_dii_anchor_vector(cls, symbol: str, stock_data: Dict[str, Any]) -> AgentOpinion:
+        """Evaluates SBI MF Active Desk (R. Srinivasan / Dinesh Balachandran): Institutional scale, CFO stamina & liquidity."""
+        mcap = float(stock_data.get("market_cap") or 5000.0)
+        cfo = float(stock_data.get("cfo_last_year") or 0.0)
+        roce = float(stock_data.get("roce_latest") or 16.0)
+
+        findings, concerns = [], []
+        if mcap >= 5000.0:
+            findings.append(f"Institutional Capacity Fit: Market cap Rs {mcap:.0f} Cr supports flagship DII deployment.")
+        else:
+            concerns.append(f"DII Liquidity Constraint: Market cap Rs {mcap:.0f} Cr below Rs 5,000 Cr institutional depth threshold.")
+        if cfo > 0 and roce >= 15.0:
+            findings.append(f"Cash & Capital Discipline: Positive CFO Rs {cfo:.1f} Cr and ROCE {roce:.1f}%.")
+        else:
+            concerns.append("Sub-institutional cash conversion or ROCE < 15%.")
+
+        vote = "REJECT" if (cfo <= 0 and roce < 10.0) else ("CAUTION" if concerns else "APPROVE")
+        weight = 88.0 if vote == "APPROVE" else (62.0 if vote == "CAUTION" else 36.0)
+        return AgentOpinion(
+            agent_name="SBI MF Anchor Lens",
+            role="SBI Mutual Fund Active Desk (R. Srinivasan / Dinesh Balachandran) — DII Liquidity & Quality",
+            vote=vote,
+            conviction_weight=weight,
+            key_findings=findings,
+            risk_concerns=concerns,
+        )
+
+    @classmethod
+    def sunil_singhania_meets_vector(cls, symbol: str, stock_data: Dict[str, Any]) -> AgentOpinion:
+        """Evaluates Sunil Singhania (Abakkus) MEETS Framework: Management, Earnings >15%, Events, Timing & Structural ROE."""
+        roe = float(stock_data.get("roe_latest") or 17.0)
+        pat_g = float(stock_data.get("pat_growth_3yr") or 18.0)
+        pe = float(stock_data.get("pe_ratio") or 22.0)
+        prom = float(stock_data.get("promoter_holding") or 50.0)
+
+        findings, concerns = [], []
+        if roe >= 15.0 and pat_g >= 15.0:
+            findings.append(f"MEETS Structural Threshold Met: ROE {roe:.1f}% with 3Y PAT growth {pat_g:.1f}%.")
+        else:
+            concerns.append(f"Earnings/ROE Lag: ROE {roe:.1f}% / PAT growth {pat_g:.1f}% below MEETS 15%+15% floor.")
+        if pe <= 30.0 and prom >= 45.0:
+            findings.append(f"Abakkus Valuation & Alignment: P/E {pe:.1f}x with {prom:.1f}% promoter skin-in-game.")
+        elif pe > 50.0:
+            concerns.append(f"Timing/Valuation Discipline Breach: P/E {pe:.1f}x leaves little upside re-rating room.")
+
+        vote = "REJECT" if (pe > 70.0 or roe < 10.0) else ("CAUTION" if concerns else "APPROVE")
+        weight = 89.0 if vote == "APPROVE" else (64.0 if vote == "CAUTION" else 35.0)
+        return AgentOpinion(
+            agent_name="Sunil Singhania (Abakkus) Lens",
+            role="Abakkus Asset Manager (MEETS Framework) — Mid/Small-Cap Structural Alpha",
+            vote=vote,
+            conviction_weight=weight,
+            key_findings=findings,
+            risk_concerns=concerns,
+        )
+
+    @classmethod
+    def kenneth_andrade_capcycle_vector(cls, symbol: str, stock_data: Dict[str, Any]) -> AgentOpinion:
+        """Evaluates Kenneth Andrade (Old Bridge Capital) Capital-Cycle Philosophy: Low debt, asset turns & cycle inflection."""
+        debt_eq = float(stock_data.get("debt_to_equity") or 0.25)
+        asset_turn = float(stock_data.get("asset_turnover") or 1.4)
+        cfo = float(stock_data.get("cfo_last_year") or 0.0)
+
+        findings, concerns = [], []
+        if asset_turn >= 1.2 and debt_eq <= 0.35:
+            findings.append(f"Capital-Cycle Survivor Profile: Asset turnover {asset_turn:.2f}x with lean D/E {debt_eq:.2f}x.")
+        else:
+            concerns.append(f"Capital Intensity / Leverage Risk: Asset turn {asset_turn:.2f}x, D/E {debt_eq:.2f}x.")
+        if cfo > 0:
+            findings.append(f"Downcycle Cash Generation: CFO Rs {cfo:.1f} Cr enables market-share capture.")
+        else:
+            concerns.append("Negative operating cash flow impairs capital-cycle survivability.")
+
+        vote = "REJECT" if (debt_eq > 1.0 and cfo <= 0) else ("CAUTION" if concerns else "APPROVE")
+        weight = 88.0 if vote == "APPROVE" else (63.0 if vote == "CAUTION" else 35.0)
+        return AgentOpinion(
+            agent_name="Kenneth Andrade (Old Bridge) Lens",
+            role="Old Bridge Capital — Capital-Cycle Inflection & Lean Balance Sheet Efficiency",
+            vote=vote,
+            conviction_weight=weight,
+            key_findings=findings,
+            risk_concerns=concerns,
+        )
+
+    @classmethod
+    def pulak_prasad_nalanda_vector(cls, symbol: str, stock_data: Dict[str, Any]) -> AgentOpinion:
+        """Evaluates Pulak Prasad (Nalanda India Fund) Evolutionary Value: High ROCE (>20%), zero debt & durable moat."""
+        roce = float(stock_data.get("roce_3yr") or stock_data.get("roce_latest") or 20.0)
+        debt_eq = float(stock_data.get("debt_to_equity") or 0.1)
+        pledged = float(stock_data.get("pledged_pct") or 0.0)
+
+        findings, concerns = [], []
+        if roce >= 20.0 and debt_eq <= 0.15:
+            findings.append(f"Nalanda Evolutionary Quality: 3Y ROCE {roce:.1f}% with virtually debt-free balance sheet (D/E {debt_eq:.2f}x).")
+        else:
+            concerns.append(f"Fails Nalanda Capital Filter: ROCE {roce:.1f}% (<20%) or leverage D/E {debt_eq:.2f}x (>0.15x).")
+        if pledged > 0.0:
+            concerns.append(f"Governance Elimination: Promoter pledge ({pledged:.1f}%) violates zero-compromise integrity filter.")
+
+        vote = "REJECT" if (roce < 14.0 or debt_eq > 0.50 or pledged > 5.0) else ("CAUTION" if concerns else "APPROVE")
+        weight = 92.0 if vote == "APPROVE" else (60.0 if vote == "CAUTION" else 28.0)
+        return AgentOpinion(
+            agent_name="Pulak Prasad (Nalanda) Lens",
+            role="Nalanda India Fund — Evolutionary High-ROCE Zero-Debt Permanent Owners",
+            vote=vote,
+            conviction_weight=weight,
+            key_findings=findings,
+            risk_concerns=concerns,
+        )
+
+    @classmethod
+    def rajeev_thakkar_ppfas_vector(cls, symbol: str, stock_data: Dict[str, Any]) -> AgentOpinion:
+        """Evaluates Rajeev Thakkar (PPFAS) Philosophy: Owner earnings, FCF yield, governance purity & downside margin of safety."""
+        cfo = float(stock_data.get("cfo_last_year") or 0.0)
+        fcf = float(stock_data.get("fcf_last_year") or cfo * 0.6)
+        pe = float(stock_data.get("pe_ratio") or 22.0)
+        pledged = float(stock_data.get("pledged_pct") or 0.0)
+
+        findings, concerns = [], []
+        if fcf > 0 and pe <= 30.0:
+            findings.append(f"PPFAS Downside Protection: Positive FCF Rs {fcf:.1f} Cr at reasonable P/E {pe:.1f}x.")
+        elif pe > 50.0 or fcf <= 0:
+            concerns.append(f"Insufficient Margin of Safety: P/E {pe:.1f}x or FCF Rs {fcf:.1f} Cr.")
+        if pledged == 0.0:
+            findings.append("Zero Promoter Pledge Governance Hygiene.")
+        else:
+            concerns.append(f"Promoter Pledging ({pledged:.1f}%) triggers governance caution.")
+
+        vote = "REJECT" if (pledged > 10.0 or (fcf <= 0 and pe > 45.0)) else ("CAUTION" if concerns else "APPROVE")
+        weight = 90.0 if vote == "APPROVE" else (63.0 if vote == "CAUTION" else 32.0)
+        return AgentOpinion(
+            agent_name="Rajeev Thakkar (PPFAS) Lens",
+            role="Parag Parikh Flexi Cap (PPFAS) — Downside Protection, FCF & Governance Purity",
+            vote=vote,
+            conviction_weight=weight,
+            key_findings=findings,
+            risk_concerns=concerns,
         )
 
     @classmethod
@@ -1082,9 +1315,10 @@ class VirtualInvestmentCommittee:
         cls,
         symbol: str,
         stock_data: Optional[Dict[str, Any]] = None,
-        requested_members: Optional[List[str]] = None
+        requested_members: Optional[List[str]] = None,
+        include_extended_cohort: bool = False,
     ) -> Dict[str, Any]:
-        """Runs the 10-Member Master Investor Council Boardroom debate across superstar investors and top mutual fund managers."""
+        """Runs the Master Investor Council debate (10 Core default vectors + optional Extended Institutional Cohort)."""
         import os
         is_offline = os.getenv("OFFLINE_TEST_MODE", "false").lower() == "true"
         norm_sym = normalize_symbol(symbol)
@@ -1148,8 +1382,8 @@ class VirtualInvestmentCommittee:
                     "meta": create_meta_header(source="Master Investor Council")
                 }
 
-        # Available 10 council vectors
-        ALL_VECTORS = {
+        # Core 10 default council vectors (preserved exact default count for backwards compatibility)
+        CORE_VECTORS = {
             "VIJAY_KEDIA": lambda: cls.kedia_smile_vector(clean_sym, data),
             "ASHISH_KACHOLIA": lambda: cls.kacholia_scalability_vector(clean_sym, data),
             "MUKUL_AGRAWAL": lambda: cls.agrawal_inflection_vector(clean_sym, data),
@@ -1162,30 +1396,86 @@ class VirtualInvestmentCommittee:
             "SANKARAN_NAREN": lambda: cls.sankaran_naren_cycle_vector(clean_sym, data),
         }
 
+        EXTENDED_INSTITUTIONAL_VECTORS = {
+            "PRASHANT_JAIN_3P": lambda: cls.prashant_jain_contrarian_vector(clean_sym, data),
+            "QUANT_MF": lambda: cls.quant_mf_vlrt_vector(clean_sym, data),
+            "QUANT_MUTUAL_FUND": lambda: cls.quant_mf_vlrt_vector(clean_sym, data),
+            "MOTILAL_MF": lambda: cls.motilal_mf_higrowth_vector(clean_sym, data),
+            "MOTILAL_OSWAL_MUTUAL_FUND": lambda: cls.motilal_mf_higrowth_vector(clean_sym, data),
+            "HDFC_MF": lambda: cls.hdfc_mf_active_garp_vector(clean_sym, data),
+            "HDFC_MUTUAL_FUND": lambda: cls.hdfc_mf_active_garp_vector(clean_sym, data),
+            "SBI_MF": lambda: cls.sbi_mf_dii_anchor_vector(clean_sym, data),
+            "SBI_MUTUAL_FUND": lambda: cls.sbi_mf_dii_anchor_vector(clean_sym, data),
+            "SUNIL_SINGHANIA": lambda: cls.sunil_singhania_meets_vector(clean_sym, data),
+            "KENNETH_ANDRADE": lambda: cls.kenneth_andrade_capcycle_vector(clean_sym, data),
+            "PULAK_PRASAD": lambda: cls.pulak_prasad_nalanda_vector(clean_sym, data),
+            "PULAK_PRASAD_NALANDA": lambda: cls.pulak_prasad_nalanda_vector(clean_sym, data),
+            "RAJEEV_THAKKAR": lambda: cls.rajeev_thakkar_ppfas_vector(clean_sym, data),
+            "PARAG_PARIKH_PPFAS": lambda: cls.rajeev_thakkar_ppfas_vector(clean_sym, data),
+        }
+
+        EXTENDED_CANONICAL_KEYS = [
+            "QUANT_MF",
+            "MOTILAL_MF",
+            "HDFC_MF",
+            "SBI_MF",
+            "SUNIL_SINGHANIA",
+            "KENNETH_ANDRADE",
+            "PULAK_PRASAD",
+            "RAJEEV_THAKKAR",
+        ]
+
+        ALL_VECTORS = {**CORE_VECTORS, **EXTENDED_INSTITUTIONAL_VECTORS}
+
         # Filter vectors if requested
         if requested_members and isinstance(requested_members, list):
-            active_keys = [k.upper().strip() for k in requested_members if k.upper().strip() in ALL_VECTORS]
+            active_keys = []
+            seen_req = set()
+            for req in requested_members:
+                k = req.upper().strip()
+                if k in ALL_VECTORS and k not in seen_req:
+                    active_keys.append(k)
+                    seen_req.add(k)
             if not active_keys:
-                active_keys = list(ALL_VECTORS.keys())
+                active_keys = list(CORE_VECTORS.keys())
+        elif include_extended_cohort:
+            active_keys = list(CORE_VECTORS.keys()) + EXTENDED_CANONICAL_KEYS
         else:
-            active_keys = list(ALL_VECTORS.keys())
+            active_keys = list(CORE_VECTORS.keys())
 
         opinions = [ALL_VECTORS[k]() for k in active_keys]
 
-        # Vote and consensus aggregation
-        approve_count = sum(1 for op in opinions if op.vote == "APPROVE")
-        caution_count = sum(1 for op in opinions if op.vote == "CAUTION")
-        reject_count = sum(1 for op in opinions if op.vote == "REJECT")
-        avg_conviction = sum(op.conviction_weight for op in opinions) / len(opinions)
+        # Micro-Cap Cohort Isolation Guardrail:
+        # On <5,000 Cr small/micro-caps, mega-DII/FII liquidity thresholds remain advisory only
+        # so institutional size mandates do not vote-skew or kill valid early-stage compounders.
+        mcap_cr = float(data.get("market_cap") or 2500.0)
+        large_cap_only_advisory = {
+            "SBI MF Anchor Lens",
+            "HDFC MF Active GARP Lens",
+            "Pulak Prasad (Nalanda) Lens",
+            "Rajeev Thakkar (PPFAS) Lens",
+        }
+        if include_extended_cohort and mcap_cr < 5000.0:
+            voting_opinions = [op for op in opinions if op.agent_name not in large_cap_only_advisory]
+            if not voting_opinions:
+                voting_opinions = opinions
+        else:
+            voting_opinions = opinions
+
+        # Vote and consensus aggregation over eligible voting cohort
+        approve_count = sum(1 for op in voting_opinions if op.vote == "APPROVE")
+        caution_count = sum(1 for op in voting_opinions if op.vote == "CAUTION")
+        reject_count = sum(1 for op in voting_opinions if op.vote == "REJECT")
+        avg_conviction = sum(op.conviction_weight for op in voting_opinions) / len(voting_opinions)
 
         op_map = {op.agent_name: op for op in opinions}
 
         # Consensus Decision Resolution
-        if reject_count >= max(2, int(len(opinions) * 0.40)) or avg_conviction < 50.0:
+        if reject_count >= max(2, int(len(voting_opinions) * 0.40)) or avg_conviction < 50.0:
             council_decision = "REJECT_INVESTMENT"
-        elif approve_count == len(opinions):
+        elif approve_count == len(voting_opinions):
             council_decision = "GRAND_COUNCIL_UNANIMOUS_MULTIBAGGER"
-        elif approve_count >= int(len(opinions) * 0.70):
+        elif approve_count >= int(len(voting_opinions) * 0.70):
             council_decision = "HIGH_CONVICTION_SUPERSTAR_CONSENSUS"
         elif ("Raamdeo Agrawal Lens" in op_map and op_map["Raamdeo Agrawal Lens"].vote == "APPROVE") and \
              ("Dr. Anil Lamba Lens" in op_map and op_map["Dr. Anil Lamba Lens"].vote == "APPROVE") and \
