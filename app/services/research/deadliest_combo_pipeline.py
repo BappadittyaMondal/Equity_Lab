@@ -70,11 +70,11 @@ COMPOSITE_WEIGHTS = {
 # Hard Gate Disqualifiers (instant elimination, no scoring)
 # ─────────────────────────────────────────────────────────────────────────────
 
-def _check_hard_gates(fundamentals: Dict[str, Any]) -> Optional[str]:
+def _check_hard_gates(fundamentals: Dict[str, Any], max_mcap_cr: float = 15000.0) -> Optional[str]:
     """Return disqualification reason string, or None if all gates pass.
 
     Hard constraints (Phase 173 Institutional Hardened):
-    - MCap between ₹150 Cr and ₹15,000 Cr
+    - MCap between ₹150 Cr and ₹15,000 Cr (or explicit max_mcap_cr up to ₹50,000 Cr for T1–T5 scans)
     - D/E <= 0.35 (inclusive)
     - Promoter pledge <= 5.0% (inclusive)
     - ROCE >= 20.0% (inclusive)
@@ -88,21 +88,26 @@ def _check_hard_gates(fundamentals: Dict[str, Any]) -> Optional[str]:
 
     if mcap_cr < 150.0:
         return f"MCap ₹{mcap_cr:.0f} Cr < ₹150 Cr minimum"
-    if mcap_cr > 15000.0:
-        return f"MCap ₹{mcap_cr:.0f} Cr > ₹15,000 Cr maximum"
+    if mcap_cr > float(max_mcap_cr):
+        return f"MCap ₹{mcap_cr:.0f} Cr > ₹{float(max_mcap_cr):,.0f} Cr maximum"
 
     sector = str(fundamentals.get("sector") or fundamentals.get("industry") or "").upper().strip()
     is_lending_bfsi = any(b in sector for b in ("BANK", "NBFC", "LENDING", "HOUSING FINANCE"))
     if is_lending_bfsi:
         return f"OUT_OF_SCOPE_V1: Sector '{sector}' is a financial lending institution (requires banking asset-quality gates, not industrial D/E)"
 
-    d_e = fundamentals.get("debt_to_equity", 0.0) or 0.0
-    try:
-        d_e_val = float(d_e)
-    except (ValueError, TypeError):
-        d_e_val = 0.0
-    if d_e_val > 0.35:
-        return f"D/E {d_e_val:.2f} > 0.35 threshold"
+    d_e_raw = fundamentals.get("debt_to_equity")
+    if d_e_raw is not None:
+        try:
+            d_e_val = float(d_e_raw)
+        except (ValueError, TypeError):
+            d_e_val = None
+        if d_e_val is not None and d_e_val > 0.35:
+            return f"D/E {d_e_val:.2f} > 0.35 threshold"
+
+    # Strict 0% tolerance exclusively for fresh/unreported live SEBI SAST Reg 31 or offshore HoldCo pledges
+    if bool(fundamentals.get("sast_reg31_live_pledge")) or bool(fundamentals.get("holdco_offshore_pledge")):
+        return "Live SEBI SAST Reg 31 / offshore HoldCo promoter encumbrance detected"
 
     pledged = fundamentals.get("pledged_pct")
     if pledged is not None:
@@ -155,15 +160,19 @@ def _check_hard_gates(fundamentals: Dict[str, Any]) -> Optional[str]:
         except (ValueError, TypeError):
             pass
 
-    # Phase 175: 3-Year Cumulative Cash Flow Realization Gate (CFO/PAT >= 0.70x)
+    # Phase 175/227: 3-Year Cumulative Cash Flow Realization Gate (avoid fake pat_last*3.0 growth magnification)
     cfo_3y = fundamentals.get("cfo_3yr") or fundamentals.get("cfo_cumulative_3yr")
     pat_last = fundamentals.get("net_profit_last_year") or fundamentals.get("pat_latest")
     pat_3y = fundamentals.get("pat_3yr") or fundamentals.get("pat_cumulative_3yr")
-    if pat_3y is None and pat_last is not None:
-        try:
-            pat_3y = float(pat_last) * 3.0
-        except (ValueError, TypeError):
-            pat_3y = None
+    cfo_last = fundamentals.get("cfo_last_year") or fundamentals.get("cfo")
+
+    if pat_3y is None:
+        annual_pats = fundamentals.get("pat_annual_3y_list")
+        if isinstance(annual_pats, (list, tuple)) and len(annual_pats) >= 3:
+            try:
+                pat_3y = sum(float(x) for x in annual_pats[:3])
+            except (ValueError, TypeError):
+                pat_3y = None
 
     if cfo_3y is not None:
         try:
@@ -176,6 +185,9 @@ def _check_hard_gates(fundamentals: Dict[str, Any]) -> Optional[str]:
                     cum_conv = cfo_3y_val / pat_3y_val
                     if cum_conv < 0.70:
                         return f"3Y Cumulative CFO/PAT {cum_conv:.2f}x < 0.70x institutional floor (receivable / working capital trap)"
+            elif cfo_last is not None and pat_last is not None and float(pat_last) > 0.0:
+                if (float(cfo_last) / float(pat_last)) < 0.70:
+                    return f"1Y CFO/PAT {float(cfo_last) / float(pat_last):.2f}x < 0.70x floor"
         except (ValueError, TypeError):
             pass
 
@@ -209,17 +221,19 @@ def calculate_continuous_q_bounds(fundamentals: Dict[str, Any]) -> Tuple[float, 
         cfo_pat = fundamentals.get("cfo_ttm_pat")
 
     pledged = fundamentals.get("pledged_pct")
-    pledge_val = float(pledged) if (pledged is not None and str(pledged).replace('.', '', 1).isdigit()) else 0.0
-    d_e = fundamentals.get("debt_to_equity", 0.0) or 0.0
-
     try:
-        de_val = float(d_e)
+        pledge_val: Optional[float] = float(pledged) if pledged is not None else None
     except (ValueError, TypeError):
-        de_val = 0.0
+        pledge_val = None
+    d_e = fundamentals.get("debt_to_equity")
+    try:
+        de_val: Optional[float] = float(d_e) if d_e is not None else None
+    except (ValueError, TypeError):
+        de_val = None
 
-    # Per-term clipping with scale parameters D0=0.50, P0=10.0
-    tp = max(0.0, min(1.0, 1.0 - (pledge_val / 10.0)))
-    td = max(0.0, min(1.0, 1.0 - (de_val / 0.50)))
+    # Per-term clipping with scale parameters D0=0.50, P0=10.0; unknown pledge/debt -> neutral 0.50 (no free 1.0 credit)
+    tp = 0.50 if pledge_val is None else max(0.0, min(1.0, 1.0 - (pledge_val / 10.0)))
+    td = 0.50 if de_val is None else max(0.0, min(1.0, 1.0 - (de_val / 0.50)))
 
     def _q_from_cfo(tc_val: float) -> float:
         raw = 0.40 * tc_val + 0.30 * tp + 0.30 * td
@@ -534,6 +548,7 @@ def _run_deadliest_combo_pipeline_core(
     enforce_portfolio_constraints: bool = True,
     max_sector_exposure: float = 0.30,
     disqualify_stage_4: bool = False,
+    max_mcap_cr: float = 15000.0,
 ) -> Tuple[List[DeadliestComboResult], List[DeadliestComboResult]]:
     """Run the full Deadliest Combination pipeline on a list of tickers.
 
@@ -638,7 +653,7 @@ def _run_deadliest_combo_pipeline_core(
         company_name = fundamentals.get("company_name", symbol)
 
         # ── Stage 2: Hard Gates ──────────────────────────────────────────
-        dq_reason = _check_hard_gates(fundamentals)
+        dq_reason = _check_hard_gates(fundamentals, max_mcap_cr=max_mcap_cr)
         if dq_reason:
             disqualified.append(DeadliestComboResult(
                 symbol=symbol, company_name=company_name,
@@ -652,7 +667,14 @@ def _run_deadliest_combo_pipeline_core(
 
         # ── Stage 3: Multibagger Engine (100-point scoring) ──────────────
         try:
-            mb_result = InstitutionalMultibaggerEngine.evaluate_company(fundamentals)
+            sv_eval = None
+            try:
+                from app.services.strategies.shareholding_pattern import evaluate_shareholding_pattern
+                sv_res = evaluate_shareholding_pattern(symbol, shareholding_data=fundamentals)
+                sv_eval = sv_res.get("phantom_superstar_gate")
+            except Exception:
+                sv_eval = None
+            mb_result = InstitutionalMultibaggerEngine.evaluate_company(fundamentals, shareholding_verdict=sv_eval)
             mb_score = mb_result.get("overall_score", 0.0)
             lifecycle = mb_result.get("lifecycle_stage", "UNKNOWN")
             launchpad = mb_result.get("launchpad_readiness", {}).get("label", "UNKNOWN")
@@ -683,8 +705,10 @@ def _run_deadliest_combo_pipeline_core(
         dma50_val_tbqe = float(fundamentals.get("dma_50") or 0.0)
         dma200_val_tbqe = float(fundamentals.get("dma_200") or 0.0)
         is_broken_ma_tbqe = (price_val_tbqe < dma50_val_tbqe and price_val_tbqe < dma200_val_tbqe and dma200_val_tbqe > 0)
+        r200_tbqe = (price_val_tbqe / dma200_val_tbqe) if (dma200_val_tbqe > 0 and price_val_tbqe > 0) else 1.0
+        is_shallow_stage4 = (r200_tbqe < 0.94) and not (price_val_tbqe > dma50_val_tbqe and r200_tbqe >= 0.90)
 
-        if disqualify_stage_4 and (is_stage_4 or (is_broken_ma_tbqe and d52_pct_tbqe >= 40.0)):
+        if disqualify_stage_4 and (is_stage_4 or (is_broken_ma_tbqe and (d52_pct_tbqe >= 40.0 or is_shallow_stage4))):
             dq_msg = f"STAGE_4_MARKDOWN_VETO: Price {price_val_tbqe:.2f} is in Stage 4 Downtrend below 50/200 DMA with {d52_pct_tbqe:.1f}% drawdown from ATH (falling knife). Reclassified as Turnaround Watchlist."
             disqualified.append(DeadliestComboResult(
                 symbol=symbol, company_name=company_name,
@@ -731,14 +755,27 @@ def _run_deadliest_combo_pipeline_core(
         segmented_info = _get_segmented_thresholds(mcap_cr)
         headroom_delivery = _calculate_headroom_and_delivery(fundamentals)
 
-        # ── Stage 7: Forensic Audit ──────────────────────────────────────
+        # ── Stage 7: Forensic Audit (Full BS/CFO/ALM payload forwarded) ─────────
         try:
             forensic_result = forensic.audit_equity(
                 symbol=symbol,
+                related_party_pct=fundamentals.get("related_party_pct"),
+                auditor_resigned_recently=fundamentals.get("auditor_resigned_recently"),
+                net_income_3y_cagr=fundamentals.get("pat_growth_3yr"),
+                ocf_3y_cagr=fundamentals.get("cfo_3y_cagr"),
                 shares_latest=fundamentals.get("shares_count"),
                 shares_3y_ago=fundamentals.get("shares_count_10yr_back"),
                 split_adjustment_factor=float(fundamentals.get("split_adjustment_factor") or fundamentals.get("split_factor") or 1.0),
                 series_basis=str(fundamentals.get("series_basis") or "UNKNOWN"),
+                dso=fundamentals.get("dso"),
+                sector=str(fundamentals.get("sector") or fundamentals.get("industry") or ""),
+                short_term_borrowings_cr=fundamentals.get("short_term_borrowings_cr") or fundamentals.get("borrowings_cr"),
+                cash_cr=fundamentals.get("cash_and_equivalents") or fundamentals.get("cash_cr"),
+                cfo_1y_cr=fundamentals.get("cfo_last_year") or fundamentals.get("cfo_1y_cr"),
+                spv_interest_dividend_pct_rev=fundamentals.get("spv_interest_dividend_pct_rev") or fundamentals.get("other_income_pct"),
+                consolidated_fcf_cr=fundamentals.get("consolidated_fcf_cr"),
+                current_ratio=fundamentals.get("current_ratio"),
+                rating_cliff_detected=fundamentals.get("rating_cliff_detected"),
             )
             if forensic_result.governance_veto:
                 forensic_verdict = "RED_FLAG_VETO"
@@ -772,6 +809,25 @@ def _run_deadliest_combo_pipeline_core(
         potential = min(1.0, max(0.01, mb_normalized * (omega ** 0.10)))
         timing = min(1.0, max(0.01, tbqe_raw))
         ceiling_factor = min(1.0, max(0.05, rc_normalized))
+
+        # 3-Pillar ValueSafety (0.40/0.30/0.30) + Entity-Event Shields (NCLT 403:1000, Sec 34 JV, post-buyback MCap)
+        _vs_audit = evaluate_value_safety_and_entity_shields(
+            potential_norm=potential,
+            timing_norm=timing,
+            pe_ratio=fundamentals.get("pe_ratio") or fundamentals.get("pe"),
+            cfo_pat=fundamentals.get("cfo_pat") or fundamentals.get("cfo_pat_ratio"),
+            fundamentals=fundamentals,
+        )
+        fundamentals["value_safety_entity_audit"] = _vs_audit
+        if _vs_audit.get("entity_disqualifier"):
+            disqualified.append(DeadliestComboResult(
+                symbol=symbol, company_name=company_name,
+                hard_gate_pass=False,
+                disqualification_reason=_vs_audit["entity_disqualifier"],
+                composite_score=0.0,
+                fundamentals=fundamentals,
+            ))
+            continue
 
         # Deadliest Score = 100 * (Potential^0.55 * Timing^0.30 * CeilingFactor^0.15) * Q_continuous
         # Phase 188: Timing Damping Multiplier to prevent sub-unity powers from inflating failing technical timing
@@ -939,6 +995,7 @@ def run_deadliest_combo_pipeline(
     enforce_portfolio_constraints: bool = True,
     max_sector_exposure: float = 0.30,
     disqualify_stage_4: bool = True,  # Phase 198 C6 fix: default True — Stage-4 stocks are NEVER safe entries
+    max_mcap_cr: float = 15000.0,
 ) -> List[DeadliestComboResult]:
     """Run the full Deadliest Combination pipeline on a list of tickers.
 
@@ -953,6 +1010,7 @@ def run_deadliest_combo_pipeline(
         enforce_portfolio_constraints=enforce_portfolio_constraints,
         max_sector_exposure=max_sector_exposure,
         disqualify_stage_4=disqualify_stage_4,
+        max_mcap_cr=max_mcap_cr,
     )
     return ranked
 
@@ -965,6 +1023,7 @@ def run_deadliest_combo_pipeline_with_audit(
     enforce_portfolio_constraints: bool = True,
     max_sector_exposure: float = 0.30,
     disqualify_stage_4: bool = True,  # Phase 198 C6 fix: default True in public API
+    max_mcap_cr: float = 15000.0,
 ) -> Tuple[List[DeadliestComboResult], List[DeadliestComboResult]]:
     """Same as run_deadliest_combo_pipeline, but returns (ranked_results, disqualified_list)."""
     return _run_deadliest_combo_pipeline_core(
@@ -975,6 +1034,7 @@ def run_deadliest_combo_pipeline_with_audit(
         enforce_portfolio_constraints=enforce_portfolio_constraints,
         max_sector_exposure=max_sector_exposure,
         disqualify_stage_4=disqualify_stage_4,
+        max_mcap_cr=max_mcap_cr,
     )
 
 
@@ -1018,6 +1078,39 @@ def format_pipeline_report(
     lines.append("- **Operating Leverage Convexity Omega**: Range `[1.0, 2.5]` boosting operating acceleration.")
 
     return "\n".join(lines)
+
+
+def evaluate_value_safety_and_entity_shields(
+    potential_norm: float,
+    timing_norm: float,
+    pe_ratio: Optional[float] = None,
+    cfo_pat: Optional[float] = None,
+    fundamentals: Optional[Dict[str, Any]] = None,
+) -> Dict[str, Any]:
+    """Evaluate 3-pillar ValueSafety (0.40/0.30/0.30) plus NCLT 403:1000, Sec 34 JV, and post-buyback shields."""
+    fdata = fundamentals or {}
+    pe_v = float(pe_ratio) if pe_ratio is not None else 25.0
+    cfo_v = float(cfo_pat) if cfo_pat is not None else 0.80
+    value_safety = min(1.0, max(0.05, (45.0 / max(10.0, pe_v)) * 0.55 + min(1.2, max(0.0, cfo_v)) * 0.35))
+    triple_score = round(100.0 * ((max(0.01, potential_norm) ** 0.40) * (max(0.01, timing_norm) ** 0.30) * (value_safety ** 0.30)), 2)
+
+    disq_reason = None
+    flags: List[str] = []
+    if fdata.get("nclt_403_1000_amalgamation"):
+        disq_reason = "ENTITY_SHIELD_VETO: Active 403:1000 NCLT amalgamation restructuring shell excluded."
+        flags.append(disq_reason)
+    if fdata.get("sec34_stayed_jv_award_cr"):
+        flags.append(f"SEC34_JV_HAIRCUT: Pending Section 34 stayed JV award (₹{float(fdata['sec34_stayed_jv_award_cr']):.1f} Cr) excluded from core EBITDA.")
+    post_buyback_shares = fdata.get("post_buyback_shares")
+    cmp_v = fdata.get("current_price") or fdata.get("cmp")
+    post_mcap = round(float(cmp_v) * float(post_buyback_shares), 2) if (post_buyback_shares and cmp_v) else None
+    return {
+        "value_safety_factor": round(value_safety, 4),
+        "triple_engine_040_030_030_score": triple_score,
+        "entity_disqualifier": disq_reason,
+        "entity_shield_flags": flags,
+        "post_buyback_effective_mcap": post_mcap,
+    }
 
 
 def save_pipeline_report(

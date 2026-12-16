@@ -25,30 +25,25 @@ class FootnoteRPTAuditor:
         clean_sym = norm_sym.replace(".NS", "").replace(".BO", "").upper()
 
         data = rpt_data or {}
-        
-        # Default profiles for key universe stocks if no external data provided
+
         if not data:
-            if clean_sym in ("SHILCHAR", "HBLPOWER", "FORCEMOT"):
-                data = {
-                    "rpt_revenue_pct": 2.5,
-                    "promoter_pledged_pct": 0.0,
-                    "auditor_qualification": None,
-                    "contingent_liabilities_pct_networth": 4.0
-                }
-            elif clean_sym in ("WAAREEENER", "COFORGE"):
-                data = {
-                    "rpt_revenue_pct": 12.0,
-                    "promoter_pledged_pct": 0.0,
-                    "auditor_qualification": None,
-                    "contingent_liabilities_pct_networth": 18.0
-                }
-            else:
-                data = {
-                    "rpt_revenue_pct": 5.0,
-                    "promoter_pledged_pct": 0.0,
-                    "auditor_qualification": None,
-                    "contingent_liabilities_pct_networth": 8.0
-                }
+            # Never fabricate clean RPT / audit governance when filings are absent
+            return {
+                "symbol": clean_sym,
+                "data_mode": "INSUFFICIENT_DATA",
+                "governance_score": None,
+                "governance_status": "UNVERIFIED",
+                "governance_penalty": 0.0,
+                "risk_flags": [
+                    "UNVERIFIED_GOVERNANCE: No Form AOC-2 related-party transactions or auditor report footnotes available."
+                ],
+                "audit_summary": (
+                    f"Footnote & Governance Audit UNVERIFIED for {clean_sym}: "
+                    "no Form AOC-2 RPT, pledge, or auditor footnote disclosure data supplied or ingested."
+                ),
+                "executed_at": get_ist_now_str(),
+                "meta": create_meta_header(source=f"Footnote & RPT Governance Auditor ({clean_sym}) [UNVERIFIED]"),
+            }
 
         rpt_pct = data.get("rpt_revenue_pct", 0.0)
         pledged_pct = data.get("promoter_pledged_pct", 0.0)

@@ -92,19 +92,22 @@ def test_arbiter_subagent_critical_red_flag_veto(monkeypatch):
     from app.services.intelligence.sub_agents import ForensicAuditorSubAgent
     from app.services.intelligence.event_extractor import SubAgentAuditReport, QualitativeEvidenceFinding, FindingSeverity
 
-    def mock_evaluate(self, symbol, snap=None):
+    def mock_evaluate(self, symbol, ownership_snapshot=None):
         return SubAgentAuditReport(
+            agent_id="FORENSIC_AUDITOR",
             agent_name="ForensicAuditorSubAgent",
             symbol=symbol,
+            executed_at="2026-11-30T10:00:00Z",
+            summary_verdict="CRITICAL_RED_FLAG: High promoter pledge detected",
             findings=[
                 QualitativeEvidenceFinding(
-                    category="GOVERNANCE_FRAUD",
                     finding="High promoter pledge exceeding critical threshold",
+                    evidence="Promoter pledge exceeds critical governance threshold in mock BSE filing.",
                     severity=FindingSeverity.CRITICAL_RED_FLAG,
                     confidence=0.95,
-                    source_tag="BSE_FILING"
+                    source="BSE_FILING",
                 )
-            ]
+            ],
         )
 
     monkeypatch.setattr(ForensicAuditorSubAgent, "evaluate", mock_evaluate)

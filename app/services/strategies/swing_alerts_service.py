@@ -37,13 +37,15 @@ def get_swing_trade_alerts(symbols: Optional[List[str]] = None) -> SwingTradeAle
     alerts: List[SwingTradeAlertItem] = []
     now_iso = datetime.now(timezone.utc).isoformat()
 
-    # 0. Evaluate Macro Market Regime (§Phase 99 CRO Fiduciary Gating)
+    # 0. Evaluate Macro Market Regime (§Phase 99 CRO Fiduciary Gating + Phase 221 Breadth Bifurcation)
     macro_regime = "DATA_UNAVAILABLE"
     is_macro_regime_favorable = True
+    is_breadth_divergent = False
     try:
         regime_res = classify_market_regime("^NSEI")
         if regime_res:
             macro_regime = regime_res.regime_code
+            is_breadth_divergent = bool(getattr(regime_res, "breadth_divergence_flag", False))
             if regime_res.regime_code in ("R4_BEAR_TREND", "R5_PANIC_STRESS"):
                 is_macro_regime_favorable = False
             elif regime_res.regime_code in ("R1_BULL_TREND", "R2_BULL_VOLATILE", "R6_RECOVERY_TRANSITION"):
@@ -151,6 +153,9 @@ def get_swing_trade_alerts(symbols: Optional[List[str]] = None) -> SwingTradeAle
                     edge_str = "P(+10% 20D)=UNAVAILABLE [90% CI: N/A]"
 
                 adjusted_score = max(50.0, round(setup_score * 0.85, 1)) if not is_macro_regime_favorable else round(setup_score, 1)
+                if is_breadth_divergent and is_macro_regime_favorable:
+                    adjusted_score = max(50.0, round(adjusted_score * 0.92, 1))
+                div_note = " | BREADTH_DIVERGENCE_CAUTION" if is_breadth_divergent else ""
 
                 alerts.append(SwingTradeAlertItem(
                     symbol=norm,
@@ -158,7 +163,7 @@ def get_swing_trade_alerts(symbols: Optional[List[str]] = None) -> SwingTradeAle
                     swing_setup_score=adjusted_score,
                     weinstein_stage=stage,
                     rs_rating=rs_rating,
-                    volume_signal=f"VPA: {acc_sig} | Pivots: {pocket_count} | {edge_str}",
+                    volume_signal=f"VPA: {acc_sig} | Pivots: {pocket_count} | {edge_str}{div_note}",
                     entry_zone=entry_range,
                     stop_loss_level=stop_loss,
                     target_price=target,

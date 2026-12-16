@@ -750,6 +750,54 @@ export async function loadShareholdingPattern(symbol = "RELIANCE") {
   }
 }
 
+export async function loadSuperstarRadar(tier = null, action = null) {
+  try {
+    const payload = {};
+    if (tier) payload.tier = tier;
+    if (action) payload.action = action;
+    const resp = await apiFetch(`/api/v1/research/ai-committee/superstar-radar`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    return await resp.json();
+  } catch (err) {
+    console.warn("Superstar radar load failed:", err.message);
+    return null;
+  }
+}
+
+export async function loadSuperstarReconstruct(symbol = "RELIANCE") {
+  try {
+    const resp = await apiFetch(`/api/v1/research/ai-committee/superstar-reconstruct`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ symbol }),
+    });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    return await resp.json();
+  } catch (err) {
+    console.warn("Superstar reconstruct load failed:", err.message);
+    return null;
+  }
+}
+
+export async function loadInsiderWarrantRadar(symbol = "RELIANCE") {
+  try {
+    const resp = await apiFetch(`/api/v1/research/ai-committee/insider-warrant-radar`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ symbol }),
+    });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    return await resp.json();
+  } catch (err) {
+    console.warn("Insider warrant radar load failed:", err.message);
+    return null;
+  }
+}
+
 export async function loadGovernanceAudit(symbol = "SHILCHAR") {
   try {
     const sym = encodeURIComponent(symbol);

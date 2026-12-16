@@ -22,11 +22,13 @@ def evaluate_lifecycle_state(features: Dict[str, Any]) -> Dict[str, Any]:
     damage_gap = features.get("opm_damage_gap", 0.0)
     improving_q = features.get("improving_quarters", 0)
     opm_change = features.get("opm_change", 0.0)
-    cfo_pat = features.get("cfo_to_pat", 0.0)
+    cfo_pat = features.get("cfo_to_pat")
     debt_red = features.get("debt_reduction_pct", 0.0)
 
     if damage_gap >= 5.0 and improving_q == 0:
         state = TurnaroundState.DISTRESS
+    elif cfo_pat is None:
+        state = TurnaroundState.STABILIZATION
     elif improving_q == 1 or (opm_change > 0 and improving_q == 0):
         state = TurnaroundState.STABILIZATION
     elif improving_q in (2, 3) and cfo_pat < 0.8:
@@ -42,6 +44,7 @@ def evaluate_lifecycle_state(features: Dict[str, Any]) -> Dict[str, Any]:
 
     return {
         "lifecycle_state": state.value,
+        "cfo_observed": cfo_pat is not None,
         "is_early_stage": state in (TurnaroundState.STABILIZATION, TurnaroundState.EARLY_RECOVERY),
         "is_confirmed": state in (TurnaroundState.CASH_FLOW_CONFIRMATION, TurnaroundState.SUSTAINED_RECOVERY),
     }

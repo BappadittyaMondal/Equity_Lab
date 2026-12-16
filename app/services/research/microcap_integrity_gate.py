@@ -58,7 +58,7 @@ def evaluate_microcap_integrity_gate(
     adtv_valid = False
     adv_quality = "INSUFFICIENT"
     try:
-        hist = get_history(clean_sym, period="1m", interval="1d", as_of=as_of)
+        hist = get_history(clean_sym, period="1mo", interval="1d", as_of=as_of)
         if hist is not None and len(hist) >= 10 and 'Close' in hist and 'Volume' in hist:
             prices = hist['Close'].values[-20:]
             vols = hist['Volume'].values[-20:]
@@ -80,6 +80,46 @@ def evaluate_microcap_integrity_gate(
         max_position_size_inr = adv_20d_inr * 0.10 * haircut
     else:
         max_position_size_inr = 0.0
+
+    # Auto-hydrate unobserved governance / cashflow / exchange surveillance from SQLite before fail-closed checks
+    if promoter_pledge_pct is None or cfo_ebitda_ratio is None:
+        try:
+            from app.services.data_ingestion.screener_connector import ScreenerCloudConnector
+            cf = ScreenerCloudConnector.get_company_fundamentals(clean_sym)
+            if cf:
+                if promoter_pledge_pct is None and cf.get("pledged_pct") is not None:
+                    promoter_pledge_pct = float(cf["pledged_pct"])
+                if cfo_ebitda_ratio is None:
+                    cfo_v = cf.get("cfo_last_year")
+                    op_v = cf.get("operating_profit")
+                    if cfo_v is not None and op_v is not None and float(cfo_v) != 0.0 and float(op_v) > 0.0:
+                        cfo_ebitda_ratio = round(float(cfo_v) / float(op_v), 3)
+        except Exception:
+            pass
+    if promoter_pledge_pct is None:
+        try:
+            from app.services.research_data import ResearchDataStore
+            for snap in ResearchDataStore().get_ownership_snapshots(clean_sym, as_of=as_of, limit=4):
+                if snap.get("promoter_pledge_pct") is not None:
+                    promoter_pledge_pct = float(snap["promoter_pledge_pct"])
+                    break
+        except Exception:
+            pass
+    if asm_gsm_stage is None or circuit_band_pct is None:
+        try:
+            from app.services.data_ingestion.surveillance_resolver import SurveillanceResolver
+            surv = SurveillanceResolver.resolve(clean_sym)
+            if surv.get("surveillance_verified"):
+                if asm_gsm_stage is None:
+                    stages = [
+                        surv.get(k) for k in ("asm_stage", "gsm_stage", "esm_stage")
+                        if surv.get(k) and surv.get(k) not in ("CLEAN", "UNVERIFIED")
+                    ]
+                    asm_gsm_stage = stages[0] if stages else str(surv.get("asm_stage") or "CLEAN")
+                if circuit_band_pct is None and surv.get("circuit_band_pct") is not None:
+                    circuit_band_pct = float(surv["circuit_band_pct"])
+        except Exception:
+            pass
 
     # 2. Promoter Pledge Check (Hard Veto if > 20.0%)
     missing_evidence = []
@@ -157,5 +197,5 @@ def evaluate_microcap_integrity_gate(
         asm_gsm_stage=surv_stage,
         adv_quality=adv_quality,
         circuit_proximity_buffer_pct=circuit_buffer,
-        veto_reasons=veto_reasons
+        veto_reasons=all_reasons
     )

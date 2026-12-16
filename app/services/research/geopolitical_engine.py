@@ -40,6 +40,7 @@ SECTOR_GEOPOLITICAL_SENSITIVITIES: Dict[str, Dict[str, Any]] = {
 # Stock-Specific Overlays (e.g. HBLPOWER, FORCEMOT, ORIANA, KPEL, SHILCHAR, COFORGE, PERSISTENT, ECLERX, GESHIP)
 TICKER_GEOPOLITICAL_OVERLAYS: Dict[str, Dict[str, Any]] = {
     "HBLPOWER": {"sector": "DEFENSE", "overlay_pct": 15.0, "overlay_type": "TAILWIND_PREMIUM", "reason": "Defense indigenization & re-armament demand"},
+    "HBLENGINE": {"sector": "DEFENSE", "overlay_pct": 15.0, "overlay_type": "TAILWIND_PREMIUM", "reason": "Defense indigenization & re-armament demand"},
     "FORCEMOT": {"sector": "HEAVY_ENGINEERING", "overlay_pct": 15.0, "overlay_type": "TAILWIND_PREMIUM", "reason": "Defense logistics vehicles & engine supply mandates"},
     "ORIANA": {"sector": "RENEWABLE", "overlay_pct": 10.0, "overlay_type": "POLICY_PROTECTION", "reason": "Domestic solar & green energy grid priority"},
     "KPEL": {"sector": "RENEWABLE", "overlay_pct": 10.0, "overlay_type": "POLICY_PROTECTION", "reason": "Wind & solar EPC policy backing"},
@@ -77,7 +78,7 @@ def calculate_dynamic_geographic_overlay(
     
     # 1. Domestic Corridor
     dom_share = norm_split.get("domestic", 0.0) + norm_split.get("india", 0.0)
-    if sec in ("DEFENSE", "HEAVY_ENGINEERING", "ENGINEERING", "CAPITAL GOODS", "CAPITAL_GOODS", "AEROSPACE"):
+    if sec in ("DEFENSE", "DEFENCE", "AEROSPACE & DEFENCE", "AEROSPACE & DEFENSE", "HEAVY_ENGINEERING", "ENGINEERING", "CAPITAL GOODS", "CAPITAL_GOODS", "AEROSPACE") or "DEFENC" in sec:
         corridor_impacts["domestic"] = dom_share * 15.0
     elif sec in ("RENEWABLE", "POWER", "TRANSFORMERS", "UTILITIES"):
         corridor_impacts["domestic"] = dom_share * 10.0
@@ -180,19 +181,54 @@ def evaluate_geopolitical_risk(
     # Ticker Geopolitical Overlays check
     ticker_overlay = TICKER_GEOPOLITICAL_OVERLAYS.get(clean_symbol) or TICKER_GEOPOLITICAL_OVERLAYS.get(norm_symbol)
 
-    # Resolve sector
-    detected_sector = (sector or getattr(company, "sector", "UNKNOWN")).upper() if (company or sector) else "UNKNOWN"
+    # Resolve sector (refine coarse Yahoo sectors using industry / ticker overlays unless explicit sector passed)
+    industry_up = str(getattr(company, "industry", "") or getattr(company, "sub_sector", "") or "").upper() if company else ""
+    detected_sector = (sector or getattr(company, "sector", "UNKNOWN") or "UNKNOWN").upper() if (company or sector) else "UNKNOWN"
     if sub_segment and str(sub_segment).upper() in ("TANKERS", "SHIPPING_TANKERS", "CRUDE_TANKER", "PRODUCT_TANKER"):
         detected_sector = "SHIPPING_TANKERS"
-    elif detected_sector == "UNKNOWN" and ticker_overlay:
-        detected_sector = ticker_overlay.get("sector", "UNKNOWN").upper()
-    if detected_sector == "UNKNOWN":
-        if any(t in clean_symbol for t in ("INFY", "TCS", "WIPRO", "HCLTECH", "LTIM", "COFORGE", "PERSISTENT")):
-            detected_sector = "IT"
-        elif any(t in clean_symbol for t in ("HAL", "BEL", "BDL", "HBLPOWER", "MAZDOCK")):
+    elif not sector:
+        if "DEFENC" in industry_up or "DEFENSE" in industry_up or "AEROSPACE" in industry_up:
             detected_sector = "DEFENSE"
-        elif any(t in clean_symbol for t in ("GESHIP", "SCI", "COCHINSHIP")):
-            detected_sector = "SHIPPING"
+        elif detected_sector in ("UNKNOWN", "INDUSTRIALS", "TECHNOLOGY", "ENERGY", "UTILITIES", "FINANCIAL SERVICES"):
+            if ticker_overlay:
+                detected_sector = ticker_overlay.get("sector", detected_sector).upper()
+            elif any(t in clean_symbol for t in ("INFY", "TCS", "WIPRO", "HCLTECH", "LTIM", "COFORGE", "PERSISTENT")):
+                detected_sector = "IT"
+            elif any(t in clean_symbol for t in ("HAL", "BEL", "BDL", "HBLPOWER", "HBLENGINE", "MAZDOCK")):
+                detected_sector = "DEFENSE"
+            elif any(t in clean_symbol for t in ("GESHIP", "SCI", "COCHINSHIP")):
+                detected_sector = "SHIPPING"
+    # Normalize coarse/variant sector labels consistently without mutating explicit dynamic splits
+    _geo_sector_aliases = {
+        "IT_SERVICES": "IT",
+        "IT SOFTWARE": "IT",
+        "IT CONSULTING": "IT",
+        "IT SERVICES & CONSULTING": "IT",
+        "TECHNOLOGY": "IT",
+        "INFORMATION TECHNOLOGY": "IT",
+        "FINANCIALS": "BANKING",
+        "FINANCIAL SERVICES": "BANKING",
+        "BANK": "BANKING",
+        "LENDING": "BANKING",
+        "REAL ESTATE": "REALTY",
+        "REAL_ESTATE": "REALTY",
+        "REALTY": "REALTY",
+        "INDUSTRIALS": "HEAVY_ENGINEERING",
+        "REFINING": "OIL_GAS",
+        "ENERGY": "OIL_GAS",
+        "OIL & GAS": "OIL_GAS",
+        "OIL": "OIL_GAS",
+        "PETROCHEMICALS": "OIL_GAS",
+    }
+    raw_sector_for_split = detected_sector
+    if "DEFENC" in detected_sector or detected_sector in ("AEROSPACE & DEFENSE", "DEFENSE SECTOR"):
+        detected_sector = "DEFENSE"
+        raw_sector_for_split = "DEFENSE"
+    elif not effective_split:
+        if detected_sector in ("CAPITAL_GOODS", "CAPITAL GOODS"):
+            detected_sector = "HEAVY_ENGINEERING"
+        else:
+            detected_sector = _geo_sector_aliases.get(detected_sector, detected_sector)
 
     # Genuine early-return for true no-data case when company is unknown, events is empty, and ticker has no overlay
     if company is None and not events and not ticker_overlay and not effective_split:
@@ -217,11 +253,11 @@ def evaluate_geopolitical_risk(
     # 1. MacroGeopoliticalOverlay Factor Matrix Check
     # Priority: 1. Dynamic Geographic Split (if observed) -> 2. Ticker Overlay -> 3. Sector Profile
     if effective_split:
-        geo_res = calculate_dynamic_geographic_overlay(sector, effective_split, symbol=clean_symbol)
+        geo_res = calculate_dynamic_geographic_overlay(raw_sector_for_split, effective_split, symbol=clean_symbol)
         overlay_pct = geo_res["overlay_pct"]
         overlay_type = geo_res["overlay_type"]
         overlay_reason = geo_res["reason"]
-        sector_name = sector
+        sector_name = raw_sector_for_split
         geographic_breakdown = geo_res.get("corridor_breakdown")
     elif sub_segment and str(sub_segment).upper() in ("TANKERS", "SHIPPING_TANKERS", "CRUDE_TANKER", "PRODUCT_TANKER"):
         sec_prof = SECTOR_GEOPOLITICAL_SENSITIVITIES["SHIPPING_TANKERS"]
@@ -273,6 +309,59 @@ def evaluate_geopolitical_risk(
     # Add overlay evidence
     evidence.append(f"Phase 3 MacroGeopoliticalOverlay: {overlay_type} ({overlay_pct:+.1f}%) — {overlay_reason}")
 
+    # Cross-repo Geo-Economy Knowledge Snapshot overlay (read-only JSON artifact)
+    geo_snapshot_meta = None
+    geo_snapshot_delta_pct = 0.0
+    try:
+        import json
+        from pathlib import Path
+        snap_path = Path("data/dynamic_knowledge/geo_sectors_snapshot.json")
+        if snap_path.is_file():
+            geo_snap = json.loads(snap_path.read_text(encoding="utf-8"))
+            dom_share = float((effective_split or {}).get("domestic", 1.0 if overlay_pct >= 0 else 0.0))
+            if dom_share > 1.0:
+                dom_share = dom_share / 100.0
+            export_exposed = (dom_share <= 0.75) or (overlay_pct < 0.0)
+            match_sectors = {sector_name, _geo_sector_aliases.get(sector_name, sector_name)}
+            if sector_name == "HEAVY_ENGINEERING" or raw_sector_for_split in ("CAPITAL_GOODS", "CAPITAL GOODS"):
+                match_sectors.update({"CAPITAL_GOODS", "HEAVY_ENGINEERING"})
+            if sector_name == "OIL_GAS":
+                match_sectors.update({"OIL_GAS", "REFINING", "ENERGY"})
+            matched_regimes = []
+            for rkey, rcfg in (geo_snap.get("regimes") or {}).items():
+                req_exp = bool(rcfg.get("requires_export_exposure", False))
+                tw_secs = set(rcfg.get("tailwind_sectors") or [])
+                hw_secs = set(rcfg.get("headwind_sectors") or [])
+                aff_secs = set(rcfg.get("affected_sectors") or [])
+                affected = aff_secs | hw_secs | tw_secs
+                if match_sectors.intersection(affected) and (not req_exp or export_exposed):
+                    matched_regimes.append(rcfg.get("title", rkey))
+                    if match_sectors.intersection(tw_secs):
+                        geo_snapshot_delta_pct += 3.0
+                    elif match_sectors.intersection(hw_secs):
+                        geo_snapshot_delta_pct -= 3.0
+                    elif match_sectors.intersection(aff_secs) and rcfg.get("severity", "MODERATE") in ("HIGH", "MODERATE"):
+                        # Tightening / regulatory compliance pressure adds bounded headwind without dominating short swings
+                        geo_snapshot_delta_pct -= 2.5
+                    active_triggers.append({
+                        "event_type": "geo_knowledge_regime",
+                        "title": rcfg.get("title", rkey),
+                        "event_date": str(geo_snap.get("generated_at", ""))[:10],
+                        "severity": rcfg.get("severity", "MODERATE"),
+                    })
+                    evidence.append(f"Geo-Economy Knowledge Bridge [{rkey}]: {rcfg.get('title', rkey)}")
+            geo_snapshot_delta_pct = max(-6.0, min(6.0, round(geo_snapshot_delta_pct, 2)))
+            geo_snapshot_meta = {
+                "source_sections": geo_snap.get("source_sections", []),
+                "extended_sections": geo_snap.get("extended_sections", []),
+                "matched_regimes": matched_regimes,
+                "domestic_quarantined": not export_exposed,
+                "snapshot_delta_pct": geo_snapshot_delta_pct,
+                "snapshot_generated_at": geo_snap.get("generated_at"),
+            }
+    except Exception as gk_exc:
+        logger.debug("Geo-Economy snapshot bridge skipped: %s", gk_exc)
+
     # Determine Macro Risk Rating & Apply PDLR Gate if supplied
     pdlr_gate_data = None
     if pdlr is not None:
@@ -281,7 +370,7 @@ def evaluate_geopolitical_risk(
         pdlr_gate_data = pdlr_res
         evidence.append(f"Phase 140 PDLR Gate: {pdlr_res['classification']} (PDLR={pdlr:.2f}) → Effective Overlay {effective_pct:+.1f}%")
     else:
-        effective_pct = overlay_pct
+        effective_pct = round(overlay_pct + geo_snapshot_delta_pct, 2) if geo_snapshot_delta_pct != 0.0 else overlay_pct
 
     if effective_pct <= -15.0:
         macro_risk_rating = "HIGH"
@@ -314,6 +403,8 @@ def evaluate_geopolitical_risk(
     }
     if pdlr_gate_data:
         res_dict["pdlr_gate"] = pdlr_gate_data
+    if geo_snapshot_meta:
+        res_dict["geo_knowledge_bridge"] = geo_snapshot_meta
 
     return res_dict
 
@@ -707,6 +798,39 @@ def evaluate_sub_national_fiscal_risk(
         "is_counterparty_stressed": is_stressed,
         "thesis": f"Sub-national fiscal overlay of {bounded_overlay:+.1f}% based on state geographic footprint ({len(states)} states).",
         "flags": flags
+    }
+
+
+def evaluate_chokepoint_ma_exposure(
+    symbol: str,
+    target_region: str,
+    asset_name: str = "",
+    business_segment: str = "",
+) -> Dict[str, Any]:
+    """Audits cross-border M&A located inside active maritime chokepoints (Hormuz, Red Sea, Gulf logistics).
+
+    Ensures overseas logistics/terminal acquisitions in active maritime chokepoints trigger an explicit
+    war-risk insurance & blockade surcharge flag rather than being scored as risk-free geographic hedging.
+    """
+    clean_sym = normalize_symbol(symbol)
+    corpus = f"{target_region} {asset_name} {business_segment}".lower()
+    chokepoint_tokens = ("hormuz", "red sea", "bab el-mandeb", "dubai", "fujairah", "jebel ali", "persian gulf", "gulf", "aden")
+    matched = [tok for tok in chokepoint_tokens if tok in corpus]
+    is_chokepoint = len(matched) > 0
+    surcharge_pct = -5.0 if is_chokepoint else 0.0
+
+    return {
+        "symbol": clean_sym,
+        "is_active_chokepoint_ma": is_chokepoint,
+        "chokepoint_markers": matched,
+        "maritime_insurance_blockade_overlay_pct": surcharge_pct,
+        "status": "CHOKEPOINT_WAR_RISK_FLAGGED" if is_chokepoint else "NON_CHOKEPOINT_EXPANSION",
+        "rationale": (
+            f"Target M&A in '{target_region}' ({asset_name or 'Cross-Border Asset'}) sits inside active maritime corridor "
+            f"({', '.join(matched)}); apply war-risk marine insurance and blockade contingency surcharge."
+            if is_chokepoint
+            else f"Target M&A in '{target_region}' shows no active maritime chokepoint blockade concentration."
+        ),
     }
 
 

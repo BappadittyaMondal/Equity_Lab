@@ -47,12 +47,12 @@ def evaluate_growth_inflection(
     for m in metric_map:
         metric_map[m].sort(key=lambda x: x.period_end)
         
-    rev_obs = metric_map.get("revenue", [])
-    pat_obs = metric_map.get("pat", []) or metric_map.get("ebitda", [])
-    eps_obs = metric_map.get("eps", [])
-    margin_obs = metric_map.get("operating_margin", [])
+    rev_obs = metric_map.get("revenue", []) or metric_map.get("sales", [])
+    pat_obs = metric_map.get("pat", []) or metric_map.get("net_income", []) or metric_map.get("ebitda", [])
+    eps_obs = metric_map.get("eps", []) or metric_map.get("basic_eps", []) or metric_map.get("diluted_eps", [])
+    margin_obs = metric_map.get("operating_margin", []) or metric_map.get("opm", [])
     roce_obs = metric_map.get("roce", []) or metric_map.get("roic", [])
-    fcf_obs = metric_map.get("fcf", []) or metric_map.get("cfo", [])
+    fcf_obs = metric_map.get("fcf", []) or metric_map.get("free_cash_flow", []) or metric_map.get("cfo", []) or metric_map.get("operating_cash_flow", [])
     
     score = 0.0
     evidence: List[str] = []
@@ -190,6 +190,12 @@ def evaluate_growth_inflection(
     
     # Stage Classification
     total_data_points = len(rev_obs) + len(pat_obs) + len(margin_obs) + len(roce_obs)
+    rev_g = summary.get("revenue_growth_pct")
+    pat_g = summary.get("pat_growth_pct")
+    has_positive_growth = (
+        (isinstance(rev_g, (int, float)) and rev_g >= 0.0)
+        and (pat_g is None or (isinstance(pat_g, (int, float)) and pat_g >= 0.0))
+    )
     if total_data_points < 3:
         stage = "Insufficient Data"
         confidence = 30.0
@@ -202,6 +208,10 @@ def evaluate_growth_inflection(
     elif final_score >= 40.0:
         stage = "Confirmed"
         confidence = 75.0
+    elif has_positive_growth:
+        # Preserve canonical Literal schema while distinguishing positive steady growth from contraction
+        stage = "Confirmed"
+        confidence = 65.0
     else:
         stage = "Exhausting"
         confidence = 70.0

@@ -55,10 +55,10 @@ def evaluate_growth_market_gap(
     for m in metric_map:
         metric_map[m].sort(key=lambda x: x.period_end)
 
-    sales_obs = metric_map.get("revenue", [])
-    pat_obs = metric_map.get("pat", [])
-    eps_obs = metric_map.get("eps", [])
-    fcf_obs = metric_map.get("fcf", [])
+    sales_obs = metric_map.get("revenue", []) or metric_map.get("sales", [])
+    pat_obs = metric_map.get("pat", []) or metric_map.get("net_income", [])
+    eps_obs = metric_map.get("eps", []) or metric_map.get("basic_eps", []) or metric_map.get("diluted_eps", [])
+    fcf_obs = metric_map.get("fcf", []) or metric_map.get("free_cash_flow", []) or metric_map.get("operating_cash_flow", [])
 
     sales_cagr: Optional[float] = None
     pat_cagr: Optional[float] = None

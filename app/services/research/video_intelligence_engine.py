@@ -32,7 +32,12 @@ class VideoIntelligenceEngine:
         "ind as 115", "contract asset", "unbilled revenue", "capacity execution velocity",
         "channel inventory aging", "fleet replacement cohort", "strip ratio", "plf load factor",
         "working capital drag", "cash conversion divergence", "scrappage policy multiplier",
-        "dealer inventory days", "order backlog burn rate"
+        "dealer inventory days", "order backlog burn rate",
+        "asset monetisation", "asset monetization", "nlmc",
+        "banking regulation act", "26% voting cap", "voting cap",
+        "liquid cooling", "skid assembly", "closing auction", "cas rules",
+        "asset-liability mismatch", "alm mismatch", "commercial paper rollover", "circular spv",
+        "prototype bid", "amca prototype", "legal scrubbing", "cbam lag"
     ]
 
     RETAIL_FOLKLORE_KEYWORDS = [
@@ -40,25 +45,153 @@ class VideoIntelligenceEngine:
         "moon cycle", "best strategy for beginners", "options jackpot"
     ]
 
+    IDEOLOGICAL_PARTISAN_KEYWORDS = [
+        "deep state", "cia regime change", "popcorn hindu", "cockroach",
+        "mother teresa", "italian congress", "ghar wapsi", "achhe din",
+        "thank you trump", "conversion racket", "religious conversion",
+        "donate via upi", "paytm", "phonepe", "gpay",
+        "कॉकरोच जनता पार्टी", "पागल कुत्तों", "मोदी भक्त",
+        "मुसलमानों को", "फ्री दे देकर", "भिखारी हो चुके",
+    ]
+
+    ASTRO_APOCALYPTIC_TRIGGERS = (
+        "वर्ल्ड वॉर", "न्यूक्लियर अटैक", "महायुद्ध", "नक्शे से गायब",
+        "कुंडली", "ज्योतिष", "भविष्यवाणी", "ग्रह गोचर", "बैंक स्कीम",
+        "-64%", "64% crash", "world war 3", "12 countries nuked"
+    )
+
+    BENGALI_MIXED_FINANCE_MARKERS = (
+        "চাণক্য", "টাকা বিনিয়োগ", "ইএমআই", "শেয়ার বাজার", "মিউচুয়াল ফান্ড"
+    )
+
+    SPECULATIVE_MEGAPROJECT_KEYWORDS = [
+        "underwater railway", "underwater train", "subsea rail", "mumbai-dubai tunnel",
+        "mumbai to dubai train"
+    ]
+
+    @classmethod
+    def normalize_asr_transcript(cls, transcript_text: str) -> str:
+        """Normalizes Hindi/English YouTube ASR homophones before financial NLP/entity matching."""
+        if not transcript_text:
+            return ""
+        text = transcript_text
+        # Market microstructure homophone: Hindi ASR transcribes CAS (Closing Auction Session) as 'कैश' or 'cash' near 3:30/SEBI/F&O
+        if any(k in text.lower() for k in ("sebi", "closing auction", "3:30", "3:40", "3:45", "vwap", "f&o", "expiry")):
+            text = re.sub(r"कैश", "CAS", text)
+            text = re.sub(r"\bcash\s+(rules|window|session|closing|3:30|3:40)\b", r"CAS \1", text, flags=re.IGNORECASE)
+        # Logistics entity homophone: 'Agility' / 'एजिलिटी' -> 'Aegis Logistics'
+        text = re.sub(r"एजिलिटी|ऐजिस", "Aegis Logistics", text)
+        # Industrial cooling terms
+        text = re.sub(r"बेलोज|बेलोज़", "bellows", text)
+        text = re.sub(r"वर्टिव", "Vertiv", text)
+        return text
+
+    @classmethod
+    def detect_internal_contradictions(cls, transcript_text: str) -> List[Dict[str, Any]]:
+        """Detects incompatible quantitative claims asserted within the same single-speaker transcript."""
+        contradictions: List[Dict[str, Any]] = []
+        if not transcript_text:
+            return contradictions
+        low = transcript_text.lower()
+
+        has_severe_paycut = bool(
+            re.search(r'(?:80\s*%|80\s*percent)\s*(?:pay\s*cut|कम|cut)', low)
+            or ("1 लाख महीने" in low)
+            or ("1 lakh per month" in low)
+            or ("₹1l/month" in low)
+        )
+        has_dollar_or_crore_package = bool(
+            ("paid in usd in india" in low)
+            or ("salary" in low and "डॉलर में" in low)
+            or ("1 करोड़" in low and ("salary" in low or "सैलरी" in low or "package" in low))
+            or ("1 crore" in low and ("salary" in low or "package" in low or "gcc" in low))
+        )
+        if has_severe_paycut and has_dollar_or_crore_package:
+            contradictions.append({
+                "topic": "INTERNAL_SELF_CONTRADICTION",
+                "claim": "Speaker claims both steep compensation compression (e.g. -80% / ₹1L monthly) AND ₹1 Cr / USD-denominated domestic starting pay for the same cohort.",
+                "audited_fact": "Mutually incompatible compensation trajectories asserted within the same monologue.",
+                "status": "DISCREPANCY_FLAGGED",
+                "severity": "HIGH_ALERT",
+                "guidance": "Apply mandatory narrative credibility haircut; verify employer bands independently before drawing macro conclusions."
+            })
+
+        return contradictions
+
+    @classmethod
+    def detect_fear_funnel_and_self_harm(cls, corpus_lower: str) -> List[str]:
+        """Detects apocalyptic astro-panic monetization funnels and unsafe self-harm advice."""
+        if not corpus_lower:
+            return []
+        markers: List[str] = []
+        if re.search(r"(?:कील.{0,24}(?:चुभा|ठोंक|गाड़)|prick\s+(?:a\s+)?nail)", corpus_lower):
+            markers.append("PHYSICAL_SELF_HARM_HAZARD")
+
+        has_fear_bait_admission = any(
+            k in corpus_lower for k in ("डर का ही खेल", "डराओ और पैसा कमाओ", "panic sells")
+        )
+        has_phone_lead = bool(re.search(r"(?<!\d)(?:\+91[\s-]?)?[6-9]\d{9}(?!\d)", corpus_lower))
+        astro_hits = [k for k in cls.ASTRO_APOCALYPTIC_TRIGGERS if k in corpus_lower]
+
+        if has_fear_bait_admission:
+            markers.append("EXPLICIT_FEAR_MONETIZATION_ADMISSION")
+        if len(astro_hits) >= 2 and (has_phone_lead or "crash" in corpus_lower or "नक्शे से गायब" in corpus_lower or "न्यूक्लियर" in corpus_lower):
+            markers.append("ASTROLOGICAL_APOCALYPTIC_FEAR_FUNNEL")
+        if has_phone_lead and astro_hits:
+            markers.append("CONSULTATION_PHONE_LEAD_FUNNEL")
+        return list(dict.fromkeys(markers))
+
     @classmethod
     def classify_source_epistemic_tier(cls, title: str, description: str = "", channel: str = "") -> Dict[str, Any]:
-        """Classifies video into Tier-1 Official Concall/Management or Tier-2 Influencer Commentary."""
-        corpus = f"{title} {description} {channel}".lower()
+        """Classifies video into Tier-1 Official Concall or Tier-2 Commentary with ideological & fear-funnel quarantine."""
+        corpus = cls.normalize_asr_transcript(f"{title} {description} {channel}").lower()
 
         is_official = any(ind in corpus for ind in cls.OFFICIAL_INDICATORS)
-        if is_official:
+        ideology_hits = [kw for kw in cls.IDEOLOGICAL_PARTISAN_KEYWORDS if kw in corpus]
+        fear_funnel_hits = cls.detect_fear_funnel_and_self_harm(corpus)
+        ideological_flag = len(ideology_hits) > 0
+        fear_funnel_flag = len(fear_funnel_hits) > 0
+        speculative_hits = [kw for kw in cls.SPECULATIVE_MEGAPROJECT_KEYWORDS if kw in corpus]
+
+        if is_official and not fear_funnel_flag:
             return {
                 "tier": "TIER_1_OFFICIAL_CONCALL",
                 "credibility_grade": "A+",
                 "epistemic_authority": "PRIMARY_CATALYST_FEED",
+                "ideological_contamination_flag": ideological_flag,
+                "ideological_markers": ideology_hits,
+                "fear_funnel_quarantine_flag": False,
+                "fear_funnel_markers": [],
+                "speculative_megaproject_markers": speculative_hits,
+                "epistemic_weight": 1.0 if not ideological_flag else 0.75,
                 "rationale": "Official management, earnings concall, or institutional analyst briefing."
             }
 
+        quarantined = ideological_flag or fear_funnel_flag
+        authority = (
+            "FEAR_FUNNEL_NOISE_QUARANTINED"
+            if fear_funnel_flag
+            else ("PARTISAN_NOISE_QUARANTINED" if ideological_flag else "QUALITATIVE_SENTIMENT_ONLY")
+        )
         return {
             "tier": "TIER_2_INFLUENCER_COMMENTARY",
-            "credibility_grade": "B",
-            "epistemic_authority": "QUALITATIVE_SENTIMENT_ONLY",
-            "rationale": "Third-party market commentary or educational analysis; quarantined against audited financial tables."
+            "credibility_grade": "D" if quarantined else "B",
+            "epistemic_authority": authority,
+            "ideological_contamination_flag": ideological_flag,
+            "ideological_markers": ideology_hits,
+            "fear_funnel_quarantine_flag": fear_funnel_flag,
+            "fear_funnel_markers": fear_funnel_hits,
+            "speculative_megaproject_markers": speculative_hits,
+            "epistemic_weight": 0.0 if quarantined else 0.45,
+            "rationale": (
+                "Apocalyptic/fear-monetization or self-harm funnel quarantined from equity scoring (epistemic_weight=0.0)."
+                if fear_funnel_flag
+                else (
+                    "Ideological/partisan commentary detected; quarantined from equity scoring models (epistemic_weight=0.0)."
+                    if ideological_flag
+                    else "Third-party market commentary or educational analysis; quarantined against audited financial tables."
+                )
+            )
         }
 
     @classmethod
@@ -69,8 +202,12 @@ class VideoIntelligenceEngine:
         company_data: Optional[Dict[str, Any]] = None
     ) -> List[Dict[str, Any]]:
         """Cross-references quantitative claims in transcript against verified company financials."""
+        normalized_text = cls.normalize_asr_transcript(transcript_text)
         findings: List[Dict[str, Any]] = []
-        text_lower = transcript_text.lower()
+        text_lower = normalized_text.lower()
+
+        # 0. Internal Single-Speaker Self-Contradiction Audit
+        findings.extend(cls.detect_internal_contradictions(normalized_text))
 
         # If company data not directly provided, attempt to resolve via symbol
         audited = company_data or {}
@@ -138,6 +275,79 @@ class VideoIntelligenceEngine:
                     "guidance": f"Order book exceeds 4x manufacturing capacity; monitor for subcontractor margin leakage unless capex underway."
                 })
 
+        # 4. Speculative Uncontracted Megaproject Check (requires signed EPC order book)
+        spec_hits = [kw for kw in cls.SPECULATIVE_MEGAPROJECT_KEYWORDS if kw in text_lower]
+        if spec_hits:
+            signed_contracts = int(audited.get("signed_epc_contracts") or audited.get("order_book_contracts") or 0)
+            if signed_contracts <= 0:
+                findings.append({
+                    "topic": "CONCEPT_VS_SIGNED_EPC",
+                    "claim": f"Transcript cites conceptual megaproject ({spec_hits[0]}) as an investable trigger.",
+                    "audited_fact": f"PIT EPC order-book filings show signed_epc_contracts={signed_contracts}.",
+                    "status": "DISCREPANCY_FLAGGED",
+                    "severity": "HIGH_ALERT",
+                    "guidance": "Do not extrapolate conceptual corridors into revenue before signed tenders and funded EPC awards exist."
+                })
+
+        # 5. Growth-Hype Shorts High-P/E Valuation Extrapolation Sanity Guardrail
+        has_hype_growth = bool(re.search(r'\b(30\s*[-–]?\s*50\s*%|50%\s*growth|7x|multi[-\s]?bagger|seven bagger)\b', text_lower))
+        pe_val = audited.get("pe_ratio") or audited.get("pe") or audited.get("trailing_pe") if audited else None
+        roce_val = (audited.get("roce") or audited.get("roce_latest") or audited.get("roce_pct")) if audited else None
+        try:
+            pe_f = float(pe_val) if pe_val is not None else None
+        except (TypeError, ValueError):
+            pe_f = None
+
+        if has_hype_growth and pe_f is not None and pe_f >= 50.0:
+            roce_note = f", ROCE: {float(roce_val):.1f}%" if roce_val is not None else ""
+            findings.append({
+                "topic": "VALUATION_EXTRAPOLATION_WARNING",
+                "claim": "Video extrapolates 30-50%+ growth or past multi-bagger velocity without valuation downside framing.",
+                "audited_fact": f"Audited live multiple is elevated at P/E {pe_f:.1f}x{roce_note}.",
+                "status": "VALUATION_CAUTION",
+                "severity": "HIGH_ALERT",
+                "guidance": "Avoid chasing high-P/E growth reels blindly; enforce PEG / ROCE valuation sanity before entry."
+            })
+
+        # 6. Defence Prototype R&D Bid vs Commercial Series Production Guardrail
+        has_prototype_bid = bool(
+            re.search(r'\b(l1\s*bid|5\s*prototypes?|prototype\s*contract|amca\s*prototype|54\s*months?)\b', text_lower)
+        )
+        if has_prototype_bid and ((pe_f is not None and pe_f >= 60.0) or (audited and not audited.get("mod_award_signed", True))):
+            findings.append({
+                "topic": "PROTOTYPE_VS_COMMERCIAL_PRODUCTION",
+                "claim": "Transcript discusses multi-year defence R&D L1 prototype bid as an immediate earnings trigger.",
+                "audited_fact": f"Prototype R&D contracts span multi-year gestation prior to series production{' (elevated P/E: ' + f'{pe_f:.1f}x' + ')' if pe_f is not None else ''}.",
+                "status": "VALUATION_CAUTION",
+                "severity": "HIGH_ALERT",
+                "guidance": "Discount multi-year prototype R&D orders separately from confirmed commercial manufacturing backlogs and wait for formal MoD LOI."
+            })
+
+        # 7. Bilateral Trade Pact Conclusion vs Legal Scrubbing & CBAM Lag Guardrail
+        has_trade_pact = bool(
+            re.search(r'\b(cepa|eu\s*fta|free\s*trade\s*agreement|bilateral\s*trade\s*pact)\b', text_lower)
+        )
+        if has_trade_pact and (not audited or not audited.get("gazetted_tariff_schedule", False)):
+            findings.append({
+                "topic": "TRADE_PACT_RATIFICATION_LAG",
+                "claim": "Transcript cites concluded FTA/CEPA trade talks as an immediate export margin catalyst.",
+                "audited_fact": "Political conclusion requires legal scrubbing, legislative ratification, and CBAM transition checks before statutory tariffs change.",
+                "status": "LEGAL_SCRUBBING_AND_CBAM_LAG",
+                "severity": "MODERATE",
+                "guidance": "Model export EPS re-rating only after gazetted tariff schedules become binding."
+            })
+
+        # 8. Parliamentary Standing Committee Non-Binding Capex & CPSE Census Verification
+        if re.search(r'(?:21\s*में\s*से\s*20|20\s*(?:out\s*of|of)\s*21).*(?:बंद|लॉस|loss|closed)', text_lower):
+            findings.append({
+                "topic": "CPSE_TURNAROUND_CENSUS_DISTORTION",
+                "claim": "Speaker claims 20 out of 21 Heavy Industries CPSEs are closed or loss-making.",
+                "audited_fact": "Verified 332nd Parliamentary Standing Committee on Industry census records 21 MHI CPSEs: 16 operational (11 profitable, 5 loss-making), 4 under closure, 1 non-operational.",
+                "status": "DISCREPANCY_FLAGGED",
+                "severity": "HIGH_ALERT",
+                "guidance": "Do not treat distorted PSU closure counts as sector reality; audit individual PSU financials (ROCE and PAT consistency)."
+            })
+
         return findings
 
     @classmethod
@@ -192,6 +402,60 @@ class VideoIntelligenceEngine:
                         "proposed_enhancement": "Incorporate Plant Load Factor (PLF) crossing 70% threshold as non-linear fixed cost absorption trigger.",
                         "fiduciary_impact": "HIGH_ALPHA: Accurately predicts margin expansion in power generation."
                     })
+                elif "asset monetis" in indicator or "asset monetiz" in indicator or "nlmc" in indicator:
+                    advisories.append({
+                        "innovation_topic": "PSU Asset Monetization Debt-Recovery Coverage",
+                        "target_engine": "Turnaround Engine (E20) & Unit Economics (E8)",
+                        "target_file": "app/services/turnaround/turnaround_engine.py",
+                        "current_capability": "Tracks gross asset monetization headlines and absolute deleveraging.",
+                        "proposed_enhancement": "Compute Proceeds / Bank Default Principal & Total Debt ratio to prevent over-counting partial land auctions.",
+                        "fiduciary_impact": "MODERATE_ALPHA: Eliminates false PSU balance-sheet turnaround signals."
+                    })
+                elif "banking regulation act" in indicator or "voting cap" in indicator:
+                    advisories.append({
+                        "innovation_topic": "Bank M&A 26% Voting Cap & ROE Dilution Guard",
+                        "target_engine": "Unit Economics (E8 BANKING)",
+                        "target_file": "app/services/strategies/unit_economics.py",
+                        "current_capability": "Evaluates NIM, Credit Growth, and CASA.",
+                        "proposed_enhancement": "Track economic ownership vs statutory Section 12(2) 26% voting ceiling alongside pro-forma Tier-1 CAR vs near-term ROE dilution.",
+                        "fiduciary_impact": "MODERATE_ALPHA: Prevents extrapolating preferential bank infusions linearly."
+                    })
+                elif "liquid cooling" in indicator or "skid assembly" in indicator:
+                    advisories.append({
+                        "innovation_topic": "AI Data-Center Liquid-Cooling Skid Supply Chain",
+                        "target_engine": "SecurityMaster & SupplyChainGraphEngine",
+                        "target_file": "app/services/research/security_master.py",
+                        "current_capability": "Maps precision chillers & grid transformers (THERMAX, SCHNEIDER, SHILCHAR).",
+                        "proposed_enhancement": "Track direct-to-chip liquid cooling skid OEM vendors (AEROFLEX / Vertiv ecosystem) gated by live P/E vs ROCE.",
+                        "fiduciary_impact": "HIGH_ALPHA: Captures structural thermal buildout with multiple discipline."
+                    })
+                elif "closing auction" in indicator or "cas rules" in indicator:
+                    advisories.append({
+                        "innovation_topic": "SEBI Dec 2026 Revised 10-Min CAS & Expiry VWAP Split",
+                        "target_engine": "SelfLearningEngine Microstructure Registry",
+                        "target_file": "app/services/research/self_learning_engine.py",
+                        "current_capability": "Models generic Closing Auction Session liquidity stabilization.",
+                        "proposed_enhancement": "Encode 3:30 PM F&O cash restore, 3:30-3:40 PM CAS window, 3:45 PM non-expiry F&O vs 3:00-3:30 PM expiry VWAP settlement.",
+                        "fiduciary_impact": "OPERATIONAL_ACCURACY: Prevents execution-window confusion around expiry close."
+                    })
+                elif "alm" in indicator or "asset-liability" in indicator or "commercial paper" in indicator or "circular spv" in indicator:
+                    advisories.append({
+                        "innovation_topic": "IL&FS Asset-Liability Mismatch & Circular SPV Contagion Matrix",
+                        "target_engine": "ForensicAuditor ALM & Circularity Gate",
+                        "target_file": "app/services/research/forensic_auditor.py",
+                        "current_capability": "Audits Beneish M-Score, Altman Z-Score, CADR dilution, and MSME DSO fragility.",
+                        "proposed_enhancement": "Flag ST Borrowings / (Cash + 1Y CFO) > 1.5x and SPV dividend/interest circularity > 50% rev on negative FCF (excluding Banks & FMCG).",
+                        "fiduciary_impact": "HIGH_ALPHA: Prevents NBFC/Infra holding-company rollover collapses."
+                    })
+                elif "prototype bid" in indicator or "amca prototype" in indicator:
+                    advisories.append({
+                        "innovation_topic": "Defence Prototype R&D Bid vs Commercial Series Backlog Separation",
+                        "target_engine": "Unit Economics (E8 INFRA_CAP_GOODS)",
+                        "target_file": "app/services/strategies/unit_economics.py",
+                        "current_capability": "Evaluates gross order book-to-sales ratio and inflow growth.",
+                        "proposed_enhancement": "Separate unfunded/multi-year R&D prototype bids from commercial manufacturing production orders cleanly inside E8.",
+                        "fiduciary_impact": "MODERATE_ALPHA: Avoids extrapolating 54-month R&D prototypes into near-term manufacturing EPS."
+                    })
 
         has_idea = len(advisories) > 0
         return {
@@ -217,14 +481,24 @@ class VideoIntelligenceEngine:
                 "confidence": 0.0
             }
 
-        q = (user_query or "summarize key investment highlights, guidance, and risks").lower().strip()
-        terms = [t for t in re.findall(r'[a-zA-Z0-9]+', q) if len(t) > 2 and t not in ("what", "how", "why", "when", "does", "the", "and", "for")]
+        q_raw = (user_query or "summarize key investment highlights, guidance, and risks").lower().strip()
+        q = cls.normalize_asr_transcript(q_raw).lower()
+        stop_words = {
+            "what", "how", "why", "when", "does", "the", "and", "for", "from", "with", "into",
+            "क्या", "कैसे", "क्यों", "कितना", "कब", "का", "की", "के", "में", "से", "को", "पर", "है", "हैं", "और", "होगा",
+            "কি", "কী", "কেন", "কত", "কিভাবে", "এর", "থেকে", "এবং", "হবে", "আছে", "নিয়ে"
+        }
+        raw_terms = re.findall(r'[\w\u0900-\u097F\u0980-\u09FF]+', q)
+        terms = [
+            t for t in raw_terms
+            if t not in stop_words and (len(t) > 2 or (any(ord(ch) > 127 for ch in t) and len(t) >= 2))
+        ]
 
         # Match relevant segments
         scored_segments = []
         for s in segments:
             score = 0
-            text_lower = s["text"].lower()
+            text_lower = cls.normalize_asr_transcript(s["text"]).lower()
             for t in terms:
                 if t in text_lower:
                     score += 1
@@ -267,7 +541,8 @@ class VideoIntelligenceEngine:
         symbol: Optional[str] = None,
         language_pref: str = "en",
         title: str = "Corporate Management Analysis",
-        company_data: Optional[Dict[str, Any]] = None
+        company_data: Optional[Dict[str, Any]] = None,
+        channel_name: str = ""
     ) -> Dict[str, Any]:
         """Master orchestrator: transcript retrieval, source classification, fact check, Q&A, and innovation radar."""
         video_id = YouTubeTranscriptService.extract_video_id(url_or_video_id) or url_or_video_id
@@ -278,8 +553,12 @@ class VideoIntelligenceEngine:
                 "video_id": None
             }
 
-        # 1. Fetch transcript
-        transcript_res = YouTubeTranscriptService.fetch_transcript(video_id)
+        # 1. Fetch transcript (forwarding metadata for disk cache persistence)
+        transcript_res = YouTubeTranscriptService.fetch_transcript(
+            video_id,
+            title=title if title != "Corporate Management Analysis" else None,
+            channel_name=channel_name or None,
+        )
         if transcript_res.get("status") != "SUCCESS":
             return {
                 "status": transcript_res.get("status"),
@@ -289,9 +568,14 @@ class VideoIntelligenceEngine:
 
         segments = transcript_res.get("segments", [])
         full_text = transcript_res.get("full_text", "")
+        eff_channel = channel_name or str(transcript_res.get("channel") or transcript_res.get("channel_name") or "")
 
-        # 2. Classify epistemic tier
-        source_class = cls.classify_source_epistemic_tier(title=title, description=full_text[:300])
+        # 2. Classify epistemic tier (pass full normalized transcript text so mid/late-video ideology/fear-funnels never evade [:1000] slicing)
+        source_class = cls.classify_source_epistemic_tier(
+            title=title,
+            description=full_text,
+            channel=eff_channel
+        )
 
         # 3. Contextual financial fact check
         fact_checks = cls.fact_check_claims(

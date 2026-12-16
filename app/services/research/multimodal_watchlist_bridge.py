@@ -33,25 +33,32 @@ def _ocr_symbols_from_image(image_base64: str) -> List[str]:
     Falls back to empty list on error (never raises).
     """
     try:
-        import google.generativeai as genai
+        from google import genai
+        from google.genai import types
         api_key = os.getenv("GOOGLE_AI_API_KEY") or os.getenv("GEMINI_API_KEY")
         if not api_key:
             logger.warning("Multimodal Watchlist Bridge: No Gemini API key found; skipping OCR.")
             return []
-        genai.configure(api_key=api_key)
-        model = genai.GenerativeModel("gemini-1.5-flash")
+        client = genai.Client(api_key=api_key)
         img_data = base64.b64decode(image_base64)
         from PIL import Image
         import io
-        img = Image.open(io.BytesIO(img_data))
+        # Validate image bytes via Pillow before sending to Gemini Vision
+        Image.open(io.BytesIO(img_data)).verify()
         prompt = (
             "This is a brokerage or stock-screener watchlist screenshot. "
             "Extract all NSE/BSE stock ticker symbols visible in the image. "
             "Return ONLY a JSON array of strings, e.g.: [\"RELIANCE\", \"TCS\", \"HBLPOWER\"]. "
             "No explanations, no markdown, just the raw JSON array."
         )
-        response = model.generate_content([prompt, img])
-        text = response.text.strip()
+        response = client.models.generate_content(
+            model="gemini-2.5-flash",
+            contents=[
+                types.Part.from_bytes(data=img_data, mime_type="image/png"),
+                prompt,
+            ],
+        )
+        text = (response.text or "").strip()
         # Parse JSON array from response
         match = re.search(r'\[.*?\]', text, re.DOTALL)
         if match:

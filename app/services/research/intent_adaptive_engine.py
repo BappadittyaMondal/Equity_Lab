@@ -190,12 +190,12 @@ ARCHETYPE_WEIGHT_PROFILES = {
         "OPTIONS":     0.00,
     },
     "SIP_COMPOUNDER": {
-        "FUNDAMENTAL": 0.40,  # 10Y ROCE stability, CFO/PAT conversion > 0.85
+        "FUNDAMENTAL": 0.35,  # 10Y ROCE stability, CFO/PAT conversion > 0.85
         "GOVERNANCE":  0.25,  # Zero promoter pledge, skin in the game
         "FORENSIC":    0.20,  # Accounting conservatism
         "VALUATION":   0.15,  # Reasonable entry relative to moat
         "TECHNICAL":   0.00,  # Completely zero technical noise; dips are buying points
-        "MACRO":       0.00,
+        "MACRO":       0.05,  # Export/geopolitical macro sensitivity with domestic quarantine
         "OTHER":       0.00,
         "OPTIONS":     0.00,
     },
@@ -280,11 +280,11 @@ ARCHETYPE_WEIGHT_PROFILES = {
         "OPTIONS":     0.00,
     },
     "DEADLIEST_COMBO": {
-        "FUNDAMENTAL": 0.35,  # Micro-multibagger compounding (ROCE >= 20%, Omega >= 1.0, MCap ₹150–15k Cr)
+        "FUNDAMENTAL": 0.30,  # Micro-multibagger compounding (ROCE >= 20%, Omega >= 1.0, MCap ₹150–15k Cr)
         "TECHNICAL":   0.30,  # Pre-fly launchpad timing (Weinstein Stage 1/2, VCP coiling, volume surge)
         "FORENSIC":    0.20,  # Continuous quality Q >= 0.70, D/E <= 0.35, pledge <= 5%
-        "VALUATION":   0.15,  # Reverse-DCF return ceiling headroom factor
-        "GOVERNANCE":  0.00,
+        "VALUATION":   0.10,  # Reverse-DCF return ceiling headroom factor
+        "GOVERNANCE":  0.10,  # Promoter integrity, zero/minimal pledge & governance hygiene
         "MACRO":       0.00,
         "OTHER":       0.00,
         "OPTIONS":     0.00,
@@ -420,6 +420,36 @@ ARCHETYPE_WEIGHT_PROFILES = {
         "OPTIONS":     0.00,
 
     },
+    "MACRO_GEOPOLITICAL": {
+        "MACRO":       0.40,  # Geopolitical corridors, tariff shocks, crude/FX regimes & PLI tailwinds
+        "FUNDAMENTAL": 0.25,  # Margin pass-through, domestic demand buffer & order book resilience
+        "FORENSIC":    0.15,  # Export/import working capital & balance sheet buffer
+        "VALUATION":   0.10,  # Valuation re-rating / risk premium adjustment
+        "TECHNICAL":   0.10,  # Relative strength & institutional rotation
+        "GOVERNANCE":  0.00,
+        "OTHER":       0.00,
+        "OPTIONS":     0.00,
+    },
+    "NEWS_VOLUME_CATALYST": {
+        "TECHNICAL":   0.40,  # Abnormal volume shock Z-score & institutional tape confirmation
+        "MACRO":       0.25,  # Breaking corporate announcements, SEBI Reg 30 & order wins
+        "FORENSIC":    0.20,  # Manipulation guard: operator trap, circuit band & ADTV check
+        "FUNDAMENTAL": 0.15,  # Earnings impact materiality & balance sheet credibility
+        "VALUATION":   0.00,
+        "GOVERNANCE":  0.00,
+        "OTHER":       0.00,
+        "OPTIONS":     0.00,
+    },
+    "RE_RATING": {
+        "VALUATION":   0.30,  # Multiple expansion & expectation gap (E3/E7)
+        "FUNDAMENTAL": 0.30,  # Earnings/ROCE catch-up validating multiple expansion
+        "FORENSIC":    0.20,  # Clean cash flow & unencumbered promoter discipline
+        "GOVERNANCE":  0.10,  # Capital allocation & minority alignment
+        "TECHNICAL":   0.10,  # Base transition / institutional sponsorship
+        "MACRO":       0.00,
+        "OTHER":       0.00,
+        "OPTIONS":     0.00,
+    },
 
 }
 
@@ -437,23 +467,28 @@ class QueryAdaptiveConstraintEngine:
             "low pe", "low pb", "fcf yield", "asset backing", "book value"
         ],
         "SIP_COMPOUNDER": [
-            "sip", "compounder", "coffee can", "long term", "10 year", "5 year",
-            "quality", "durable", "moat", "multidecade", "bluechip", "consistent"
+            "sip", "compounder", "coffee can", "long term", "10 year", "10 years",
+            "5 year", "5 years", "quality", "durable", "moat", "multidecade", "bluechip", "consistent"
         ],
         "SWING_POSITIONAL": [
             "swing", "position", "positional", "breakout", "momentum", "3 day", "10 day",
-            "30 day", "chart", "setup", "vcp", "rsi", "vwap", "squeeze", "tactical"
+            "30 day", "chart", "charts", "technical", "technicals", "technical analysis",
+            "candlestick", "setup", "vcp", "rsi", "vwap", "squeeze", "tactical"
         ],
         "MULTIBAGGER": [
             "multibagger", "10x", "5x", "asymmetry", "runway", "under discovered",
-            "high growth compounder", "reinvestment runway", "bulk deal", "block deal"
+            "high growth compounder", "reinvestment runway",
+            "cagr", "high cagr", "revenue cagr", "profit cagr", "compounding growth"
         ],
         "SMART_SUPERSTAR_INVESTOR": [
             "super investor", "smart money", "ace investor", "superstar investor",
             "smart investor", "superstar portfolio", "rakesh jhunjhunwala",
             "dolly khanna", "ramdeo agrawal", "ramdev agrawal", "porinju",
             "super ace", "smart ace", "big investor", "marquee investor",
-            "operator holding", "marquee holding", "superstar holding"
+            "operator holding", "marquee holding", "superstar holding",
+            "follow the money", "mutual fund", "mutual funds", "fii", "dii",
+            "big house", "institutional entry", "institutional buying",
+            "bulk deal", "block deal", "fresh entry", "superstar entry", "superstar exit"
         ],
         "EARLY_MICROCAP": [
             "microcap", "early stage", "100cr", "500cr", "nano cap",
@@ -505,7 +540,49 @@ class QueryAdaptiveConstraintEngine:
         "NAREN_CYCLE": [
             "sankaran naren", "naren", "icici prudential", "cycle mean reversion", "counter cyclical"
         ],
+        "MACRO_GEOPOLITICAL": [
+            "geo", "geopolitical", "geopolitics", "tariff", "tariffs", "crude oil",
+            "strait of hormuz", "sanctions", "macro shock", "defense tailwind",
+            "import duty", "export ban", "war", "conflict", "middle east", "oil shock",
+            "crude", "brent", "opec", "red sea", "trade deal", "bta", "h-1b", "fomc",
+            "rbi rate", "rate hike"
+        ],
+        "NEWS_VOLUME_CATALYST": [
+            "news", "latest news", "announcement", "announcements", "volume shocker",
+            "volume shockers", "corporate announcement", "order win", "catalyst"
+        ],
+        "RE_RATING": [
+            "re-rating", "rerating", "re_rating", "multiple expansion", "pe rerating",
+            "valuation rerating", "earnings catch-up"
+        ],
     }
+
+    _INTENT_TIE_PRIORITY: Dict[str, int] = {
+        "DEADLIEST_COMBO": 100,
+        "MICRO_MULTIBAGGER": 95,
+        "PRE_FLY": 90,
+        "PEER_COMPARE": 85,
+        "SWING_3D": 80,
+        "SWING_10D": 78,
+        "POSITIONAL_30D": 76,
+        "SWING_POSITIONAL": 74,
+        "TURNAROUND": 70,
+        "SIP_COMPOUNDER": 68,
+        "VALUE_BUYING": 65,
+        "MULTIBAGGER": 60,
+        "EARLY_MICROCAP": 58,
+        "RE_RATING": 56,
+        "SMART_SUPERSTAR_INVESTOR": 55,
+        "NEWS_VOLUME_CATALYST": 50,
+        "MACRO_GEOPOLITICAL": 48,
+    }
+
+    @classmethod
+    def _is_negated(cls, q_lower: str, match_start: int) -> bool:
+        """Return True if an intent phrase falls inside a negated clause/window."""
+        prefix = q_lower[max(0, match_start - 40):match_start]
+        clause = re.split(r'[,;.]|\b(?:but|instead|rather)\b', prefix)[-1]
+        return bool(re.search(r'(?:^|\s)(?:not|no|never|avoid|exclude|without|dont|don\'t|skip)\b', clause))
 
     @classmethod
     def detect_query_intent(cls, query_text: str) -> str:
@@ -520,30 +597,38 @@ class QueryAdaptiveConstraintEngine:
             if f"intent_{archetype.lower()}" in q_lower or f"intent:{archetype.lower()}" in q_lower:
                 return archetype
 
-        # Check explicit sub-horizon swing/positional patterns before generic keywords
-        if re.search(r'\b(3\s*day|3d|3-day)\b', q_lower):
-            return "SWING_3D"
-        if re.search(r'\b(10\s*day|10d|10-day|fortnightly)\b', q_lower):
-            return "SWING_10D"
-        if re.search(r'\b(30\s*day|30d|30-day|monthly positional)\b', q_lower):
-            return "POSITIONAL_30D"
+        # Check explicit sub-horizon swing/positional patterns before generic keywords (negation-safe)
+        for pat, target_intent in (
+            (r'\b(3\s*days?|3d|3-days?)\b', "SWING_3D"),
+            (r'\b(10\s*days?|10d|10-days?|fortnightly)\b', "SWING_10D"),
+            (r'\b(30\s*days?|30d|30-days?|monthly positional)\b', "POSITIONAL_30D"),
+        ):
+            m = re.search(pat, q_lower)
+            if m and not cls._is_negated(q_lower, m.start()):
+                return target_intent
 
-        # Phase 180: Unambiguous compound token pairing for MICRO_MULTIBAGGER
-        has_micro = bool(re.search(r'\b(micro|microcap|micro-cap|nano\s*cap)\b', q_lower))
-        has_multi = bool(re.search(r'\b(multibagger|multi-bagger|10x)\b', q_lower))
-        if has_micro and has_multi:
+        # Phase 180: Unambiguous compound token pairing for MICRO_MULTIBAGGER (negation-safe)
+        m_micro = re.search(r'\b(micro|microcap|micro-cap|nano\s*cap)\b', q_lower)
+        m_multi = re.search(r'\b(multibagger|multi-bagger|10x)\b', q_lower)
+        if (
+            m_micro and m_multi
+            and not cls._is_negated(q_lower, m_micro.start())
+            and not cls._is_negated(q_lower, m_multi.start())
+        ):
             return "MICRO_MULTIBAGGER"
 
-        # Score keyword matches
+        # Score keyword matches with explicit negation filtering & specificity tie-breaking
         scores = {arch: 0 for arch in cls.INTENT_KEYWORDS}
         for arch, keywords in cls.INTENT_KEYWORDS.items():
             for kw in keywords:
-                if re.search(r'\b' + re.escape(kw) + r'\b', q_lower):
-                    scores[arch] += 1
+                for m in re.finditer(r'\b' + re.escape(kw) + r'\b', q_lower):
+                    if not cls._is_negated(q_lower, m.start()):
+                        scores[arch] += 1
 
-        best_match = max(scores.items(), key=lambda x: x[1])
-        if best_match[1] > 0:
-            return best_match[0]
+        max_score = max(scores.values(), default=0)
+        if max_score > 0:
+            tied = [arch for arch, sc in scores.items() if sc == max_score]
+            return max(tied, key=lambda a: cls._INTENT_TIE_PRIORITY.get(a, 10))
 
         return "GENERAL"
 
@@ -564,7 +649,12 @@ class QueryAdaptiveConstraintEngine:
             return "SWING_10D"
         elif norm in ("POSITIONAL_30D", "30D", "MONTHLY", "30_DAY", "30DAY") or norm_key in ("POSITIONAL_30D", "30D", "MONTHLY", "30_DAY", "30DAY"):
             return "POSITIONAL_30D"
-        elif norm in ("SWING", "POSITIONAL", "SWING_TRADE") or norm_key in ("SWING", "POSITIONAL", "SWING_TRADE"):
+        elif (
+            norm in ("SWING", "POSITIONAL", "SWING_TRADE", "CHART", "CHARTS",
+                     "TECHNICAL", "TECHNICALS", "TECHNICAL_ANALYSIS")
+            or norm_key in ("SWING", "POSITIONAL", "SWING_TRADE", "CHART", "CHARTS",
+                            "TECHNICAL", "TECHNICALS", "TECHNICAL_ANALYSIS")
+        ):
             return "SWING_POSITIONAL"
         elif norm in ("MICROCAP", "NANO_CAP", "EARLY_STAGE") or norm_key in ("MICROCAP", "NANO_CAP", "EARLY_STAGE"):
             return "EARLY_MICROCAP"
@@ -574,7 +664,7 @@ class QueryAdaptiveConstraintEngine:
             return "PRE_FLY"
         elif norm in ("DEADLIEST_COMBO", "DEADLIEST-COMBO", "DEADLIEST", "DEADLIEST_COMBINATION") or norm_key in ("DEADLIEST_COMBO", "DEADLIEST-COMBO", "DEADLIEST", "DEADLIEST_COMBINATION"):
             return "DEADLIEST_COMBO"
-        elif norm in ("MULTIBAGGER", "10X", "5X", "100X") or norm_key in ("MULTIBAGGER", "10X", "5X", "100X"):
+        elif norm in ("MULTIBAGGER", "10X", "5X", "100X", "CAGR", "HIGH_CAGR", "GROWTH_CAGR") or norm_key in ("MULTIBAGGER", "10X", "5X", "100X", "CAGR", "HIGH_CAGR", "GROWTH_CAGR"):
             return "MULTIBAGGER"
         elif norm in ("COMPARE", "PEER", "PEER_COMPARE") or norm_key in ("COMPARE", "PEER", "PEER_COMPARE"):
             return "PEER_COMPARE"
@@ -590,12 +680,20 @@ class QueryAdaptiveConstraintEngine:
         elif (
             norm in ("SMART_SUPERSTAR_INVESTOR", "SUPER_INVESTOR", "SMART_MONEY",
                      "SUPERSTAR_INVESTOR", "SMART_INVESTOR", "ACE_INVESTOR",
-                     "MARQUEE_INVESTOR", "BIG_INVESTOR", "SUPERSTAR_PORTFOLIO")
+                     "MARQUEE_INVESTOR", "BIG_INVESTOR", "SUPERSTAR_PORTFOLIO",
+                     "FOLLOW_THE_MONEY", "INSTITUTIONAL", "FII_DII", "MUTUAL_FUND")
             or norm_key in ("SMART_SUPERSTAR_INVESTOR", "SUPER_INVESTOR", "SMART_MONEY",
                             "SUPERSTAR_INVESTOR", "SMART_INVESTOR", "ACE_INVESTOR",
-                            "MARQUEE_INVESTOR", "BIG_INVESTOR", "SUPERSTAR_PORTFOLIO")
+                            "MARQUEE_INVESTOR", "BIG_INVESTOR", "SUPERSTAR_PORTFOLIO",
+                            "FOLLOW_THE_MONEY", "INSTITUTIONAL", "FII_DII", "MUTUAL_FUND")
         ):
             return "SMART_SUPERSTAR_INVESTOR"
+        elif norm in ("GEO", "GEOPOLITICAL", "GEOPOLITICS", "MACRO_GEO", "MACRO_GEOPOLITICAL", "TARIFF", "MACRO") or norm_key in ("GEO", "GEOPOLITICAL", "GEOPOLITICS", "MACRO_GEO", "MACRO_GEOPOLITICAL", "TARIFF", "MACRO"):
+            return "MACRO_GEOPOLITICAL"
+        elif norm in ("NEWS", "ANNOUNCEMENTS", "NEWS_CATALYST", "VOLUME_SHOCKER", "VOLUME_SHOCKERS", "NEWS_VOLUME_CATALYST", "CATALYST") or norm_key in ("NEWS", "ANNOUNCEMENTS", "NEWS_CATALYST", "VOLUME_SHOCKER", "VOLUME_SHOCKERS", "NEWS_VOLUME_CATALYST", "CATALYST"):
+            return "NEWS_VOLUME_CATALYST"
+        elif norm in ("RE_RATING", "RERATING", "RE-RATING", "PE_RERATING", "MULTIPLE_EXPANSION") or norm_key in ("RE_RATING", "RERATING", "RE-RATING", "PE_RERATING", "MULTIPLE_EXPANSION"):
+            return "RE_RATING"
         if norm in ARCHETYPE_WEIGHT_PROFILES:
             return norm
         if norm_key in ARCHETYPE_WEIGHT_PROFILES:
@@ -607,6 +705,133 @@ class QueryAdaptiveConstraintEngine:
         """Returns the category weight profile for composite scoring."""
         canonical = cls.normalize_intent_alias(intent)
         return ARCHETYPE_WEIGHT_PROFILES.get(canonical, ARCHETYPE_WEIGHT_PROFILES["GENERAL"])
+
+    @classmethod
+    def _collect_all_matched_intents(cls, query_text: str) -> Dict[str, int]:
+        """Score every non-negated strategic, horizon, and hazard axis present in a compound query."""
+        counts: Dict[str, int] = {}
+        if not query_text or not isinstance(query_text, str):
+            return counts
+        q_lower = query_text.lower().strip()
+        for pat, target_intent in (
+            (r'\b(3\s*days?|3d|3-days?)\b', "SWING_3D"),
+            (r'\b(10\s*days?|10d|10-days?|fortnightly)\b', "SWING_10D"),
+            (r'\b(30\s*days?|30d|30-days?|monthly positional)\b', "POSITIONAL_30D"),
+        ):
+            m = re.search(pat, q_lower)
+            if m and not cls._is_negated(q_lower, m.start()):
+                counts[target_intent] = counts.get(target_intent, 0) + 2
+
+        m_micro = re.search(r'\b(micro|microcap|micro-cap|nano\s*cap)\b', q_lower)
+        m_multi = re.search(r'\b(multibagger|multi-bagger|10x)\b', q_lower)
+        if (
+            m_micro and m_multi
+            and not cls._is_negated(q_lower, m_micro.start())
+            and not cls._is_negated(q_lower, m_multi.start())
+        ):
+            counts["MICRO_MULTIBAGGER"] = counts.get("MICRO_MULTIBAGGER", 0) + 2
+
+        for arch, keywords in cls.INTENT_KEYWORDS.items():
+            for kw in keywords:
+                for m in re.finditer(r'\b' + re.escape(kw) + r'\b', q_lower):
+                    if not cls._is_negated(q_lower, m.start()):
+                        counts[arch] = counts.get(arch, 0) + 1
+
+        # Capture explicit earnings/margin distress cues inside long-term queries
+        for risk_kw in ("margin crash", "margin contraction", "earnings crash", "profit warning"):
+            m_rk = re.search(r'\b' + re.escape(risk_kw) + r'\b', q_lower)
+            if m_rk and not cls._is_negated(q_lower, m_rk.start()):
+                counts["FORENSIC_RISK_OVERLAY"] = counts.get("FORENSIC_RISK_OVERLAY", 0) + 1
+        return counts
+
+    @classmethod
+    def get_blended_weight_profile(
+        cls,
+        query_text: str,
+        primary_intent: Optional[str] = None,
+    ) -> Dict[str, float]:
+        """Convexly blend orthogonal matched intents for compound queries without altering single-intent profiles."""
+        primary = cls.normalize_intent_alias(primary_intent) if primary_intent else cls.detect_query_intent(query_text)
+        base_profile = dict(ARCHETYPE_WEIGHT_PROFILES.get(primary, ARCHETYPE_WEIGHT_PROFILES["GENERAL"]))
+        matched = cls._collect_all_matched_intents(query_text)
+        if not matched:
+            return base_profile
+
+        subsumed_by = {
+            "DEADLIEST_COMBO": {"PRE_FLY", "MICRO_MULTIBAGGER", "MULTIBAGGER"},
+            "MICRO_MULTIBAGGER": {"EARLY_MICROCAP", "MULTIBAGGER"},
+            "MULTIBAGGER": {"EARLY_MICROCAP"},
+            "SMART_SUPERSTAR_INVESTOR": {
+                "KEDIA_SMILE", "KACHOLIA_SCALABILITY", "AGRAWAL_INFLECTION",
+                "RAAMDEO_QGLP", "BHANSHALI_CASH", "KELA_MACRO",
+            },
+            "SWING_3D": {"SWING_POSITIONAL"},
+            "SWING_10D": {"SWING_POSITIONAL"},
+            "POSITIONAL_30D": {"SWING_POSITIONAL"},
+        }
+        skip_secondary = {primary, "PEER_COMPARE"} | subsumed_by.get(primary, set())
+        # Prevent generic swing_positional or redundant macro-vs-guru dilution unless orthogonal axis exists
+        secondary: Dict[str, int] = {
+            k: v for k, v in matched.items()
+            if k not in skip_secondary and (k in ARCHETYPE_WEIGHT_PROFILES or k == "FORENSIC_RISK_OVERLAY")
+        }
+        if not secondary:
+            return base_profile
+
+        # Build normalized secondary composite profile
+        sec_weights = {cat: 0.0 for cat in base_profile}
+        sec_total = 0.0
+        for arch, score in secondary.items():
+            if arch == "FORENSIC_RISK_OVERLAY":
+                prof = {"FORENSIC": 0.65, "FUNDAMENTAL": 0.25, "MACRO": 0.10}
+            else:
+                prof = ARCHETYPE_WEIGHT_PROFILES.get(arch, {})
+            for cat in sec_weights:
+                sec_weights[cat] += score * float(prof.get(cat, 0.0))
+            sec_total += score
+
+        if sec_total <= 0.0:
+            return base_profile
+        for cat in sec_weights:
+            sec_weights[cat] /= sec_total
+
+        alpha = 0.35
+        blended = {
+            cat: (1.0 - alpha) * float(base_profile.get(cat, 0.0)) + alpha * sec_weights.get(cat, 0.0)
+            for cat in base_profile
+        }
+
+        # Enforce explicit non-dominated horizon/hazard floors on compound queries
+        floors: Dict[str, float] = {}
+        if "SWING_3D" in matched or "SWING_10D" in matched:
+            floors["TECHNICAL"] = max(floors.get("TECHNICAL", 0.0), 0.38)
+        elif "PRE_FLY" in matched:
+            floors["TECHNICAL"] = max(floors.get("TECHNICAL", 0.0), 0.25)
+        if "MACRO_GEOPOLITICAL" in matched:
+            floors["MACRO"] = max(floors.get("MACRO", 0.0), 0.16)
+        if "SMART_SUPERSTAR_INVESTOR" in matched:
+            floors["GOVERNANCE"] = max(floors.get("GOVERNANCE", 0.0), 0.14)
+        if "FORENSIC_RISK_OVERLAY" in matched:
+            floors["FORENSIC"] = max(floors.get("FORENSIC", 0.0), 0.22)
+
+        for cat, min_w in floors.items():
+            if blended.get(cat, 0.0) < min_w:
+                deficit = min_w - blended.get(cat, 0.0)
+                other_sum = sum(v for k, v in blended.items() if k not in floors and v > 0.0)
+                if other_sum > deficit:
+                    for k in blended:
+                        if k not in floors and blended[k] > 0.0:
+                            blended[k] -= deficit * (blended[k] / other_sum)
+                blended[cat] = min_w
+
+        tot = sum(max(0.0, v) for v in blended.values()) or 1.0
+        out = {k: round(max(0.0, v) / tot, 4) for k, v in blended.items()}
+        # Rebalance rounding residual onto largest active key so sum == 1.0000
+        residual = round(1.0 - sum(out.values()), 4)
+        if abs(residual) > 0:
+            max_k = max(out, key=lambda k: out[k])
+            out[max_k] = round(out[max_k] + residual, 4)
+        return out
 
     @classmethod
     def evaluate_adaptive_constraints(
@@ -624,6 +849,15 @@ class QueryAdaptiveConstraintEngine:
         fatal_vetoes: List[str] = []
         objective_blocks: List[str] = []
 
+        def _resolve_adtv_tier(mcap_val: Optional[float]):
+            if mcap_val is None:
+                return 5.0, "Default Conservative Cap (MCap unobserved)", False
+            if mcap_val < 1500.0:
+                return 1.0, "Micro-cap (<₹1,500 Cr)", True
+            if mcap_val < 6000.0:
+                return 3.0, "Small-cap (₹1,500–6,000 Cr)", True
+            return 5.0, "Mid/Large-cap (>₹6,000 Cr)", True
+
         # Common data points with explicit missingness tracking
         def _get_opt_float(key_list: List[str]) -> Optional[float]:
             for k in key_list:
@@ -637,8 +871,8 @@ class QueryAdaptiveConstraintEngine:
 
         pat_cagr_3y = _get_opt_float(["pat_growth_3yr", "pat_cagr_3y"])
         sales_cagr_3y = _get_opt_float(["sales_growth_3yr", "sales_cagr_3y"])
-        roce = _get_opt_float(["roce_latest", "roce"])
-        cfo_pat = _get_opt_float(["cfo_pat_ratio", "cfo_pat"])
+        roce = _get_opt_float(["roce_latest", "roce", "roce_3yr", "roce_annualized", "roce_ttm"])
+        cfo_pat = _get_opt_float(["cfo_pat_ratio", "cfo_pat", "cfo_to_pat"])
         debt_eq = _get_opt_float(["debt_to_equity"])
         pledge_pct = _get_opt_float(["pledged_pct", "promoter_pledge_pct"])
         interest_cov = _get_opt_float(["interest_coverage"])
@@ -646,7 +880,9 @@ class QueryAdaptiveConstraintEngine:
         delta_dso = _get_opt_float(["delta_dso", "dso_drift", "dso_change", "debtor_days_change"])
         export_rev_pct = _get_opt_float(["export_revenue_pct", "exports_pct", "export_sales_pct"])
         rvol_50 = _get_opt_float(["rvol_50", "relative_volume_50", "rvol"])
-        mcap = _get_opt_float(["market_cap"])
+        mcap = _get_opt_float(["market_cap", "market_cap_cr", "mcap_cr"])
+        if mcap is not None and mcap > 5_000_000.0:
+            mcap = round(mcap / 10_000_000.0, 2)
         pat_growth_latest = _get_opt_float(["pat_growth_latest", "pat_growth_yoy", "latest_pat_growth"])
         vol_z = _get_opt_float(["volume_z_score", "vol_z", "z_vol"])
         delivery_turnover = _get_opt_float(["delivery_turnover_5d", "delivery_turnover", "dtr_5d"])
@@ -659,6 +895,8 @@ class QueryAdaptiveConstraintEngine:
         breakout_vol = _get_opt_float(["breakout_volume_mult", "breakout_vol", "volume_multiple"])
         cfo_direct = _get_opt_float(["cfo", "cfo_cr", "cfo_last_year", "operating_cash_flow_cr", "cfo_ttm"])
         pat_direct = _get_opt_float(["pat", "pat_cr", "net_profit_last_year", "pat_latest", "net_income"])
+        if cfo_pat is None and cfo_direct is not None and pat_direct is not None and abs(pat_direct) > 1e-6:
+            cfo_pat = round(cfo_direct / pat_direct, 2)
         price_chg = _get_opt_float(["price_change_pct", "chg_pct", "pct_change", "change_pct", "day_change_pct", "price_change"])
         price_val = _get_opt_float(["current_price", "price", "cmp", "close"])
         high52_val = _get_opt_float(["high_52w", "fiftyTwoWeekHigh", "high52"])
@@ -666,6 +904,8 @@ class QueryAdaptiveConstraintEngine:
         dma200_val = _get_opt_float(["dma_200", "twoHundredDayAverage", "dma200"])
         weinstein_stage_str = str(data.get("weinstein_stage") or data.get("weinstein") or "").upper().strip()
         rsi_val = _get_opt_float(["rsi", "weekly_rsi", "rsi_14", "rsi_weekly"])
+        circuit_band_pct = _get_opt_float(["circuit_band_pct", "price_band_pct", "circuit_limit_pct"])
+        adx_val = _get_opt_float(["adx", "adx_14", "adx14"])
         is_csuite_resigned = bool(data.get("csuite_resigned") or data.get("ceo_resigned") or data.get("executive_resignation"))
 
         # ── UNIVERSAL SURVEILLANCE & REGULATORY HARD VETO LAYER (All Archetypes) ──
@@ -958,6 +1198,24 @@ class QueryAdaptiveConstraintEngine:
             else:
                 tightened.append("Zero promoter pledge confirmed (0.0%) — unencumbered insider conviction verified for SIP compounder.")
 
+            # Phase 217 / 215 Export Geopolitical Sieve (strictly quaranting <= 25% export compounders)
+            exp_pct = _get_opt_float(["export_revenue_pct", "export_pct", "exports_pct"])
+            if exp_pct is not None:
+                try:
+                    from app.services.macro.export_geopolitical_sieve import ExportGeopoliticalSieve
+                    us_eu_pct = _get_opt_float(["us_eu_revenue_share_pct", "us_eu_export_pct"]) or 0.0
+                    geo_sieve = ExportGeopoliticalSieve.audit_geopolitical_vulnerability(
+                        symbol=str(data.get("symbol") or "CANDIDATE"),
+                        export_revenue_pct=exp_pct,
+                        us_eu_revenue_share_pct=us_eu_pct,
+                    )
+                    if geo_sieve.get("is_quarantined"):
+                        relaxed.append(f"Domestic compounder quarantined from cross-border tariff stress ({exp_pct:.1f}% exports <= 25%).")
+                    elif float(geo_sieve.get("macro_valuation_haircut_pct") or 0.0) > 10.0:
+                        warnings.append(f"CAUTION: High export geopolitical exposure ({exp_pct:.1f}% exports; tariff haircut {geo_sieve['macro_valuation_haircut_pct']}%).")
+                except Exception:
+                    pass
+
             # Phase 202: Working Capital Sieve & DSO Drift Gate
             if delta_dso is not None and delta_dso > 30.0 and cfo_pat is not None and cfo_pat < 0.60:
                 msg = f"OBJECTIVE_BLOCK: Working capital degradation: Days Sales Outstanding expanded by {delta_dso:.0f} days with substandard cash realization (CFO/PAT: {cfo_pat:.2f} < 0.60)."
@@ -1018,16 +1276,9 @@ class QueryAdaptiveConstraintEngine:
                     tightened.append(f"Safe circuit headroom verified ({circuit_headroom:.1f}% >= 3.0%).")
 
             # Tiered Daily turnover liquidity floor scaling by market cap
-            mcap_val_cr = mcap or 1000.0
-            if mcap_val_cr < 1500.0:
-                adtv_floor_3d = 1.0
-                tier_lbl_3d = "Micro-cap (<₹1,500 Cr)"
-            elif mcap_val_cr < 6000.0:
-                adtv_floor_3d = 3.0
-                tier_lbl_3d = "Small-cap (₹1,500–6,000 Cr)"
-            else:
-                adtv_floor_3d = 5.0
-                tier_lbl_3d = "Mid/Large-cap (>₹6,000 Cr)"
+            adtv_floor_3d, tier_lbl_3d, _ = _resolve_adtv_tier(mcap)
+            if mcap is None:
+                warnings.append("CAUTION: Market capitalization unobserved; applying conservative ₹5.0 Cr liquidity benchmark.")
 
             if adtv is not None:
                 if adtv < adtv_floor_3d:
@@ -1047,6 +1298,8 @@ class QueryAdaptiveConstraintEngine:
 
             if vol_z is not None and vol_z >= 1.5:
                 tightened.append(f"Accumulation volume surge verified (Z-score: +{vol_z:.1f}s).")
+            if vol_z is None and days_to_earnings is None and adtv is None and rsi_val is None and adx_val is None and breakout_vol is None:
+                warnings.append("CAUTION: Short-term microstructure, volume, and trend evidence unobserved for SWING_10D; applying conservative confidence cap.")
 
         elif norm_intent == "POSITIONAL_30D":
             # 1-Month Base Breakout & Intermediate Catalyst Horizon
@@ -1062,6 +1315,8 @@ class QueryAdaptiveConstraintEngine:
 
             if breakout_vol is not None and breakout_vol >= 2.0:
                 tightened.append(f"Base breakout volume confirmation verified ({breakout_vol:.1f}x average volume).")
+            if eff_pat is None and breakout_vol is None and adtv is None and rsi_val is None and adx_val is None and dma200_val is None:
+                warnings.append("CAUTION: Breakout volume, PAT acceleration, and trend structure unobserved for POSITIONAL_30D; applying conservative confidence cap.")
 
         # ── 5. SCALED MULTIBAGGER INTENT ─────────────────────────────────
         elif norm_intent == "MULTIBAGGER":
@@ -1124,8 +1379,11 @@ class QueryAdaptiveConstraintEngine:
         # ── 6. EARLY MICROCAP RISK-FIRST INTENT ──────────────────────────
         elif norm_intent in ("EARLY_MICROCAP", "MICROCAP_RISK"):
             # Relax institutional ownership and scale
-            mcap_val = mcap or 500.0
-            relaxed.append(f"Small-cap scale (MCap: Rs {mcap_val:.0f} Cr) and low institutional coverage relaxed for early-stage discovery.")
+            if mcap is not None:
+                relaxed.append(f"Small-cap scale (MCap: Rs {mcap:.0f} Cr) and low institutional coverage relaxed for early-stage discovery.")
+            else:
+                relaxed.append("Early-stage small/micro-cap institutional coverage relaxed; market cap unobserved.")
+                warnings.append("CAUTION: Market capitalization unobserved for early-stage microcap screening.")
 
             # Tighten promoter alignment and incremental efficiency
             prom_hold = _get_opt_float(["promoter_holding"])
@@ -1331,20 +1589,23 @@ class QueryAdaptiveConstraintEngine:
 
         # ── 11. MICRO MULTIBAGGER INTENT ─────────────────────────────────
         elif norm_intent == "MICRO_MULTIBAGGER":
-            mcap_cr_val = mcap or 1000.0
-            relaxed.append(f"Small/Micro-cap scale (MCap: ₹{mcap_cr_val:.0f} Cr) and institutional coverage relaxed for micro-multibagger discovery.")
-
-            # Hard Gate: MCap between ₹150 Cr and ₹15,000 Cr
-            if mcap_cr_val < 150.0:
-                msg = f"OBJECTIVE_BLOCK: MCap (₹{mcap_cr_val:.0f} Cr) below minimum micro-multibagger universe limit (₹150 Cr)."
-                objective_blocks.append(msg)
-                vetoes.append(msg)
-            elif mcap_cr_val > 15000.0:
-                msg = f"OBJECTIVE_BLOCK: MCap (₹{mcap_cr_val:.0f} Cr) exceeds micro-multibagger ceiling (₹15,000 Cr)."
-                objective_blocks.append(msg)
-                vetoes.append(msg)
+            if mcap is None:
+                relaxed.append("Micro-multibagger low institutional coverage relaxed; market capitalization unobserved.")
+                warnings.append("CAUTION: Market capitalization unobserved; ₹150–15,000 Cr micro-multibagger universe bounds unverified.")
+                tightened.append("Micro-Multibagger universe bounds (₹150–15,000 Cr) strictly required (unobserved).")
             else:
-                tightened.append(f"Micro-Multibagger universe bounds verified (MCap: ₹{mcap_cr_val:.0f} Cr within ₹150–15,000 Cr).")
+                relaxed.append(f"Small/Micro-cap scale (MCap: ₹{mcap:.0f} Cr) and institutional coverage relaxed for micro-multibagger discovery.")
+                # Hard Gate: MCap between ₹150 Cr and ₹15,000 Cr
+                if mcap < 150.0:
+                    msg = f"OBJECTIVE_BLOCK: MCap (₹{mcap:.0f} Cr) below minimum micro-multibagger universe limit (₹150 Cr)."
+                    objective_blocks.append(msg)
+                    vetoes.append(msg)
+                elif mcap > 15000.0:
+                    msg = f"OBJECTIVE_BLOCK: MCap (₹{mcap:.0f} Cr) exceeds micro-multibagger ceiling (₹15,000 Cr)."
+                    objective_blocks.append(msg)
+                    vetoes.append(msg)
+                else:
+                    tightened.append(f"Micro-Multibagger universe bounds verified (MCap: ₹{mcap:.0f} Cr within ₹150–15,000 Cr).")
 
             # ROCE >= 20%
             if roce is None:
@@ -1425,16 +1686,9 @@ class QueryAdaptiveConstraintEngine:
                 tightened.append(f"Safe circuit headroom verified ({circuit_headroom:.1f}% >= 3.0%).")
 
             # Tiered launchpad liquidity floor scaling by market cap
-            mcap_val_prefly = mcap or 1000.0
-            if mcap_val_prefly < 1500.0:
-                adtv_floor_prefly = 1.0
-                tier_prefly = "Micro-cap (<₹1,500 Cr)"
-            elif mcap_val_prefly < 6000.0:
-                adtv_floor_prefly = 3.0
-                tier_prefly = "Small-cap (₹1,500–6,000 Cr)"
-            else:
-                adtv_floor_prefly = 5.0
-                tier_prefly = "Mid/Large-cap (>₹6,000 Cr)"
+            adtv_floor_prefly, tier_prefly, _ = _resolve_adtv_tier(mcap)
+            if mcap is None and adtv is None:
+                warnings.append("CAUTION: Market cap & ADTV both unobserved for Pre-Fly liquidity verification.")
 
             if adtv is not None and adtv < adtv_floor_prefly:
                 warnings.append(f"CAUTION: Daily turnover (₹{adtv:.1f} Cr) below preferred launchpad liquidity benchmark (₹{adtv_floor_prefly:.1f} Cr for {tier_prefly}).")
@@ -1473,19 +1727,41 @@ class QueryAdaptiveConstraintEngine:
                 warnings.append("CAUTION: Executive C-suite departure detected within recent period; institutional liquidity de-risking active.")
                 tightened.append("Executive stability check: C-suite departure flagged for governance / management succession.")
 
+            # PreFly_Ignition (ATR40/ATR10 coil physics) & Post-Demerger Retained Core Guard
+            _atr10 = _get_opt_float(["atr_10", "atr10"])
+            _atr40 = _get_opt_float(["atr_40", "atr40"])
+            _d_rsi = _get_opt_float(["daily_rsi", "rsi", "rsi_14"])
+            _w_rsi = _get_opt_float(["weekly_rsi", "rsi_weekly"]) or _d_rsi
+            _v5 = _get_opt_float(["vol_5d", "vol_1w_avg"])
+            _v20 = _get_opt_float(["vol_20d", "vol_1m_avg"]) or _v5
+            if _atr10 is not None and _atr40 is not None and _d_rsi is not None and _v5 and _v20:
+                from app.services.research.five_tier_scanner import FiveTierScannerOrchestrator
+                _coil = FiveTierScannerOrchestrator.score_pre_fly_ignition(
+                    daily_rsi=_d_rsi, weekly_rsi=_w_rsi or 50.0, atr_10=_atr10, atr_40=_atr40, vol_5d=_v5, vol_20d=_v20
+                )
+                if not _coil["passed"]:
+                    warnings.append(f"CAUTION: PreFly_Ignition coil check flagged ({_coil['reason']}).")
+                else:
+                    tightened.append(f"PreFly_Ignition launchpad coil verified (score: {_coil['ignition_score']}).")
+            _demerged_roce = _get_opt_float(["demerged_retained_core_roce", "retained_stub_roce"])
+            if _demerged_roce is not None and _demerged_roce < 15.0:
+                warnings.append(f"CAUTION: Post-demerger retained core ROCE ({_demerged_roce:.1f}%) below 15.0% after spin-off separation.")
+
         # ── 13. DEADLIEST COMBO INTENT ───────────────────────────────────
         elif norm_intent == "DEADLIEST_COMBO":
             relaxed.append("Large-cap institutional ownership and 10Y terminal DCF relaxed under Deadliest Combo dual-engine conjunction.")
             tightened.append("Conjunction of Micro-Multibagger fundamentals (ROCE >= 20%, D/E <= 0.35, MCap ₹150–15k Cr) AND Pre-Fly technical timing strictly enforced.")
 
             # Hard gate 1: MCap ₹150 Cr – ₹15,000 Cr
-            mcap_cr_val = mcap or 1000.0
-            if mcap_cr_val < 150.0 or mcap_cr_val > 15000.0:
-                msg = f"OBJECTIVE_BLOCK: MCap (₹{mcap_cr_val:.0f} Cr) outside Deadliest Combo band (₹150 Cr – ₹15,000 Cr)."
+            if mcap is None:
+                warnings.append("CAUTION: Market capitalization unobserved; Deadliest Combo ₹150–15,000 Cr universe bounds unverified.")
+                tightened.append("Deadliest Combo universe bounds (₹150–15,000 Cr) required (unobserved).")
+            elif mcap < 150.0 or mcap > 15000.0:
+                msg = f"OBJECTIVE_BLOCK: MCap (₹{mcap:.0f} Cr) outside Deadliest Combo band (₹150 Cr – ₹15,000 Cr)."
                 objective_blocks.append(msg)
                 vetoes.append(msg)
             else:
-                tightened.append(f"Universe bounds verified (MCap: ₹{mcap_cr_val:.0f} Cr within ₹150–15,000 Cr).")
+                tightened.append(f"Universe bounds verified (MCap: ₹{mcap:.0f} Cr within ₹150–15,000 Cr).")
 
             # Hard gate 2: D/E <= 0.35
             if debt_eq is not None and debt_eq > 0.35:
@@ -1554,15 +1830,7 @@ class QueryAdaptiveConstraintEngine:
                 tightened.append(f"Safe launchpad circuit headroom verified ({circuit_headroom:.1f}% >= 3.0%).")
 
             # Tiered launchpad liquidity floor scaling by market cap
-            if mcap_cr_val < 1500.0:
-                adtv_floor_combo = 1.0
-                tier_combo = "Micro-cap (<₹1,500 Cr)"
-            elif mcap_cr_val < 6000.0:
-                adtv_floor_combo = 3.0
-                tier_combo = "Small-cap (₹1,500–6,000 Cr)"
-            else:
-                adtv_floor_combo = 5.0
-                tier_combo = "Mid/Large-cap (>₹6,000 Cr)"
+            adtv_floor_combo, tier_combo, _ = _resolve_adtv_tier(mcap)
 
             if adtv is not None and adtv < adtv_floor_combo:
                 warnings.append(f"CAUTION: Daily turnover (₹{adtv:.1f} Cr) below preferred launchpad liquidity benchmark (₹{adtv_floor_combo:.1f} Cr for {tier_combo}).")
@@ -1607,14 +1875,147 @@ class QueryAdaptiveConstraintEngine:
                 warnings.append("CAUTION: Executive C-suite departure detected within recent period; institutional liquidity de-risking active.")
                 tightened.append("Executive stability check: C-suite departure flagged for governance / management succession.")
 
+            # PreFly_Ignition (ATR40/ATR10 coil physics) & Post-Demerger Retained Core Guard
+            _atr10 = _get_opt_float(["atr_10", "atr10"])
+            _atr40 = _get_opt_float(["atr_40", "atr40"])
+            _d_rsi = _get_opt_float(["daily_rsi", "rsi", "rsi_14"])
+            _w_rsi = _get_opt_float(["weekly_rsi", "rsi_weekly"]) or _d_rsi
+            _v5 = _get_opt_float(["vol_5d", "vol_1w_avg"])
+            _v20 = _get_opt_float(["vol_20d", "vol_1m_avg"]) or _v5
+            if _atr10 is not None and _atr40 is not None and _d_rsi is not None and _v5 and _v20:
+                from app.services.research.five_tier_scanner import FiveTierScannerOrchestrator
+                _coil = FiveTierScannerOrchestrator.score_pre_fly_ignition(
+                    daily_rsi=_d_rsi, weekly_rsi=_w_rsi or 50.0, atr_10=_atr10, atr_40=_atr40, vol_5d=_v5, vol_20d=_v20
+                )
+                if not _coil["passed"]:
+                    warnings.append(f"CAUTION: PreFly_Ignition coil check flagged ({_coil['reason']}).")
+                else:
+                    tightened.append(f"PreFly_Ignition launchpad coil verified (score: {_coil['ignition_score']}).")
+            _demerged_roce = _get_opt_float(["demerged_retained_core_roce", "retained_stub_roce"])
+            if _demerged_roce is not None and _demerged_roce < 15.0:
+                warnings.append(f"CAUTION: Post-demerger retained core ROCE ({_demerged_roce:.1f}%) below 15.0% after spin-off separation.")
+
+        # ── 13B. MACRO_GEOPOLITICAL & NEWS_VOLUME_CATALYST INTENTS ────────
+        elif norm_intent == "MACRO_GEOPOLITICAL":
+            relaxed.append("Pure chart micro-oscillators relaxed in favor of macro corridor, tariff, crude, and PLI regime weighting.")
+            tightened.append("Geographic revenue corridor, sovereign tailwind vs. tariff headwind sensitivity, and balance-sheet FX buffer enforced.")
+            if debt_eq is not None and debt_eq > 1.25:
+                warnings.append(f"CAUTION: Elevated leverage (D/E {debt_eq:.2f}) increases vulnerability to macro rate and commodity shocks.")
+            if debt_eq is None and export_rev_pct is None and not str(data.get("sector") or "").strip():
+                warnings.append("CAUTION: Sector, leverage, and geographic export corridor unobserved for MACRO_GEOPOLITICAL; exposure unverified.")
+
+        elif norm_intent == "NEWS_VOLUME_CATALYST":
+            relaxed.append("Multi-year historical trend models relaxed when breaking corporate announcements and volume shockers drive repricing.")
+            tightened.append("Volume shock validation, SEBI Reg 30 materiality, and pump-and-dump circuit safety enforced.")
+            if circuit_band_pct is not None and circuit_band_pct <= 5.0:
+                msg = f"OBJECTIVE_BLOCK: Restricted price band ({circuit_band_pct:.1f}% <= 5.0%) creates trapped-liquidity hazard around news events."
+                objective_blocks.append(msg)
+                vetoes.append(msg)
+            if adtv is not None and adtv < 2.0:
+                warnings.append(f"CAUTION: Thin daily liquidity (₹{adtv:.1f}Cr < ₹2.0Cr) amplifies news-spike slippage risk.")
+
+        # ── 13C. LEGENDARY INSTITUTIONAL STYLE ARCHETYPES ────────────────
+        elif norm_intent in ("RAAMDEO_QGLP", "BHANSHALI_CASH"):
+            relaxed.append("Short-term price oscillations relaxed for multi-year quality cash compounding.")
+            max_de = 0.15 if norm_intent == "BHANSHALI_CASH" else 0.35
+            if roce is not None and roce < 20.0:
+                warnings.append(f"CAUTION: Capital efficiency (ROCE {roce:.1f}%) below 20.0% compounder standard.")
+            elif roce is not None:
+                tightened.append(f"Capital efficiency verified (ROCE: {roce:.1f}% >= 20.0%).")
+            if debt_eq is not None and debt_eq > max_de:
+                msg = f"OBJECTIVE_BLOCK: Leverage (D/E: {debt_eq:.2f}) exceeds {norm_intent} ceiling ({max_de:.2f})."
+                objective_blocks.append(msg)
+                vetoes.append(msg)
+            elif debt_eq is not None:
+                tightened.append(f"Conservative leverage verified (D/E: {debt_eq:.2f} <= {max_de:.2f}).")
+            if cfo_pat is not None and cfo_pat < 0.80:
+                warnings.append(f"CAUTION: Cash realization (CFO/PAT: {cfo_pat:.2f}) below 0.80 threshold.")
+
+        elif norm_intent == "LAMBA_BALANCE_SHEET":
+            relaxed.append("Market momentum relaxed in favor of balance-sheet liquidity and capital-return spread.")
+            tightened.append("Working capital discipline (DSO), interest coverage >= 3.0x, and conservative leverage enforced.")
+            if debt_eq is not None and debt_eq > 1.0:
+                warnings.append(f"CAUTION: Leverage (D/E: {debt_eq:.2f} > 1.0) requires strict working-capital audit.")
+            if interest_cov is not None and interest_cov < 3.0:
+                msg = f"OBJECTIVE_BLOCK: Interest coverage ({interest_cov:.2f}x < 3.0x) fails balance-sheet safety floor."
+                objective_blocks.append(msg)
+                vetoes.append(msg)
+
+        elif norm_intent == "SUSHIL_KEDIA_CYCLE":
+            relaxed.append("10Y DCF intrinsic valuation relaxed in favor of cycle wave geometry and risk/reward >= 3:1.")
+            tightened.append("Trend alignment, ADX impulse, and exchange circuit headroom strictly enforced.")
+
+        elif norm_intent == "KELA_MACRO":
+            relaxed.append("Historical cyclical trough ratios relaxed in favor of government/sector capex & margin inflection.")
+            tightened.append("Bounded balance-sheet leverage (D/E <= 0.75) and sequential profit/margin turn enforced.")
+            if debt_eq is not None and debt_eq > 0.75:
+                warnings.append(f"CAUTION: Leverage (D/E: {debt_eq:.2f} > 0.75) elevates macro turnaround vulnerability.")
+
+        elif norm_intent in ("PRASHANT_JAIN_CONTRARIAN", "NAREN_CYCLE"):
+            relaxed.append("Trailing market consensus & near-term momentum relaxed for counter-cyclical valuation.")
+            tightened.append("Down-cycle survival shield (Interest coverage >= 3.0x, D/E <= 0.50) strictly enforced.")
+            if debt_eq is not None and debt_eq > 0.50:
+                warnings.append(f"CAUTION: Leverage (D/E: {debt_eq:.2f} > 0.50) weakens counter-cyclical margin of safety.")
+            if interest_cov is not None and interest_cov < 3.0:
+                warnings.append(f"CAUTION: Interest coverage ({interest_cov:.2f}x < 3.0x) fragile for down-cycle holding.")
+
+        elif norm_intent == "SMART_SUPERSTAR_INVESTOR":
+            relaxed.append("Index inclusion and brokerage coverage relaxed for high-conviction marquee ownership alignment.")
+            tightened.append("Zero/low promoter pledge (<= 10%), CFO quality, and ROCE >= 15% strictly enforced.")
+            if pledge_pct is not None and pledge_pct > 20.0:
+                msg = f"FATAL: Promoter pledge ({pledge_pct:.1f}%) exceeds superstar alignment ceiling (20.0%)."
+                fatal_vetoes.append(msg)
+                vetoes.append(msg)
+            elif pledge_pct is not None and pledge_pct > 10.0:
+                warnings.append(f"CAUTION: Elevated promoter pledge ({pledge_pct:.1f}% > 10.0%) weakens superstar governance comfort.")
+            if roce is not None and roce < 15.0:
+                warnings.append(f"CAUTION: Capital efficiency (ROCE {roce:.1f}% < 15.0%) below institutional compounder floor.")
+
+        elif norm_intent == "RE_RATING":
+            relaxed.append("Trailing 5Y multiple range relaxed for forward earnings/ROCE inflection and institutional discovery re-rating.")
+            tightened.append("Cash realization (CFO/PAT >= 0.50), ROCE >= 12%, and low promoter pledge strictly enforced to avoid empty multiple expansion.")
+            if roce is not None and roce < 12.0:
+                warnings.append(f"CAUTION: Capital efficiency (ROCE {roce:.1f}% < 12.0%) weakens sustainable P/E re-rating runway.")
+            elif roce is not None:
+                tightened.append(f"Re-rating capital efficiency verified (ROCE: {roce:.1f}% >= 12.0%).")
+            if cfo_pat is not None and cfo_pat < 0.50:
+                warnings.append(f"CAUTION: Cash conversion (CFO/PAT: {cfo_pat:.2f} < 0.50) risks multiple de-rating if accruals stall.")
+            if pledge_pct is not None and pledge_pct > 20.0:
+                msg = f"FATAL: Promoter pledge ({pledge_pct:.1f}%) blocks institutional valuation re-rating."
+                fatal_vetoes.append(msg)
+                vetoes.append(msg)
+
         # ── 14. GENERAL INTENT ───────────────────────────────────────────
         else:
             relaxed.append("Standard balanced weighting: no single dimension excessively penalized or boosted.")
             tightened.append("Baseline institutional risk checks enforced: solvency, governance, and forensic hygiene.")
 
+        # Shared tactical execution & technical regime guards for short/medium swing horizons
+        if norm_intent in ("SWING_3D", "SWING_10D", "POSITIONAL_30D", "SUSHIL_KEDIA_CYCLE"):
+            if circuit_band_pct is not None and circuit_band_pct <= 5.0:
+                msg = f"OBJECTIVE_BLOCK: Restricted price circuit band ({circuit_band_pct:.1f}% <= 5.0%); severe execution freeze risk for {norm_intent}."
+                objective_blocks.append(msg)
+                vetoes.append(msg)
+                tightened.append(f"Exchange circuit band > 5.0% strictly enforced (failed: {circuit_band_pct:.1f}%).")
+            elif circuit_band_pct is not None:
+                tightened.append(f"Liquidity band headroom verified (circuit band {circuit_band_pct:.1f}% > 5.0%).")
+
+            if adx_val is not None and adx_val < 20.0:
+                warnings.append(f"CAUTION: Weak trend strength (ADX {adx_val:.1f} < 20.0); sideways chop risk elevated for {norm_intent}.")
+                tightened.append(f"Directional trend strength filter enforced (ADX {adx_val:.1f} < 20.0 flagged as chop).")
+            elif adx_val is not None:
+                tightened.append(f"Directional trend impulse verified (ADX {adx_val:.1f} >= 20.0).")
+
+            if rsi_val is not None and rsi_val < 30.0:
+                warnings.append(f"CAUTION: Oversold falling-knife regime (RSI {rsi_val:.1f} < 30.0); base reversal confirmation required before {norm_intent} entry.")
+
         strictness_summary = (
             f"Intent {norm_intent}: {len(relaxed)} relaxed parameters, "
             f"{len(tightened)} tightened parameters."
+        )
+        confidence_cap = round(max(45.0, 100.0 - min(40.0, len(warnings) * 12.5)), 1) if warnings else None
+        recommended_sizing_haircut_pct = (
+            100.0 if vetoes else (round(min(50.0, len(warnings) * 15.0), 1) if warnings else 0.0)
         )
 
         return {
@@ -1627,6 +2028,8 @@ class QueryAdaptiveConstraintEngine:
             "vetoes": vetoes,
             "objective_blocks": objective_blocks,
             "fatal_vetoes": fatal_vetoes,
+            "confidence_cap": confidence_cap,
+            "recommended_sizing_haircut_pct": recommended_sizing_haircut_pct,
             "status": "APPROVED" if len(vetoes) == 0 else "REJECTED_INTENT_VETO"
         }
 
@@ -1642,6 +2045,8 @@ class QueryAdaptiveConstraintEngine:
             "strictness_summary": constraints["strictness_summary"],
             "warnings": constraints["warnings"],
             "vetoes": constraints["vetoes"],
+            "confidence_cap": constraints.get("confidence_cap"),
+            "recommended_sizing_haircut_pct": constraints.get("recommended_sizing_haircut_pct", 0.0),
             "status": constraints["status"]
         }
 

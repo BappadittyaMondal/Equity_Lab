@@ -6,10 +6,13 @@ from app.main import app
 
 client = TestClient(app)
 
-def test_resolve_returns_clean_default_for_unknown_symbol():
+def test_resolve_returns_unverified_when_symbol_absent():
     res = SurveillanceResolver.resolve("UNKNOWN_123")
-    assert res["asm_stage"] == "CLEAN"
-    assert res["circuit_band_pct"] == 20.0
+    assert res["asm_stage"] == "UNVERIFIED"
+    assert res["circuit_band_pct"] is None
+    assert res["surveillance_verified"] is False
+    gate = evaluate_surveillance_and_cost_gate("UNKNOWN_123", surveillance_data=res)
+    assert gate.hard_gate_status in ("DATA_INSUFFICIENT", "PASS", "AMBER")
 
 def test_update_and_resolve_asm_stage():
     SurveillanceResolver.update("TEST1", asm_stage="Stage I")

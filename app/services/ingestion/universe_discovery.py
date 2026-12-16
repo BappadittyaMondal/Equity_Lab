@@ -18,21 +18,43 @@ EXPANDED_UNIVERSE_MASTERS: List[Dict[str, str]] = [{'symbol': 'RELIANCE', 'legal
 def seed_universe_companies(store: Optional[ResearchDataStore] = None) -> int:
     """Discovers and seeds full ₹100 Cr – ₹1 Lakh Cr market cap universe into `companies` table.
 
-    Preserves existing 30 mega-cap companies as a subset.
+    Preserves existing 30 mega-cap companies as a subset using a single atomic transaction.
     Returns the total count of seeded companies in the database.
     """
+    from datetime import datetime, timezone
+    from app.services.market_data import normalize_symbol
+
     data_store = store or ResearchDataStore()
-    seeded = 0
+    now = datetime.now(timezone.utc).isoformat()
+    rows = []
     for comp in EXPANDED_UNIVERSE_MASTERS:
         try:
-            data_store.upsert_company(comp)
-            seeded += 1
+            rows.append((
+                normalize_symbol(comp["symbol"]),
+                comp["legal_name"],
+                comp.get("sector"),
+                comp.get("industry"),
+                now,
+            ))
         except Exception as exc:
-            logger.warning(f"Failed to upsert company {comp['symbol']}: {exc}")
-    
+            logger.warning(f"Failed to prepare company {comp.get('symbol')}: {exc}")
+
     with data_store._connect() as conn:
-        total_count = conn.execute("SELECT COUNT(*) FROM companies").fetchone()[0]
-    
+        conn.executemany(
+            """
+            INSERT INTO companies(symbol, legal_name, sector, industry, created_at)
+            VALUES (?, ?, ?, ?, ?)
+            ON CONFLICT(symbol) DO UPDATE SET
+                legal_name=excluded.legal_name,
+                sector=excluded.sector,
+                industry=excluded.industry
+            """,
+            rows,
+        )
+        row = conn.execute("SELECT COUNT(*) FROM companies").fetchone()
+        total_count = list(row.values())[0] if isinstance(row, dict) else (row[0] if row else 0)
+
+    seeded = len(rows)
     logger.info(f"Universe discovery seeding complete: {seeded} symbols processed, {total_count} total companies in DB.")
     return total_count
 

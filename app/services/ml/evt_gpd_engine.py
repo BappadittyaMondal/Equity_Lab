@@ -74,10 +74,15 @@ class EVTGPDEngine:
         else:
             tail_type = "THIN_TAILED"
 
-        # Calculate 99th percentile Value-at-Risk / Expected Shortfall
-        prob_exceed = n_exceed / len(clean_rets)
-        q99 = threshold + (scale_sigma / max(0.01, shape_xi)) * (((0.01 / prob_exceed) ** (-shape_xi)) - 1.0)
-        es99 = (q99 + scale_sigma - shape_xi * threshold) / (1.0 - shape_xi)
+        # Calculate 99th percentile Value-at-Risk / Expected Shortfall with exact xi<=0 continuity
+        prob_exceed = max(1e-6, n_exceed / len(clean_rets))
+        ratio = max(1.0, prob_exceed / 0.01)
+        if abs(shape_xi) < 1e-4:
+            q99 = threshold + scale_sigma * float(np.log(ratio))
+            es99 = q99 + scale_sigma
+        else:
+            q99 = threshold + (scale_sigma / shape_xi) * ((ratio ** shape_xi) - 1.0)
+            es99 = (q99 + scale_sigma - shape_xi * threshold) / max(0.05, 1.0 - shape_xi)
 
         return {
             "threshold": round(threshold, 4),

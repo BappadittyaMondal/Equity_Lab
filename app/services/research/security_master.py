@@ -6,8 +6,11 @@ and provider-specific symbol translation across NSE, BSE, and global data feeds.
 """
 
 import re
+import threading
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional
+
+_DB_BRIDGE_STATE = threading.local()
 
 
 @dataclass
@@ -263,32 +266,42 @@ class SecurityMaster:
         if compact in cls._ALIAS_LOOKUP:
             return cls._REGISTRY.get(cls._ALIAS_LOOKUP[compact])
 
-        # Phase 196: Dynamic ResearchDataStore Database Bridge
+        # Phase 196: Dynamic ResearchDataStore Database Bridge (recursion-safe direct lookup)
         lookup_target = stripped or clean
-        try:
-            from app.services.research_data import ResearchDataStore
-            rds = ResearchDataStore()
-            comp = rds.get_company(lookup_target)
-            if not comp and lookup_target != clean:
-                comp = rds.get_company(clean)
-            if comp:
-                canon_sym = str(comp.symbol).replace(".NS", "").replace(".BO", "")
-                dyn_rec = SecurityRecord(
-                    canonical_symbol=canon_sym,
-                    company_name=comp.legal_name or canon_sym,
-                    exchange="NSE",
-                    nse_symbol=canon_sym,
-                    sector=cls.normalize_sector(comp.sector or "Unclassified"),
-                    yahoo_ticker=f"{canon_sym}.NS",
-                    aliases=[canon_sym, comp.legal_name or canon_sym]
-                )
-                cls._REGISTRY[canon_sym] = dyn_rec
-                cls._ALIAS_LOOKUP[canon_sym] = canon_sym
-                if comp.legal_name:
-                    cls._ALIAS_LOOKUP[cls._clean_token(comp.legal_name)] = canon_sym
-                return dyn_rec
-        except Exception:
-            pass
+        if not getattr(_DB_BRIDGE_STATE, "active", False):
+            _DB_BRIDGE_STATE.active = True
+            try:
+                from app.services.research_data import ResearchDataStore
+                rds = ResearchDataStore()
+                with rds._connect() as conn:
+                    candidates = (lookup_target, f"{lookup_target}.NS", f"{lookup_target}.BO", clean)
+                    row = conn.execute(
+                        "SELECT symbol, legal_name, sector FROM companies WHERE symbol IN (?, ?, ?, ?) LIMIT 1",
+                        candidates,
+                    ).fetchone()
+                if row:
+                    db_sym = row["symbol"] if hasattr(row, "__getitem__") and not isinstance(row, tuple) else row[0]
+                    db_name = row["legal_name"] if hasattr(row, "__getitem__") and not isinstance(row, tuple) else row[1]
+                    db_sec = row["sector"] if hasattr(row, "__getitem__") and not isinstance(row, tuple) else row[2]
+                    canon_sym = str(db_sym).replace(".NS", "").replace(".BO", "")
+                    dyn_rec = SecurityRecord(
+                        canonical_symbol=canon_sym,
+                        company_name=db_name or canon_sym,
+                        exchange="NSE",
+                        nse_symbol=canon_sym,
+                        sector=cls.normalize_sector(db_sec or "Unclassified"),
+                        yahoo_ticker=f"{canon_sym}.NS",
+                        aliases=[canon_sym, db_name or canon_sym]
+                    )
+                    cls._REGISTRY[canon_sym] = dyn_rec
+                    cls._ALIAS_LOOKUP[canon_sym] = canon_sym
+                    if db_name:
+                        cls._ALIAS_LOOKUP[cls._clean_token(db_name)] = canon_sym
+                    return dyn_rec
+            except Exception:
+                pass
+            finally:
+                _DB_BRIDGE_STATE.active = False
 
         # Phase 196: Fallback Dynamic Record Synthesis for Valid Equity Tickers
         if re.match(r"^[A-Z0-9_\-]{2,15}$", lookup_target):
@@ -363,6 +376,9 @@ class SecurityMaster:
     @classmethod
     def get_provider_ticker(cls, symbol: str, provider: str = "yfinance") -> str:
         """Get the specific ticker format required by a data provider."""
+        clean_raw = str(symbol or "").strip().upper()
+        if clean_raw.startswith("^"):
+            return clean_raw
         rec = cls.resolve_record(symbol)
         prov = provider.lower()
 
@@ -539,12 +555,18 @@ class SecurityMaster:
             "SHILCHAR": ("POWER_TRANSFORMERS_GRID", "SUBSTATION_GRID_STEPDOWN_TRANSFORMER", 80.0),
             "APARINDS": ("POWER_TRANSFORMERS_GRID", "HIGH_VOLTAGE_TRANSFORMER_OIL_AND_CABLES", 75.0),
             "POLYCAB": ("POWER_TRANSFORMERS_GRID", "SPECIALTY_DATA_CENTER_POWER_CABLES", 75.0),
+            "AEROFLEX": ("LIQUID_COOLING_SKIDS", "VERTIV_SFN_LIQUID_COOLING_SKID_ASSEMBLY", 78.0),
         }
 
         if clean in KNOWN_DATA_CENTER_THERMAL:
             sub, arch, score = KNOWN_DATA_CENTER_THERMAL[clean]
             if sub not in matched_subsectors:
                 matched_subsectors.append(sub)
+            extra_note = (
+                "15,000 units/annum Vertiv SFN skid assembly expansion in Maharashtra; gate entry with P/E vs ROCE valuation sanity (>65x P/E risk)."
+                if clean == "AEROFLEX"
+                else "High-density server rack (>40 kW/rack) cooling and electrical supplier tailwind."
+            )
             return {
                 "symbol": clean,
                 "has_ai_datacenter_exposure": True,
@@ -552,7 +574,7 @@ class SecurityMaster:
                 "cooling_architecture": arch,
                 "institutional_tailwind_score": score,
                 "tier": "TIER_1_DATA_CENTER_INFRASTRUCTURE" if score >= 80.0 else "TIER_2_DATA_CENTER_SUPPLIER",
-                "notes": "High-density server rack (>40 kW/rack) cooling and electrical supplier tailwind."
+                "notes": extra_note
             }
 
         has_exposure = len(matched_subsectors) > 0
@@ -734,6 +756,30 @@ _CANONICAL_SEEDS = [
         isin="INE155A01022",
         yahoo_ticker="TATAMOTORS.NS",
         aliases=["TATA MOTORS", "500570"],
+        sector="Automobiles",
+        market_cap_tier="LARGE_CAP",
+    ),
+    SecurityRecord(
+        canonical_symbol="TMPV",
+        company_name="Tata Motors Passenger Vehicles Ltd (Demerged Entity)",
+        exchange="NSE",
+        nse_symbol="TMPV",
+        bse_code="500570",
+        isin="INE155A01022",
+        yahoo_ticker="TMPV.NS",
+        aliases=["TATA MOTORS PV", "TATA MOTORS PASSENGER VEHICLES"],
+        sector="Automobiles",
+        market_cap_tier="LARGE_CAP",
+    ),
+    SecurityRecord(
+        canonical_symbol="TMCV",
+        company_name="Tata Motors Commercial Vehicles Ltd (Demerged Entity)",
+        exchange="NSE",
+        nse_symbol="TMCV",
+        bse_code=None,
+        isin=None,
+        yahoo_ticker="TMCV.NS",
+        aliases=["TATA MOTORS CV", "TATA MOTORS COMMERCIAL VEHICLES"],
         sector="Automobiles",
         market_cap_tier="LARGE_CAP",
     ),
@@ -1100,13 +1146,13 @@ _CANONICAL_SEEDS = [
     ),
     SecurityRecord(
         canonical_symbol="HBLPOWER",
-        company_name="HBL Power Systems Ltd",
+        company_name="HBL Engineering Ltd (formerly HBL Power Systems Ltd)",
         exchange="NSE",
-        nse_symbol="HBLPOWER",
+        nse_symbol="HBLENGINE",
         bse_code="517271",
         isin="INE292B01021",
-        yahoo_ticker="HBLPOWER.NS",
-        aliases=['HBL POWER', 'HBL POWER SYSTEMS', 'HBLENGINE', '517271'],
+        yahoo_ticker="HBLENGINE.NS",
+        aliases=['HBL POWER', 'HBL POWER SYSTEMS', 'HBLENGINE', 'HBLPOWER', '517271'],
         sector="Defence & Space Electronics",
         market_cap_tier="MID_CAP",
     ),

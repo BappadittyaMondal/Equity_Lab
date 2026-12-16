@@ -339,6 +339,12 @@ class MultimodalChartReconciliationEngine:
           3. Numerical exchange data is ALWAYS the ultimate truth authority over image pixels.
         """
         norm_sym = symbol.upper()
+        if df is None:
+            try:
+                from app.services.market_data import get_history
+                df = get_history(norm_sym, period="3mo")
+            except Exception:
+                df = None
         if df is None or df.empty or len(df) < 20:
             return {
                 "symbol": norm_sym,

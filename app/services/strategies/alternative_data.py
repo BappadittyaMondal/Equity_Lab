@@ -82,3 +82,70 @@ def evaluate_alternative_data(
         "evidence": evidence,
         "meta": create_meta_header(source="Primary Scuttlebutt & Indian Alt-Data Engine (§26, §27)")
     }
+
+
+def evaluate_monthly_oem_dispatches(
+    symbol: str,
+    dispatch_series: Optional[list] = None,
+    pe_ratio: Optional[float] = None,
+    roce_pct: Optional[float] = None,
+    peer_symbol: Optional[str] = None,
+    peer_pe_ratio: Optional[float] = None,
+    peer_roce_pct: Optional[float] = None,
+) -> Dict[str, Any]:
+    """Evaluates monthly OEM dispatch volume & market-share velocity with valuation-divergence guard.
+
+    Each entry in dispatch_series expects:
+      {"period": "YYYY-MM", "units": float, "industry_units": float (optional), "market_share_pct": float (optional), "yoy_pct": float (optional)}
+    """
+    norm_symbol = normalize_symbol(symbol)
+    if not dispatch_series or len(dispatch_series) < 2:
+        return {
+            "symbol": norm_symbol,
+            "status": "data_insufficient",
+            "share_delta_pct_pts": None,
+            "latest_yoy_growth_pct": None,
+            "valuation_sanity_flag": "UNASSESSED",
+            "evidence": ["Insufficient monthly OEM dispatch disclosures (need >= 2 monthly observations)."],
+            "meta": create_meta_header(source="Monthly OEM Dispatch & Share Velocity Analyzer"),
+        }
+
+    shares = []
+    for row in dispatch_series:
+        if row.get("market_share_pct") is not None:
+            shares.append(float(row["market_share_pct"]))
+        elif row.get("units") is not None and row.get("industry_units") and float(row["industry_units"]) > 0:
+            shares.append(round(float(row["units"]) / float(row["industry_units"]) * 100.0, 2))
+
+    share_delta = round(shares[-1] - shares[0], 2) if len(shares) >= 2 else None
+    latest_row = dispatch_series[-1]
+    prev_row = dispatch_series[0]
+    latest_yoy = latest_row.get("yoy_pct")
+    if latest_yoy is None and prev_row.get("units") and float(prev_row["units"]) > 0 and latest_row.get("units") is not None:
+        latest_yoy = round((float(latest_row["units"]) - float(prev_row["units"])) / float(prev_row["units"]) * 100.0, 2)
+
+    valuation_flag = "FAIR_INFLECTION"
+    evidence = []
+    if share_delta is not None:
+        evidence.append(f"OEM Market Share Shift: {shares[0]:.1f}% -> {shares[-1]:.1f}% ({share_delta:+.2f} pp)")
+    if latest_yoy is not None:
+        evidence.append(f"Dispatch Volume Velocity: {float(latest_yoy):+.1f}%")
+
+    # Prevent rear-view winner chasing when trailing P/E already prices in multi-year share gains
+    if pe_ratio is not None and float(pe_ratio) >= 45.0:
+        valuation_flag = "EXPENSIVE_CONSENSUS_CAUTION"
+        roce_note = f", ROCE {float(roce_pct):.1f}%" if roce_pct is not None else ""
+        evidence.append(f"Valuation Guardrail: Elevated multiple P/E {float(pe_ratio):.1f}x{roce_note} limits forward multiple-expansion margin.")
+    elif peer_symbol and peer_pe_ratio is not None and pe_ratio is not None:
+        evidence.append(f"Peer Contrast: {norm_symbol} ({float(pe_ratio):.1f}x P/E) vs {normalize_symbol(peer_symbol)} ({float(peer_pe_ratio):.1f}x P/E).")
+
+    return {
+        "symbol": norm_symbol,
+        "status": "ASSESSED",
+        "share_delta_pct_pts": share_delta,
+        "latest_share_pct": shares[-1] if shares else None,
+        "latest_yoy_growth_pct": float(latest_yoy) if latest_yoy is not None else None,
+        "valuation_sanity_flag": valuation_flag,
+        "evidence": evidence,
+        "meta": create_meta_header(source="Monthly OEM Dispatch & Share Velocity Analyzer"),
+    }

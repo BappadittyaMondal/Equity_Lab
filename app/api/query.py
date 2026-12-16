@@ -33,7 +33,8 @@ def handle_youtube_analyze(req: YouTubeAnalyzeRequest, request: Request):
         user_query=req.query,
         symbol=req.symbol,
         language_pref=req.language_pref or "en",
-        title=req.title or "Corporate Management Analysis"
+        title=req.title or "Corporate Management Analysis",
+        channel_name=req.channel_name or ""
     )
     return YouTubeAnalyzeResponse(**res)
 

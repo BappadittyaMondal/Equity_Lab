@@ -42,23 +42,35 @@ class AgentOpinion:
 class VirtualInvestmentCommittee:
     """Deterministic Rule-Based Boardroom Consensus Orchestrator."""
 
+    @staticmethod
+    def _num(data: Dict[str, Any], *keys: str, default: Optional[float] = 0.0) -> Optional[float]:
+        """Return first non-None numeric field from keys without conflating 0.0 with missing."""
+        for key in keys:
+            val = data.get(key)
+            if val is not None:
+                try:
+                    return float(val)
+                except (ValueError, TypeError):
+                    continue
+        return default
+
     @classmethod
     def forensic_auditor_agent(cls, symbol: str, stock_data: Dict[str, Any]) -> AgentOpinion:
         """Evaluates accounting quality, CFO vs PAT, and earnings manipulation signals."""
-        cfo = float(stock_data.get("cfo_last_year") or 0.0)
-        pat = float(stock_data.get("net_profit_last_year") or 0.0)
+        cfo = cls._num(stock_data, "cfo_last_year", default=0.0)
+        pat = cls._num(stock_data, "net_profit_last_year", default=0.0)
         # Normalize raw INR to Crores if necessary
         if abs(pat) > 1e6:
             pat = pat / 1e7
         if abs(cfo) > 1e6:
             cfo = cfo / 1e7
 
-        capex = float(stock_data.get("capex_last_year") or 0.0)
+        capex = cls._num(stock_data, "capex_last_year", default=0.0)
         if abs(capex) > 1e6:
             capex = capex / 1e7
 
-        raw_fcf = stock_data.get("fcf_last_year")
-        fcf = float(raw_fcf) if raw_fcf is not None else (cfo - capex)
+        raw_fcf = cls._num(stock_data, "fcf_last_year", default=None)
+        fcf = raw_fcf if raw_fcf is not None else (cfo - capex)
         if abs(fcf) > 1e6:
             fcf = fcf / 1e7
 
@@ -362,13 +374,19 @@ class VirtualInvestmentCommittee:
     @classmethod
     def kedia_smile_vector(cls, symbol: str, stock_data: Dict[str, Any]) -> AgentOpinion:
         """Evaluates Kedia's SMILE framework: Promoter skin-in-the-game, debt-free fortress, and multi-year runway."""
-        prom_hold = float(stock_data.get("promoter_holding") or stock_data.get("promoter_holding_pct") or 50.0)
-        pledge = float(stock_data.get("pledged_pct") or stock_data.get("promoter_pledge_pct") or 0.0)
-        debt_eq = float(stock_data.get("debt_to_equity") or 0.0)
-        roce = float(stock_data.get("roce_latest") or stock_data.get("roce_3yr") or 15.0)
-        mcap = float(stock_data.get("market_cap") or 2500.0)
-        cfo = float(stock_data.get("cfo_last_year") or 0.0)
-        pat = float(stock_data.get("net_profit_last_year") or 0.0)
+        prom_hold = cls._num(stock_data, "promoter_holding", "promoter_holding_pct", default=50.0)
+        pledge = cls._num(stock_data, "pledged_pct", "promoter_pledge_pct", default=0.0)
+        debt_eq = cls._num(stock_data, "debt_to_equity", default=0.0)
+        roce = cls._num(stock_data, "roce_latest", "roce_3yr", default=15.0)
+        mcap = cls._num(stock_data, "market_cap_cr", "market_cap", default=2500.0)
+        if mcap > 5_000_000.0:
+            mcap = mcap / 1e7
+        cfo = cls._num(stock_data, "cfo_last_year", default=0.0)
+        pat = cls._num(stock_data, "net_profit_last_year", default=0.0)
+        if abs(cfo) > 5_000_000.0:
+            cfo = cfo / 1e7
+        if abs(pat) > 5_000_000.0:
+            pat = pat / 1e7
 
         findings = []
         concerns = []
@@ -423,14 +441,14 @@ class VirtualInvestmentCommittee:
         from app.services.research.intent_adaptive_engine import calculate_core_operating_ex_cwip_roce
         from app.services.strategies.shareholding_pattern import evaluate_preferential_allotment_quality
 
-        roce = float(stock_data.get("roce_latest") or stock_data.get("roce_3yr") or 15.0)
-        inc_roic = float(stock_data.get("incremental_roic") or stock_data.get("inc_roic") or roce)
-        asset_turn = float(stock_data.get("asset_turnover") or stock_data.get("fixed_asset_turnover") or 1.2)
-        sales_3y = float(stock_data.get("sales_growth_3yr") or stock_data.get("sales_cagr_3y") or 15.0)
-        pat_3y = float(stock_data.get("pat_growth_3yr") or 18.0)
-        cfo = float(stock_data.get("cfo_last_year") or 0.0)
-        pat = float(stock_data.get("net_profit_last_year") or 0.0)
-        debt_eq = float(stock_data.get("debt_to_equity") or 0.1)
+        roce = cls._num(stock_data, "roce_latest", "roce_3yr", default=15.0)
+        inc_roic = cls._num(stock_data, "incremental_roic", "inc_roic", default=roce)
+        asset_turn = cls._num(stock_data, "asset_turnover", "fixed_asset_turnover", default=1.2)
+        sales_3y = cls._num(stock_data, "sales_growth_3yr", "sales_cagr_3y", default=15.0)
+        pat_3y = cls._num(stock_data, "pat_growth_3yr", default=18.0)
+        cfo = cls._num(stock_data, "cfo_last_year", default=0.0)
+        pat = cls._num(stock_data, "net_profit_last_year", default=0.0)
+        debt_eq = cls._num(stock_data, "debt_to_equity", default=0.1)
 
         findings = []
         concerns = []
@@ -464,9 +482,9 @@ class VirtualInvestmentCommittee:
             concerns.append(f"Subdued Growth Runway: 3Y Sales CAGR is {sales_3y:.1f}%.")
 
         # Phase 186: Order Book-to-Bill & Margin Floor
-        order_book = float(stock_data.get("order_book") or stock_data.get("order_book_cr") or 0.0)
-        ann_rev = float(stock_data.get("total_revenue") or stock_data.get("sales_latest") or stock_data.get("revenue_ttm") or 1.0)
-        opm = float(stock_data.get("opm") or stock_data.get("operating_margin") or 15.0)
+        order_book = cls._num(stock_data, "order_book", "order_book_cr", default=0.0)
+        ann_rev = cls._num(stock_data, "total_revenue", "sales_latest", "revenue_ttm", default=1.0)
+        opm = cls._num(stock_data, "opm", "operating_margin", default=15.0)
         if order_book > 0 and ann_rev > 0:
             raw_b2b = order_book / max(1.0, ann_rev)
             if raw_b2b >= 2.0:
@@ -508,12 +526,12 @@ class VirtualInvestmentCommittee:
     @classmethod
     def agrawal_inflection_vector(cls, symbol: str, stock_data: Dict[str, Any]) -> AgentOpinion:
         """Evaluates Agrawal's techno-funda framework: Earnings acceleration, delivery volume surge, and base breakouts."""
-        pat_growth_latest = float(stock_data.get("pat_growth_latest") or stock_data.get("pat_growth_yoy") or 20.0)
-        pat_growth_3y = float(stock_data.get("pat_growth_3yr") or 15.0)
-        vol_z = float(stock_data.get("volume_z_score") or stock_data.get("vol_z") or 1.5)
-        dtr = float(stock_data.get("delivery_turnover_5d") or stock_data.get("dtr_5d") or 2.0)
-        current_price = float(stock_data.get("current_price") or stock_data.get("price") or 100.0)
-        high_52w = float(stock_data.get("high_52w") or current_price * 1.1)
+        pat_growth_latest = cls._num(stock_data, "pat_growth_latest", "pat_growth_yoy", default=20.0)
+        pat_growth_3y = cls._num(stock_data, "pat_growth_3yr", default=15.0)
+        vol_z = cls._num(stock_data, "volume_z_score", "vol_z", default=1.5)
+        dtr = cls._num(stock_data, "delivery_turnover_5d", "dtr_5d", default=2.0)
+        current_price = cls._num(stock_data, "current_price", "price", default=100.0)
+        high_52w = cls._num(stock_data, "high_52w", default=current_price * 1.1)
 
         findings = []
         concerns = []
@@ -556,17 +574,17 @@ class VirtualInvestmentCommittee:
     @classmethod
     def raamdeo_agrawal_qglp_vector(cls, symbol: str, stock_data: Dict[str, Any]) -> AgentOpinion:
         """Evaluates Raamdeo Agrawal's QGLP framework: Quality of business & management, Growth, Longevity, and Price."""
-        roce = float(stock_data.get("roce_latest") or stock_data.get("roce_3yr") or stock_data.get("roce") or 15.0)
-        roe = float(stock_data.get("roe_latest") or stock_data.get("roe") or 15.0)
-        sales_3y = float(stock_data.get("sales_growth_3yr") or stock_data.get("sales_growth_5yr") or 12.0)
-        pat_growth = float(stock_data.get("pat_growth_latest") or stock_data.get("pat_growth_3yr") or 15.0)
-        pe = float(stock_data.get("pe_ratio") or stock_data.get("pe") or 25.0)
+        roce = cls._num(stock_data, "roce_latest", "roce_3yr", "roce", default=15.0)
+        roe = cls._num(stock_data, "roe_latest", "roe", default=15.0)
+        sales_3y = cls._num(stock_data, "sales_growth_3yr", "sales_growth_5yr", default=12.0)
+        pat_growth = cls._num(stock_data, "pat_growth_latest", "pat_growth_3yr", default=15.0)
+        pe = cls._num(stock_data, "pe_ratio", "pe", default=25.0)
         peg = round(pe / max(1.0, pat_growth), 2) if pat_growth > 0 else 99.0
-        prom_hold = float(stock_data.get("promoter_holding") or stock_data.get("promoter_holding_pct") or 50.0)
-        pledge = float(stock_data.get("pledged_pct") or stock_data.get("promoter_pledge_pct") or 0.0)
-        debt_eq = float(stock_data.get("debt_to_equity") or 0.0)
-        cfo = float(stock_data.get("cfo_last_year") or 0.0)
-        pat = float(stock_data.get("net_profit_last_year") or 0.0)
+        prom_hold = cls._num(stock_data, "promoter_holding", "promoter_holding_pct", default=50.0)
+        pledge = cls._num(stock_data, "pledged_pct", "promoter_pledge_pct", default=0.0)
+        debt_eq = cls._num(stock_data, "debt_to_equity", default=0.0)
+        cfo = cls._num(stock_data, "cfo_last_year", default=0.0)
+        pat = cls._num(stock_data, "net_profit_last_year", default=0.0)
 
         findings = []
         concerns = []
@@ -615,14 +633,15 @@ class VirtualInvestmentCommittee:
     @classmethod
     def anil_lamba_balance_sheet_vector(cls, symbol: str, stock_data: Dict[str, Any]) -> AgentOpinion:
         """Evaluates Dr. Anil Lamba's rules: Romancing the Balance Sheet (Working capital discipline & ROCE leverage spread)."""
-        curr_assets = float(stock_data.get("current_assets") or 0.0)
-        curr_liab = float(stock_data.get("current_liabilities") or 0.0)
-        current_ratio = float(stock_data.get("current_ratio") or (curr_assets / max(1.0, curr_liab) if curr_assets and curr_liab else 1.5))
-        roce = float(stock_data.get("roce_latest") or stock_data.get("roce") or 15.0)
-        debt_eq = float(stock_data.get("debt_to_equity") or 0.0)
-        interest_cov = float(stock_data.get("interest_coverage") or 5.0)
-        cfo = float(stock_data.get("cfo_last_year") or 0.0)
-        ebit = float(stock_data.get("ebit") or stock_data.get("operating_profit") or stock_data.get("net_profit_last_year") or 0.0)
+        curr_assets = cls._num(stock_data, "current_assets", default=0.0)
+        curr_liab = cls._num(stock_data, "current_liabilities", default=0.0)
+        raw_cr = cls._num(stock_data, "current_ratio", default=None)
+        current_ratio = raw_cr if raw_cr is not None else (curr_assets / max(1.0, curr_liab) if curr_assets and curr_liab else 1.5)
+        roce = cls._num(stock_data, "roce_latest", "roce", default=15.0)
+        debt_eq = cls._num(stock_data, "debt_to_equity", default=0.0)
+        interest_cov = cls._num(stock_data, "interest_coverage", default=5.0)
+        cfo = cls._num(stock_data, "cfo_last_year", default=0.0)
+        ebit = cls._num(stock_data, "ebit", "operating_profit", "net_profit_last_year", default=0.0)
 
         findings = []
         concerns = []
@@ -636,7 +655,7 @@ class VirtualInvestmentCommittee:
             concerns.append(f"Working Capital Cushion Thin: Current ratio {current_ratio:.2f}x is below ideal 1.33 benchmark.")
 
         # Rule 2: Operating Return vs Cost of Debt (The Leverage Test)
-        cost_of_debt = float(stock_data.get("cost_of_debt") or 9.5)
+        cost_of_debt = cls._num(stock_data, "cost_of_debt", default=9.5)
         spread = roce - cost_of_debt
         if spread >= 5.0:
             findings.append(f"Lamba Rule 2 Pass (Positive Spread): ROCE ({roce:.1f}%) exceeds cost of debt ({cost_of_debt:.1f}%) by +{spread:.1f}% (leverage creates shareholder wealth).")
@@ -666,15 +685,15 @@ class VirtualInvestmentCommittee:
     @classmethod
     def sushil_kedia_techno_cycle_vector(cls, symbol: str, stock_data: Dict[str, Any]) -> AgentOpinion:
         """Evaluates Sushil Kedia's technical geometry: Elliott wave cycles, moving average alignment & risk-reward geometry."""
-        price = float(stock_data.get("current_price") or stock_data.get("price") or 100.0)
-        ema_50 = float(stock_data.get("ema_50") or stock_data.get("ema_20") or price * 0.98)
-        ema_200 = float(stock_data.get("ema_200") or price * 0.92)
-        rsi = float(stock_data.get("rsi_14") or stock_data.get("rsi") or 55.0)
-        vol_z = float(stock_data.get("volume_z_score") or stock_data.get("vol_z") or 1.2)
-        high_52w = float(stock_data.get("high_52w") or price * 1.1)
-        runup_15d = float(stock_data.get("runup_15d_pct") or stock_data.get("runup_pct") or 0.0)
-        stop_loss_val = stock_data.get("stop_loss") or stock_data.get("technical_stop_loss")
-        target_val = stock_data.get("target_price") or stock_data.get("technical_target_1")
+        price = cls._num(stock_data, "current_price", "price", default=100.0)
+        ema_50 = cls._num(stock_data, "ema_50", "ema_20", default=price * 0.98)
+        ema_200 = cls._num(stock_data, "ema_200", default=price * 0.92)
+        rsi = cls._num(stock_data, "rsi_14", "rsi", default=55.0)
+        vol_z = cls._num(stock_data, "volume_z_score", "vol_z", default=1.2)
+        high_52w = cls._num(stock_data, "high_52w", default=price * 1.1)
+        runup_15d = cls._num(stock_data, "runup_15d_pct", "runup_pct", default=0.0)
+        stop_loss_val = cls._num(stock_data, "stop_loss", "technical_stop_loss", default=None)
+        target_val = cls._num(stock_data, "target_price", "technical_target_1", default=None)
 
         findings = []
         concerns = []
@@ -736,14 +755,15 @@ class VirtualInvestmentCommittee:
     @classmethod
     def akash_bhanshali_cashflow_vector(cls, symbol: str, stock_data: Dict[str, Any]) -> AgentOpinion:
         """Evaluates Akash Bhanshali's Enam-style high-conviction compounding: Fortress balance sheet, cash surpluses & self-funded reinvestment."""
-        debt_eq = float(stock_data.get("debt_to_equity") or 0.0)
-        cfo = float(stock_data.get("cfo_last_year") or stock_data.get("cfo_cr") or 0.0)
-        pat = float(stock_data.get("net_profit_last_year") or stock_data.get("pat_cr") or 0.0)
-        capex = float(stock_data.get("capex_last_year") or 0.0)
-        fcf = float(stock_data.get("fcf_last_year") or (cfo - capex))
-        roce = float(stock_data.get("roce_latest") or stock_data.get("roce_3yr") or 15.0)
-        prom_hold = float(stock_data.get("promoter_holding") or stock_data.get("promoter_holding_pct") or 55.0)
-        pledge = float(stock_data.get("pledged_pct") or 0.0)
+        debt_eq = cls._num(stock_data, "debt_to_equity", default=0.0)
+        cfo = cls._num(stock_data, "cfo_last_year", "cfo_cr", default=0.0)
+        pat = cls._num(stock_data, "net_profit_last_year", "pat_cr", default=0.0)
+        capex = cls._num(stock_data, "capex_last_year", default=0.0)
+        raw_fcf = cls._num(stock_data, "fcf_last_year", default=None)
+        fcf = raw_fcf if raw_fcf is not None else (cfo - capex)
+        roce = cls._num(stock_data, "roce_latest", "roce_3yr", default=15.0)
+        prom_hold = cls._num(stock_data, "promoter_holding", "promoter_holding_pct", default=55.0)
+        pledge = cls._num(stock_data, "pledged_pct", default=0.0)
 
         findings = []
         concerns = []
@@ -791,12 +811,12 @@ class VirtualInvestmentCommittee:
     @classmethod
     def madhusudan_kela_macro_turnaround_vector(cls, symbol: str, stock_data: Dict[str, Any]) -> AgentOpinion:
         """Evaluates Madhusudan Kela's MKVentures framework: Macro catalysts, sector tailwinds & asymmetric turnaround inflections."""
-        pat_growth_latest = float(stock_data.get("pat_growth_latest") or stock_data.get("pat_growth_yoy") or 15.0)
-        opm = float(stock_data.get("opm") or stock_data.get("operating_margin") or stock_data.get("operating_margin_latest") or 14.0)
-        opm_prev = stock_data.get("operating_margin_prev_yr")
-        debt_eq = float(stock_data.get("debt_to_equity") or 0.2)
-        cwip = float(stock_data.get("cwip") or stock_data.get("cwip_cr") or 0.0)
-        cap_emp = float(stock_data.get("capital_employed") or 100.0)
+        pat_growth_latest = cls._num(stock_data, "pat_growth_latest", "pat_growth_yoy", default=15.0)
+        opm = cls._num(stock_data, "opm", "operating_margin", "operating_margin_latest", default=14.0)
+        opm_prev = cls._num(stock_data, "operating_margin_prev_yr", default=None)
+        debt_eq = cls._num(stock_data, "debt_to_equity", default=0.2)
+        cwip = cls._num(stock_data, "cwip", "cwip_cr", default=0.0)
+        cap_emp = cls._num(stock_data, "capital_employed", default=100.0)
         sector = str(stock_data.get("sector") or stock_data.get("industry") or "").lower()
         ebitda_momentum = str(stock_data.get("quarterly_ebitda_momentum") or "").upper()
         has_macro = stock_data.get("has_macro_tailwind")
@@ -852,10 +872,10 @@ class VirtualInvestmentCommittee:
     @classmethod
     def prashant_jain_contrarian_vector(cls, symbol: str, stock_data: Dict[str, Any]) -> AgentOpinion:
         """Evaluates Prashant Jain's 3-3-3 rule & contrarian value: Durable business moat, low multiple & anti-bubble discipline."""
-        pe = float(stock_data.get("pe_ratio") or stock_data.get("pe") or 20.0)
-        roce = float(stock_data.get("roce_latest") or stock_data.get("roce_3yr") or 16.0)
-        debt_eq = float(stock_data.get("debt_to_equity") or 0.2)
-        cfo = float(stock_data.get("cfo_last_year") or 0.0)
+        pe = cls._num(stock_data, "pe_ratio", "pe", default=20.0)
+        roce = cls._num(stock_data, "roce_latest", "roce_3yr", default=16.0)
+        debt_eq = cls._num(stock_data, "debt_to_equity", default=0.2)
+        cfo = cls._num(stock_data, "cfo_last_year", default=0.0)
         has_moat = bool(stock_data.get("has_moat") or stock_data.get("is_market_leader") or roce >= 18.0)
 
         findings = []
@@ -899,12 +919,12 @@ class VirtualInvestmentCommittee:
     @classmethod
     def quant_mf_vlrt_vector(cls, symbol: str, stock_data: Dict[str, Any]) -> AgentOpinion:
         """Evaluates Quant MF (Sandeep Tandon) VLRT Framework: Valuation, Liquidity Z-score, Risk & Timing inflection."""
-        pe = float(stock_data.get("pe_ratio") or 24.0)
-        vol_z = float(stock_data.get("volume_z_score") or 1.2)
-        deliv_turn = float(stock_data.get("delivery_turnover_5d") or 1.5)
-        debt_eq = float(stock_data.get("debt_to_equity") or 0.3)
-        price = float(stock_data.get("current_price") or 100.0)
-        high_52w = float(stock_data.get("high_52w") or 120.0)
+        pe = cls._num(stock_data, "pe_ratio", default=24.0)
+        vol_z = cls._num(stock_data, "volume_z_score", default=1.2)
+        deliv_turn = cls._num(stock_data, "delivery_turnover_5d", default=1.5)
+        debt_eq = cls._num(stock_data, "debt_to_equity", default=0.3)
+        price = cls._num(stock_data, "current_price", "price", default=100.0)
+        high_52w = cls._num(stock_data, "high_52w", default=120.0)
         proximity = (price / high_52w) if high_52w > 0 else 0.85
 
         findings, concerns = [], []
@@ -933,10 +953,10 @@ class VirtualInvestmentCommittee:
     @classmethod
     def motilal_mf_higrowth_vector(cls, symbol: str, stock_data: Dict[str, Any]) -> AgentOpinion:
         """Evaluates Motilal Oswal MF Active Desk: Hi-Quality Hi-Growth earnings compounding (>20%)."""
-        sales_g = float(stock_data.get("sales_growth_3yr") or 18.0)
-        pat_g = float(stock_data.get("pat_growth_3yr") or 20.0)
-        roce = float(stock_data.get("roce_latest") or stock_data.get("roce_3yr") or 18.0)
-        pe = float(stock_data.get("pe_ratio") or 28.0)
+        sales_g = cls._num(stock_data, "sales_growth_3yr", default=18.0)
+        pat_g = cls._num(stock_data, "pat_growth_3yr", default=20.0)
+        roce = cls._num(stock_data, "roce_latest", "roce_3yr", default=18.0)
+        pe = cls._num(stock_data, "pe_ratio", default=28.0)
 
         findings, concerns = [], []
         if pat_g >= 20.0 and sales_g >= 15.0:
@@ -962,10 +982,10 @@ class VirtualInvestmentCommittee:
     @classmethod
     def hdfc_mf_active_garp_vector(cls, symbol: str, stock_data: Dict[str, Any]) -> AgentOpinion:
         """Evaluates Active HDFC MF Desk (Chirag Setalvad / Roshi Jain): Disciplined GARP & balance sheet durability."""
-        pe = float(stock_data.get("pe_ratio") or 22.0)
-        pat_g = float(stock_data.get("pat_growth_3yr") or 18.0)
-        roce = float(stock_data.get("roce_latest") or 18.0)
-        debt_eq = float(stock_data.get("debt_to_equity") or 0.25)
+        pe = cls._num(stock_data, "pe_ratio", default=22.0)
+        pat_g = cls._num(stock_data, "pat_growth_3yr", default=18.0)
+        roce = cls._num(stock_data, "roce_latest", default=18.0)
+        debt_eq = cls._num(stock_data, "debt_to_equity", default=0.25)
         peg = (pe / pat_g) if pat_g > 0 else 3.0
 
         findings, concerns = [], []
@@ -992,9 +1012,11 @@ class VirtualInvestmentCommittee:
     @classmethod
     def sbi_mf_dii_anchor_vector(cls, symbol: str, stock_data: Dict[str, Any]) -> AgentOpinion:
         """Evaluates SBI MF Active Desk (R. Srinivasan / Dinesh Balachandran): Institutional scale, CFO stamina & liquidity."""
-        mcap = float(stock_data.get("market_cap") or 5000.0)
-        cfo = float(stock_data.get("cfo_last_year") or 0.0)
-        roce = float(stock_data.get("roce_latest") or 16.0)
+        mcap = cls._num(stock_data, "market_cap_cr", "market_cap", default=5000.0)
+        if mcap > 5_000_000.0:
+            mcap = mcap / 1e7
+        cfo = cls._num(stock_data, "cfo_last_year", default=0.0)
+        roce = cls._num(stock_data, "roce_latest", default=16.0)
 
         findings, concerns = [], []
         if mcap >= 5000.0:
@@ -1020,10 +1042,10 @@ class VirtualInvestmentCommittee:
     @classmethod
     def sunil_singhania_meets_vector(cls, symbol: str, stock_data: Dict[str, Any]) -> AgentOpinion:
         """Evaluates Sunil Singhania (Abakkus) MEETS Framework: Management, Earnings >15%, Events, Timing & Structural ROE."""
-        roe = float(stock_data.get("roe_latest") or 17.0)
-        pat_g = float(stock_data.get("pat_growth_3yr") or 18.0)
-        pe = float(stock_data.get("pe_ratio") or 22.0)
-        prom = float(stock_data.get("promoter_holding") or 50.0)
+        roe = cls._num(stock_data, "roe_latest", default=17.0)
+        pat_g = cls._num(stock_data, "pat_growth_3yr", default=18.0)
+        pe = cls._num(stock_data, "pe_ratio", default=22.0)
+        prom = cls._num(stock_data, "promoter_holding", default=50.0)
 
         findings, concerns = [], []
         if roe >= 15.0 and pat_g >= 15.0:
@@ -1049,9 +1071,9 @@ class VirtualInvestmentCommittee:
     @classmethod
     def kenneth_andrade_capcycle_vector(cls, symbol: str, stock_data: Dict[str, Any]) -> AgentOpinion:
         """Evaluates Kenneth Andrade (Old Bridge Capital) Capital-Cycle Philosophy: Low debt, asset turns & cycle inflection."""
-        debt_eq = float(stock_data.get("debt_to_equity") or 0.25)
-        asset_turn = float(stock_data.get("asset_turnover") or 1.4)
-        cfo = float(stock_data.get("cfo_last_year") or 0.0)
+        debt_eq = cls._num(stock_data, "debt_to_equity", default=0.25)
+        asset_turn = cls._num(stock_data, "asset_turnover", default=1.4)
+        cfo = cls._num(stock_data, "cfo_last_year", default=0.0)
 
         findings, concerns = [], []
         if asset_turn >= 1.2 and debt_eq <= 0.35:
@@ -1077,9 +1099,9 @@ class VirtualInvestmentCommittee:
     @classmethod
     def pulak_prasad_nalanda_vector(cls, symbol: str, stock_data: Dict[str, Any]) -> AgentOpinion:
         """Evaluates Pulak Prasad (Nalanda India Fund) Evolutionary Value: High ROCE (>20%), zero debt & durable moat."""
-        roce = float(stock_data.get("roce_3yr") or stock_data.get("roce_latest") or 20.0)
-        debt_eq = float(stock_data.get("debt_to_equity") or 0.1)
-        pledged = float(stock_data.get("pledged_pct") or 0.0)
+        roce = cls._num(stock_data, "roce_3yr", "roce_latest", default=20.0)
+        debt_eq = cls._num(stock_data, "debt_to_equity", default=0.1)
+        pledged = cls._num(stock_data, "pledged_pct", default=0.0)
 
         findings, concerns = [], []
         if roce >= 20.0 and debt_eq <= 0.15:
@@ -1103,10 +1125,11 @@ class VirtualInvestmentCommittee:
     @classmethod
     def rajeev_thakkar_ppfas_vector(cls, symbol: str, stock_data: Dict[str, Any]) -> AgentOpinion:
         """Evaluates Rajeev Thakkar (PPFAS) Philosophy: Owner earnings, FCF yield, governance purity & downside margin of safety."""
-        cfo = float(stock_data.get("cfo_last_year") or 0.0)
-        fcf = float(stock_data.get("fcf_last_year") or cfo * 0.6)
-        pe = float(stock_data.get("pe_ratio") or 22.0)
-        pledged = float(stock_data.get("pledged_pct") or 0.0)
+        cfo = cls._num(stock_data, "cfo_last_year", default=0.0)
+        raw_fcf = cls._num(stock_data, "fcf_last_year", default=None)
+        fcf = raw_fcf if raw_fcf is not None else cfo * 0.6
+        pe = cls._num(stock_data, "pe_ratio", default=22.0)
+        pledged = cls._num(stock_data, "pledged_pct", default=0.0)
 
         findings, concerns = [], []
         if fcf > 0 and pe <= 30.0:
@@ -1132,10 +1155,10 @@ class VirtualInvestmentCommittee:
     @classmethod
     def sankaran_naren_cycle_vector(cls, symbol: str, stock_data: Dict[str, Any]) -> AgentOpinion:
         """Evaluates Sankaran Naren's contrarian cycle allocation: Mean reversion, deep value percentiles & margin of safety."""
-        pb = float(stock_data.get("pb_ratio") or stock_data.get("price_to_book") or 2.5)
-        pe = float(stock_data.get("pe_ratio") or 20.0)
-        interest_cov = float(stock_data.get("interest_coverage") or 4.5)
-        debt_eq = float(stock_data.get("debt_to_equity") or 0.3)
+        pb = cls._num(stock_data, "pb_ratio", "price_to_book", default=2.5)
+        pe = cls._num(stock_data, "pe_ratio", default=20.0)
+        interest_cov = cls._num(stock_data, "interest_coverage", default=4.5)
+        debt_eq = cls._num(stock_data, "debt_to_equity", default=0.3)
 
         findings = []
         concerns = []
@@ -1448,7 +1471,9 @@ class VirtualInvestmentCommittee:
         # Micro-Cap Cohort Isolation Guardrail:
         # On <5,000 Cr small/micro-caps, mega-DII/FII liquidity thresholds remain advisory only
         # so institutional size mandates do not vote-skew or kill valid early-stage compounders.
-        mcap_cr = float(data.get("market_cap") or 2500.0)
+        mcap_cr = cls._num(data, "market_cap_cr", "market_cap", default=2500.0)
+        if mcap_cr > 5_000_000.0:
+            mcap_cr = mcap_cr / 1e7
         large_cap_only_advisory = {
             "SBI MF Anchor Lens",
             "HDFC MF Active GARP Lens",

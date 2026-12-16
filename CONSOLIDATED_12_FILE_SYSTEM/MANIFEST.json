@@ -3,17 +3,17 @@
         "PROJECT_VERSION": "0.0.0",
         "BUNDLE_VERSION": "2.0",
         "SCHEMA_VERSION": "1.0",
-        "GIT_COMMIT_SOURCE": "957e7fb",
-        "GIT_COMMIT": "957e7fb",
-        "GENERATED_AT": "2026-11-27T06:09:27.610786+00:00",
+        "GIT_COMMIT_SOURCE": "8907115",
+        "GIT_COMMIT": "8907115",
+        "GENERATED_AT": "2026-12-16T10:51:22.826259+00:00",
         "GENERATOR_VERSION": "2.0",
-        "SOURCE_HASH": "cd45b42abbf7a66312b436c6b7d1977a598d4ece0f380d8a34b3ebc3b8420af8"
+        "SOURCE_HASH": "bb00d6796b8c81b139f78c72a932236adf0cb7f84570433848754c6ce27c075d"
     },
     "bundle_files": {
         "01_System_Core_Instructions_Architecture.md": {
             "sources_count": 8,
-            "output_bytes": 139747,
-            "sha256": "718b0de5a5098b49293fe12b5fab09cc6460e29e18aaa403b0131596e6e7866d",
+            "output_bytes": 164019,
+            "sha256": "6cba3be2c2a375938298d2883e6fd9376144755729e82f9c297b64554f701d74",
             "embedded_sources": [
                 {
                     "position": 1,
@@ -26,8 +26,8 @@
                     "position": 2,
                     "source": "AI_Architecture_Overview_v_0_0.md",
                     "source_path": "canonical_source/AI_Architecture_Overview_v_0_0.md",
-                    "sha256": "723f1b6f9145f0da08137a30de2624b7f04c6c347347f2cae159bf21252495a2",
-                    "bytes": 44635
+                    "sha256": "f91d57ddbcffd814b5dbed996124f21bcd81f37e227864526bf3b552fb1f4131",
+                    "bytes": 68907
                 },
                 {
                     "position": 3,
@@ -76,7 +76,7 @@
         "02_Engine_Contracts_Schemas.md": {
             "sources_count": 9,
             "output_bytes": 201513,
-            "sha256": "78c16861c2f52b79212a0db012dcb246d293590453d1a4598c7f48f1c3d8b69d",
+            "sha256": "b102b9597d10e357f42b7cedd7e8fc42f89aa2aa5e641c504c3c4063144cc654",
             "embedded_sources": [
                 {
                     "position": 1,
@@ -146,7 +146,7 @@
         "03_Engine_Registries_Pipelines.md": {
             "sources_count": 9,
             "output_bytes": 66491,
-            "sha256": "e7ce5e2735387dbacb777000be179a410e60a21c6ffa1d15bb65a1a723824ddf",
+            "sha256": "24c93ef4f8187a79b2a67bda82b6f34220b3ffc36cb2fc023205953939c29ea3",
             "embedded_sources": [
                 {
                     "position": 1,
@@ -216,7 +216,7 @@
         "04_Workflow_Skills_01_to_09.md": {
             "sources_count": 2,
             "output_bytes": 301424,
-            "sha256": "ba168e373aa2975e96947410b7b7260cb9410577ab1a6d7fd1edf7231bd77e5b",
+            "sha256": "2317d25fe14fb5cb55b1550c98556f14d611f076789f09509b54e29f29df809a",
             "embedded_sources": [
                 {
                     "position": 1,
@@ -237,7 +237,7 @@
         "05_Workflow_Skills_10_to_25.md": {
             "sources_count": 4,
             "output_bytes": 71299,
-            "sha256": "7929ff1f369ea61529ac0fc583459c6f613272b023846b81afdb4de495761348",
+            "sha256": "2c69796631cdea5590c7d00e892f40f09aabc7cec2443bc0cbede0349ee074ec",
             "embedded_sources": [
                 {
                     "position": 1,
@@ -272,7 +272,7 @@
         "06_Analytical_Lens_Skills_26_to_34.md": {
             "sources_count": 7,
             "output_bytes": 142340,
-            "sha256": "f54ad4efe1442b587f3d1604fba6ac7863cdc627050dea68df7ae31bd0e24355",
+            "sha256": "8f030cef52877a690c4b1f3ebb31d32d0d8d7d8f237edbeabb5cda89641bc513",
             "embedded_sources": [
                 {
                     "position": 1,
@@ -328,7 +328,7 @@
         "07_Analytical_Lens_Skills_35_to_41.md": {
             "sources_count": 8,
             "output_bytes": 130326,
-            "sha256": "16bece433acfd181e9d7c260fc1def95475d08f15b155f674ae835343df60e53",
+            "sha256": "e0215e58e402f6a2aa4b60ebf12482e420d3d08c8ed195375c7a097d366465f2",
             "embedded_sources": [
                 {
                     "position": 1,
@@ -391,7 +391,7 @@
         "08_Knowledge_Base_Vol_1_Economics_Financials.md": {
             "sources_count": 12,
             "output_bytes": 86904,
-            "sha256": "a1b124198c6b60aeb0702574b4f9e4fcbbbf6e569440729d1b2883c51995bf49",
+            "sha256": "7229f63ff0b9f407658d735bd55bb18c2a148b84c82ea1f9711ca67f7bc2755a",
             "embedded_sources": [
                 {
                     "position": 1,
@@ -482,7 +482,7 @@
         "09_Knowledge_Base_Vol_2_Markets_Governance_Macro.md": {
             "sources_count": 12,
             "output_bytes": 84963,
-            "sha256": "27a5f341c5c861f3f5fb8f9195a150e1e24304818cb4ff0b3ec7e99480ac8669",
+            "sha256": "e2b06744080f7a6e67747e06bdd8e7ff543da4a312d66dc828e0327d9f276edd",
             "embedded_sources": [
                 {
                     "position": 1,
@@ -573,7 +573,7 @@
         "10_Knowledge_Base_Vol_3_Forensics_Moats_Banking.md": {
             "sources_count": 8,
             "output_bytes": 64900,
-            "sha256": "2ba2369a5d231aa09456d496139112acd2af17262553b862e44bf7f458b4f7fc",
+            "sha256": "0e6e0bd23dcc60faef65217219c47d29af21b5344936c6f6243606c91cb0ddf5",
             "embedded_sources": [
                 {
                     "position": 1,
@@ -636,7 +636,7 @@
         "11_Knowledge_Base_Vol_4_Sector_Deep_Dives.md": {
             "sources_count": 9,
             "output_bytes": 71507,
-            "sha256": "6c7f15b4729c699f00b8f983ea46681574e4ebe2b1db66b74ba173e1df784e91",
+            "sha256": "f935a3b51aa375b6b75123a950da1be4bb8a094ecd5e1990f1aba3de8174431a",
             "embedded_sources": [
                 {
                     "position": 1,
@@ -706,7 +706,7 @@
         "12_Knowledge_Base_Vol_5_Screening_Portfolio_Glossaries.md": {
             "sources_count": 10,
             "output_bytes": 91529,
-            "sha256": "a52916eda015f0fcfdfd96d089ff1fc6fe24f65fdd19749302d99cd7d1356e97",
+            "sha256": "02b3dd5846da9b06f715f7182f127097c375c242536594d77831a93ad71d5d2b",
             "embedded_sources": [
                 {
                     "position": 1,
@@ -784,65 +784,65 @@
     "files": [
         {
             "filename": "01_System_Core_Instructions_Architecture.md",
-            "bytes": 139747,
-            "sha256": "718b0de5a5098b49293fe12b5fab09cc6460e29e18aaa403b0131596e6e7866d"
+            "bytes": 164019,
+            "sha256": "6cba3be2c2a375938298d2883e6fd9376144755729e82f9c297b64554f701d74"
         },
         {
             "filename": "02_Engine_Contracts_Schemas.md",
             "bytes": 201513,
-            "sha256": "78c16861c2f52b79212a0db012dcb246d293590453d1a4598c7f48f1c3d8b69d"
+            "sha256": "b102b9597d10e357f42b7cedd7e8fc42f89aa2aa5e641c504c3c4063144cc654"
         },
         {
             "filename": "03_Engine_Registries_Pipelines.md",
             "bytes": 66491,
-            "sha256": "e7ce5e2735387dbacb777000be179a410e60a21c6ffa1d15bb65a1a723824ddf"
+            "sha256": "24c93ef4f8187a79b2a67bda82b6f34220b3ffc36cb2fc023205953939c29ea3"
         },
         {
             "filename": "04_Workflow_Skills_01_to_09.md",
             "bytes": 301424,
-            "sha256": "ba168e373aa2975e96947410b7b7260cb9410577ab1a6d7fd1edf7231bd77e5b"
+            "sha256": "2317d25fe14fb5cb55b1550c98556f14d611f076789f09509b54e29f29df809a"
         },
         {
             "filename": "05_Workflow_Skills_10_to_25.md",
             "bytes": 71299,
-            "sha256": "7929ff1f369ea61529ac0fc583459c6f613272b023846b81afdb4de495761348"
+            "sha256": "2c69796631cdea5590c7d00e892f40f09aabc7cec2443bc0cbede0349ee074ec"
         },
         {
             "filename": "06_Analytical_Lens_Skills_26_to_34.md",
             "bytes": 142340,
-            "sha256": "f54ad4efe1442b587f3d1604fba6ac7863cdc627050dea68df7ae31bd0e24355"
+            "sha256": "8f030cef52877a690c4b1f3ebb31d32d0d8d7d8f237edbeabb5cda89641bc513"
         },
         {
             "filename": "07_Analytical_Lens_Skills_35_to_41.md",
             "bytes": 130326,
-            "sha256": "16bece433acfd181e9d7c260fc1def95475d08f15b155f674ae835343df60e53"
+            "sha256": "e0215e58e402f6a2aa4b60ebf12482e420d3d08c8ed195375c7a097d366465f2"
         },
         {
             "filename": "08_Knowledge_Base_Vol_1_Economics_Financials.md",
             "bytes": 86904,
-            "sha256": "a1b124198c6b60aeb0702574b4f9e4fcbbbf6e569440729d1b2883c51995bf49"
+            "sha256": "7229f63ff0b9f407658d735bd55bb18c2a148b84c82ea1f9711ca67f7bc2755a"
         },
         {
             "filename": "09_Knowledge_Base_Vol_2_Markets_Governance_Macro.md",
             "bytes": 84963,
-            "sha256": "27a5f341c5c861f3f5fb8f9195a150e1e24304818cb4ff0b3ec7e99480ac8669"
+            "sha256": "e2b06744080f7a6e67747e06bdd8e7ff543da4a312d66dc828e0327d9f276edd"
         },
         {
             "filename": "10_Knowledge_Base_Vol_3_Forensics_Moats_Banking.md",
             "bytes": 64900,
-            "sha256": "2ba2369a5d231aa09456d496139112acd2af17262553b862e44bf7f458b4f7fc"
+            "sha256": "0e6e0bd23dcc60faef65217219c47d29af21b5344936c6f6243606c91cb0ddf5"
         },
         {
             "filename": "11_Knowledge_Base_Vol_4_Sector_Deep_Dives.md",
             "bytes": 71507,
-            "sha256": "6c7f15b4729c699f00b8f983ea46681574e4ebe2b1db66b74ba173e1df784e91"
+            "sha256": "f935a3b51aa375b6b75123a950da1be4bb8a094ecd5e1990f1aba3de8174431a"
         },
         {
             "filename": "12_Knowledge_Base_Vol_5_Screening_Portfolio_Glossaries.md",
             "bytes": 91529,
-            "sha256": "a52916eda015f0fcfdfd96d089ff1fc6fe24f65fdd19749302d99cd7d1356e97"
+            "sha256": "02b3dd5846da9b06f715f7182f127097c375c242536594d77831a93ad71d5d2b"
         }
     ],
-    "GIT_COMMIT_SOURCE": "957e7fb",
-    "GIT_COMMIT": "957e7fb"
+    "GIT_COMMIT_SOURCE": "8907115",
+    "GIT_COMMIT": "8907115"
 }

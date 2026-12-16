@@ -289,12 +289,29 @@ class PaperBrokerGateway(BaseBrokerGateway):
         try:
             conn = get_connection()
             conn.execute("""
-                INSERT OR REPLACE INTO execution_orders (
+                INSERT INTO execution_orders (
                     order_id, symbol, side, order_type, status, requested_quantity,
                     filled_quantity, reference_price, fill_price, slippage_pct,
                     slippage_inr, regulatory_costs_inr, total_execution_cost_inr,
                     execution_algorithm, execution_timestamp, venue, rejection_reason
                 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(order_id) DO UPDATE SET
+                    symbol = EXCLUDED.symbol,
+                    side = EXCLUDED.side,
+                    order_type = EXCLUDED.order_type,
+                    status = EXCLUDED.status,
+                    requested_quantity = EXCLUDED.requested_quantity,
+                    filled_quantity = EXCLUDED.filled_quantity,
+                    reference_price = EXCLUDED.reference_price,
+                    fill_price = EXCLUDED.fill_price,
+                    slippage_pct = EXCLUDED.slippage_pct,
+                    slippage_inr = EXCLUDED.slippage_inr,
+                    regulatory_costs_inr = EXCLUDED.regulatory_costs_inr,
+                    total_execution_cost_inr = EXCLUDED.total_execution_cost_inr,
+                    execution_algorithm = EXCLUDED.execution_algorithm,
+                    execution_timestamp = EXCLUDED.execution_timestamp,
+                    venue = EXCLUDED.venue,
+                    rejection_reason = EXCLUDED.rejection_reason
             """, (
                 res.order_id, res.symbol, res.side, res.order_type, res.status,
                 res.requested_quantity, res.filled_quantity, res.reference_price,

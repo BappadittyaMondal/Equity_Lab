@@ -43,7 +43,7 @@ class MultibaggerStateMachine:
         incremental_roic: float,
         wacc: float = 12.0,
         cfo_to_ebitda: float = 0.80,
-        promoter_pledge_pct: float = 0.0,
+        promoter_pledge_pct: Optional[float] = 0.0,
         is_breakout_cleared: bool = False,
         consecutive_high_roce_quarters: int = 0,
         valuation_z_score: float = 0.0,
@@ -56,7 +56,9 @@ class MultibaggerStateMachine:
             kill_triggers.append(f"CFO to EBITDA collapse ({cfo_to_ebitda:.2f} < 0.40)")
         if incremental_roic < (wacc - 2.0):
             kill_triggers.append(f"Incremental ROIC below WACC ({incremental_roic:.1f}% < {wacc:.1f}%)")
-        if promoter_pledge_pct > 25.0:
+        if promoter_pledge_pct is None:
+            kill_triggers.append("Promoter pledge unverified in production (fail-closed)")
+        elif promoter_pledge_pct > 25.0:
             kill_triggers.append(f"Excessive promoter pledge ({promoter_pledge_pct:.1f}% > 25.0%)")
 
         if kill_triggers:
@@ -479,3 +481,66 @@ class SIPPolicyEngine:
             "drawdown_from_52w_high": round(drawdown_from_52w_high, 2) if drawdown_from_52w_high is not None else None,
             "abhishek_kar_correction_axiom": "Indian market experiences >= 10% intra-year corrections in 41 of 45 years. Standard drawdowns represent accumulation alpha for secular compounders.",
         }
+
+
+def run_five_tier_finder_scan(
+    strategy_kind: str,
+    candidates: List[Dict[str, Any]],
+) -> Dict[str, Any]:
+    """Delegate 5-tier MCap bucketing, hysteresis, and ranking validation to FiveTierScannerOrchestrator."""
+    from app.services.research.five_tier_scanner import FiveTierScannerOrchestrator
+
+    kind = str(strategy_kind or "VALUE_BUYING").upper().strip()
+    tiered: Dict[str, List[Dict[str, Any]]] = {}
+    scored_rows: List[Dict[str, Any]] = []
+    for row in candidates or []:
+        mcap = float(row.get("market_cap_cr") or row.get("market_cap") or 0.0)
+        tier = FiveTierScannerOrchestrator.assign_tier_with_hysteresis(
+            live_mcap_cr=mcap,
+            avg_5d_mcap_cr=row.get("avg_5d_mcap_cr"),
+            prior_tier=row.get("prior_tier"),
+        )
+        item = dict(row)
+        item["tier"] = tier
+        if kind == "PRE_FLY":
+            item["strategy_eval"] = FiveTierScannerOrchestrator.score_pre_fly_ignition(
+                daily_rsi=float(row.get("daily_rsi") or row.get("rsi") or 50.0),
+                weekly_rsi=float(row.get("weekly_rsi") or 50.0),
+                atr_10=float(row.get("atr_10") or 1.0),
+                atr_40=float(row.get("atr_40") or 1.0),
+                vol_5d=float(row.get("vol_5d") or 1.0),
+                vol_20d=float(row.get("vol_20d") or 1.0),
+            )
+        elif kind == "MICRO_MULTIBAGGER":
+            item["strategy_eval"] = {
+                "mmcs_score": FiveTierScannerOrchestrator.score_micro_multibagger_mmcs(
+                    incremental_roic_pct=float(row.get("incremental_roic_pct") or row.get("roce") or 15.0),
+                    eps_growth_pct=float(row.get("eps_growth_pct") or 15.0),
+                    cfo_pat_ratio=float(row.get("cfo_pat_ratio") or 0.8),
+                    sector_median_pe=float(row.get("sector_median_pe") or 25.0),
+                    stock_pe=float(row.get("stock_pe") or 20.0),
+                )
+            }
+        else:
+            item["strategy_eval"] = FiveTierScannerOrchestrator.score_value_buying(
+                pe_ratio=float(row.get("pe_ratio") or 20.0),
+                roce_pct=float(row.get("roce_pct") or row.get("roce") or 15.0),
+                cfo_pat_ratio=float(row.get("cfo_pat_ratio") or 0.8),
+                debt_to_equity=float(row.get("debt_to_equity") or 0.2),
+            )
+        item["working_capital_divergence"] = (
+            FiveTierScannerOrchestrator.evaluate_working_capital_divergence(
+                float(row["receivables_yoy_pct"]),
+                float(row["sales_yoy_pct"]),
+                net_cash_cr=float(row.get("net_cash_cr") or 0.0),
+                pat_growth_pct=float(row.get("pat_growth_pct") or 0.0),
+            )
+            if row.get("receivables_yoy_pct") is not None and row.get("sales_yoy_pct") is not None
+            else None
+        )
+        if tier:
+            tiered.setdefault(tier, []).append(item)
+        scored_rows.append(item)
+
+    qa = FiveTierScannerOrchestrator.validate_staircase_and_ladder(scored_rows)
+    return {"strategy_kind": kind, "tiers": tiered, "rows": scored_rows, "qa_validation": qa}

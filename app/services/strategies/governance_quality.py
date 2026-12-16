@@ -59,7 +59,7 @@ def evaluate_governance_quality(
             latest_pledge_pct = None
             summary["promoter_holding_pct"] = latest_promoter_pct
             summary["promoter_pledge_pct"] = None
-            pledge_risk = "UNVERIFIED"
+            pledge_risk = "UNKNOWN"
             evidence.append("Promoter pledge unverified in official shareholding filings.")
         else:
             latest_pledge_pct = float(raw_pledge)

@@ -39,16 +39,23 @@ class FinancialIngester:
         norm = normalize_symbol(symbol)
         ticker_str = norm if norm.endswith(".NS") else norm + ".NS"
         ticker_str_clean = norm.replace(".NS", "")
+        yf_sym = ticker_str
+        try:
+            from app.services.research.security_master import SecurityMaster
+            yf_sym = SecurityMaster.get_provider_ticker(symbol, "yfinance") or ticker_str
+        except Exception:
+            yf_sym = ticker_str
 
         result = {
             "symbol": ticker_str_clean,
             "financials_ingested": 0,
             "ownership_ingested": 0,
+            "corporate_actions_ingested": 0,
             "errors": [],
         }
 
         try:
-            ticker = yf.Ticker(ticker_str)
+            ticker = yf.Ticker(yf_sym)
         except Exception as e:
             result["errors"].append(f"Failed to create yfinance ticker: {e}")
             return result
@@ -80,13 +87,27 @@ class FinancialIngester:
         # --- Ingest institutional holders as ownership proxy ---
         result["ownership_ingested"] += self._ingest_ownership(ticker, ticker_str)
 
+        # --- Ingest corporate actions (splits & recent dividends) ---
+        result["corporate_actions_ingested"] += self._ingest_corporate_actions(ticker, ticker_str)
+
         logger.info(
-            "Ingested %d financial observations + %d ownership records for %s",
+            "Ingested %d financial observations + %d ownership + %d corporate actions for %s",
             result["financials_ingested"],
             result["ownership_ingested"],
+            result["corporate_actions_ingested"],
             ticker_str_clean,
         )
         return result
+
+    def _infer_fiscal_year_end(self, ticker: Any) -> int:
+        """Infer fiscal year-end month (e.g. 12 for CY MNCs vs 3 for Indian FY) from ticker metadata."""
+        try:
+            _fy_ts = (getattr(ticker, "info", {}) or {}).get("lastFiscalYearEnd")
+            if isinstance(_fy_ts, (int, float)) and _fy_ts > 0:
+                return datetime.fromtimestamp(_fy_ts, tz=timezone.utc).month
+        except Exception:
+            pass
+        return 3
 
     def _ingest_income_statement(self, ticker: Any, symbol: str) -> int:
         """Extract quarterly income statement metrics."""
@@ -96,9 +117,12 @@ class FinancialIngester:
             if quarterly_income is None or quarterly_income.empty:
                 return 0
 
+            fiscal_yr_end = self._infer_fiscal_year_end(ticker)
+
             for col_date in quarterly_income.columns:
                 period_end = col_date.strftime("%Y-%m-%d") if hasattr(col_date, "strftime") else str(col_date)
-                published_at = self._estimate_publication_date(period_end)
+                published_at = self._estimate_publication_date(period_end, fiscal_year_end_month=fiscal_yr_end)
+                cal_lbl = self.detect_fiscal_calendar_label(period_end, fiscal_year_end_month=fiscal_yr_end)
 
                 metrics_map = {
                     "revenue": ["Total Revenue", "Operating Revenue"],
@@ -118,7 +142,7 @@ class FinancialIngester:
                     if value is not None:
                         count += self._store_observation(
                             symbol, metric_name, value, "INR", period_end,
-                            "quarterly", published_at
+                            "quarterly", published_at, notes=cal_lbl
                         )
         except Exception as e:
             logger.warning("Income statement ingestion error for %s: %s", symbol, e)
@@ -132,9 +156,11 @@ class FinancialIngester:
             if quarterly_bs is None or quarterly_bs.empty:
                 return 0
 
+            fiscal_yr_end = self._infer_fiscal_year_end(ticker)
             for col_date in quarterly_bs.columns:
                 period_end = col_date.strftime("%Y-%m-%d") if hasattr(col_date, "strftime") else str(col_date)
-                published_at = self._estimate_publication_date(period_end)
+                published_at = self._estimate_publication_date(period_end, fiscal_year_end_month=fiscal_yr_end)
+                cal_lbl = self.detect_fiscal_calendar_label(period_end, fiscal_year_end_month=fiscal_yr_end)
 
                 metrics_map = {
                     "total_assets": ["Total Assets"],
@@ -152,7 +178,7 @@ class FinancialIngester:
                     if value is not None:
                         count += self._store_observation(
                             symbol, metric_name, value, "INR", period_end,
-                            "quarterly", published_at
+                            "quarterly", published_at, notes=cal_lbl
                         )
         except Exception as e:
             logger.warning("Balance sheet ingestion error for %s: %s", symbol, e)
@@ -166,9 +192,11 @@ class FinancialIngester:
             if quarterly_cf is None or quarterly_cf.empty:
                 return 0
 
+            fiscal_yr_end = self._infer_fiscal_year_end(ticker)
             for col_date in quarterly_cf.columns:
                 period_end = col_date.strftime("%Y-%m-%d") if hasattr(col_date, "strftime") else str(col_date)
-                published_at = self._estimate_publication_date(period_end)
+                published_at = self._estimate_publication_date(period_end, fiscal_year_end_month=fiscal_yr_end)
+                cal_lbl = self.detect_fiscal_calendar_label(period_end, fiscal_year_end_month=fiscal_yr_end)
 
                 metrics_map = {
                     "operating_cash_flow": ["Operating Cash Flow", "Cash Flow From Continuing Operating Activities"],
@@ -183,7 +211,7 @@ class FinancialIngester:
                     if value is not None:
                         count += self._store_observation(
                             symbol, metric_name, value, "INR", period_end,
-                            "quarterly", published_at
+                            "quarterly", published_at, notes=cal_lbl
                         )
         except Exception as e:
             logger.warning("Cash flow ingestion error for %s: %s", symbol, e)
@@ -245,25 +273,124 @@ class FinancialIngester:
                 confidence = 0.88 if (promoter_pct is not None and inst_pct is not None) else 0.70
 
                 now_iso = datetime.now(timezone.utc).isoformat()
-                self.store.add_ownership_snapshot({
-                    "symbol": symbol,
-                    "period_end": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
-                    "promoter_pct": promoter_final,
-                    "fii_pct": fii_final,
-                    "dii_pct": dii_final,
-                    "mutual_fund_pct": None,
-                    "insurance_pct": None,
-                    "public_pct": public_final,
-                    "aif_pct": None,
-                    "promoter_pledge_pct": None,  # Not observed in generic filings, do not assume 0.0!
-                    "published_at": now_iso,
-                    "source_name": _SOURCE_NAME,
-                    "source_url": f"https://finance.yahoo.com/quote/{symbol}/holders/",
-                    "confidence": confidence,
-                })
-                count = 1
+                period_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+                exists = False
+                try:
+                    with self.store._connect() as conn:
+                        row = conn.execute(
+                            """
+                            SELECT 1 FROM ownership_snapshots
+                            WHERE symbol = ?
+                              AND (
+                                period_end = ?
+                                OR (
+                                  source_name != ?
+                                  AND (fii_pct IS NOT NULL OR dii_pct IS NOT NULL)
+                                  AND period_end >= date('now', '-180 days')
+                                )
+                              )
+                            LIMIT 1
+                            """,
+                            (normalize_symbol(symbol), period_str, _SOURCE_NAME),
+                        ).fetchone()
+                        exists = row is not None
+                except Exception:
+                    exists = False
+
+                if not exists:
+                    self.store.add_ownership_snapshot({
+                        "symbol": symbol,
+                        "period_end": period_str,
+                        "promoter_pct": promoter_final,
+                        "fii_pct": fii_final,
+                        "dii_pct": dii_final,
+                        "mutual_fund_pct": None,
+                        "insurance_pct": None,
+                        "public_pct": public_final,
+                        "aif_pct": None,
+                        "promoter_pledge_pct": None,  # Not observed in generic filings, do not assume 0.0!
+                        "published_at": now_iso,
+                        "source_name": _SOURCE_NAME,
+                        "source_url": f"https://finance.yahoo.com/quote/{symbol}/holders/",
+                        "confidence": confidence,
+                    })
+                    count = 1
         except Exception as e:
             logger.debug("Ownership ingestion skipped for %s: %s", symbol, e)
+        return count
+
+    def _ingest_corporate_actions(self, ticker: Any, symbol: str) -> int:
+        """Ingest observed stock splits and recent dividends from yfinance with deduplication."""
+        count = 0
+        norm_sym = normalize_symbol(symbol)
+        clean_sym = norm_sym.replace(".NS", "").replace(".BO", "")
+        src_url = f"https://finance.yahoo.com/quote/{norm_sym}/"
+
+        def _action_exists(action_type: str, ex_date_str: str) -> bool:
+            try:
+                with self.store._connect() as conn:
+                    row = conn.execute(
+                        "SELECT 1 FROM corporate_actions WHERE symbol = ? AND action_type = ? AND ex_date = ? LIMIT 1",
+                        (norm_sym, action_type, ex_date_str),
+                    ).fetchone()
+                    return row is not None
+            except Exception:
+                return False
+
+        try:
+            splits = getattr(ticker, "splits", None)
+            if splits is not None and not splits.empty:
+                for dt, ratio in splits.tail(5).items():
+                    ratio_f = float(ratio)
+                    if ratio_f <= 0 or abs(ratio_f - 1.0) < 1e-6:
+                        continue
+                    ex_str = str(dt)[:10]
+                    if _action_exists("split", ex_str):
+                        continue
+                    self.store.add_corporate_action({
+                        "symbol": norm_sym,
+                        "action_type": "split",
+                        "ratio_numerator": round(ratio_f, 4),
+                        "ratio_denominator": 1.0,
+                        "amount_per_share": None,
+                        "ex_date": ex_str,
+                        "record_date": None,
+                        "announced_at": f"{ex_str}T00:00:00+00:00",
+                        "source_name": _SOURCE_NAME,
+                        "source_url": src_url,
+                        "confidence": 0.85,
+                    })
+                    count += 1
+        except Exception as e:
+            logger.debug("Splits ingestion skipped for %s: %s", clean_sym, e)
+
+        try:
+            divs = getattr(ticker, "dividends", None)
+            if divs is not None and not divs.empty:
+                for dt, amt in divs.tail(4).items():
+                    amt_f = float(amt)
+                    if amt_f <= 0:
+                        continue
+                    ex_str = str(dt)[:10]
+                    if _action_exists("dividend", ex_str):
+                        continue
+                    self.store.add_corporate_action({
+                        "symbol": norm_sym,
+                        "action_type": "dividend",
+                        "ratio_numerator": None,
+                        "ratio_denominator": None,
+                        "amount_per_share": round(amt_f, 4),
+                        "ex_date": ex_str,
+                        "record_date": None,
+                        "announced_at": f"{ex_str}T00:00:00+00:00",
+                        "source_name": _SOURCE_NAME,
+                        "source_url": src_url,
+                        "confidence": 0.85,
+                    })
+                    count += 1
+        except Exception as e:
+            logger.debug("Dividends ingestion skipped for %s: %s", clean_sym, e)
+
         return count
 
     # --- Private helpers ---
@@ -279,7 +406,20 @@ class FinancialIngester:
                 continue
         return None
 
-    def _estimate_publication_date(self, period_end: str) -> str:
+    def detect_fiscal_calendar_label(self, period_end: str, fiscal_year_end_month: int = 3) -> str:
+        """Align CY vs FY labels cleanly for Dec-ending MNCs vs Mar-ending Indian corporates."""
+        try:
+            pe = datetime.strptime(period_end[:10], "%Y-%m-%d")
+            if int(fiscal_year_end_month) == 12:
+                q_num = ((pe.month - 1) // 3) + 1
+                return f"Q{q_num} CY{str(pe.year)[-2:]}"
+            fy_year = pe.year + (1 if pe.month >= 4 else 0)
+            q_num = ((pe.month - 4) % 12) // 3 + 1
+            return f"Q{q_num} FY{str(fy_year)[-2:]}"
+        except Exception:
+            return period_end[:10]
+
+    def _estimate_publication_date(self, period_end: str, fiscal_year_end_month: int = 3) -> str:
         """Estimate statutory publication date adhering to SEBI LODR regulations.
         
         SEBI LODR (Listing Obligations and Disclosure Requirements) Regulations, 2015:
@@ -289,7 +429,7 @@ class FinancialIngester:
         try:
             pe = datetime.strptime(period_end[:10], "%Y-%m-%d")
             from datetime import timedelta
-            delay_days = 60 if pe.month == 3 else 45
+            delay_days = 60 if pe.month == int(fiscal_year_end_month) else 45
             pub = pe + timedelta(days=delay_days)
             return pub.replace(tzinfo=timezone.utc).isoformat()
         except Exception:
@@ -297,7 +437,7 @@ class FinancialIngester:
 
     def _store_observation(
         self, symbol: str, metric: str, value: float, unit: str,
-        period_end: str, period_type: str, published_at: str
+        period_end: str, period_type: str, published_at: str, notes: Optional[str] = None
     ) -> int:
         """Store a single financial observation with regulatory watermark provenance. Returns 1 on success, 0 on failure."""
         try:
@@ -312,6 +452,7 @@ class FinancialIngester:
                 "source_name": _SOURCE_NAME,
                 "source_url": f"https://finance.yahoo.com/quote/{symbol.replace('.NS', '')}/financials/",
                 "confidence": _SOURCE_CONFIDENCE,
+                **({"notes": notes} if notes else {}),
                 "notes": "SEBI_LODR_REGULATORY_WATERMARK: Publication date conservatively estimated via statutory deadline",
             })
             return 1

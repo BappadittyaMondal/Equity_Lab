@@ -85,12 +85,12 @@ def generate_audit_report():
 | **Validation / Backtesting** | 7 | 90 | 6.30 | `app/services/backtesting/replay_engine.py:L1-150` (Leakage-free point-in-time replay engine) |
 | **Risk Management** | 6 | 92 | 5.52 | `app/models/schemas.py:L998` (ASM/GSM/T2T regulatory surveillance circuit constraint filters) |
 | **Market Microstructure** | 4 | 80 | 3.20 | `app/services/strategies/volume_analysis.py` (Volume delivery z-scores, RVOL accumulation multipliers) |
-| **RAG / Knowledge System** | 4 | 88 | 3.52 | `CONSOLIDATED_5_FILE_SYSTEM/MANIFEST.json` & `CONSOLIDATED_9_FILE_SYSTEM/MANIFEST.json` (95 embedded sources) |
+| **RAG / Knowledge System** | 4 | 88 | 3.52 | `CONSOLIDATED_5_FILE_SYSTEM/MANIFEST.json` & `CONSOLIDATED_12_FILE_SYSTEM/MANIFEST.json` (98 embedded sources) |
 | **Autonomous Research AI** | 4 | 85 | 3.40 | `app/services/decision_brain/arbiter.py:L582` (Dual-horizon Strategic & Tactical Arbiter synthesis) |
 | **Software Engineering** | 5 | 96 | 4.80 | `app/main.py:L22-38` (Hardened router import handling, re-raising missing dependency errors loudly) |
 | **Security / Governance** | 5 | 95 | 4.75 | `scripts/check_no_real_secrets.py` ({sec_status}; auto-wired into build & export scripts) |
 | **Deployment / MLOps** | 5 | 88 | 4.40 | `app/main.py:L76` (Background retraining loop + SQLite scorecard pre-computation cache) |
-| **Documentation / Explainability** | 4 | 95 | 3.80 | `API_DOCUMENTATION.md` & `API_SURFACE.md` (Synchronized against `docs/api_contract.json` 65 endpoints) |
+| **Documentation / Explainability** | 4 | 95 | 3.80 | `API_DOCUMENTATION.md` & `API_SURFACE.md` (Synchronized against `docs/api_contract.json` 119 endpoints) |
 | **COMPOSITE TOTAL** | **100** | — | **90.05** | **INSTITUTIONAL PRODUCTION GRADE CERTIFIED (Every Dimension >= 80)** |
 
 ---

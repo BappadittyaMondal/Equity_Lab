@@ -94,8 +94,20 @@ class RegimeEngine:
         )
 
     def get_macro_context(self) -> MacroContext:
-        """Build a full MacroContext with live data where available."""
+        """Build a full MacroContext reconciled with tactical MarketRegime classification."""
         regime = self.classify()
+        try:
+            from app.services.research.market_regime import classify_market_regime
+            tac = classify_market_regime()
+            tac_code = getattr(tac, "regime_code", None)
+            if tac_code == "R5_PANIC_STRESS" and regime.regime in ("CALM", "ELEVATED"):
+                regime.regime = "VOLATILE"
+                regime.evidence.append("Aligned with MarketRegime R5_PANIC_STRESS")
+            elif tac_code == "R4_BEAR_TREND" and regime.regime == "CALM":
+                regime.regime = "ELEVATED"
+                regime.evidence.append("Aligned with MarketRegime R4_BEAR_TREND")
+        except Exception:
+            pass
         nifty_quote = self._try_quote("^NSEI")
         return MacroContext(
             regime=regime,
@@ -152,8 +164,20 @@ class RegimeEngine:
         try:
             quote = get_quote("^INDIAVIX")
             if isinstance(quote, dict):
-                return quote.get("price")
-            return getattr(quote, "price", None)
+                if quote.get("is_unknown_symbol_mock") or quote.get("data_trust_tier") == "SYNTHETIC_UNKNOWN":
+                    return None
+                vix_val = quote.get("price")
+            else:
+                if getattr(quote, "is_unknown_symbol_mock", False) or getattr(quote, "data_trust_tier", None) == "SYNTHETIC_UNKNOWN":
+                    return None
+                vix_val = getattr(quote, "price", None)
+            if vix_val is None:
+                return None
+            vix_f = float(vix_val)
+            # India VIX > 150 is invalid/synthetic placeholder (e.g. 1200.0 fallback mock)
+            if vix_f <= 0.0 or vix_f > 150.0:
+                return None
+            return vix_f
         except Exception as e:
             logger.debug("Could not fetch India VIX: %s", e)
             return None

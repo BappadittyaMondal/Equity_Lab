@@ -36,6 +36,7 @@ CANONICAL_REPORT_SUBFOLDERS: Tuple[str, ...] = (
     "Turnaround",
     "Value_Buying",
     "Comparison_And_Single",
+    "Smart_Suparstar_Investor_Selection",
     "Re_Rating",
     "Pre_Fly_Swing_10D_Rocket",
     "All_Re_Rating_Pre_Fly_Rocket",
@@ -78,6 +79,9 @@ INTENT_TO_FOLDER_AND_PREFIX: Dict[str, Tuple[str, str]] = {
     "VALUE_BUYING": ("Value_Buying", "VALUE_BUYING"),
     "VALUEBUYING": ("Value_Buying", "VALUE_BUYING"),
     "VALUE": ("Value_Buying", "VALUE_BUYING"),
+    "SMART_SUPERSTAR_INVESTOR": ("Smart_Suparstar_Investor_Selection", "SMART_MONEY"),
+    "SMART_MONEY": ("Smart_Suparstar_Investor_Selection", "SMART_MONEY"),
+    "SUPERSTAR": ("Smart_Suparstar_Investor_Selection", "SMART_MONEY"),
     "PEER_COMPARE": ("Comparison_And_Single", "COMPARISON"),
     "GENERAL": ("Comparison_And_Single", "STOCK_ANALYSIS"),
 }
@@ -211,6 +215,8 @@ def resolve_report_subfolder(category_or_query: str) -> Tuple[str, str]:
         if re.search(r"\b30\s*d|\b30\s*day", q_low):
             return INTENT_TO_FOLDER_AND_PREFIX["POSITIONAL_30D"]
         return INTENT_TO_FOLDER_AND_PREFIX["SWING"]
+    if "smart_money" in q_low or "smart money" in q_low or "superstar" in q_low or "fund house" in q_low:
+        return INTENT_TO_FOLDER_AND_PREFIX["SMART_SUPERSTAR_INVESTOR"]
     if "kedia" in q_low:
         return INTENT_TO_FOLDER_AND_PREFIX["KEDIA_SMILE"]
     if "kacholia" in q_low:
@@ -379,6 +385,19 @@ def save_pending_upgrade_suggestion(
     else:
         target_path.write_text(content, encoding="utf-8")
     return target_path
+
+
+def format_clean_pe_display(pe_val: Optional[float]) -> str:
+    """Format P/E cleanly for layman/PDF outputs: sentinel >= 900 or non-positive renders as Loss-Making (N/A)."""
+    if pe_val is None:
+        return "Loss-Making (N/A)"
+    try:
+        pe_f = float(pe_val)
+    except (TypeError, ValueError):
+        return "Loss-Making (N/A)"
+    if pe_f <= 0.0 or pe_f >= 900.0:
+        return "Loss-Making (N/A)"
+    return f"{pe_f:.1f}x"
 
 
 def format_disqualification_ledger(disqualified_results: List[Any]) -> str:

@@ -90,9 +90,19 @@ class PredictionLedgerStore:
                 conn = self._get_connection()
                 cursor = conn.cursor()
                 cursor.execute("""
-                    INSERT OR REPLACE INTO prediction_ledger_conformal 
+                    INSERT INTO prediction_ledger_conformal 
                     (prediction_id, symbol, logged_at, base_price, predicted_target, conformal_lower, conformal_upper, confidence_tier, invalidation_triggers, evaluations)
                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    ON CONFLICT(prediction_id) DO UPDATE SET
+                        symbol = EXCLUDED.symbol,
+                        logged_at = EXCLUDED.logged_at,
+                        base_price = EXCLUDED.base_price,
+                        predicted_target = EXCLUDED.predicted_target,
+                        conformal_lower = EXCLUDED.conformal_lower,
+                        conformal_upper = EXCLUDED.conformal_upper,
+                        confidence_tier = EXCLUDED.confidence_tier,
+                        invalidation_triggers = EXCLUDED.invalidation_triggers,
+                        evaluations = EXCLUDED.evaluations
                 """, (
                     pred_id, symbol, now_str, base_price, predicted_target,
                     conformal_lower, conformal_upper, confidence_tier,

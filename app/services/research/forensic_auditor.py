@@ -261,6 +261,134 @@ class ForensicAuditResult:
     missing_metrics: List[str] = field(default_factory=list)
     cadr_result: Optional[CADRResult] = None   # Phase 135: CADR gate result
     msme_fragility_result: Optional["MSMEFragilityResult"] = None  # Phase 207: MSME fragility sieve
+    alm_spv_result: Optional["ALMCircularSPVRiskResult"] = None  # Phase 225: IL&FS ALM & Circular SPV gate
+
+
+_ALM_CORP_RATIO_EXEMPT_SECTORS = (
+    "BANK", "NBFC", "FINANCIAL", "INSURANCE", "LENDING", "HOUSING FINANCE",
+    "FMCG", "CONSUMER", "RETAIL", "QSR", "SAAS", "SOFTWARE", "IT SERVICES"
+)
+_FINANCIAL_LIAB_SECTORS = ("BANK", "NBFC", "FINANCIAL", "INSURANCE", "LENDING", "HOUSING FINANCE")
+
+
+@dataclass
+class ALMCircularSPVRiskResult:
+    """Phase 225: Non-conflicting Asset-Liability Mismatch & Circular SPV Contagion result."""
+    status: str  # "CLEAN" | "MODERATE_ALM_PRESSURE" | "CRITICAL_ILFS_CONTAGION_RISK" | "SECTOR_EXEMPT" | "DATA_UNAVAILABLE"
+    alm_short_term_ratio: Optional[float]
+    spv_interest_dividend_pct_rev: Optional[float]
+    current_ratio: Optional[float]
+    rating_cliff_detected: bool
+    circular_spv_trap: bool
+    risk_haircut_pct: float
+    red_flags: List[str] = field(default_factory=list)
+    rationale: str = ""
+
+
+def evaluate_alm_circular_spv_risk(
+    sector: Optional[str] = None,
+    short_term_borrowings_cr: Optional[float] = None,
+    cash_cr: Optional[float] = None,
+    cfo_1y_cr: Optional[float] = None,
+    spv_interest_dividend_pct_rev: Optional[float] = None,
+    consolidated_fcf_cr: Optional[float] = None,
+    current_ratio: Optional[float] = None,
+    rating_cliff_detected: Optional[bool] = None,
+    archetype: str = "GENERAL",
+) -> ALMCircularSPVRiskResult:
+    """Evaluates IL&FS-style short-term CP/ALM mismatch and circular parent-SPV cash recycling.
+
+    Exempts deposit/liability-funded financials and negative-working-capital consumer/FMCG/SaaS
+    compounders from corporate current-ratio and working-capital ALM false positives while still
+    catching verified circular SPV interest extraction on negative consolidated FCF.
+    """
+    if all(
+        v is None
+        for v in (
+            short_term_borrowings_cr,
+            spv_interest_dividend_pct_rev,
+            current_ratio,
+            rating_cliff_detected,
+        )
+    ):
+        return ALMCircularSPVRiskResult(
+            status="DATA_UNAVAILABLE",
+            alm_short_term_ratio=None,
+            spv_interest_dividend_pct_rev=None,
+            current_ratio=None,
+            rating_cliff_detected=False,
+            circular_spv_trap=False,
+            risk_haircut_pct=0.0,
+            rationale="ALM and SPV circularity inputs unobserved; failing neutrally.",
+        )
+
+    sec_up = str(sector or "").upper().strip()
+    is_fin_sector = any(k in sec_up for k in _FINANCIAL_LIAB_SECTORS)
+    is_corp_ratio_exempt = any(k in sec_up for k in _ALM_CORP_RATIO_EXEMPT_SECTORS)
+    is_turnaround = str(archetype or "").upper() in ("TURNAROUND", "KELA_MACRO", "RESTRUCTURING")
+
+    flags: List[str] = []
+    alm_ratio: Optional[float] = None
+    circular_spv_trap = False
+
+    if (
+        spv_interest_dividend_pct_rev is not None
+        and float(spv_interest_dividend_pct_rev) > 50.0
+        and consolidated_fcf_cr is not None
+        and float(consolidated_fcf_cr) < 0.0
+    ):
+        circular_spv_trap = True
+        flags.append(
+            f"CIRCULAR_SPV_YIELD_TRAP: Parent SPV interest/dividend ({float(spv_interest_dividend_pct_rev):.1f}% of revenue) funded alongside negative consolidated FCF (Rs {float(consolidated_fcf_cr):.1f} Cr)."
+        )
+
+    if short_term_borrowings_cr is not None and not is_fin_sector:
+        st_debt = max(0.0, float(short_term_borrowings_cr))
+        liq_cover = max(0.0, float(cash_cr or 0.0)) + max(0.0, float(cfo_1y_cr or 0.0))
+        if st_debt > 0.0:
+            alm_ratio = round(st_debt / max(0.1, liq_cover), 2) if liq_cover > 0.0 else 99.0
+            if alm_ratio > 1.5:
+                flags.append(
+                    f"ALM_SHORT_TERM_BORROWING_MISMATCH: ST Borrowings / (Cash + 1Y CFO) = {alm_ratio:.2f}x (> 1.5x)."
+                )
+
+    if current_ratio is not None and not is_corp_ratio_exempt and float(current_ratio) < 1.0:
+        flags.append(
+            f"CURRENT_LIABILITY_OVERHANG: Current Ratio ({float(current_ratio):.2f}x < 1.0x) on capital/infra balance sheet."
+        )
+
+    cliff_hit = bool(rating_cliff_detected)
+    if cliff_hit:
+        flags.append("CREDIT_RATING_CLIFF_WARNING: Rapid multi-notch downgrade or default cliff detected.")
+
+    if not flags:
+        status = "SECTOR_EXEMPT" if is_corp_ratio_exempt else "CLEAN"
+        return ALMCircularSPVRiskResult(
+            status=status,
+            alm_short_term_ratio=alm_ratio,
+            spv_interest_dividend_pct_rev=float(spv_interest_dividend_pct_rev) if spv_interest_dividend_pct_rev is not None else None,
+            current_ratio=float(current_ratio) if current_ratio is not None else None,
+            rating_cliff_detected=cliff_hit,
+            circular_spv_trap=False,
+            risk_haircut_pct=0.0,
+            red_flags=[],
+            rationale="Exempt liability/NWC model clean." if status == "SECTOR_EXEMPT" else "ALM and SPV balance-sheet structure verified clean.",
+        )
+
+    is_critical = circular_spv_trap or cliff_hit or (len(flags) >= 2 and not is_turnaround)
+    status = "CRITICAL_ILFS_CONTAGION_RISK" if is_critical else "MODERATE_ALM_PRESSURE"
+    haircut = 25.0 if (circular_spv_trap or cliff_hit) else (10.0 if is_turnaround else 15.0)
+    return ALMCircularSPVRiskResult(
+        status=status,
+        alm_short_term_ratio=alm_ratio,
+        spv_interest_dividend_pct_rev=float(spv_interest_dividend_pct_rev) if spv_interest_dividend_pct_rev is not None else None,
+        current_ratio=float(current_ratio) if current_ratio is not None else None,
+        rating_cliff_detected=cliff_hit,
+        circular_spv_trap=circular_spv_trap,
+        risk_haircut_pct=haircut,
+        red_flags=flags,
+        rationale=" ; ".join(flags),
+    )
 
 
 @dataclass
@@ -354,6 +482,15 @@ class ForensicAuditor:
         # Phase 207: MSME Counterparty Fragility parameters
         dso: Optional[float] = None,
         unorganized_channel_pct: Optional[float] = None,
+        # Phase 225: Optional non-conflicting ALM & Circular SPV parameters
+        sector: Optional[str] = None,
+        short_term_borrowings_cr: Optional[float] = None,
+        cash_cr: Optional[float] = None,
+        cfo_1y_cr: Optional[float] = None,
+        spv_interest_dividend_pct_rev: Optional[float] = None,
+        consolidated_fcf_cr: Optional[float] = None,
+        current_ratio: Optional[float] = None,
+        rating_cliff_detected: Optional[bool] = None,
     ) -> ForensicAuditResult:
         """Perform comprehensive forensic audit on an equity without silent default assumptions.
 
@@ -491,6 +628,28 @@ class ForensicAuditor:
         elif msme_fragility.status == "MODERATE_STRESS":
             red_flags.append(f"[CAUTION] {msme_fragility.rationale}")
 
+        # 8. Phase 225: IL&FS ALM Mismatch & Circular SPV Gate (strictly sector-exempted & Turnaround-safe)
+        alm_spv_res = evaluate_alm_circular_spv_risk(
+            sector=sector,
+            short_term_borrowings_cr=short_term_borrowings_cr,
+            cash_cr=cash_cr,
+            cfo_1y_cr=cfo_1y_cr,
+            spv_interest_dividend_pct_rev=spv_interest_dividend_pct_rev,
+            consolidated_fcf_cr=consolidated_fcf_cr,
+            current_ratio=current_ratio,
+            rating_cliff_detected=rating_cliff_detected,
+            archetype=archetype,
+        )
+        if alm_spv_res.status == "CRITICAL_ILFS_CONTAGION_RISK":
+            score = max(0.0, score - alm_spv_res.risk_haircut_pct)
+            red_flags.extend(alm_spv_res.red_flags)
+            if alm_spv_res.circular_spv_trap:
+                governance_veto = True
+        elif alm_spv_res.status == "MODERATE_ALM_PRESSURE":
+            score = max(0.0, score - (alm_spv_res.risk_haircut_pct * 0.5))
+            for rf in alm_spv_res.red_flags:
+                red_flags.append(f"[CAUTION] {rf}")
+
         divergence = bool(
             net_income_3y_cagr is not None and ocf_3y_cagr is not None and
             net_income_3y_cagr > 10.0 and ocf_3y_cagr < 0.0
@@ -511,4 +670,5 @@ class ForensicAuditor:
             missing_metrics=missing_metrics,
             cadr_result=cadr_result,
             msme_fragility_result=msme_fragility,
+            alm_spv_result=alm_spv_res,
         )

@@ -141,8 +141,8 @@ Equity Lab is an institutional-grade quantitative investment research and decisi
 ## 7. AI Bundle System
 
 - **5-Master File Bundle System**: `CONSOLIDATED_5_FILE_SYSTEM/` (Master architecture, schemas, skills, knowledge base volumes 1 & 2).
-- **9-Master File Bundle System**: `CONSOLIDATED_9_FILE_SYSTEM/` (Modular structure covering skills and knowledge base volumes 1 to 5).
-- **Bundle Compiler Script**: `scripts/consolidate_project.py` (Embeds and validates all **97 canonical source files** into bundle releases).
+- **12-Master File Bundle System**: `CONSOLIDATED_12_FILE_SYSTEM/` (Modular structure covering skills and knowledge base volumes 1 to 5).
+- **Bundle Compiler Script**: `scripts/consolidate_project.py` (Embeds and validates all **98 canonical source files** into bundle releases).
 
 ---
 

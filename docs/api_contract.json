@@ -3034,6 +3034,90 @@
         }
       }
     },
+    "/api/v1/digest/weekly-diff": {
+      "get": {
+        "tags": [
+          "Digest"
+        ],
+        "summary": "Get Watchlist Weekly Diff",
+        "description": "Return stateful diffing (new entries, removed entries, rank changes, score deltas, catalysts).",
+        "operationId": "get_watchlist_weekly_diff_api_v1_digest_weekly_diff_get",
+        "parameters": [
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/digest/weekly-history": {
+      "get": {
+        "tags": [
+          "Digest"
+        ],
+        "summary": "List Weekly Digest History",
+        "description": "List archived dated watchlist scan snapshots under data/digests/weekly_history/.",
+        "operationId": "list_weekly_digest_history_api_v1_digest_weekly_history_get",
+        "parameters": [
+          {
+            "name": "x-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/monitoring/prediction-ledger": {
       "get": {
         "tags": [
@@ -13997,6 +14081,18 @@
             "title": "Title",
             "description": "Optional title or context",
             "default": "Corporate Management Analysis"
+          },
+          "channel_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Channel Name",
+            "description": "Optional channel name for Tier-1 institutional attribution"
           }
         },
         "type": "object",

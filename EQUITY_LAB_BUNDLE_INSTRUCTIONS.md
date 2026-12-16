@@ -1,11 +1,11 @@
 # Equity Lab (IERL AI Equity OS) — Master Consolidated Bundle Instruction Manual
 
 ## 1. System Overview & Architecture
-The **Equity Lab (IERL AI Equity OS v0.0.0)** is an institutional quantitative equity research, forensic accounting, valuation, options arbitrage, and decision-support OS for the Indian Equity Market. The core architecture aggregates 95 canonical specification documents, 35 registered strategy & research engines (A1–D18 + E1–E17), multi-engine arbiters, and 48 domain knowledge modules.
+The **Equity Lab (IERL AI Equity OS v0.0.0)** is an institutional quantitative equity research, forensic accounting, valuation, options arbitrage, and decision-support OS for the Indian Equity Market. The core architecture aggregates 98 canonical specification documents, registered strategy & research engines (`A1–D18`, `E1–E22`, `OBV_ACC`), multi-engine arbiters, and 48 domain knowledge modules.
 
-To optimize LLM context window limits and RAG vector search precision (especially when context windows exceed 200k tokens), the 95 canonical source files are compiled into two losslessly aggregated bundle formats:
+To optimize LLM context window limits and RAG vector search precision (especially when context windows exceed 200k tokens), the 98 canonical source files are compiled into two losslessly aggregated bundle formats:
 - **5-File Bundle (`CONSOLIDATED_5_FILE_SYSTEM/`)**: Context compression for large context windows (128k+ tokens), consolidating architecture, contracts, skills 01–41, and domains 01–48 into 5 master volumes.
-- **9-File Bundle (`CONSOLIDATED_9_FILE_SYSTEM/`)**: Modular distribution for mid-range context windows, separating workflow skills from analytical lens skills and dividing knowledge domains across 5 specialized volumes.
+- **12-File Bundle (`CONSOLIDATED_12_FILE_SYSTEM/`)**: Modular distribution for mid-range context windows, separating workflow skills from analytical lens skills and dividing knowledge domains across 5 specialized volumes.
 
 Both bundle formats maintain 100% feature and content parity with the canonical repository. Note: When operating in RAG-enabled LLM environments, full-file injection of Volume 02 & 03 provides optimal deterministic tool routing.
 
@@ -35,17 +35,20 @@ Instruct the user to clone the repository locally and run the automated test sui
 
 ---
 
-## 4. Purpose of Each File in the 9-File Bundle
+## 4. Purpose of Each File in the 12-File Bundle
 
 1. `01_System_Core_Instructions_Architecture.md`: Governance, control plane rules, architecture, task orchestrator, context manager, confidence scoring, explainability standards.
-2. `02_Engine_Contracts_Schemas_Registries.md`: Engine contracts, schemas, registries, dependency maps, E6 screener, causal analysis, geopolitical risk, expectation gap models.
-3. `03_Workflow_Skills_01_to_25.md`: Workflow skills (01–25) governing task decomposition, standard data ingestion, basic screening, and reporting pipelines.
-4. `04_Analytical_Lens_Skills_26_to_41.md`: Analytical lens skills (26–41) covering DCF valuation, forensic accounting, multibagger discovery, options data, swing setups, portfolio optimization.
-5. `05_Knowledge_Base_Vol_1_Economics_Financials.md`: Statement analysis, accounting, ratios, valuation, fundamentals, technicals, governance, risk, behavioral finance theory (Domains 01–11).
-6. `06_Knowledge_Base_Vol_2_Markets_Governance_Macro.md`: Capital market structure, macro themes, investor frameworks, special situations, research sources, ESG, derivatives, debt, quant factors, tax, M&A (Domains 12–23).
-7. `07_Knowledge_Base_Vol_3_Forensics_Moats_Banking.md`: Forensic red flags, moat evaluation, financial institution analysis, super investor tracking, turnarounds, micro-cap risk, swing patterns, banking sector deep dive (Domains 24–31).
-8. `08_Knowledge_Base_Vol_4_Sector_Deep_Dives.md`: Industry vertical deep dives across Pharma, Defence, Manufacturing, REITs/InvITs, Insurance, Logistics, Power, Railways, Screening Strategies (Domains 32–40).
-9. `09_Knowledge_Base_Vol_5_Screening_Portfolio_Glossaries.md`: Execution rules (Dividend Analysis, Scuttlebutt, Portfolio Rules, Geo-Economics, Options Strategies, Technical Growth, Quant Momentum, Glossaries) (Domains 41–48 + Glossaries).
+2. `02_Engine_Contracts_Schemas.md`: Intelligence, Execution, Research, Reasoning engine contracts, quality audit, schemas, dependency map, pattern taxonomy.
+3. `03_Engine_Registries_Pipelines.md`: Module & framework registries, conformance matrix, E6 screener, causal analysis, geopolitical risk, expectation gap, institutional multibagger engines.
+4. `04_Workflow_Skills_01_to_09.md`: Skill Library manifest & skills reference.
+5. `05_Workflow_Skills_10_to_25.md`: Applied workflow execution skills (18 expert strategies, comparison, small-cap style, DCF).
+6. `06_Analytical_Lens_Skills_26_to_34.md`: Forensic accounting, fundamentals, future growth, multibagger discovery, momentum-value, options, portfolio construction.
+7. `07_Analytical_Lens_Skills_35_to_41.md`: SIP, swing trading, technical master skill, chart templates, turnaround, uptrend momentum, volume/delivery, four-lens weighting.
+8. `08_Knowledge_Base_Vol_1_Economics_Financials.md`: Economics, statements, accounting, ratios, valuation, fundamentals, technicals, governance, risk, portfolio, behavioral finance, industry (Domains 01–12).
+9. `09_Knowledge_Base_Vol_2_Markets_Governance_Macro.md`: Macro themes, Indian markets, investor frameworks, special situations, sources, ESG, options, debt, quant factors, regulation, M&A (Domains 13–23).
+10. `10_Knowledge_Base_Vol_3_Forensics_Moats_Banking.md`: Forensic accounting, moats, BFSI analysis, super investors, multibagger/turnaround, microcap risk, swing patterns, banking (Domains 24–31).
+11. `11_Knowledge_Base_Vol_4_Sector_Deep_Dives.md`: Industry deep dives across Pharma, Defence, Manufacturing, REITs/InvITs, Insurance, Logistics, Power, Railways, Screening (Domains 32–40).
+12. `12_Knowledge_Base_Vol_5_Screening_Portfolio_Glossaries.md`: Dividend analysis, scuttlebutt, portfolio rules, geo-economics, options, technical growth, fundamental/quant strategies & glossaries (Domains 41–48 + Glossaries).
 
 ---
 
@@ -60,16 +63,19 @@ AI agents and execution runners **MUST process files in strict numerical order**
 4. `04_Master_Knowledge_Base_Vol_1...md`: Ingest core financial, economic, valuation, and governance domains (Domains 01–23).
 5. `05_Master_Knowledge_Base_Vol_2...md`: Ingest sector deep dives, forensic frameworks, scuttlebutt, strategy glossaries (Domains 24–48).
 
-### B. Execution Order for 9-File Bundle
-1. `01_System_Core_Instructions_Architecture.md`: Governance, confidence vocabulary, control plane rules.
-2. `02_Engine_Contracts_Schemas_Registries.md`: Engine specs, registries, dependency maps, quantitative risk models.
-3. `03_Workflow_Skills_01_to_25.md`: Activate standard operational workflow skills (01–25).
-4. `04_Analytical_Lens_Skills_26_to_41.md`: Activate specialized analytical lens skills (26–41).
-5. `05_Knowledge_Base_Vol_1_Economics_Financials.md`: Load statement, accounting, ratio, valuation fundamentals (Domains 01–11).
-6. `06_Knowledge_Base_Vol_2_Markets_Governance_Macro.md`: Load capital markets, macro themes, ESG, derivatives, credit markets (Domains 12–23).
-7. `07_Knowledge_Base_Vol_3_Forensics_Moats_Banking.md`: Load forensics, moats, banking, super investor, micro-cap risk (Domains 24–31).
-8. `08_Knowledge_Base_Vol_4_Sector_Deep_Dives.md`: Load industry deep dives across key Indian equity sectors (Domains 32–40).
-9. `09_Knowledge_Base_Vol_5_Screening_Portfolio_Glossaries.md`: Load scuttlebutt, portfolio management rules, options strategies, glossaries (Domains 41–48 + Glossaries).
+### B. Execution Order for 12-File Bundle
+1. `01_System_Core_Instructions_Architecture.md` -> control plane & governance.
+2. `02_Engine_Contracts_Schemas.md` -> schemas, dependency map & contracts.
+3. `03_Engine_Registries_Pipelines.md` -> registries, screener & macro/geopolitical specs.
+4. `04_Workflow_Skills_01_to_09.md` -> skill manifest & skill reference.
+5. `05_Workflow_Skills_10_to_25.md` -> strategy execution, comparison & DCF skills.
+6. `06_Analytical_Lens_Skills_26_to_34.md` -> forensics, fundamentals, multibagger, options & portfolio skills.
+7. `07_Analytical_Lens_Skills_35_to_41.md` -> SIP, swing, technical, turnaround & evidence-weighting skills.
+8. `08_Knowledge_Base_Vol_1_Economics_Financials.md` -> Domains 01–12.
+9. `09_Knowledge_Base_Vol_2_Markets_Governance_Macro.md` -> Domains 13–23.
+10. `10_Knowledge_Base_Vol_3_Forensics_Moats_Banking.md` -> Domains 24–31.
+11. `11_Knowledge_Base_Vol_4_Sector_Deep_Dives.md` -> Domains 32–40.
+12. `12_Knowledge_Base_Vol_5_Screening_Portfolio_Glossaries.md` -> Domains 41–48 & Glossaries.
 
 ---
 

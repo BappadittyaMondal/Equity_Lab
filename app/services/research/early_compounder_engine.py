@@ -75,6 +75,13 @@ def run_early_compounder_engine(symbol: str, as_of: Optional[str] = None) -> Str
 
             is_capex_estimated = False
             if fin_obs and len(fin_obs) >= 2:
+                def _obs_to_cr(obs_obj) -> float:
+                    val = float(obs_obj.value)
+                    unit_str = str(getattr(obs_obj, "unit", "") or "").upper()
+                    if unit_str == "INR":
+                        return val / 10_000_000.0
+                    return val
+
                 obs_map = {}
                 for o in fin_obs:
                     obs_map.setdefault(o.metric, []).append(o)
@@ -83,48 +90,67 @@ def run_early_compounder_engine(symbol: str, as_of: Optional[str] = None) -> Str
                 
                 rev_list = obs_map.get("revenue") or obs_map.get("sales") or []
                 if rev_list:
-                    current_rev_cr = float(rev_list[-1].value)
+                    current_rev_cr = _obs_to_cr(rev_list[-1])
                 roce_list = obs_map.get("roce") or []
                 if roce_list:
                     trailing_roce = float(roce_list[-1].value)
-                capex_list = obs_map.get("capex") or []
+                capex_list = obs_map.get("capex") or obs_map.get("capital_expenditure") or []
                 if capex_list:
-                    capex_cr = float(capex_list[-1].value)
+                    capex_cr = abs(_obs_to_cr(capex_list[-1]))
                 else:
                     nb_list = obs_map.get("net_block") or obs_map.get("fixed_assets") or []
                     if len(nb_list) >= 2:
-                        nb_delta = float(nb_list[-1].value - nb_list[-2].value)
+                        nb_delta = float(_obs_to_cr(nb_list[-1]) - _obs_to_cr(nb_list[-2]))
                         dep_list = obs_map.get("depreciation") or []
-                        dep_val = float(dep_list[-1].value) if dep_list else 0.0
+                        dep_val = _obs_to_cr(dep_list[-1]) if dep_list else 0.0
                         capex_cr = max(0.0, nb_delta + dep_val)
                         is_capex_estimated = True
                     elif current_rev_cr is not None:
                         capex_cr = round(current_rev_cr * 0.03, 2)
                         is_capex_estimated = True
 
-                nopat_list = obs_map.get("nopat") or obs_map.get("pat") or []
+                nopat_list = obs_map.get("nopat") or obs_map.get("pat") or obs_map.get("net_income") or []
                 if len(nopat_list) >= 2:
-                    delta_nopat = float(nopat_list[-1].value - nopat_list[0].value)
+                    delta_nopat = float(_obs_to_cr(nopat_list[-1]) - _obs_to_cr(nopat_list[0]))
                 elif len(nopat_list) == 1:
-                    delta_nopat = max(0.1, float(nopat_list[0].value * 0.15))
+                    delta_nopat = max(0.1, float(_obs_to_cr(nopat_list[0]) * 0.15))
 
-                ic_list = obs_map.get("invested_capital") or obs_map.get("net_worth") or []
+                ic_list = obs_map.get("invested_capital") or obs_map.get("net_worth") or obs_map.get("total_equity") or []
                 if len(ic_list) >= 2:
-                    delta_ic = float(ic_list[-1].value - ic_list[0].value)
+                    delta_ic = float(_obs_to_cr(ic_list[-1]) - _obs_to_cr(ic_list[0]))
                 elif len(ic_list) == 1:
-                    delta_ic = max(1.0, float(ic_list[0].value * 0.10))
+                    delta_ic = max(1.0, float(_obs_to_cr(ic_list[0]) * 0.10))
 
-                ebitda_list = obs_map.get("ebitda") or []
+                ebitda_list = obs_map.get("ebitda") or obs_map.get("operating_income") or []
                 if len(ebitda_list) >= 2:
-                    delta_ebitda = float(ebitda_list[-1].value - ebitda_list[0].value)
+                    delta_ebitda = float(_obs_to_cr(ebitda_list[-1]) - _obs_to_cr(ebitda_list[0]))
                 elif nopat_list and len(nopat_list) >= 2:
-                    delta_ebitda = float(nopat_list[-1].value - nopat_list[0].value) * 1.25
+                    delta_ebitda = float(_obs_to_cr(nopat_list[-1]) - _obs_to_cr(nopat_list[0])) * 1.25
 
                 de_list = obs_map.get("debt_to_equity") or []
                 if de_list:
                     de_ratio = float(de_list[-1].value)
-                else:
-                    de_ratio = None
+                elif obs_map.get("total_debt") and obs_map.get("total_equity"):
+                    td_val = _obs_to_cr(obs_map["total_debt"][-1])
+                    te_val = _obs_to_cr(obs_map["total_equity"][-1])
+                    if te_val > 0:
+                        de_ratio = round(td_val / te_val, 3)
+
+            # Fallback enrichment for ROCE & D/E from verified Screener fundamentals store (read-only)
+            if trailing_roce is None or de_ratio is None or market_cap_cr is None:
+                try:
+                    from app.services.data_ingestion.screener_connector import ScreenerCloudConnector
+                    f_row = ScreenerCloudConnector.get_company_fundamentals(norm)
+                    if f_row:
+                        if market_cap_cr is None and f_row.get("market_cap"):
+                            _mc = float(f_row["market_cap"])
+                            market_cap_cr = round(_mc / 10_000_000.0, 2) if _mc > 5_000_000.0 else _mc
+                        if trailing_roce is None and (f_row.get("roce_annualized") or f_row.get("roce_latest")):
+                            trailing_roce = float(f_row.get("roce_annualized") or f_row.get("roce_latest"))
+                        if de_ratio is None and f_row.get("debt_to_equity") is not None:
+                            de_ratio = float(f_row["debt_to_equity"])
+                except Exception:
+                    pass
         except Exception:
             pass
 

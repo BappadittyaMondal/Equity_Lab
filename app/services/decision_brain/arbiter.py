@@ -45,6 +45,48 @@ CATEGORY_WEIGHTS: Dict[str, float] = {
 # Archetype-specific weight profiles for dynamic context-aware arbitration
 from app.services.research.intent_adaptive_engine import ARCHETYPE_WEIGHT_PROFILES, QueryAdaptiveConstraintEngine
 
+_TACTICAL_SWING_OBJECTIVES = frozenset({
+    "SWING_3D", "SWING_10D", "POSITIONAL_30D", "SWING_POSITIONAL", "PRE_FLY", "NEWS_VOLUME_CATALYST"
+})
+_OPPORTUNISTIC_PATTERN_ENGINES = frozenset({"B5", "B8", "D15", "D16", "D17", "OBV_ACC"})
+_TURNAROUND_SCOPED_ENGINES = frozenset({"E2", "E18", "E20", "E21", "C14"})
+
+
+def _should_skip_niche_avoid(
+    eng_id: str,
+    out: Dict[str, Any],
+    norm_obj: str,
+    has_non_pattern_in_cat: bool = False,
+) -> bool:
+    """Return True when a non-triggered setup/regime engine's Avoid should not dilute active category averages."""
+    if out.get("verdict") != "Avoid":
+        return False
+    raw_obj = out.get("raw")
+    res = (getattr(raw_obj, "results", {}) or {}) if raw_obj else {}
+    risk_lvl = str(res.get("forensic_risk", "")).upper()
+    if risk_lvl in ("HIGH", "CRITICAL") or res.get("manipulation_flag"):
+        return False
+    if eng_id == "E18":
+        return norm_obj not in _TACTICAL_SWING_OBJECTIVES
+    if norm_obj not in ("TURNAROUND", "KELA_MACRO") and eng_id in _TURNAROUND_SCOPED_ENGINES:
+        return True
+    if eng_id in _OPPORTUNISTIC_PATTERN_ENGINES and has_non_pattern_in_cat:
+        # Honor VCP (B5) and OBV_ACC strictly in PRE_FLY launchpad scans; otherwise skip idle setup misses
+        if not (norm_obj == "PRE_FLY" and eng_id in ("B5", "OBV_ACC")):
+            return True
+    return False
+
+
+def _resolve_ml_horizon(norm_obj: str) -> str:
+    """Maps canonical investment objective to horizon-isolated ML model cohort."""
+    if norm_obj == "SWING_3D":
+        return "3D"
+    if norm_obj == "SWING_10D":
+        return "10D"
+    if norm_obj in ("POSITIONAL_30D", "SWING_POSITIONAL", "PRE_FLY", "NEWS_VOLUME_CATALYST"):
+        return "30D"
+    return "1Y"
+
 
 MODEL_VERSION = "0.4.0"
 
@@ -140,6 +182,7 @@ class Arbiter:
 
         regime = self.macro_context.regime.regime
         outputs = []
+        skipped_unimplemented = set()
 
         all_modules = {**registry.STRATEGY_MODULES, **registry.RESEARCH_ENGINES}
         for engine_id, module in all_modules.items():
@@ -150,33 +193,83 @@ class Arbiter:
             except Exception as e:
                 logger.warning("Engine %s failed for %s: %s", engine_id, symbol, e)
                 continue
+            if getattr(resp, "status", None) in ("coming_soon", "unimplemented", "not_implemented"):
+                skipped_unimplemented.add(engine_id)
+                continue
 
             # Dynamic per-engine score extraction
             score_0_100 = None
+            resp_metrics = getattr(resp, "metrics", None)
+            resp_results = getattr(resp, "results", None)
             if hasattr(resp, "score_0_100") and resp.score_0_100 is not None:
                 score_0_100 = float(resp.score_0_100)
             elif hasattr(resp, "score") and resp.score is not None:
                 score_0_100 = float(resp.score)
-            elif isinstance(getattr(resp, "metrics", None), dict):
+            elif isinstance(resp_metrics, dict):
                 score_keys = [
-                    "score", "mivs_score", "multibagger_score", "overall_score", "composite_score",
-                    "moat_score", "turnaround_score", "potential_rerating_score", "f_score_0_9",
-                    "z_score", "tss_score", "growth_inflection_score", "insider_conviction_score",
-                    "institutional_flow_score", "commentary_confidence_score", "catalyst_score",
-                    "alt_data_score", "unit_economics_score", "governance_score", "quality_growth_score"
+                    "score", "vpa_score", "pocket_pivot_score", "confluence_score",
+                    "rs_rating_0_99", "mean_reversion_score", "obv_convexity_score",
+                    "sector_relative_percentile", "mivs_score", "multibagger_score",
+                    "overall_score", "composite_score", "moat_score", "turnaround_score",
+                    "success_probability_pct", "potential_rerating_score", "f_score_0_9",
+                    "f_score", "tss_score", "growth_inflection_score",
+                    "insider_conviction_score", "institutional_flow_score",
+                    "commentary_confidence_score", "catalyst_score", "alt_data_score",
+                    "unit_economics_score", "governance_score", "quality_growth_score",
+                    "passed_pct",
                 ]
                 for key in score_keys:
-                    if key in resp.metrics and isinstance(resp.metrics[key], (int, float)):
-                        val = float(resp.metrics[key])
-                        score_0_100 = (val / 9.0 * 100.0) if key == "f_score_0_9" else min(100.0, max(0.0, val))
+                    if key in resp_metrics and isinstance(resp_metrics[key], (int, float)) and not isinstance(resp_metrics[key], bool):
+                        val = float(resp_metrics[key])
+                        score_0_100 = (val / 9.0 * 100.0) if key in ("f_score_0_9", "f_score") else min(100.0, max(0.0, val))
                         break
-            if score_0_100 is None and isinstance(getattr(resp, "results", None), dict):
-                score_keys = ["score", "mivs_score", "multibagger_score", "overall_score", "composite_score", "moat_score", "governance_score", "turnaround_score"]
+            if score_0_100 is None and isinstance(resp_results, dict):
+                score_keys = [
+                    "score", "pocket_pivot_score", "vpa_score", "confluence_score",
+                    "rs_rating", "mean_reversion_score", "obv_convexity_score",
+                    "sector_relative_percentile", "potential_rerating_score",
+                    "success_probability_pct", "growth_inflection_score", "mivs_score",
+                    "multibagger_score", "overall_score", "composite_score", "moat_score",
+                    "governance_score", "turnaround_score",
+                ]
                 for key in score_keys:
-                    if key in resp.results and isinstance(resp.results[key], (int, float)):
-                        val = float(resp.results[key])
+                    if key in resp_results and isinstance(resp_results[key], (int, float)) and not isinstance(resp_results[key], bool):
+                        val = float(resp_results[key])
                         score_0_100 = min(100.0, max(0.0, val))
                         break
+
+            # Deterministic quantitative fallback for production engines exposing domain verdicts/yields
+            if score_0_100 is None and getattr(resp, "status", None) == "production":
+                if engine_id == "C9" and isinstance(resp_results, dict) and "market_expectations_verdict" in resp_results:
+                    score_0_100 = {
+                        "DEEP_VALUE_LOW_EXPECTATIONS": 88.0,
+                        "UNDERVALUED_MODEST_EXPECTATIONS": 78.0,
+                        "FAIR_VALUE_GROWTH_PRICED": 62.0,
+                        "GROWTH_PRICED_IN": 52.0,
+                        "OVERVALUED_AGGRESSIVE_EXPECTATIONS": 32.0,
+                    }.get(str(resp_results.get("market_expectations_verdict", "")), 72.0 if getattr(resp, "passed_gates", False) else 35.0)
+                elif engine_id == "E7" and isinstance(resp_metrics, dict) and isinstance(resp_metrics.get("expectation_gap"), (int, float)):
+                    score_0_100 = min(92.0, max(20.0, 55.0 + float(resp_metrics["expectation_gap"]) * 5.0))
+                elif engine_id == "C10" and isinstance(resp_metrics, dict) and isinstance(resp_metrics.get("fcf_yield_pct"), (int, float)):
+                    score_0_100 = min(95.0, max(20.0, 48.0 + float(resp_metrics["fcf_yield_pct"]) * 7.5))
+                elif engine_id in ("C11", "C12", "C13") and isinstance(resp_results, dict):
+                    if resp_results.get("forensic_risk") == "CRITICAL":
+                        score_0_100 = 15.0
+                    elif "governance_grade" in resp_results:
+                        score_0_100 = {
+                            "EXCELLENT": 90.0,
+                            "GOOD": 78.0,
+                            "ADEQUATE": 65.0,
+                            "POOR": 20.0,
+                            "UNKNOWN": 25.0,
+                        }.get(str(resp_results.get("governance_grade", "")), 55.0)
+                elif engine_id == "E16" and isinstance(resp_metrics, dict) and "gate_7_passed" in resp_metrics:
+                    score_0_100 = 78.0 if resp_metrics["gate_7_passed"] else 25.0
+                elif engine_id == "D15" and isinstance(resp_metrics, dict) and isinstance(resp_metrics.get("distance_high_pct"), (int, float)):
+                    _dist_h = abs(float(resp_metrics["distance_high_pct"]))
+                    score_0_100 = round(max(15.0, min(95.0, 95.0 - _dist_h * 2.0)), 1)
+                elif engine_id in ("B5", "B8") and isinstance(resp_metrics, dict) and (resp_metrics.get("spot_price") or resp_metrics.get("price")):
+                    score_0_100 = 75.0 if getattr(resp, "passed_gates", False) else 35.0
 
             if score_0_100 is None:
                 score_0_100 = None
@@ -194,7 +287,7 @@ class Arbiter:
                 "status":     getattr(resp, "status", "unknown"),
             })
 
-        production_engines = [eid for eid, mod in all_modules.items() if mod.status == "production"]
+        production_engines = [eid for eid, mod in all_modules.items() if mod.status == "production" and eid not in skipped_unimplemented]
         evaluated_ids = [o["engine_id"] for o in outputs]
         self._last_engines_missing = [eid for eid in production_engines if eid not in evaluated_ids]
 
@@ -207,6 +300,7 @@ class Arbiter:
         self,
         outputs: List[Dict[str, Any]],
         objective: str = "GENERAL",
+        weight_override: Optional[Dict[str, float]] = None,
     ) -> Tuple[float, Dict[str, float]]:
         """Compute weighted conviction score across engine categories.
 
@@ -217,7 +311,7 @@ class Arbiter:
         Returns (composite_score_0_100, category_breakdown_dict).
         """
         norm_obj = QueryAdaptiveConstraintEngine.normalize_intent_alias(objective)
-        weights = ARCHETYPE_WEIGHT_PROFILES.get(norm_obj, CATEGORY_WEIGHTS)
+        weights = weight_override or ARCHETYPE_WEIGHT_PROFILES.get(norm_obj, CATEGORY_WEIGHTS)
         category_scores: Dict[str, List[float]] = {k: [] for k in weights}
         category_breakdown: Dict[str, float] = {}
 
@@ -225,6 +319,13 @@ class Arbiter:
         scored_engine_ids = {
             out["engine_id"] for out in outputs
             if out.get("status") != "data_insufficient" and out.get("score_0_100") is not None
+        }
+        non_pattern_cats = {
+            (out.get("category_override") or ENGINE_CATEGORIES.get(out["engine_id"], "OTHER"))
+            for out in outputs
+            if out.get("status") != "data_insufficient"
+            and out.get("score_0_100") is not None
+            and out["engine_id"] not in _OPPORTUNISTIC_PATTERN_ENGINES
         }
 
         # Parent-child dependency map for collinearity de-duplication
@@ -240,13 +341,22 @@ class Arbiter:
                 continue
 
             eng_id = out["engine_id"]
-            category = ENGINE_CATEGORIES.get(eng_id, "OTHER")
+            category = out.get("category_override") or ENGINE_CATEGORIES.get(eng_id, "OTHER")
             if weights.get(category, 0) == 0:
                 continue
 
             eng_score = out.get("score_0_100")
             if eng_score is None:
                 continue  # Skip unscored engines to prevent artificial pseudo-score injection
+
+            # Skip uncalibrated static backtest framework (IC <= 0) or non-matching niche/pattern Avoids
+            if eng_id == "E17" and float(eng_score) < 5.0:
+                _e17_raw = out.get("raw")
+                _e17_res = getattr(_e17_raw, "results", {}) or {} if _e17_raw else {}
+                if float(_e17_res.get("average_ic", 0.0) or 0.0) <= 0.01:
+                    continue
+            if _should_skip_niche_avoid(eng_id, out, norm_obj, category in non_pattern_cats):
+                continue
 
             # Collinearity De-duplication:
             # If child engines are present and scored, de-duplicate the parent composite from additive category scoring
@@ -266,7 +376,13 @@ class Arbiter:
             if out["verdict"] == "Buy":
                 engine_score = (eng_score * (out["confidence"] / 100.0)) if out["confidence"] > 0 else eng_score
             else:
-                engine_score = round(eng_score * 0.25, 1)
+                _avoid_raw = out.get("raw")
+                _avoid_res = getattr(_avoid_raw, "results", {}) or {} if _avoid_raw else {}
+                _avoid_risk = str(_avoid_res.get("forensic_risk", "")).upper()
+                if float(eng_score) >= 50.0 and _avoid_risk not in ("HIGH", "CRITICAL"):
+                    engine_score = round(float(eng_score) * 0.70, 1)
+                else:
+                    engine_score = round(float(eng_score) * 0.25, 1)
 
             category_scores[category].append(engine_score)
 
@@ -347,9 +463,13 @@ class Arbiter:
             if not isinstance(metrics, dict):
                 metrics = {}
 
-            # C13: Governance grade — veto on explicit POOR or UNKNOWN, and in production fail-closed if grade missing
+            # C13: Governance grade — veto on explicit POOR/UNKNOWN when audited, and fail-closed veto only when
+            # an active C13 audit omitted governance_grade (not when status is explicitly data_insufficient, which
+            # routes to the non-buy Watch/Contested cap at lines 1138-1148).
             if out["engine_id"] == "C13":
-                if "governance_grade" in results:
+                if out.get("status") == "data_insufficient" and not results.get("manipulation_flag"):
+                    pass
+                elif "governance_grade" in results:
                     grade = results["governance_grade"]
                     if grade in VETO_GRADES:
                         logger.warning("Governance veto triggered: grade=%s", grade)
@@ -361,7 +481,8 @@ class Arbiter:
             # Forensic engine CRITICAL flag
             if out["engine_id"] in ("C11", "C12", "FORENSIC"):
                 if results.get("forensic_risk") == "CRITICAL":
-                    is_turnaround = objective.upper() == "TURNAROUND"
+                    norm_veto_obj = QueryAdaptiveConstraintEngine.normalize_intent_alias(objective)
+                    is_turnaround = norm_veto_obj in ("TURNAROUND", "KELA_MACRO")
                     is_c12_distress = out["engine_id"] == "C12" or (
                         out["engine_id"] == "FORENSIC"
                         and not results.get("manipulation_flag")
@@ -410,8 +531,9 @@ class Arbiter:
 
         if symbol:
             try:
-                # Universe scoping: Microcap integrity gate applies strictly to micro/small-cap universe (market cap <= 1000 Cr).
-                # Large and Mid-caps (market cap > 1000 Cr) must not be falsely vetoed by microcap-specific gates.
+                # Universe scoping: Microcap integrity gate applies strictly to micro/small-cap universe (market cap <= 1500 Cr),
+                # aligned cleanly with evaluate_microcap_integrity_gate() upper bound (<= 1500 Cr).
+                # Large and Mid-caps (market cap > 1500 Cr) must not be falsely vetoed by microcap-specific gates.
                 mcap = getattr(snap, "market_cap_cr", None) if snap else None
                 if mcap is None and snap and hasattr(snap, "market_cap"):
                     raw_mcap = snap.market_cap
@@ -422,8 +544,19 @@ class Arbiter:
                     try:
                         from app.services.market_data import get_quote
                         q = get_quote(symbol)
-                        if q and getattr(q, "market_cap", None):
-                            mcap = q.market_cap if q.market_cap < 1e7 else q.market_cap / 1e7
+                        _q_mcap = (q.get("market_cap_cr") or q.get("market_cap")) if isinstance(q, dict) else (getattr(q, "market_cap_cr", None) or getattr(q, "market_cap", None))
+                        if _q_mcap:
+                            mcap = float(_q_mcap) if float(_q_mcap) < 5_000_000 else float(_q_mcap) / 1e7
+                    except Exception:
+                        pass
+                if mcap is None:
+                    try:
+                        from app.services.data_ingestion.screener_connector import ScreenerCloudConnector
+                        _sc_fund = ScreenerCloudConnector.get_company_fundamentals(symbol)
+                        if _sc_fund:
+                            _sc_mcap = _sc_fund.get("market_cap_cr") or _sc_fund.get("market_cap")
+                            if _sc_mcap:
+                                mcap = float(_sc_mcap) if float(_sc_mcap) < 5_000_000 else float(_sc_mcap) / 1e7
                     except Exception:
                         pass
 
@@ -437,7 +570,7 @@ class Arbiter:
                 }
                 norm_clean = symbol.replace(".NS", "").replace(".BO", "").strip().upper()
                 if mcap is not None:
-                    is_microcap = (mcap <= 1000.0)
+                    is_microcap = (mcap <= 1500.0)
                 else:
                     is_microcap = (norm_clean not in KNOWN_LARGE_CAPS)
 
@@ -463,8 +596,12 @@ class Arbiter:
                         market_cap_cr=mcap,
                     )
                     if not m_res.pass_all_gates:
-                        logger.warning("Microcap integrity gate veto triggered for %s: %s", symbol, m_res.veto_reasons)
-                        return True
+                        if m_res.status_code == "REJECTED_INSUFFICIENT_DATA" and m_res.adv_quality != "INSUFFICIENT":
+                            self._pledge_audit_amber = True
+                            logger.info("Microcap integrity gate metadata amber for %s: %s", symbol, m_res.veto_reasons)
+                        else:
+                            logger.warning("Microcap integrity gate veto triggered for %s: %s", symbol, m_res.veto_reasons)
+                            return True
             except Exception as e:
                 logger.warning("Microcap integrity gate check failed for %s: %s", symbol, e)
                 if not os.getenv("OFFLINE_TEST_MODE", "false").lower() == "true":
@@ -552,7 +689,7 @@ class Arbiter:
         objective_blocks: List[str] = []
         critical_warnings: List[Dict[str, Any]] = []
         contextual_cautions: List[str] = []
-        obj_upper = objective.upper()
+        obj_upper = QueryAdaptiveConstraintEngine.normalize_intent_alias(objective)
 
         for out in outputs:
             raw = out.get("raw")
@@ -561,7 +698,7 @@ class Arbiter:
             results = getattr(raw, "results", {}) or {}
 
             # Tier 1 Fatal Veto Checks
-            is_turnaround = obj_upper == "TURNAROUND"
+            is_turnaround = obj_upper in ("TURNAROUND", "KELA_MACRO")
             is_c12_distress = (
                 out.get("engine_id") == "C12" or
                 (out.get("engine_id") == "FORENSIC" and not results.get("manipulation_flag") and results.get("altman_z_score", 99.0) < 1.81 and not (results.get("beneish_m_score", -99.0) > -1.78))
@@ -601,8 +738,9 @@ class Arbiter:
             fatal_vetoes.append("Tier 1 Fatal Veto: Stock locked in Lower Circuit (Exit freeze hazard)")
 
         # Tier 2 Critical Warning Checks
+        _tactical_band_objs = _TACTICAL_SWING_OBJECTIVES | {"EARLY_MICROCAP"}
         circuit_band_pct = float(getattr(snap, "circuit_band_pct", 20.0) or 20.0) if snap else 20.0
-        if circuit_band_pct <= 5.0 and obj_upper in ("SWING_POSITIONAL", "SWING_3D", "SWING_10D", "POSITIONAL_30D", "EARLY_MICROCAP"):
+        if circuit_band_pct <= 5.0 and obj_upper in _tactical_band_objs:
             critical_warnings.append({
                 "alert": f"Tier 2 Critical Warning: Ultra-narrow circuit band ({circuit_band_pct:.0f}%) restricts swing liquidity and increases circuit-lock risk",
                 "metric": "circuit_band_pct",
@@ -612,7 +750,7 @@ class Arbiter:
             })
 
         sector_regime = str(getattr(snap, "sector_regime", "") or "").upper() if snap else ""
-        if sector_regime in ("STAGE_4_DISTRIBUTION", "SEVERE_BEARISH_TIDE") and obj_upper in ("SWING_POSITIONAL", "SWING_3D", "SWING_10D", "POSITIONAL_30D", "EARLY_MICROCAP"):
+        if sector_regime in ("STAGE_4_DISTRIBUTION", "SEVERE_BEARISH_TIDE") and obj_upper in _tactical_band_objs:
             critical_warnings.append({
                 "alert": f"Tier 2 Critical Warning: Sector index in distribution ({sector_regime}); headwind against individual breakouts",
                 "metric": "sector_regime",
@@ -631,15 +769,17 @@ class Arbiter:
                 "sizing_haircut_pct": 25.0
             })
 
-        interest_cov = float(getattr(snap, "interest_coverage", 0.0) or 5.0) if snap else 5.0
-        if 0 < interest_cov < 2.0:
-            critical_warnings.append({
-                "alert": f"Tier 2 Critical Warning: Weak interest coverage ({interest_cov:.2f}x < 2.0x)",
-                "metric": "interest_coverage",
-                "value": interest_cov,
-                "score_penalty": 15.0,
-                "sizing_haircut_pct": 25.0
-            })
+        raw_interest_cov = getattr(snap, "interest_coverage", None) if snap else None
+        if raw_interest_cov is not None:
+            interest_cov = float(raw_interest_cov)
+            if 0.0 <= interest_cov < 2.0:
+                critical_warnings.append({
+                    "alert": f"Tier 2 Critical Warning: Weak interest coverage ({interest_cov:.2f}x < 2.0x)",
+                    "metric": "interest_coverage",
+                    "value": interest_cov,
+                    "score_penalty": 15.0,
+                    "sizing_haircut_pct": 25.0
+                })
 
         dso = float(getattr(snap, "debtor_days", 0.0) or getattr(snap, "dso", 0.0) or 0.0) if snap else 0.0
         if dso > 150.0:
@@ -683,7 +823,7 @@ class Arbiter:
             contextual_cautions.append("Tier 3 Contextual Caution [Turnaround]: Trailing 3Y/5Y growth/margin contraction discounted in favor of sequential QoQ cash inflection.")
         elif obj_upper == "SIP_COMPOUNDER":
             contextual_cautions.append("Tier 3 Contextual Caution [SIP]: Technical volatility and short-term oversold momentum are accumulation opportunities; zero technical penalty applied.")
-        elif obj_upper in ("SWING_POSITIONAL", "SWING_3D", "SWING_10D", "POSITIONAL_30D"):
+        elif obj_upper in _TACTICAL_SWING_OBJECTIVES:
             contextual_cautions.append(f"Tier 3 Contextual Caution [{obj_upper}]: Long-term valuation multiples (DCF/PE) subordinated to market microstructure, ADX, and AVWAP.")
         elif obj_upper == "EARLY_MICROCAP":
             contextual_cautions.append("Tier 3 Contextual Caution [Microcap]: Low institutional ownership is standard pre-discovery; capacity caps active.")
@@ -717,14 +857,79 @@ class Arbiter:
     # ──────────────────────────────────────────────────────────────────────
     # 4. Contradiction detection
     # ──────────────────────────────────────────────────────────────────────
-    def _detect_contradictions(self, outputs: List[Dict[str, Any]]) -> List[str]:
-        real_outputs = [o for o in outputs if o.get("status") != "data_insufficient"]
-        verdicts = {o["verdict"] for o in real_outputs}
-        if len(verdicts) > 1:
-            majority = max(set(o["verdict"] for o in real_outputs),
-                           key=lambda v: sum(1 for o in real_outputs if o["verdict"] == v))
-            return [o["engine_id"] for o in real_outputs if o["verdict"] != majority]
-        return []
+    def _detect_contradictions(self, outputs: List[Dict[str, Any]], objective: str = "GENERAL") -> List[str]:
+        obj_u = str(objective or "GENERAL").upper()
+        is_opt = any(tok in obj_u for tok in ("OPTION", "DERIVATIVE", "STRADDLE", "CONDOR", "A1", "A2", "A3"))
+        norm_obj = QueryAdaptiveConstraintEngine.normalize_intent_alias(objective)
+        weights = ARCHETYPE_WEIGHT_PROFILES.get(norm_obj, CATEGORY_WEIGHTS)
+        scored_ids = {
+            o.get("engine_id") for o in outputs
+            if o.get("status") != "data_insufficient" and o.get("score_0_100") is not None
+        }
+        non_pattern_cats = {
+            (o.get("category_override") or ENGINE_CATEGORIES.get(o.get("engine_id", ""), "OTHER"))
+            for o in outputs
+            if o.get("status") != "data_insufficient"
+            and o.get("score_0_100") is not None
+            and o.get("engine_id", "") not in _OPPORTUNISTIC_PATTERN_ENGINES
+        }
+        ENGINE_DEPENDENCIES = {
+            "E4": ["E1", "E2", "E3", "D18"],
+            "C14": ["E2"],
+            "E19": ["B4", "B7"],
+        }
+        real_outputs: List[Dict[str, Any]] = []
+        for o in outputs:
+            eid = o.get("engine_id", "")
+            cat = o.get("category_override") or ENGINE_CATEGORIES.get(eid, "OTHER")
+            if o.get("status") == "data_insufficient" or o.get("score_0_100") is None:
+                continue
+            if not is_opt and cat == "OPTIONS":
+                continue
+            if weights.get(cat, 0.0) <= 0.0:
+                continue
+            if _should_skip_niche_avoid(eid, o, norm_obj, cat in non_pattern_cats):
+                continue
+            if eid == "E17" and float(o.get("score_0_100") or 0.0) < 5.0:
+                continue
+            if eid in ENGINE_DEPENDENCIES and any(c in scored_ids for c in ENGINE_DEPENDENCIES[eid]):
+                continue
+            if eid in ("C12", "C13") and "C11" in scored_ids:
+                continue
+            real_outputs.append(o)
+
+        bulls_by_cat: Dict[str, List[Dict[str, Any]]] = {}
+        bears_by_cat: Dict[str, List[Dict[str, Any]]] = {}
+        all_bulls: List[Dict[str, Any]] = []
+        all_bears: List[Dict[str, Any]] = []
+        for o in real_outputs:
+            cat = o.get("category_override") or ENGINE_CATEGORIES.get(o.get("engine_id", ""), "OTHER")
+            v = o.get("verdict")
+            sc = float(o.get("score_0_100") or 0.0)
+            raw_obj = o.get("raw")
+            res_dict = getattr(raw_obj, "results", {}) or {} if raw_obj else {}
+            risk_lvl = str(res_dict.get("forensic_risk", "")).upper()
+            if v == "Buy":
+                bulls_by_cat.setdefault(cat, []).append(o)
+                all_bulls.append(o)
+            elif v == "Avoid" and (sc < 45.0 or risk_lvl in ("HIGH", "CRITICAL")):
+                bears_by_cat.setdefault(cat, []).append(o)
+                all_bears.append(o)
+
+        if not all_bulls or not all_bears:
+            return []
+        bull_weight = 0.0
+        bear_weight = 0.0
+        for cat in set(bulls_by_cat) | set(bears_by_cat):
+            nb = len(bulls_by_cat.get(cat, []))
+            nr = len(bears_by_cat.get(cat, []))
+            tot = nb + nr
+            if tot > 0:
+                bull_weight += weights.get(cat, 0.0) * (nb / tot)
+                bear_weight += weights.get(cat, 0.0) * (nr / tot)
+        if bull_weight >= bear_weight:
+            return [o["engine_id"] for o in all_bears]
+        return [o["engine_id"] for o in all_bulls]
 
     # ──────────────────────────────────────────────────────────────────────
     # 5. Contradiction report (delegates to debate engine)
@@ -765,13 +970,20 @@ class Arbiter:
     # 8. Evidence-based thesis (top 2 contributing engines)
     # ──────────────────────────────────────────────────────────────────────
     def _generate_thesis(
-        self, symbol: str, outputs: List[Dict[str, Any]], verdict: str, regime: str, snap: Any = None
+        self, symbol: str, outputs: List[Dict[str, Any]], verdict: str, regime: str, snap: Any = None, objective: str = "GENERAL"
     ) -> str:
         buy_engines = sorted(
             [o for o in outputs if o["verdict"] == "Buy" and o.get("status") != "data_insufficient"],
             key=lambda x: x["confidence"], reverse=True
         )
-        avoid_engines = [o for o in outputs if o["verdict"] == "Avoid" and o.get("status") != "data_insufficient"]
+        obj_u = str(objective or "GENERAL").upper()
+        is_options_obj = any(tok in obj_u for tok in ("OPTION", "DERIVATIVE", "STRADDLE", "CONDOR", "A1", "A2", "A3"))
+        avoid_engines = [
+            o for o in outputs
+            if o["verdict"] == "Avoid"
+            and o.get("status") != "data_insufficient"
+            and (is_options_obj or ENGINE_CATEGORIES.get(o.get("engine_id", ""), "OTHER") != "OPTIONS")
+        ]
 
         parts = [f"{symbol} — {verdict} (Regime: {regime})"]
 
@@ -858,7 +1070,8 @@ class Arbiter:
         outputs: List[Dict[str, Any]],
         snap: Any,
         regime: str,
-        vix_level: float = 15.0
+        vix_level: float = 15.0,
+        objective: str = "GENERAL",
     ) -> Optional[str]:
         """Evaluate explicit triggers for ABSTAIN prediction state.
 
@@ -877,25 +1090,68 @@ class Arbiter:
         if confidence_score < 0.25:
             return f"low data confidence ({confidence_score:.2f} < 0.25 threshold)"
 
-        # 2. High engine score variance / disagreement
-        scores = [o.get("score_0_100") for o in outputs if o.get("score_0_100") is not None]
-        if len(scores) >= 4:
-            import statistics
-            stdev = statistics.stdev(scores) if len(scores) > 1 else 0.0
-            buy_count = sum(1 for o in outputs if o.get("verdict") == "Buy")
-            avoid_count = sum(1 for o in outputs if o.get("verdict") == "Avoid")
+        valid_scored = [o for o in outputs if o.get("score_0_100") is not None and o.get("status") != "data_insufficient"]
+        norm_obj = QueryAdaptiveConstraintEngine.normalize_intent_alias(objective)
+        weights = ARCHETYPE_WEIGHT_PROFILES.get(norm_obj, CATEGORY_WEIGHTS)
+        non_pattern_cats = {
+            (o.get("category_override") or ENGINE_CATEGORIES.get(o.get("engine_id", ""), "OTHER"))
+            for o in valid_scored
+            if o.get("engine_id", "") not in _OPPORTUNISTIC_PATTERN_ENGINES
+        }
+        active_scored = [
+            o for o in valid_scored
+            if weights.get(o.get("category_override") or ENGINE_CATEGORIES.get(o.get("engine_id", ""), "OTHER"), 0.0) > 0.0
+            and not _should_skip_niche_avoid(
+                o.get("engine_id", ""),
+                o,
+                norm_obj,
+                (o.get("category_override") or ENGINE_CATEGORIES.get(o.get("engine_id", ""), "OTHER")) in non_pattern_cats,
+            )
+        ]
+        eval_pool = active_scored if active_scored else valid_scored
 
-            if stdev > 25.0 and abs(buy_count - avoid_count) <= 2:
+        # 2. High engine score variance / disagreement across active objective-weighted engines
+        scores = [float(o["score_0_100"]) for o in eval_pool]
+        if len(scores) >= 4:
+            import math
+            # Compute weighted mean/std across objective category weights so minor 10%-weight dissent
+            # doesn't deadlock a dominant 55%+ trend/fundamental mandate, while balanced splits still ABSTAIN.
+            cat_counts: Dict[str, int] = {}
+            for o in eval_pool:
+                c = o.get("category_override") or ENGINE_CATEGORIES.get(o.get("engine_id", ""), "OTHER")
+                cat_counts[c] = cat_counts.get(c, 0) + 1
+            w_list = [
+                (weights.get(o.get("category_override") or ENGINE_CATEGORIES.get(o.get("engine_id", ""), "OTHER"), 0.0)
+                 / max(1, cat_counts.get(o.get("category_override") or ENGINE_CATEGORIES.get(o.get("engine_id", ""), "OTHER"), 1)))
+                if weights.get(o.get("category_override") or ENGINE_CATEGORIES.get(o.get("engine_id", ""), "OTHER"), 0.0) > 0.0
+                else 1.0
+                for o in eval_pool
+            ]
+            w_sum = sum(w_list) or float(len(eval_pool))
+            w_mean = sum(s * w for s, w in zip(scores, w_list)) / w_sum
+            w_var = sum(w * ((s - w_mean) ** 2) for s, w in zip(scores, w_list)) / w_sum
+            stdev = math.sqrt(w_var)
+
+            buy_count = sum(1 for o in eval_pool if o.get("verdict") == "Buy")
+            avoid_count = sum(1 for o in eval_pool if o.get("verdict") == "Avoid")
+            buy_w = sum(w for o, w in zip(eval_pool, w_list) if o.get("verdict") == "Buy")
+            avoid_w = sum(w for o, w in zip(eval_pool, w_list) if o.get("verdict") == "Avoid")
+            balanced_split = (
+                abs(buy_count - avoid_count) <= 2
+                if len(eval_pool) <= 6
+                else abs(buy_w - avoid_w) <= 0.15 * w_sum
+            )
+
+            if stdev > 25.0 and balanced_split:
                 return f"high engine score variance (std={stdev:.1f}, buy={buy_count}, avoid={avoid_count})"
 
         # 3. Crisis / extreme market volatility
         if (regime in ("CRISIS", "PANIC") or vix_level > 30.0):
-            buy_count = sum(1 for o in outputs if o.get("verdict") == "Buy")
-            if buy_count < len(outputs) * 0.7:
+            buy_count = sum(1 for o in eval_pool if o.get("verdict") == "Buy")
+            if buy_count < len(eval_pool) * 0.7:
                 return f"high market regime stress (regime={regime}, VIX={vix_level:.1f}) without strong consensus"
 
         # 4. Zero valid scored engine outputs available
-        valid_scored = [o for o in outputs if o.get("score_0_100") is not None and o.get("status") != "data_insufficient"]
         if not valid_scored:
             return "zero valid scored engine outputs available (evidence insufficient)"
 
@@ -929,20 +1185,53 @@ class Arbiter:
                 objective = str(context.get("objective") or context.get("intent") or context.get("archetype") or objective)
 
         # Dynamic query intent resolution if objective is general and query text is supplied
+        blended_weight_override: Optional[Dict[str, float]] = None
         if (objective == "GENERAL" or not objective) and query:
             from app.services.research.intent_adaptive_engine import QueryAdaptiveConstraintEngine
             detected = QueryAdaptiveConstraintEngine.detect_query_intent(query)
             if detected and detected != "GENERAL":
                 objective = detected
+                blended_weight_override = QueryAdaptiveConstraintEngine.get_blended_weight_profile(
+                    query, primary_intent=detected
+                )
 
         normalized = symbol.upper()
         self._macro_context = None  # Fresh regime assessment
         regime = self.macro_context.regime.regime
         india_vix = getattr(self.macro_context, "india_vix", None)
 
-        # Single synthesis call per arbitrate run
+        # Single synthesis call per arbitrate run + DB/SecurityMaster hydration when snapshot omits fundamentals
         snap = self.synthesizer.synthesize(normalized, as_of=as_of)
         is_data_backed = bool(snap.data_confidence_score >= 0.3)
+
+        hydrated_meta: Dict[str, Any] = {}
+        try:
+            from app.services.research.security_master import SecurityMaster
+            sm_rec = SecurityMaster.resolve_record(normalized)
+            if sm_rec and getattr(sm_rec, "sector", None):
+                hydrated_meta["sector"] = sm_rec.sector
+        except Exception:
+            pass
+        if not hydrated_meta.get("sector"):
+            try:
+                from app.services.research_data import ResearchDataStore
+                comp_rec = ResearchDataStore().get_company(normalized)
+                if comp_rec and getattr(comp_rec, "sector", None):
+                    hydrated_meta["sector"] = comp_rec.sector
+            except Exception:
+                pass
+        if as_of is None:
+            try:
+                from app.services.data_ingestion.screener_connector import ScreenerCloudConnector
+                sc_db = ScreenerCloudConnector.get_company_fundamentals(normalized)
+                if sc_db:
+                    hydrated_meta.update({k: v for k, v in sc_db.items() if v is not None})
+                    if hydrated_meta.get("cfo_pat") is None and sc_db.get("cfo_last_year") is not None and sc_db.get("net_profit_last_year"):
+                        npat_v = float(sc_db["net_profit_last_year"])
+                        if npat_v > 0:
+                            hydrated_meta["cfo_pat_ratio"] = round(float(sc_db["cfo_last_year"]) / npat_v, 3)
+            except Exception:
+                pass
 
         # Step 1: Collect all engine outputs
         outputs = self._collect_engine_outputs(normalized, snap=snap, as_of=as_of)
@@ -961,19 +1250,102 @@ class Arbiter:
                     fatal_vetoes.append(b)
             veto = True
 
-        # Dynamic Intent-Adaptive Constraint Evaluation
+        # Dynamic Intent-Adaptive Constraint Evaluation (hydrated with verified DB/SecurityMaster facts)
         from app.services.research.intent_adaptive_engine import QueryAdaptiveConstraintEngine
+        def _snap_or_db(snap_keys, db_keys=()):
+            for k in snap_keys:
+                v = getattr(snap, k, None) if snap else None
+                if v is not None and v != "":
+                    return v
+            for k in db_keys or snap_keys:
+                v = hydrated_meta.get(k)
+                if v is not None and v != "":
+                    return v
+            return None
+
+        norm_intent_key = QueryAdaptiveConstraintEngine.normalize_intent_alias(objective)
+        tech_metrics: Dict[str, Any] = {}
+        for _o in outputs:
+            _raw = _o.get("raw")
+            _res = getattr(_raw, "results", None) if _raw else None
+            if isinstance(_res, dict):
+                for _tk in ("volume_z_score", "close_position", "adtv_cr", "circuit_headroom", "circuit_band_pct"):
+                    if tech_metrics.get(_tk) is None and _res.get(_tk) is not None:
+                        try:
+                            tech_metrics[_tk] = float(_res[_tk])
+                        except (TypeError, ValueError):
+                            pass
+        if norm_intent_key in ("SWING_3D", "SWING_10D", "POSITIONAL_30D", "SWING_POSITIONAL", "PRE_FLY", "DEADLIEST_COMBO", "NEWS_VOLUME_CATALYST"):
+            try:
+                from app.services.market_data import get_history
+                from app.services.strategies.swing_predictive_engine import SwingPredictiveEngine
+                _hist = get_history(normalized, period="6mo", as_of=as_of)
+                if _hist is not None and len(_hist) >= 20:
+                    _hist_lc = _hist.rename(columns=str.lower)
+                    if tech_metrics.get("adx") is None:
+                        tech_metrics["adx"] = SwingPredictiveEngine.calculate_adx(_hist_lc).get("adx")
+                    if tech_metrics.get("adtv_cr") is None:
+                        tech_metrics["adtv_cr"] = SwingPredictiveEngine.calculate_adtv_liquidity_floor(_hist_lc).get("adtv_cr")
+                    _delta = _hist_lc["close"].diff()
+                    _gain = _delta.clip(lower=0).rolling(14).mean()
+                    _loss = (-_delta.clip(upper=0)).rolling(14).mean()
+                    _loss_last = float(_loss.iloc[-1] or 0.0)
+                    _gain_last = float(_gain.iloc[-1] or 0.0)
+                    if _loss_last == 0.0 and _gain_last > 0.0:
+                        tech_metrics["rsi"] = 100.0
+                    else:
+                        _rs = _gain_last / max(_loss_last, 1e-9)
+                        tech_metrics["rsi"] = round(float(100.0 - (100.0 / (1.0 + _rs))), 2)
+                    _has_e18_scored = any(
+                        o.get("engine_id") == "E18" and o.get("status") != "data_insufficient" and o.get("score_0_100") is not None
+                        for o in outputs
+                    )
+                    if not _has_e18_scored and norm_intent_key != "DEADLIEST_COMBO" and len(_hist_lc) >= 35:
+                        _swing_res = SwingPredictiveEngine.predict_swing_30d(_hist_lc)
+                        _swing_conf = _swing_res.get("confluence_score") if isinstance(_swing_res, dict) else None
+                        if isinstance(_swing_conf, (int, float)):
+                            outputs.append({
+                                "symbol": normalized,
+                                "engine_id": "SWING_30D_CONFLUENCE",
+                                "category_override": "TECHNICAL",
+                                "verdict": "Buy" if float(_swing_conf) >= 55.0 else "Avoid",
+                                "confidence": int(snap.data_confidence_score * 100),
+                                "score_0_100": round(float(_swing_conf), 1),
+                                "regime": regime,
+                                "raw": None,
+                                "status": "production",
+                            })
+            except Exception:
+                pass
+
+        _raw_adp_mcap = _snap_or_db(("market_cap_cr", "market_cap"), ("market_cap_cr", "market_cap"))
+        try:
+            _adp_mcap_cr = (
+                (float(_raw_adp_mcap) / 1e7 if float(_raw_adp_mcap) > 5_000_000.0 else float(_raw_adp_mcap))
+                if _raw_adp_mcap is not None else None
+            )
+        except (TypeError, ValueError):
+            _adp_mcap_cr = None
+
         adaptive_data = {
-            "roce_latest": getattr(snap, "roce", None) if getattr(snap, "roce", None) is not None else getattr(snap, "roce_latest", None),
-            "cfo_pat_ratio": getattr(snap, "cfo_pat_ratio", None),
-            "debt_to_equity": getattr(snap, "debt_to_equity", None),
-            "pledged_pct": getattr(snap, "promoter_pledge_pct", None) if getattr(snap, "promoter_pledge_pct", None) is not None else getattr(snap, "pledged_pct", None),
-            "interest_coverage": getattr(snap, "interest_coverage", None),
-            "pat_growth_3yr": getattr(snap, "pat_growth_3yr", None) if getattr(snap, "pat_growth_3yr", None) is not None else getattr(snap, "earnings_growth", None),
-            "sales_growth_3yr": getattr(snap, "sales_growth_3yr", None) if getattr(snap, "sales_growth_3yr", None) is not None else getattr(snap, "revenue_growth", None),
-            "market_cap": getattr(snap, "market_cap", None),
-            "promoter_holding": getattr(snap, "promoter_holding", None),
-            "sector": getattr(snap, "sector", ""),
+            "roce_latest": _snap_or_db(("roce", "roce_latest"), ("roce_3yr", "roce_latest", "roce")),
+            "cfo_pat_ratio": _snap_or_db(("cfo_pat_ratio", "cfo_pat"), ("cfo_pat_ratio", "cfo_pat")),
+            "cfo_last_year": _snap_or_db(("cfo_last_year", "cfo", "cfo_cr"), ("cfo_last_year", "cfo")),
+            "net_profit_last_year": _snap_or_db(("net_profit_last_year", "pat_latest", "pat", "pat_cr"), ("net_profit_last_year", "pat_latest")),
+            "cash_and_equivalents": _snap_or_db(("cash_and_equivalents", "cash_equivalents_cr", "liquid_cash_cr"), ("cash_and_equivalents",)),
+            "interest_expense": _snap_or_db(("interest_expense", "annual_interest_cr", "finance_costs"), ("interest_expense",)),
+            "current_debt": _snap_or_db(("current_debt", "short_term_debt", "debt_due_12m"), ("current_debt",)),
+            "committed_capex": _snap_or_db(("committed_capex", "cwip", "capex_12m"), ("committed_capex", "cwip")),
+            "debt_to_equity": _snap_or_db(("debt_to_equity",), ("debt_to_equity",)),
+            "pledged_pct": _snap_or_db(("promoter_pledge_pct", "pledged_pct"), ("pledged_pct", "promoter_pledge_pct")),
+            "interest_coverage": _snap_or_db(("interest_coverage",), ("interest_coverage",)),
+            "pat_growth_latest": _snap_or_db(("pat_growth_latest", "pat_growth_yoy"), ("pat_growth_latest",)),
+            "pat_growth_3yr": _snap_or_db(("pat_growth_3yr", "earnings_growth"), ("pat_growth_3yr", "eps_growth_3yr")),
+            "sales_growth_3yr": _snap_or_db(("sales_growth_3yr", "revenue_growth"), ("sales_growth_3yr",)),
+            "market_cap": _adp_mcap_cr,
+            "promoter_holding": _snap_or_db(("promoter_holding", "promoter_holding_pct"), ("promoter_holding",)),
+            "sector": _snap_or_db(("sector",), ("sector",)) or "",
+            **{k: v for k, v in tech_metrics.items() if v is not None},
         }
         adaptive_res = QueryAdaptiveConstraintEngine.evaluate_adaptive_constraints(objective, adaptive_data)
         if not adaptive_res.get("passed", True):
@@ -1007,7 +1379,7 @@ class Arbiter:
             logger.warning("Self-learning recall failed for %s: %s", normalized, e)
 
         # Step 3: Detect contradictions
-        contradictions = self._detect_contradictions(outputs)
+        contradictions = self._detect_contradictions(outputs, objective=objective)
 
         # Step 4: Phase 3 — Structured debate
         debate = self.generate_contradiction_report(normalized, outputs)
@@ -1027,24 +1399,39 @@ class Arbiter:
             from app.services.intelligence.concall_evidence_extractor import build_qualitative_payload
             mivs_engine = MIVSEngine()
             qual_payload = build_qualitative_payload(normalized, as_of=as_of)
-            mivs_result = mivs_engine.compute_mivs(normalized, outputs, snap, qualitative_payload=qual_payload)
+            mivs_result = mivs_engine.compute_mivs(
+                normalized,
+                outputs,
+                snap,
+                sector=str(hydrated_meta.get("sector") or "MANUFACTURING"),
+                qualitative_payload=qual_payload,
+                objective=objective,
+            )
         except Exception as exc:
             logger.warning("MIVS Engine computation failed for %s: %s", normalized, exc)
 
         # Step 6: Weighted composite score (Layer 11 core) with deterministic 3-tier alert impacts
-        abstain_reason = self._check_abstention_triggers(outputs, snap, regime, india_vix or 15.0)
+        abstain_reason = self._check_abstention_triggers(outputs, snap, regime, india_vix or 15.0, objective=objective)
+        _norm_mivs_intent = QueryAdaptiveConstraintEngine.normalize_intent_alias(objective)
+        if _norm_mivs_intent in _TACTICAL_SWING_OBJECTIVES:
+            _mivs_w = 0.0
+        elif _norm_mivs_intent in ("TURNAROUND", "KELA_MACRO"):
+            _mivs_w = 0.15
+        else:
+            _mivs_w = 0.40
 
-        if veto or fatal_vetoes or (mivs_result and not mivs_result.passed_hard_gates):
+        if veto or fatal_vetoes or (_mivs_w > 0.0 and mivs_result and not mivs_result.passed_hard_gates):
             final_score_f = min(15.0, self.VETO_SCORE_CAP * 0.5)  # Hard cap <= 15 under fatal veto
             sizing_haircut_pct = 100.0  # 100% sizing haircut
-            _, category_breakdown = self._compute_weighted_score(outputs, objective=objective)
+            _, category_breakdown = self._compute_weighted_score(outputs, objective=objective, weight_override=blended_weight_override)
         else:
-            final_score_f, category_breakdown = self._compute_weighted_score(outputs, objective=objective)
-            if mivs_result:
-                # Blend weighted composite with MIVS score
-                final_score_f = (final_score_f * 0.6) + (mivs_result.mivs_score * 0.4)
-            # Contradiction penalty (5 pts per contradicting engine, max 20)
-            penalty = min(20, len(contradictions) * 5)
+            final_score_f, category_breakdown = self._compute_weighted_score(outputs, objective=objective, weight_override=blended_weight_override)
+            if mivs_result and _mivs_w > 0.0:
+                # Blend weighted composite with intent-conditioned MIVS score
+                final_score_f = (final_score_f * (1.0 - _mivs_w)) + (mivs_result.mivs_score * _mivs_w)
+            # Contradiction penalty (5 pts per distinct contradicting category cluster, max 20)
+            distinct_contra_cats = {ENGINE_CATEGORIES.get(c, "TECHNICAL" if c == "SWING_30D_CONFLUENCE" else "OTHER") for c in contradictions}
+            penalty = min(20, len(distinct_contra_cats) * 5)
             final_score_f = max(0.0, final_score_f - penalty)
 
             # Apply Tier 2 Critical Warning score haircuts
@@ -1056,6 +1443,13 @@ class Arbiter:
                 sizing_haircut_pct = min(50.0, max(w.get("sizing_haircut_pct", 25.0) for w in critical_warnings))
             else:
                 sizing_haircut_pct = 0.0
+            # Phase 218: Apply QueryAdaptive CAUTION uncertainty penalties symmetrically
+            _adp_hc = float(adaptive_res.get("recommended_sizing_haircut_pct") or 0.0)
+            if _adp_hc > 0.0 and not veto:
+                sizing_haircut_pct = min(100.0, max(sizing_haircut_pct, _adp_hc))
+            _adp_cap = adaptive_res.get("confidence_cap")
+            if isinstance(_adp_cap, (int, float)) and _adp_cap > 0.0:
+                final_score_f = min(final_score_f, float(_adp_cap))
 
         if getattr(self, "_pledge_audit_amber", False):
             final_score_f = min(final_score_f, 65.0)  # Cap conviction under unobserved promoter pledge
@@ -1066,6 +1460,11 @@ class Arbiter:
             final_score_f = max(5.0, min(95.0, round(final_score_f * (1.0 + sl_delta), 1)))
 
         final_score = int(round(final_score_f))
+
+        if getattr(self, "_forensic_infrastructure_failed", False):
+            final_score_f = min(final_score_f, float(self.VETO_SCORE_CAP))
+            sizing_haircut_pct = 100.0
+            final_score = int(round(final_score_f))
 
         # Compute independent evidence clusters and explicit coverage %
         coverage_pct, clusters = self._compute_evidence_clusters(category_breakdown)
@@ -1105,6 +1504,10 @@ class Arbiter:
                 "intent": adaptive_res.get("intent", objective.upper()),
                 "relaxed_parameters": adaptive_res.get("relaxed_parameters", []),
                 "tightened_parameters": adaptive_res.get("tightened_parameters", []),
+                "warnings": adaptive_res.get("warnings", []),
+                "vetoes": adaptive_res.get("vetoes", []),
+                "confidence_cap": adaptive_res.get("confidence_cap"),
+                "recommended_sizing_haircut_pct": adaptive_res.get("recommended_sizing_haircut_pct", 0.0),
                 "strictness_summary": adaptive_res.get(
                     "strictness_summary",
                     f"Intent {adaptive_res.get('intent', objective.upper())}: "
@@ -1114,18 +1517,96 @@ class Arbiter:
             },
         }
 
-        # Check C13 Corporate Governance Verification status
+        # Check C13 Corporate Governance & DB Promoter Pledge Verification status (zero offline fake-pass)
         import os
         is_offline = os.getenv("OFFLINE_TEST_MODE", "false").lower() == "true"
         c13_out = next((o for o in outputs if o.get("engine_id") == "C13"), None)
         c13_results = getattr(c13_out.get("raw"), "results", {}) if (c13_out and c13_out.get("raw")) else {}
         gov_grade = c13_results.get("governance_grade") if isinstance(c13_results, dict) else None
         governance_verified = (gov_grade in ("EXCELLENT", "GOOD", "ADEQUATE"))
-        if is_offline and not c13_out:
-            governance_verified = True
+
+        has_observed_pledge = False
+        for o in outputs:
+            r_obj = o.get("raw")
+            r_res = getattr(r_obj, "results", {}) if r_obj else {}
+            r_met = getattr(r_obj, "metrics", {}) if r_obj else {}
+            if isinstance(r_res, dict) and r_res.get("promoter_pledge_pct") is not None:
+                has_observed_pledge = True
+                break
+            if isinstance(r_met, dict) and (r_met.get("promoter_pledge_pct") is not None or r_met.get("pledged_pct") is not None):
+                has_observed_pledge = True
+                break
+        if not has_observed_pledge:
+            try:
+                from app.services.data_ingestion.screener_connector import ScreenerCloudConnector
+                _sc_row = ScreenerCloudConnector.get_company_fundamentals(normalized)
+                if isinstance(_sc_row, dict) and _sc_row.get("pledged_pct") is not None:
+                    has_observed_pledge = True
+            except Exception:
+                pass
 
         decision_manifest["governance_status"] = "VERIFIED" if governance_verified else ("FAILED_VETO" if veto else "UNVERIFIED")
-        decision_manifest["governance_pledge_status"] = "AMBER_UNVERIFIED" if getattr(self, "_pledge_audit_amber", False) else "VERIFIED"
+        decision_manifest["governance_pledge_status"] = (
+            "AMBER_UNVERIFIED" if (getattr(self, "_pledge_audit_amber", False) or not has_observed_pledge) else "VERIFIED"
+        )
+
+        # Contextual Phase 215 Sieves & Dual-Regime Alignment Telemetry
+        try:
+            from app.services.research.market_regime import classify_market_regime
+            _tac_reg = classify_market_regime(as_of=as_of)
+            decision_manifest["tactical_market_regime"] = {
+                "regime_code": getattr(_tac_reg, "regime_code", None),
+                "stress_level": getattr(_tac_reg, "market_stress_level", None),
+                "macro_regime": regime,
+            }
+        except Exception:
+            pass
+
+        try:
+            from app.services.microstructure.circuit_liquidity_sieve import CircuitLiquiditySieve
+            from app.services.macro.export_geopolitical_sieve import ExportGeopoliticalSieve
+            _adtv_shares = float(getattr(snap, "adtv_30d_shares", 0.0) or hydrated_meta.get("vol_1m_avg", 0.0) or hydrated_meta.get("volume", 0.0) or 0.0) if snap else float(hydrated_meta.get("vol_1m_avg", 0.0) or 0.0)
+            _ff_shares = float(getattr(snap, "free_float_shares", 0.0) or 0.0) if snap else 0.0
+            if _ff_shares <= 0.0 and hydrated_meta.get("shares_count"):
+                _sc_shares = float(hydrated_meta["shares_count"])
+                _promo_pct = float(hydrated_meta.get("promoter_holding") or 50.0)
+                if _sc_shares > 0:
+                    _ff_shares = max(1.0, _sc_shares * max(0.05, 1.0 - min(95.0, _promo_pct) / 100.0))
+            _raw_snap_mcap = (getattr(snap, "market_cap_cr", None) or getattr(snap, "market_cap", None)) if snap else None
+            _mcap_cr_p215 = float(_raw_snap_mcap if _raw_snap_mcap is not None else (hydrated_meta.get("market_cap_cr") or hydrated_meta.get("market_cap") or 0.0))
+            if _mcap_cr_p215 > 5_000_000.0:
+                _mcap_cr_p215 = _mcap_cr_p215 / 1e7
+            _p215 = {}
+            if _adtv_shares > 0 and _ff_shares > 0:
+                _liq = CircuitLiquiditySieve.evaluate_circuit_risk(
+                    symbol=normalized,
+                    target_position_shares=max(1.0, _adtv_shares * 0.15),
+                    adtv_30d_shares=_adtv_shares,
+                    free_float_shares=_ff_shares,
+                    volume_30d_shares=_adtv_shares * 20.0,
+                    market_cap_cr=_mcap_cr_p215 or 1000.0,
+                )
+                _p215["circuit_liquidity"] = _liq
+                if _liq.get("is_circuit_vulnerable"):
+                    _hc = round((1.0 - float(_liq.get("recommended_sizing_multiplier", 1.0))) * 100.0, 1)
+                    if _hc > 0:
+                        decision_manifest["sizing_haircut_pct"] = max(float(decision_manifest.get("sizing_haircut_pct", 0.0)), _hc)
+                        contextual_cautions.append(_liq.get("warning", "Circuit liquidity asymmetry caution"))
+            _exp_share = getattr(snap, "export_revenue_pct", None) if snap else None
+            if _exp_share is None:
+                _exp_share = hydrated_meta.get("export_revenue_pct")
+            if _exp_share is not None:
+                _geo_s = ExportGeopoliticalSieve.audit_geopolitical_vulnerability(
+                    symbol=normalized,
+                    export_revenue_pct=float(_exp_share),
+                )
+                _p215["export_geopolitical"] = _geo_s
+                if not _geo_s.get("is_quarantined") and float(_geo_s.get("macro_valuation_haircut_pct", 0.0)) > 0:
+                    contextual_cautions.append(_geo_s.get("rationale", "Export tariff vulnerability detected"))
+            if _p215:
+                decision_manifest["phase215_sieve_overlays"] = _p215
+        except Exception as _p215_exc:
+            logger.debug("Phase 215 contextual sieve attachment skipped for %s: %s", normalized, _p215_exc)
 
         if abstain_reason:
             final_verdict = "ABSTAIN"
@@ -1142,7 +1623,18 @@ class Arbiter:
                     confidence_tier = "Contested"
                 elif final_verdict == "Accumulate":
                     confidence_tier = "Contested"
-            primary_thesis = self._generate_thesis(normalized, outputs, final_verdict, regime, snap=snap)
+            # Primary-evidence coverage floor: low-technical objectives cannot emit Buy/Strong Buy
+            # when ALL three primary pillars (FUNDAMENTAL, FORENSIC, VALUATION) are absent.
+            _obj_weights = blended_weight_override or QueryAdaptiveConstraintEngine.get_weight_profile(objective)
+            _tech_w = float(_obj_weights.get("TECHNICAL", 0.0))
+            if _tech_w <= 0.15 and not veto:
+                _has_primary = any(cat in category_breakdown for cat in ("FUNDAMENTAL", "FORENSIC", "VALUATION"))
+                if not _has_primary and final_verdict in ("Strong Buy", "Buy"):
+                    logger.warning("Capping %s verdict from %s to Watch: Primary evidence pillars (FUNDAMENTAL/FORENSIC/VALUATION) absent.", normalized, final_verdict)
+                    final_verdict = "Watch"
+                    confidence_tier = "Contested"
+                    decision_manifest["primary_evidence_floor_triggered"] = True
+            primary_thesis = self._generate_thesis(normalized, outputs, final_verdict, regime, snap=snap, objective=objective)
             if not governance_verified and not veto and not is_offline:
                 primary_thesis = "[GOVERNANCE UNVERIFIED: C13 corporate governance audit pending] " + primary_thesis
 
@@ -1150,7 +1642,19 @@ class Arbiter:
         variant_view_str = f"Variant Perception ({confidence_tier}): {primary_thesis}"
         invalidation_str = debate.falsification_conditions[0] if getattr(debate, "falsification_conditions", None) else f"Thesis invalidated if conviction score drops below 40 or governance alert is triggered."
         consensus_str = f"Market consensus pricing reflects standard sector baseline."
-        evidence_list = [f"{o['engine_id']}: {o.get('score_0_100', 'N/A')}/100" for o in outputs if o.get("verdict") == "Buy"]
+        is_opt_obj = any(tok in str(objective or "").upper() for tok in ("OPTION", "DERIVATIVE", "STRADDLE", "CONDOR", "A1", "A2", "A3"))
+        active_buy_outputs = [
+            o for o in outputs
+            if o.get("verdict") == "Buy"
+            and o.get("status") != "data_insufficient"
+            and (is_opt_obj or ENGINE_CATEGORIES.get(o.get("engine_id", ""), "OTHER") != "OPTIONS")
+        ]
+        evidence_list = [
+            f"{o['engine_id']}: {o['score_0_100']}/100"
+            if o.get("score_0_100") is not None
+            else f"{o['engine_id']}: {o['verdict']}"
+            for o in active_buy_outputs
+        ]
 
         # Step 6.5: ML outperformance probability signal with provenance metadata
         ml_prob: Optional[float] = None
@@ -1158,34 +1662,74 @@ class Arbiter:
         ml_sample_count: Optional[int] = None
         try:
             from app.services.ml.baseline_model import predict_outperformance_prob_details
-            ml_details = predict_outperformance_prob_details(normalized, final_score_f, data_backed=is_data_backed)
+            ml_horizon = _resolve_ml_horizon(norm_intent_key)
+            ml_details = predict_outperformance_prob_details(
+                normalized, final_score_f, data_backed=is_data_backed, horizon=ml_horizon
+            )
             ml_prob = ml_details.get("outperformance_probability")
             is_ml_fallback = ml_details.get("is_fallback")
             ml_sample_count = ml_details.get("sample_count")
         except Exception as exc:
             logger.warning("ML baseline prediction failed for %s: %s", normalized, exc)
 
-        # Determine dynamic catalyst timing based on investment objective / trading horizon
-        obj_upper = str(objective or "GENERAL").upper()
-        if any(w in obj_upper for w in ("SWING", "SHORT_TERM", "3D", "INTRADAY")):
-            dynamic_catalyst = "1-5 Days"
-        elif any(w in obj_upper for w in ("MOMENTUM", "10D", "BREAKOUT")):
-            dynamic_catalyst = "1-3 Weeks"
-        elif any(w in obj_upper for w in ("POSITION", "30D", "MONTHLY")):
+        # Determine dynamic catalyst timing based on canonicalized investment objective / trading horizon
+        obj_upper = norm_intent_key
+        if obj_upper in ("POSITIONAL_30D", "SWING_POSITIONAL"):
             dynamic_catalyst = "1-2 Months"
-        elif any(w in obj_upper for w in ("TURNAROUND", "RESTRUCTURING")):
+        elif obj_upper in ("SWING_10D", "PRE_FLY", "NEWS_VOLUME_CATALYST"):
+            dynamic_catalyst = "1-3 Weeks"
+        elif obj_upper == "SWING_3D":
+            dynamic_catalyst = "1-5 Days"
+        elif obj_upper in ("TURNAROUND", "KELA_MACRO"):
             dynamic_catalyst = "6-18 Months"
-        elif any(w in obj_upper for w in ("MULTIBAGGER", "TENBAGGER", "GROWTH")):
+        elif obj_upper in ("MULTIBAGGER", "MICRO_MULTIBAGGER", "DEADLIEST_COMBO", "EARLY_MICROCAP", "KEDIA_SMILE", "KACHOLIA_SCALABILITY"):
             dynamic_catalyst = "24-36 Months"
-        elif any(w in obj_upper for w in ("SIP", "COMPOUNDER", "COFFEE_CAN", "QUALITY")):
-            dynamic_catalyst = "12-24 Months"
         else:
             dynamic_catalyst = "12-24 Months"
+
+        # Attach non-blocking Risk-Capped Quarter-Kelly portfolio sizing summary to manifest
+        try:
+            from app.services.research.portfolio_construction import evaluate_portfolio_construction
+            _raw_vol = _snap_or_db(("vol_1w_avg", "volume"), ("vol_1w_avg", "volume"))
+            _raw_px = _snap_or_db(("consensus_price", "current_price", "price"), ("current_price",))
+            _derived_adtv = None
+            if _raw_vol is not None and _raw_px is not None:
+                try:
+                    if float(_raw_vol) > 0 and float(_raw_px) > 0:
+                        _derived_adtv = round((float(_raw_vol) * float(_raw_px)) / 1e7, 2)
+                except (TypeError, ValueError):
+                    pass
+            _adtv_val = tech_metrics.get("adtv_cr") or hydrated_meta.get("adtv_cr") or _derived_adtv or 12.5
+            _p_inputs = {
+                "adtv_cr": float(_adtv_val),
+                "market_cap_cr": _adp_mcap_cr,
+                "win_prob_override": (float(ml_prob) if isinstance(ml_prob, (int, float)) else None),
+                "sizing_haircut_pct": float(decision_manifest.get("sizing_haircut_pct", sizing_haircut_pct) or 0.0),
+            }
+            _port_res = evaluate_portfolio_construction(
+                normalized,
+                mivs_score=final_score_f,
+                evidence_confidence_pct=round(float(getattr(snap, "data_confidence_score", 0.7) or 0.7) * 100.0, 1),
+                adtv_cr=float(_adtv_val),
+                archetype=norm_intent_key,
+                portfolio_inputs={k: v for k, v in _p_inputs.items() if v is not None},
+                as_of=as_of,
+            )
+            _sig = _port_res.get("portfolio_signal") or {}
+            decision_manifest["portfolio_sizing_summary"] = {
+                "recommended_position_pct": _port_res.get("recommended_position_pct"),
+                "fractional_kelly_weight": _sig.get("fractional_kelly_weight"),
+                "liquidity_cap_pct": _sig.get("liquidity_cap_pct"),
+                "portfolio_utility_diagnostic": _port_res.get("portfolio_utility_diagnostic"),
+            }
+        except Exception as _ps_exc:
+            logger.debug("Portfolio sizing summary attachment skipped for %s: %s", normalized, _ps_exc)
 
         # Step 6.5: Build Executive 3-Bullet Decision Card (§101)
         exec_card = None
         try:
             from app.models.schemas import ExecutiveDecisionCard
+            effective_haircut_pct = float(decision_manifest.get("sizing_haircut_pct", sizing_haircut_pct))
             top_drivers = evidence_list[:2] if evidence_list else [primary_thesis[:120]]
             primary_threat = invalidation_str or ("None identified" if not fatal_vetoes and not critical_warnings else "; ".join(fatal_vetoes[:1] or critical_warnings[:1]))
             guardrails = {
@@ -1194,7 +1738,9 @@ class Arbiter:
                 "confidence_tier": confidence_tier,
                 "objective": objective,
                 "invalidation_trigger": invalidation_str,
-                "horizon": dynamic_catalyst
+                "horizon": dynamic_catalyst,
+                "sizing_haircut_pct": effective_haircut_pct,
+                "position_sizing_pct": round(max(0.0, 100.0 - effective_haircut_pct), 1),
             }
             exec_card = ExecutiveDecisionCard(
                 fiduciary_action=final_verdict,
@@ -1208,13 +1754,37 @@ class Arbiter:
             logger.debug("Failed building ExecutiveDecisionCard for %s: %s", normalized, card_err)
 
         # Step 7: Build ConvictionCall
+        contributing_engines_list = [o["engine_id"] for o in active_buy_outputs]
+        contradicting_engines_list = [c for c in contradictions if c not in contributing_engines_list]
+        if not contradicting_engines_list and final_verdict == "Avoid":
+            _norm_fb_obj = QueryAdaptiveConstraintEngine.normalize_intent_alias(objective)
+            _fb_non_pat = {
+                (o.get("category_override") or ENGINE_CATEGORIES.get(o.get("engine_id", ""), "OTHER"))
+                for o in outputs
+                if o.get("status") != "data_insufficient"
+                and o.get("score_0_100") is not None
+                and o.get("engine_id", "") not in _OPPORTUNISTIC_PATTERN_ENGINES
+            }
+            contradicting_engines_list = [
+                o["engine_id"] for o in outputs
+                if o.get("status") != "data_insufficient"
+                and o.get("score_0_100") is not None
+                and o["verdict"] == "Avoid"
+                and ENGINE_CATEGORIES.get(o.get("engine_id", ""), "OTHER") != "OPTIONS"
+                and not _should_skip_niche_avoid(
+                    o.get("engine_id", ""),
+                    o,
+                    _norm_fb_obj,
+                    (o.get("category_override") or ENGINE_CATEGORIES.get(o.get("engine_id", ""), "OTHER")) in _fb_non_pat,
+                )
+            ]
         call = ConvictionCall(
             symbol=normalized,
             verdict=final_verdict,
             conviction_score=final_score,
             primary_thesis=primary_thesis,
-            contributing_engines=[o["engine_id"] for o in outputs if o["verdict"] == "Buy"],
-            contradicting_engines=contradictions,
+            contributing_engines=contributing_engines_list,
+            contradicting_engines=contradicting_engines_list,
             confidence_tier=confidence_tier,
             consensus_view=consensus_str,
             variant_view=variant_view_str,
@@ -1291,7 +1861,9 @@ class Arbiter:
             "decision_manifest": manifest,
         }
 
-    def generate_machine_readable_report(self, symbol: str, as_of: Optional[datetime] = None) -> Any:
+    def generate_machine_readable_report(
+        self, symbol: str, as_of: Optional[datetime] = None, objective: str = "GENERAL"
+    ) -> Any:
         """Synthesizes all 18 institutional framework modules into a Machine-Readable Stock Report (§58)."""
         from app.models.schemas import (
             MachineReadableStockReport, GovernanceRedFlagChecklist, InsiderConvictionSignal,
@@ -1312,8 +1884,18 @@ class Arbiter:
         outputs = self._collect_engine_outputs(norm, snap=snap, as_of=as_of)
 
         from app.services.intelligence.concall_evidence_extractor import build_qualitative_payload
+        from app.services.research.security_master import SecurityMaster
         qual_payload = build_qualitative_payload(norm, as_of=as_of)
-        mivs_res = MIVSEngine().compute_mivs(norm, outputs, snap, qualitative_payload=qual_payload)
+        _sm_rep = SecurityMaster.resolve_record(norm)
+        _rep_sector = getattr(_sm_rep, "sector", None) or getattr(snap, "sector", None) or "MANUFACTURING"
+        mivs_res = MIVSEngine().compute_mivs(
+            norm,
+            outputs,
+            snap,
+            sector=str(_rep_sector),
+            qualitative_payload=qual_payload,
+            objective=objective,
+        )
         score = mivs_res.mivs_score
 
         # Classify Multibagger Tier (§50)
@@ -1368,7 +1950,11 @@ class Arbiter:
 
         from app.services.ml.statistical_fdr import benjamini_hochberg_fdr
         import math
-        eng_scores = [float(o.get("score") or 50.0) for o in outputs if isinstance(o, dict)]
+        eng_scores = [
+            float(o.get("score_0_100") if o.get("score_0_100") is not None else (o.get("score") if o.get("score") is not None else 50.0))
+            for o in outputs
+            if isinstance(o, dict)
+        ]
         total_eng = len(eng_scores)
         engine_p_values = []
         if total_eng > 0:
@@ -1487,7 +2073,13 @@ class Arbiter:
         trend_res = evaluate_technical_trend_and_rs(norm, as_of=as_of)
         struct_res = evaluate_technical_structure_and_setups(norm, as_of=as_of)
         vol_res = evaluate_volume_and_microstructure(norm, as_of=as_of)
-        surv_res = evaluate_surveillance_and_cost_gate(norm)
+        from app.services.data_ingestion.surveillance_resolver import SurveillanceResolver
+        _surv_data = None
+        try:
+            _surv_data = SurveillanceResolver().resolve(norm)
+        except Exception:
+            _surv_data = None
+        surv_res = evaluate_surveillance_and_cost_gate(norm, surveillance_data=_surv_data)
 
         # Wire active portfolio positions into Gate 11 Portfolio Heat & Risk Evaluator
         open_positions = {}
@@ -1545,13 +2137,54 @@ class Arbiter:
             rejection_risk=rejection_risk
         )
 
+        # Derive real price, trailing entry anchor, 20D high, and ATR14 from OHLCV history/quote
+        live_cp = None
+        entry_px = None
+        high_20d = None
+        atr14_val = None
+        try:
+            from app.services.market_data import get_history, get_quote
+            hist_tm = get_history(norm, period="6mo", interval="1d", as_of=as_of)
+            if hist_tm is not None and not hist_tm.empty and "Close" in hist_tm.columns:
+                closes_tm = hist_tm["Close"].dropna().astype(float)
+                if len(closes_tm) >= 1:
+                    live_cp = round(float(closes_tm.iloc[-1]), 2)
+                    entry_idx = -min(len(closes_tm), 6)
+                    entry_px = round(float(closes_tm.iloc[entry_idx]), 2)
+                    high_series = hist_tm["High"].dropna().astype(float) if "High" in hist_tm.columns else closes_tm
+                    low_series = hist_tm["Low"].dropna().astype(float) if "Low" in hist_tm.columns else closes_tm
+                    high_20d = round(float(closes_tm.tail(min(len(closes_tm), 20)).max()), 2)
+                    if len(closes_tm) >= 2 and len(high_series) == len(closes_tm) and len(low_series) == len(closes_tm):
+                        import pandas as _pd_tm
+                        prev_c = closes_tm.shift(1)
+                        tr_df = _pd_tm.concat([
+                            high_series - low_series,
+                            (high_series - prev_c).abs(),
+                            (low_series - prev_c).abs(),
+                        ], axis=1).max(axis=1).dropna()
+                        if len(tr_df) > 0:
+                            atr14_val = round(max(live_cp * 0.005, float(tr_df.tail(14).mean())), 2)
+            if live_cp is None:
+                q_tm = get_quote(norm, as_of=as_of)
+                q_px = getattr(q_tm, "price", None) or (q_tm.get("price") if isinstance(q_tm, dict) else None)
+                if q_px is not None and float(q_px) > 0:
+                    live_cp = round(float(q_px), 2)
+        except Exception as tm_exc:
+            logger.debug("Live OHLCV extraction for trade_management skipped for %s: %s", norm, tm_exc)
+
+        cp_val = live_cp if live_cp and live_cp > 0 else 525.0
+        ep_val = entry_px if entry_px and entry_px > 0 else round(cp_val * 0.96, 2)
+        atr_val = atr14_val if atr14_val and atr14_val > 0 else round(max(1.0, cp_val * 0.025), 2)
+        hc_val = high_20d if high_20d and high_20d >= cp_val else round(cp_val * 1.01, 2)
+        stop_val = round(max(0.05, ep_val - 2.0 * atr_val), 2)
+
         trade_mgmt = evaluate_in_position_management(
             symbol=norm,
-            entry_price=500.0,
-            current_price=525.0,
-            highest_close_since_entry=530.0,
-            initial_stop_price=475.0,
-            atr14=12.5,
+            entry_price=ep_val,
+            current_price=cp_val,
+            highest_close_since_entry=hc_val,
+            initial_stop_price=stop_val,
+            atr14=atr_val,
             days_in_trade=6,
             setup_class=setup_class
         )

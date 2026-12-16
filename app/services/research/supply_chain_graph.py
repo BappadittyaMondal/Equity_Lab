@@ -54,6 +54,13 @@ SUPPLY_CHAIN_MAP: Dict[str, Dict[str, Any]] = {
         "key_suppliers": ["Microsoft (Azure Cloud)", "AWS"],
         "catalyst_chain": "US enterprise IT spend recovery & GenAI implementation contracts.",
         "second_order_beneficiaries": ["PERSISTENT"]
+    },
+    "AEROFLEX": {
+        "sector": "AI_DATA_CENTER_THERMAL",
+        "primary_customers": ["Vertiv (SFN Liquid-Cooling Skid Assembly)", "Hyperscale Data Center Thermal OEMs"],
+        "key_suppliers": ["Specialty Stainless Steel Strip Producers", "Precision Valve & Manifold Vendors"],
+        "catalyst_chain": "Liquid-cooling skid assembly scale-up (15,000 units/annum capacity) for AI data-center cooling clusters; enforce high-P/E vs ROCE valuation discipline.",
+        "second_order_beneficiaries": ["THERMAX", "SCHNEIDER"]
     }
 }
 

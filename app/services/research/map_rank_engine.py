@@ -35,11 +35,12 @@ _MAP_WEIGHT_PROFILES: Dict[str, Dict[str, float]] = {
     "TURNAROUND":        {"solvency": 0.35, "cash_quality": 0.25, "val_headroom": 0.25, "geo_moat": 0.15},
     "MICRO_CAP":         {"solvency": 0.20, "cash_quality": 0.35, "val_headroom": 0.30, "geo_moat": 0.15},
     "VALUE":             {"solvency": 0.25, "cash_quality": 0.30, "val_headroom": 0.35, "geo_moat": 0.10},
-    "SWING_3D":          {"solvency": 0.10, "cash_quality": 0.15, "val_headroom": 0.35, "geo_moat": 0.40},
-    "SWING_10D":         {"solvency": 0.15, "cash_quality": 0.20, "val_headroom": 0.30, "geo_moat": 0.35},
-    "POSITIONAL_30D":    {"solvency": 0.20, "cash_quality": 0.25, "val_headroom": 0.30, "geo_moat": 0.25},
+    # Aligned with compute_horizon_grayzone_weight(): 3D W_grayzone=0.0, 10D W_grayzone=0.05; focus on solvency/liquidity quality
+    "SWING_3D":          {"solvency": 0.50, "cash_quality": 0.45, "val_headroom": 0.05, "geo_moat": 0.00},
+    "SWING_10D":         {"solvency": 0.45, "cash_quality": 0.40, "val_headroom": 0.10, "geo_moat": 0.05},
+    "POSITIONAL_30D":    {"solvency": 0.30, "cash_quality": 0.35, "val_headroom": 0.20, "geo_moat": 0.15},
     "MICRO_MULTIBAGGER": {"solvency": 0.25, "cash_quality": 0.35, "val_headroom": 0.25, "geo_moat": 0.15},
-    "PRE_FLY":           {"solvency": 0.15, "cash_quality": 0.15, "val_headroom": 0.35, "geo_moat": 0.35},
+    "PRE_FLY":           {"solvency": 0.45, "cash_quality": 0.40, "val_headroom": 0.10, "geo_moat": 0.05},
     "DEADLIEST_COMBO":   {"solvency": 0.25, "cash_quality": 0.30, "val_headroom": 0.25, "geo_moat": 0.20},
     "DEFAULT":           {"solvency": 0.25, "cash_quality": 0.30, "val_headroom": 0.25, "geo_moat": 0.20},
 }
@@ -61,7 +62,9 @@ def _score_solvency(fund: Dict[str, Any]) -> float:
     """Solvency score [0, 100]. Lower D/E + higher interest coverage → higher score."""
     d_e = fund.get("debt_to_equity")
     ic = fund.get("interest_coverage")
-    score = 50.0  # neutral baseline
+    if d_e is None and ic is None:
+        return 35.0  # fail-caution below neutral when leverage & coverage are both unobserved
+    score = 50.0  # baseline when at least one solvency metric is observed
     if d_e is not None:
         try:
             d_e = float(d_e)
@@ -101,7 +104,7 @@ def _score_cash_quality(fund: Dict[str, Any]) -> tuple:
     pat = float(fund.get("net_profit_last_year") or 0.0)
     caqi_val: Optional[float] = None
     caqi_gate = "DATA_UNAVAILABLE"
-    score = 50.0
+    score = 35.0
     if pat > 0:
         caqi_val = round(cfo / pat, 3)
         if caqi_val >= 1.20:
@@ -145,7 +148,7 @@ def _score_valuation_headroom(fund: Dict[str, Any]) -> tuple:
 
     deme_hr: Optional[float] = None
     deme_hr_verdict = "DATA_UNAVAILABLE"
-    score = 50.0
+    score = 35.0
 
     if trailing_pe is not None and trailing_pe > 0:
         deme_hr = round(pe_ceiling / trailing_pe, 3)
@@ -232,10 +235,16 @@ def rank_candidates(
         )
 
         risk_flags: List[str] = []
+        if fund.get("debt_to_equity") is None and fund.get("interest_coverage") is None:
+            risk_flags.append("DATA_UNAVAILABLE: Solvency inputs (D/E & interest coverage) unobserved.")
         if caqi_gate == "FAIL":
             risk_flags.append(f"CAQI FAIL: cash accrual quality {caqi_val:.2f}x < 0.80 threshold")
+        elif caqi_gate == "DATA_UNAVAILABLE":
+            risk_flags.append("DATA_UNAVAILABLE: Cash accrual quality (CFO/PAT) unobserved.")
         if deme_hr_verdict == "VALUATION_CONSTRAINED":
             risk_flags.append(f"DEME-HR {deme_hr:.2f} ≤ 1.0: at/above sector P/E ceiling → VALUATION_CONSTRAINED")
+        elif deme_hr_verdict == "DATA_UNAVAILABLE":
+            risk_flags.append("DATA_UNAVAILABLE: Trailing P/E / valuation headroom unobserved.")
 
         archetype = fund.get("archetype")
         confidence_label: Optional[str] = None

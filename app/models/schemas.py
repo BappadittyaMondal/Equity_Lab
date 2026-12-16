@@ -1166,6 +1166,9 @@ class MarketRegimeClassification(BaseModel):
     advance_decline_ratio: float = 1.0
     realized_volatility_pct: float = 16.0
     market_stress_level: str = "UNKNOWN"
+    breadth_divergence_flag: bool = False
+    smallcap_nifty_spread_pct: Optional[float] = None
+    breadth_source: str = "NIFTY_ONLY"
     hmm_state: Optional[int] = None
     hmm_label: Optional[str] = None
     hmm_probabilities: Optional[List[float]] = None
@@ -1386,6 +1389,7 @@ class YouTubeAnalyzeRequest(BaseModel):
     symbol: Optional[str] = Field(default=None, description="Optional NSE/BSE stock ticker for audited fact-checking")
     language_pref: Optional[str] = Field(default="en", description="Preferred output language: 'en', 'hi', or 'bn'")
     title: Optional[str] = Field(default="Corporate Management Analysis", description="Optional title or context")
+    channel_name: Optional[str] = Field(default=None, description="Optional channel name for Tier-1 institutional attribution")
 
 
 class YouTubeAnalyzeResponse(BaseModel):

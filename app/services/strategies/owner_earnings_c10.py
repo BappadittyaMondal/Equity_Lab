@@ -74,15 +74,22 @@ def evaluate_owner_earnings(symbol: str = "RELIANCE", as_of: Optional[datetime] 
                 "SELECT market_cap, operating_profit, cfo_last_year, net_block, net_block_preceding_year FROM company_fundamentals WHERE symbol = ?",
                 (norm_symbol,)
             ).fetchone()
+            conn.close()
             if row:
-                if market_cap is None and row[0] and row[0] > 0:
-                    market_cap = float(row[0]) * 10_000_000.0
+                # company_fundamentals stores monetary columns in Crores; detect INR rows (> 5M) defensively.
+                raw_row_mcap = float(row[0] or 0.0)
+                is_inr_row = raw_row_mcap > 5_000_000.0
+                row_to_inr = 1.0 if is_inr_row else 10_000_000.0
+                if market_cap is None and raw_row_mcap > 0:
+                    market_cap = raw_row_mcap * row_to_inr
+                elif market_cap is not None and market_cap < 5_000_000.0:
+                    market_cap = market_cap * 10_000_000.0
                 if row[1] and row[1] > 0:
-                    pat_val = float(row[1]) * 0.75  # Normalized after-tax operating earnings
-                if row[3] and row[4] and row[3] > row[4]:
-                    capex_val = float(row[3] - row[4])
+                    pat_val = float(row[1]) * row_to_inr * 0.75  # Normalized after-tax operating earnings in INR
+                if row[3] is not None and row[4] is not None and row[3] > row[4]:
+                    capex_val = float(row[3] - row[4]) * row_to_inr
                 if row[2]:
-                    cfo_val = float(row[2])
+                    cfo_val = float(row[2]) * row_to_inr
                     if capex_val is None:
                         capex_val = cfo_val * 0.25
         except Exception:

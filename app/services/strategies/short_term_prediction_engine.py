@@ -50,21 +50,50 @@ class ShortTermPredictionEngine:
         return float(atr) if not np.isnan(atr) and atr > 0 else float(tr.iloc[-1])
 
     @classmethod
-    def _fetch_outcome_ledger_residuals(cls, horizon_days: int) -> List[float]:
-        """Fetches absolute percentage return residuals from settled outcome_ledger records."""
+    def _fetch_outcome_ledger_residuals(
+        cls,
+        horizon_days: int,
+        symbol: Optional[str] = None,
+        max_per_symbol: int = 25,
+    ) -> List[float]:
+        """Fetches absolute percentage return residuals from settled outcome_ledger records.
+
+        If ``symbol`` has >= 20 settled outcomes at ``horizon_days``, uses symbol-specific
+        residuals; otherwise builds a stratified cross-sectional pool capped at
+        ``max_per_symbol`` observations per ticker so no single stock dominates.
+        """
         try:
             from app.services.db import get_db_connection
             conn = get_db_connection()
             rows = conn.execute(
                 """
-                SELECT actual_return_pct FROM outcome_ledger
+                SELECT symbol, actual_return_pct FROM outcome_ledger
                 WHERE (horizon_days = ? OR (horizon_days = 0 AND horizon_months = ?))
                   AND (pre_fix_unverified IS NULL OR pre_fix_unverified = 0)
+                  AND actual_return_pct IS NOT NULL
+                ORDER BY id DESC
                 """,
                 (horizon_days, max(1, round(horizon_days / 30.0)))
             ).fetchall()
             conn.close()
-            return [abs(float(r[0])) for r in rows if r[0] is not None]
+
+            target_sym = normalize_symbol(symbol) if symbol else None
+            per_symbol: Dict[str, List[float]] = {}
+            for r in rows:
+                raw_sym = r[0] if isinstance(r, tuple) else r["symbol"]
+                raw_val = r[1] if isinstance(r, tuple) else r["actual_return_pct"]
+                if raw_val is None:
+                    continue
+                sym_key = normalize_symbol(str(raw_sym or "UNKNOWN"))
+                per_symbol.setdefault(sym_key, []).append(abs(float(raw_val)))
+
+            if target_sym and len(per_symbol.get(target_sym, [])) >= 20:
+                return per_symbol[target_sym][:200]
+
+            stratified: List[float] = []
+            for sym_vals in per_symbol.values():
+                stratified.extend(sym_vals[:max_per_symbol])
+            return stratified
         except Exception:
             return []
 
@@ -181,14 +210,17 @@ class ShortTermPredictionEngine:
         current_price: float,
         atr_14: float,
         directional_bias_pct: float = 0.0,
-        empirical_residuals_by_horizon: Optional[Dict[int, List[float]]] = None
+        empirical_residuals_by_horizon: Optional[Dict[int, List[float]]] = None,
+        symbol: Optional[str] = None,
     ) -> Dict[str, Any]:
         """Generates parametric Gaussian ATR volatility prediction cones (80% z=1.28, 95% z=1.96)
         for 3-day, 5-day, 10-day, and 30-day forward horizons with backward-compatible conformal keys,
-        and optionally layers empirical split-conformal non-conformity quantiles if outcome history >= 20.
+        and layers ATR-normalized finite-sample split-conformal non-conformity quantiles if outcome history >= 20.
         """
-        horizons = [3, 5, 10, 30]
+        horizons = [3, 5, 10, 15, 30]
         cones = {}
+
+        atr_pct = (atr_14 / current_price) * 100.0 if current_price > 0 and atr_14 > 0 else 1.8
 
         for h in horizons:
             # Time-scaled volatility step: ATR * sqrt(h)
@@ -208,22 +240,31 @@ class ShortTermPredictionEngine:
 
             # Check for empirical residuals
             residuals = None
-            if empirical_residuals_by_horizon is not None:
+            is_explicit_input = empirical_residuals_by_horizon is not None
+            if is_explicit_input:
                 residuals = empirical_residuals_by_horizon.get(h, [])
+                vol_scale = 1.0
+                pool_mode = "EXPLICIT_INPUT"
             else:
-                residuals = cls._fetch_outcome_ledger_residuals(h)
+                residuals = cls._fetch_outcome_ledger_residuals(h, symbol=symbol)
+                # Scale cross-sectional empirical move distribution by target stock's relative ATR% regime
+                vol_scale = round(max(0.6, min(2.2, atr_pct / 1.8)), 3)
+                pool_mode = "STRATIFIED_MULTI_STOCK_ATR_SCALED"
 
             has_empirical = residuals is not None and len(residuals) >= 20
             if has_empirical:
-                q80 = float(np.percentile(residuals, 80))
-                q95 = float(np.percentile(residuals, 95))
+                n_res = len(residuals)
+                p80_finite = min(100.0, 80.0 * (n_res + 1) / n_res)
+                p95_finite = min(100.0, 95.0 * (n_res + 1) / n_res)
+                q80 = float(np.percentile(residuals, p80_finite)) * vol_scale
+                q95 = float(np.percentile(residuals, p95_finite)) * vol_scale
                 emp_upper_80 = round(center_price * (1.0 + q80 / 100.0), 2)
                 emp_lower_80 = round(max(0.1, center_price * (1.0 - q80 / 100.0)), 2)
                 emp_upper_95 = round(center_price * (1.0 + q95 / 100.0), 2)
                 emp_lower_95 = round(max(0.1, center_price * (1.0 - q95 / 100.0)), 2)
 
                 empirical_cone_payload = {
-                    "sample_size": len(residuals),
+                    "sample_size": n_res,
                     "conformal_80_pct": {
                         "lower_bound": emp_lower_80,
                         "upper_bound": emp_upper_80,
@@ -236,10 +277,13 @@ class ShortTermPredictionEngine:
                         "empirical_quantile_pct": round(q95, 2),
                         "spread_pct": round(((emp_upper_95 - emp_lower_95) / current_price) * 100, 2)
                     },
+                    "finite_sample_adjusted": True,
+                    "volatility_scale_factor": vol_scale,
+                    "pool_mode": pool_mode,
                     "calibration_status": "EMPIRICALLY_CALIBRATED",
                     "methodology": "EMPIRICAL_SPLIT_CONFORMAL_NONCONFORMITY_QUANTILE"
                 }
-                calib_note = f"Empirical conformal non-conformity quantiles calibrated from {len(residuals)} settled outcomes in outcome_ledger."
+                calib_note = f"Empirical split-conformal quantiles calibrated from {n_res} stratified outcomes (vol_scale={vol_scale:.2f})."
             else:
                 empirical_cone_payload = {
                     "sample_size": len(residuals) if residuals else 0,
@@ -249,18 +293,27 @@ class ShortTermPredictionEngine:
                 }
                 calib_note = "Parametric ATR volatility step-scaling (ATR*sqrt(h)); empirical conformal residual quantile requires outcome ledger history (min 20 settled outcomes)."
 
+            top_lower_80 = min(lower_80, emp_lower_80) if has_empirical else lower_80
+            top_upper_80 = max(upper_80, emp_upper_80) if has_empirical else upper_80
+            top_lower_95 = min(lower_95, emp_lower_95) if has_empirical else lower_95
+            top_upper_95 = max(upper_95, emp_upper_95) if has_empirical else upper_95
+            top_spread_80 = round(((top_upper_80 - top_lower_80) / current_price) * 100, 2)
+            top_spread_95 = round(((top_upper_95 - top_lower_95) / current_price) * 100, 2)
+            gauss_spread_80 = round(((upper_80 - lower_80) / current_price) * 100, 2)
+            gauss_spread_95 = round(((upper_95 - lower_95) / current_price) * 100, 2)
+
             cones[f"horizon_{h}d"] = {
                 "horizon_days": h,
                 "projected_center_price": round(center_price, 2),
-                "conformal_80_pct": {"lower_bound": lower_80, "upper_bound": upper_80, "spread_pct": round(((upper_80 - lower_80) / current_price) * 100, 2)},
-                "conformal_95_pct": {"lower_bound": lower_95, "upper_bound": upper_95, "spread_pct": round(((upper_95 - lower_95) / current_price) * 100, 2)},
-                "parametric_atr_volatility_cone_80": {"lower_bound": lower_80, "upper_bound": upper_80, "spread_pct": round(((upper_80 - lower_80) / current_price) * 100, 2), "z_multiplier": 1.28},
-                "parametric_atr_volatility_cone_95": {"lower_bound": lower_95, "upper_bound": upper_95, "spread_pct": round(((upper_95 - lower_95) / current_price) * 100, 2), "z_multiplier": 1.96},
-                "volatility_cone_80_pct": {"lower_bound": lower_80, "upper_bound": upper_80, "spread_pct": round(((upper_80 - lower_80) / current_price) * 100, 2), "z_multiplier": 1.28},
-                "volatility_cone_95_pct": {"lower_bound": lower_95, "upper_bound": upper_95, "spread_pct": round(((upper_95 - lower_95) / current_price) * 100, 2), "z_multiplier": 1.96},
+                "conformal_80_pct": {"lower_bound": top_lower_80, "upper_bound": top_upper_80, "spread_pct": top_spread_80},
+                "conformal_95_pct": {"lower_bound": top_lower_95, "upper_bound": top_upper_95, "spread_pct": top_spread_95},
+                "parametric_atr_volatility_cone_80": {"lower_bound": lower_80, "upper_bound": upper_80, "spread_pct": gauss_spread_80, "z_multiplier": 1.28},
+                "parametric_atr_volatility_cone_95": {"lower_bound": lower_95, "upper_bound": upper_95, "spread_pct": gauss_spread_95, "z_multiplier": 1.96},
+                "volatility_cone_80_pct": {"lower_bound": lower_80, "upper_bound": upper_80, "spread_pct": gauss_spread_80, "z_multiplier": 1.28},
+                "volatility_cone_95_pct": {"lower_bound": lower_95, "upper_bound": upper_95, "spread_pct": gauss_spread_95, "z_multiplier": 1.96},
                 "empirical_conformal_cone": empirical_cone_payload,
-                "cone_methodology": "GAUSSIAN_PARAMETRIC_ATR_CONE",
-                "statistical_type": "PARAMETRIC_GAUSSIAN_VOLATILITY_CONE",
+                "cone_methodology": "EMPIRICAL_SPLIT_CONFORMAL_QUANTILE" if has_empirical else "GAUSSIAN_PARAMETRIC_ATR_CONE",
+                "statistical_type": "EMPIRICAL_NONPARAMETRIC_CONFORMAL_CONE" if has_empirical else "PARAMETRIC_GAUSSIAN_VOLATILITY_CONE",
                 "is_empirically_calibrated": has_empirical,
                 "calibration_note": calib_note
             }
@@ -347,12 +400,13 @@ class ShortTermPredictionEngine:
         cones = cls.generate_conformal_prediction_cones(
             current_price=cp,
             atr_14=atr,
-            directional_bias_pct=directional_bias
+            directional_bias_pct=directional_bias,
+            symbol=norm_sym,
         )
 
         # 4. Critical Support & Resistance Levels
         immediate_support = round(min(squeeze_res["bb_middle"], avwap_res["avwap_low"]), 2)
-        major_floor = round(squeeze_res["bb_lower"], 2)
+        major_floor = round(min(squeeze_res["bb_lower"], immediate_support), 2)
         overhead_resistance = round(max(avwap_res["avwap_high"], ma_res["moving_averages"].get("sma_50") or cp * 1.04), 2)
 
         # 5. Recommendation Formulation
@@ -360,19 +414,19 @@ class ShortTermPredictionEngine:
             recommended_action = "PULLBACK_WATCH_WAIT_FOR_SUPPORT"
             primary_verdict = f"High probability of near-term mean-reversion test toward support zone ({immediate_support} - {round(cp - (1.0 * atr), 2)})."
             target_1 = round(cp - (0.8 * atr), 2)
-            target_2 = immediate_support
+            target_2 = round(min(immediate_support, target_1 - (0.5 * atr)), 2)
             invalidation_level = round(cp + (1.2 * atr), 2)
         elif p_breakout >= 50.0:
             recommended_action = "MOMENTUM_BREAKOUT_SETUP"
             primary_verdict = f"Bullish momentum expansion favored. Target overhead resistance zone ({overhead_resistance})."
             target_1 = round(cp + (1.0 * atr), 2)
-            target_2 = overhead_resistance
+            target_2 = round(max(cp + (1.5 * atr), overhead_resistance), 2)
             invalidation_level = round(cp - (1.0 * atr), 2)
         else:
             recommended_action = "RANGEBOUND_CONSOLIDATION"
             primary_verdict = f"Consolidation inside trading box [{immediate_support}, {overhead_resistance}]. Trade bounds or await squeeze firing."
-            target_1 = round(cp + (0.5 * atr), 2)
-            target_2 = round(cp - (0.5 * atr), 2)
+            target_1 = round(cp + (0.8 * atr), 2)
+            target_2 = round(max(target_1 + (0.5 * atr), overhead_resistance), 2)
             invalidation_level = major_floor
 
         # 6. Event Proximity Gate (Corporate Earnings / Board Meetings)
@@ -413,5 +467,33 @@ class ShortTermPredictionEngine:
             "multi_anchor_vwap": avwap_res,
             "bollinger_keltner_squeeze": squeeze_res,
             "moving_average_ribbon": ma_res,
+            "news_spike_backtest": cls.evaluate_news_spike_backtest(hist_df),
             "meta": meta
+        }
+
+    @staticmethod
+    def evaluate_news_spike_backtest(hist_df: pd.DataFrame, threshold_pct: float = 7.0) -> Dict[str, Any]:
+        """Compute empirical post-spike forward win rates and ATH rejection-wick proximity."""
+        if hist_df is None or len(hist_df) < 35:
+            return {"status": "INSUFFICIENT_DATA", "spike_count": 0, "ath_proximity_pct": None}
+        df_lc = hist_df.copy()
+        df_lc.columns = [str(c[0] if isinstance(c, tuple) else c).lower() for c in df_lc.columns]
+        df_lc = df_lc.loc[:, ~df_lc.columns.duplicated()]
+        closes = clean_series(df_lc["close"]).astype(float).reset_index(drop=True)
+        if len(closes) < 35:
+            return {"status": "INSUFFICIENT_DATA", "spike_count": 0, "ath_proximity_pct": None}
+        pct_ret = closes.pct_change() * 100.0
+        spike_idxs = [int(i) for i in pct_ret[pct_ret >= float(threshold_pct)].index if int(i) + 15 < len(closes)]
+        wins_5d = sum(1 for i in spike_idxs if float(closes.iloc[i + 5]) > float(closes.iloc[i]))
+        wins_15d = sum(1 for i in spike_idxs if float(closes.iloc[i + 15]) > float(closes.iloc[i]))
+        ath = float(clean_series(df_lc["high"]).astype(float).max()) if "high" in df_lc.columns else float(closes.max())
+        cp = float(closes.iloc[-1])
+        ath_dist_pct = round(((ath - cp) / ath) * 100.0, 2) if ath > 0 else None
+        return {
+            "status": "COMPUTED",
+            "spike_count": len(spike_idxs),
+            "win_rate_5d_pct": round((wins_5d / len(spike_idxs)) * 100.0, 1) if spike_idxs else None,
+            "win_rate_15d_pct": round((wins_15d / len(spike_idxs)) * 100.0, 1) if spike_idxs else None,
+            "ath_proximity_pct": ath_dist_pct,
+            "near_ath_wick_caution": bool(ath_dist_pct is not None and ath_dist_pct < 2.0),
         }

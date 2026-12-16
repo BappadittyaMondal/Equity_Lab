@@ -77,9 +77,19 @@ class FilingDocumentStore:
         """Add a regulatory document to the store."""
         conn = self._get_connection()
         conn.execute("""
-            INSERT OR REPLACE INTO filing_documents 
+            INSERT INTO filing_documents 
             (document_hash, symbol, doc_type, effective_date, title, content, section, page_number, metadata_json, created_at)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(document_hash) DO UPDATE SET
+                symbol = EXCLUDED.symbol,
+                doc_type = EXCLUDED.doc_type,
+                effective_date = EXCLUDED.effective_date,
+                title = EXCLUDED.title,
+                content = EXCLUDED.content,
+                section = EXCLUDED.section,
+                page_number = EXCLUDED.page_number,
+                metadata_json = EXCLUDED.metadata_json,
+                created_at = EXCLUDED.created_at
         """, (
             doc.document_hash,
             doc.symbol.upper(),

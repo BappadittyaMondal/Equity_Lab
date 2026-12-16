@@ -22,12 +22,12 @@ class NLQuantCompiler:
         extracted_filters = {}
 
         # 1. Market Cap Constraints
-        mcap_match = re.search(r'(under|below|less than)\s*(?:₹|rs\.?|inr)?\s*(\d+)\s*(cr|crore|k crore)?', text)
+        mcap_match = re.search(r'(under|below|less than)\s*(?:₹|rs\.?|inr)?\s*(\d+(?:\.\d+)?)\s*(k\s*cr|k\s*crore|cr|crore|crores)?', text)
         if mcap_match:
             val = float(mcap_match.group(2))
-            unit = mcap_match.group(3) or "cr"
-            if "k" in unit or val < 100:  # e.g., 2k crore
-                val *= 1000
+            unit = (mcap_match.group(3) or "cr").lower()
+            if "k" in unit:  # e.g., 2k crore
+                val *= 1000.0
             extracted_filters["max_market_cap_cr"] = val
 
         # 2. Free Cash Flow Constraints
@@ -43,24 +43,43 @@ class NLQuantCompiler:
             extracted_filters["max_debt_to_equity"] = 0.1
         elif "low debt" in text:
             extracted_filters["max_debt_to_equity"] = 0.5
+        de_match = re.search(
+            r'(?:debt\s*(?:to|/|-)?\s*equity|d/e|debt)\s*(?:<=|<|below|under|less than)\s*(\d+(?:\.\d+)?)',
+            text,
+        )
+        if de_match:
+            extracted_filters["max_debt_to_equity"] = float(de_match.group(1))
 
-        # 4. Growth & ROCE Constraints
+        # 4. Growth, Valuation & ROCE Constraints
         if "high growth" in text or "fast growth" in text:
             extracted_filters["min_sales_growth_3yr"] = 25.0
             extracted_filters["min_pat_growth_3yr"] = 25.0
         if "high roce" in text or "capital efficient" in text:
             extracted_filters["min_roce_3yr"] = 20.0
+        roce_match = re.search(r'\broce\s*(?:>=|>|above|over|greater than)\s*(\d+(?:\.\d+)?)\s*%?', text)
+        if roce_match:
+            extracted_filters["min_roce_3yr"] = float(roce_match.group(1))
+        roe_match = re.search(r'\broe\s*(?:>=|>|above|over|greater than)\s*(\d+(?:\.\d+)?)\s*%?', text)
+        if roe_match:
+            extracted_filters["min_roe_3yr"] = float(roe_match.group(1))
+        pe_match = re.search(r'\bp/?e\s*(?:<=|<|below|under|less than)\s*(\d+(?:\.\d+)?)', text)
+        if pe_match:
+            extracted_filters["max_pe"] = float(pe_match.group(1))
 
-        # 5. Sector Targeting
+        # 5. Sector Targeting (word-boundary matched to prevent substring collisions like 'with'/'profit' -> IT)
         sectors = []
-        if "defense" in text or "defence" in text:
+        if re.search(r'\b(defen[cs]e|aerospace)\b', text):
             sectors.append("DEFENSE")
-        if "capital goods" in text or "engineering" in text:
+        if re.search(r'\b(capital goods|heavy engineering|engineering)\b', text):
             sectors.append("HEAVY_ENGINEERING")
-        if "transformer" in text or "power" in text or "renewable" in text:
+        if re.search(r'\b(transformer|transformers|power|renewable|solar|utilities)\b', text):
             sectors.append("RENEWABLE")
-        if "it" in text or "software" in text:
+        if re.search(r'\b(it|it services|information technology|software|tech)\b', text):
             sectors.append("IT")
+        if re.search(r'\b(bank|banking|nbfc|financial services)\b', text):
+            sectors.append("BANKING")
+        if re.search(r'\b(pharma|healthcare|pharmaceuticals)\b', text):
+            sectors.append("PHARMA")
 
         if sectors:
             extracted_filters["target_sectors"] = sectors

@@ -1,4 +1,4 @@
-﻿"""State-Propagation & End-to-End Integration Tests for Gate 11 Portfolio Heat Engine.
+"""State-Propagation & End-to-End Integration Tests for Gate 11 Portfolio Heat Engine.
 
 Certifies:
 1. Empty Book: Allows single-name candidate entry with PASS status.

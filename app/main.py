@@ -81,6 +81,14 @@ async def _background_market_data_refresh_loop():
             res = await AutoRefreshMarketDataService.auto_refresh_universe(max_age_hours=72)
             logger.info("Automated background market data refresh completed: %s", res)
             try:
+                from app.services.data_ingestion.smart_money_sync import SmartMoneySyncService
+                sm_svc = SmartMoneySyncService()
+                deals_sync = await asyncio.to_thread(sm_svc.fetch_and_store_nse_large_deals)
+                surv_sync = await asyncio.to_thread(sm_svc.fetch_and_store_nse_surveillance)
+                logger.info("Automated background smart-money & surveillance sync completed: deals=%s surv=%s", deals_sync, surv_sync)
+            except Exception as sm_err:
+                logger.warning("Automated background smart-money/surveillance sync encountered warning: %s", sm_err)
+            try:
                 from app.services.decision_brain.arbiter import precalculate_universe_scorecards
                 calc_res = precalculate_universe_scorecards()
                 logger.info("Asynchronous pre-computation of universe scorecards completed: %s", calc_res)

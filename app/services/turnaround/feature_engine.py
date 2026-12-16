@@ -22,13 +22,36 @@ def extract_turnaround_features(
             "frmr_gap_score": 0.0,
         }
 
-    # Normalize financials
+    # Normalize financials and preserve explicit CFO observation presence
     revs = [float(f.get("revenue_inr", f.get("sales", 0.0))) for f in financials]
     opms = [float(f.get("opm_pct", f.get("ebitda_margin_pct", 0.0))) for f in financials]
     pats = [float(f.get("pat_inr", f.get("net_profit", 0.0))) for f in financials]
-    cfos = [float(f.get("cfo_inr", f.get("cash_from_ops", 0.0))) for f in financials]
+    raw_cfos = [
+        f.get("cfo_inr") if f.get("cfo_inr") is not None else f.get("cash_from_ops")
+        for f in financials
+    ]
+    cfos = [float(c) if c is not None else 0.0 for c in raw_cfos]
+    has_cfo = bool(raw_cfos and raw_cfos[-1] is not None)
     roces = [float(f.get("roce_pct", 0.0)) for f in financials]
     debts = [float(f.get("debt_inr", f.get("total_debt", 0.0))) for f in financials]
+
+    # Detect QUARTERLY vs ANNUAL cadence from period_end strings if present
+    cadence = "UNKNOWN"
+    period_dates = []
+    for f in financials:
+        pe = f.get("period_end") or f.get("date")
+        if isinstance(pe, str) and len(pe) >= 7:
+            period_dates.append(pe[:10])
+    if len(period_dates) >= 2:
+        try:
+            from datetime import datetime
+            parsed_d = [datetime.strptime(d, "%Y-%m-%d") for d in period_dates if len(d) == 10]
+            if len(parsed_d) >= 2:
+                gaps = [(parsed_d[i] - parsed_d[i - 1]).days for i in range(1, len(parsed_d))]
+                avg_gap = sum(gaps) / len(gaps)
+                cadence = "ANNUAL" if avg_gap > 200 else "QUARTERLY"
+        except Exception:
+            cadence = "UNKNOWN"
 
     curr_rev = revs[-1] if revs else 0.0
     prev_rev = revs[-2] if len(revs) >= 2 else 0.0
@@ -39,6 +62,14 @@ def extract_turnaround_features(
     curr_roce = roces[-1] if roces else 0.0
     curr_debt = debts[-1] if debts else 0.0
     prev_debt = debts[-2] if len(debts) >= 2 else 0.0
+
+    # Same-quarter YoY seasonality delta (Q_t vs Q_{t-4}) for quarterly series
+    opm_yoy_delta = None
+    pat_yoy_delta_pct = None
+    if cadence != "ANNUAL" and len(opms) >= 5:
+        opm_yoy_delta = round(curr_opm - opms[-5], 2)
+        if abs(pats[-5]) > 1e-6:
+            pat_yoy_delta_pct = round(((curr_pat - pats[-5]) / abs(pats[-5])) * 100.0, 2)
 
     # 1. Damage Metrics
     peak_opm = max(opms) if opms else 0.0
@@ -60,16 +91,21 @@ def extract_turnaround_features(
         else:
             break
 
-    # 3. Cash Flow Truth
-    cfo_to_pat = (curr_cfo / curr_pat) if curr_pat > 0 else (1.0 if curr_cfo > 0 else 0.0)
-    cash_score = min(100.0, max(0.0, cfo_to_pat * 60.0 + (20.0 if curr_cfo > 0 else 0.0)))
+    # 3. Cash Flow Truth (fail closed with cfo_to_pat=None when CFO is unobserved)
+    if has_cfo:
+        cfo_to_pat: Optional[float] = (curr_cfo / curr_pat) if curr_pat > 0 else (1.0 if curr_cfo > 0 else 0.0)
+        cash_score = min(100.0, max(0.0, cfo_to_pat * 60.0 + (20.0 if curr_cfo > 0 else 0.0)))
+    else:
+        cfo_to_pat = None
+        cash_score = 0.0
 
     # 4. Balance Sheet Repair
     debt_reduction_pct = ((prev_debt - curr_debt) / prev_debt * 100.0) if prev_debt > 0 else 0.0
     balance_sheet_score = min(100.0, max(0.0, 50.0 + debt_reduction_pct * 2.0))
 
-    # 5. Fundamental Recovery Composite Score (0 - 100)
-    inflection_score = min(100.0, max(0.0, (improving_quarters * 20.0) + (opm_change * 5.0) + (rev_change_pct * 0.5)))
+    # 5. Fundamental Recovery Composite Score (0 - 100), factoring YoY seasonal OPM inflection when available
+    seasonal_bonus = (max(0.0, opm_yoy_delta) * 2.0) if (opm_yoy_delta is not None and opm_change < 0 and opm_yoy_delta > 0) else 0.0
+    inflection_score = min(100.0, max(0.0, (improving_quarters * 20.0) + (opm_change * 5.0) + seasonal_bonus + (rev_change_pct * 0.5)))
     damage_score_norm = min(100.0, max(0.0, (opm_damage_gap * 5.0) + (roce_damage_gap * 4.0)))
 
     fundamental_recovery_score = (
@@ -104,6 +140,10 @@ def extract_turnaround_features(
         "rev_change_pct": rev_change_pct,
         "improving_quarters": improving_quarters,
         "cfo_to_pat": cfo_to_pat,
+        "has_cfo": has_cfo,
+        "cadence": cadence,
+        "opm_yoy_delta": opm_yoy_delta,
+        "pat_yoy_delta_pct": pat_yoy_delta_pct,
         "cash_score": cash_score,
         "debt_reduction_pct": debt_reduction_pct,
         "balance_sheet_score": balance_sheet_score,

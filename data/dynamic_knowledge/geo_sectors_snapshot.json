@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-15T10:30:00+00:00",
+  "source_repo": "Geo_Economy_politics",
+  "source_document": "KNOWLEDGE_LIBRARY_GEO_POLITICS.md",
+  "source_sections": [
+    "Section 195",
+    "Section 196",
+    "Section 197",
+    "Section 198",
+    "Section 221"
+  ],
+  "extended_sections": [
+    "Section 207",
+    "Section 208",
+    "Section 209"
+  ],
+  "domestic_quarantine_export_threshold_pct": 25.0,
+  "regimes": {
+    "US_SECTION_301_TARIFFS": {
+      "title": "Miami G20 Interim India-US BTA Framework (17% Cap, 1,850 Exemptions, Legal Scrubbing Window)",
+      "india_proposed_tariff_pct": 25.0,
+      "india_conditional_deal_pct": 17.0,
+      "bta_legal_scrubbing_regime_weights": {"signed": 0.45, "delayed": 0.25, "stalled": 0.30},
+      "exempt_categories_count": 1850,
+      "china_stacked_tariff_pct": 40.0,
+      "asean_benchmark_pct": 18.0,
+      "solar_module_capacity_gw": 154.0,
+      "solar_domestic_demand_gw": 53.0,
+      "solar_chinese_input_dependency_pct": 97.0,
+      "tailwind_sectors": [
+        "TEXTILES",
+        "AUTO_ANCILLARY",
+        "PHARMA",
+        "CAPITAL_GOODS",
+        "GEMS_JEWELLERY"
+      ],
+      "affected_sectors": [
+        "RENEWABLE",
+        "CHEMICALS",
+        "HEAVY_ENGINEERING"
+      ],
+      "requires_export_exposure": true,
+      "severity": "MODERATE"
+    },
+    "RBI_MACRO_PRUDENTIAL_FEMA": {
+      "title": "RBI Dec 2026 +50 bps Tightening / Nov CPI 6.17% (Food 9.04%) & FEMA Compression",
+      "nbfc_securitisation_min_resale_inr": 10000000,
+      "securitisation_effective_date": "2027-04-01",
+      "fema_export_realization_months_fx": 9,
+      "fema_export_realization_months_inr": 12,
+      "edpms_small_exporter_exemption_inr": 1000000,
+      "rbi_gross_fx_reserves_usd_bn": 705.34,
+      "rbi_short_forward_book_usd_bn": 239.2,
+      "oct_cpi_pct": 6.1,
+      "nov_cpi_pct": 6.17,
+      "nov_food_cpi_pct": 9.04,
+      "nov_core_cpi_pct": 5.46,
+      "affected_sectors": [
+        "BANKING",
+        "NBFC"
+      ],
+      "requires_export_exposure": false,
+      "severity": "MODERATE"
+    },
+    "MARITIME_GULF_BULLION": {
+      "title": "Brent Crude Cooling ($84-$85/bbl Surplus Relief) vs Refining Crack Compression",
+      "brent_floor_usd": 94.0,
+      "brent_current_usd": 84.5,
+      "wgc_pgi_gold_settlement": true,
+      "headwind_sectors": [
+        "SHIPPING",
+        "CONTAINER_CARGO",
+        "REFINING",
+        "OIL_GAS",
+        "ENERGY"
+      ],
+      "tailwind_sectors": [
+        "PAINTS",
+        "CHEMICALS",
+        "LOGISTICS",
+        "TYRES",
+        "AVIATION",
+        "LUBRICANTS"
+      ],
+      "requires_export_exposure": false,
+      "severity": "MODERATE"
+    },
+    "DPDP_AND_US_CONSULTING_VISA": {
+      "title": "DPDP May 2027 Cliff, Dec 11 US H-1B Wage Hike Final Rule & Dec 9 FOMC +25 bps (4.00%-4.25%)",
+      "dpdp_enforcement_date": "2027-05-13",
+      "dpdp_max_penalty_cr": 250.0,
+      "ibm_consulting_visa_cutoff": "2026-12-31",
+      "us_h1b_wage_rule_date": "2026-12-11",
+      "fomc_fed_funds_band": "4.00%-4.25%",
+      "india_nov_fii_inflow_usd_bn": 13.0,
+      "affected_sectors": [
+        "IT",
+        "SOFTWARE",
+        "IT_TECH"
+      ],
+      "requires_export_exposure": true,
+      "severity": "HIGH"
+    },
+    "CNY_INR_EXPORT_COMPETITIVENESS": {
+      "title": "INR Depreciation vs Chinese Yuan (CNY/INR 11.9 -> 14.0) PLI Export Advantage",
+      "cny_inr_prev_band": 11.9,
+      "cny_inr_current_band": 14.0,
+      "inr_depreciation_vs_cny_pct": 10.5,
+      "tailwind_sectors": [
+        "CAPITAL_GOODS",
+        "ELECTRONICS",
+        "AUTO_ANCILLARY",
+        "CHEMICALS",
+        "PHARMA"
+      ],
+      "requires_export_exposure": true,
+      "severity": "MODERATE"
+    },
+    "RBI_DEC2026_TIGHTENING_CYCLE": {
+      "as_of_date": "2026-12-04",
+      "title": "Q2 FY27 GDP 7.9% / Nominal 12.5% & Hawkish RBI MPC (+50 bps to 6.00%, SDF 5.75%)",
+      "q2_fy27_real_gdp_pct": 7.9,
+      "q2_fy27_nominal_gdp_pct": 12.5,
+      "fy27_gdp_pct": 7.5,
+      "fy27_inflation_pct": 5.3,
+      "repo_rate_pct": 6.0,
+      "sdf_pct": 5.75,
+      "cpi_above_tolerance_pct": 6.09,
+      "nri_oci_corp_bond_unrestricted": true,
+      "fpi_general_vrr_merged": true,
+      "affected_sectors": [
+        "BANKING",
+        "NBFC",
+        "REALTY"
+      ],
+      "requires_export_exposure": false,
+      "severity": "HIGH"
+    }
+  }
+}

@@ -106,25 +106,41 @@ export function renderVideoIntelligencePanel(containerId = "video-intelligence-p
 
         const src = res.source_classification || {};
         const isOfficial = src.tier === "TIER_1_OFFICIAL_CONCALL";
-        const tierBadgeClass = isOfficial 
-          ? "bg-emerald-950/80 text-emerald-300 border-emerald-500/50" 
-          : "bg-amber-950/80 text-amber-300 border-amber-500/50";
+        const isContaminated = Boolean(src.ideological_contamination_flag);
+        const tierBadgeClass = isOfficial
+          ? "bg-emerald-950/80 text-emerald-300 border-emerald-500/50"
+          : (isContaminated ? "bg-red-950/80 text-red-200 border-red-500/50" : "bg-amber-950/80 text-amber-300 border-amber-500/50");
+        const credDisplay = src.credibility_score != null
+          ? `${Math.round(src.credibility_score)}%`
+          : (src.credibility_grade ? `Grade ${src.credibility_grade}${src.epistemic_weight != null ? ` (wt ${src.epistemic_weight})` : ""}` : "Tier B");
 
         const qa = res.qa_synthesis || {};
+        const citationsList = Array.isArray(qa.citations) && qa.citations.length > 0
+          ? qa.citations
+          : (Array.isArray(qa.cited_timestamps) ? qa.cited_timestamps.map(ts => ({ timestamp: ts, text: "Referenced transcript segment" })) : []);
+
         const fact = res.fact_checking || {};
+        const rawFactChecks = Array.isArray(res.fact_checks) ? res.fact_checks : [];
+        const discrepancyItems = rawFactChecks.length > 0
+          ? rawFactChecks.filter(f => f.status && f.status !== "VERIFIED_ACCURATE")
+          : (Array.isArray(fact.discrepancies) ? fact.discrepancies.map(d => ({ topic: "FACT_CHECK", claim: d, audited_fact: "" })) : []);
+        const cleanFactChecks = rawFactChecks.filter(f => f.status === "VERIFIED_ACCURATE");
+
         const radar = res.platform_innovation_radar || {};
+        const advisories = Array.isArray(radar.advisories) ? radar.advisories : [];
+        const firstAdv = advisories[0] || {};
 
         resultsDiv.innerHTML = `
-          <!-- Source Credibility Tier -->
+          <!-- Source Credibility Tier & One-Glance Verdict Strip -->
           <div class="p-3 rounded-lg border ${tierBadgeClass}">
             <div class="flex items-center justify-between mb-1">
               <div class="flex items-center gap-2">
-                <span class="material-symbols-outlined text-base">${isOfficial ? "verified" : "warning"}</span>
-                <span class="font-bold text-xs">${isOfficial ? "TIER 1: OFFICIAL CORPORATE DISCLOSURE" : "TIER 2: THIRD-PARTY INFLUENCER COMMENTARY"}</span>
+                <span class="material-symbols-outlined text-base">${isOfficial ? "verified" : (isContaminated ? "gpp_bad" : "warning")}</span>
+                <span class="font-bold text-xs">${isOfficial ? "TIER 1: OFFICIAL CORPORATE DISCLOSURE" : (isContaminated ? "PARTISAN / IDEOLOGICAL NOISE QUARANTINED" : "TIER 2: THIRD-PARTY COMMENTARY")}</span>
               </div>
-              <span class="font-mono text-[11px] font-bold">Credibility: ${Math.round(src.credibility_score || 70)}%</span>
+              <span class="font-mono text-[11px] font-bold">${credDisplay}</span>
             </div>
-            <p class="text-[11px] opacity-90">${src.epistemic_warning || "Official earnings conference call or corporate disclosure."}</p>
+            <p class="text-[11px] opacity-90">${src.epistemic_warning || src.rationale || "Official earnings conference call or corporate disclosure."}</p>
           </div>
 
           <!-- Timestamped Q&A Synthesizer -->
@@ -133,14 +149,14 @@ export function renderVideoIntelligencePanel(containerId = "video-intelligence-p
               <span class="material-symbols-outlined text-sm">question_answer</span>
               <span>Timestamped Oral Intelligence Synthesis</span>
             </div>
-            <p class="text-xs text-gray-200 leading-relaxed font-sans">${qa.answer || "No specific query synthesis generated."}</p>
-            ${qa.citations && qa.citations.length > 0 ? `
+            <p class="text-xs text-gray-200 leading-relaxed font-sans whitespace-pre-line">${qa.answer || "No specific query synthesis generated."}</p>
+            ${citationsList.length > 0 ? `
               <div class="pt-2 border-t border-surface-border space-y-1.5">
                 <div class="text-[10px] font-mono text-muted uppercase">Verified Transcript Citations:</div>
-                ${qa.citations.map(c => `
+                ${citationsList.map(c => `
                   <div class="flex items-start gap-2 text-xs bg-surface-high p-2 rounded border border-surface-border">
                     <span class="font-mono text-gold font-bold text-[11px] shrink-0">${c.timestamp || "[00:00]"}</span>
-                    <span class="text-gray-300 italic">"${c.text}"</span>
+                    <span class="text-gray-300 italic">"${c.text || ""}"</span>
                   </div>
                 `).join('')}
               </div>
@@ -153,18 +169,20 @@ export function renderVideoIntelligencePanel(containerId = "video-intelligence-p
               <span class="material-symbols-outlined text-sm">fact_check</span>
               <span>Point-in-Time Audited Financial Fact-Check</span>
             </div>
-            ${fact.discrepancies && fact.discrepancies.length > 0 ? `
+            ${discrepancyItems.length > 0 ? `
               <div class="space-y-1.5">
-                ${fact.discrepancies.map(d => `
-                  <div class="p-2 rounded bg-amber-950/60 border border-amber-600/40 text-amber-200 text-xs">
-                    ⚠️ <strong>Contradiction Detected:</strong> ${d}
+                ${discrepancyItems.map(d => `
+                  <div class="p-2 rounded bg-amber-950/60 border border-amber-600/40 text-amber-200 text-xs space-y-0.5">
+                    <div>⚠️ <strong>${d.topic || "Caution"} (${d.status || "ALERT"}):</strong> ${d.claim || d}</div>
+                    ${d.audited_fact ? `<div class="text-[11px] text-amber-100/80">${d.audited_fact}</div>` : ""}
+                    ${d.guidance ? `<div class="text-[11px] text-gray-300 italic">${d.guidance}</div>` : ""}
                   </div>
                 `).join('')}
               </div>
             ` : `
               <div class="text-xs text-emerald-400 flex items-center gap-1.5">
                 <span class="material-symbols-outlined text-sm">check_circle</span>
-                <span>Oral disclosures align with audited point-in-time fundamentals (0 balance-sheet contradictions).</span>
+                <span>${cleanFactChecks.length > 0 ? cleanFactChecks[0].audited_fact : "Oral disclosures align with audited point-in-time fundamentals (0 contradictions detected)."}</span>
               </div>
             `}
           </div>
@@ -177,15 +195,15 @@ export function renderVideoIntelligencePanel(containerId = "video-intelligence-p
                   <span class="material-symbols-outlined text-sm">radar</span>
                   <span>Autonomous Platform Innovation Radar Alert</span>
                 </div>
-                <span class="text-[10px] font-mono bg-gold/20 px-2 py-0.5 rounded text-gold">Category: ${radar.category || "QUANTITATIVE"}</span>
+                <span class="text-[10px] font-mono bg-gold/20 px-2 py-0.5 rounded text-gold">${radar.category || firstAdv.fiduciary_impact || "QUANTITATIVE"}</span>
               </div>
-              <p class="text-xs text-gray-200"><strong>Concept Spotted:</strong> ${radar.improvement_idea || "Novel quantitative concept identified in video."}</p>
-              <p class="text-xs text-muted"><strong>Target Subsystems:</strong> ${(radar.suggested_engine_targets || []).join(", ") || "Analytical Engines"}</p>
-              <div class="text-[11px] text-gray-400 italic">Action Proposal: ${radar.actionable_recommendation || "Review concept for potential integration."}</div>
+              <p class="text-xs text-gray-200"><strong>Concept Spotted:</strong> ${radar.improvement_idea || firstAdv.innovation_topic || "Novel quantitative concept identified in video."}</p>
+              <p class="text-xs text-muted"><strong>Target Subsystems:</strong> ${(radar.suggested_engine_targets || []).join(", ") || firstAdv.target_engine || "Analytical Engines"}</p>
+              <div class="text-[11px] text-gray-400 italic">Action Proposal: ${radar.actionable_recommendation || firstAdv.proposed_enhancement || "Review concept for potential integration."}</div>
             </div>
           ` : `
             <div class="p-3 bg-surface-low rounded-lg border border-surface-border text-xs text-muted flex items-center justify-between">
-              <span>Platform Innovation Radar: 0 novel mathematical models detected. Retail folklore filtered out.</span>
+              <span>Platform Innovation Radar: ${radar.status === "RETAIL_FOLKLORE_VETOED" ? "Retail folklore filtered out." : "0 novel mathematical models detected."}</span>
               <span class="text-emerald-400 font-mono text-[10px]">FOLKLORE FILTER ACTIVE</span>
             </div>
           `}

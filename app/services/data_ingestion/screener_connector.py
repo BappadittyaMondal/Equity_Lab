@@ -1033,9 +1033,56 @@ class ScreenerCloudConnector:
         try:
             for item in _SEED_UNIVERSAL_FUNDAMENTALS:
                 conn.execute(
-                    """INSERT OR REPLACE INTO company_fundamentals 
+                    """INSERT INTO company_fundamentals 
                        (symbol, company_name, market_cap, current_price, volume, high_52w, low_52w, roe_3yr, roe_latest, roce_3yr, roce_latest, opm_5yr, opm_latest, operating_profit, op_growth, pat_growth_3yr, pat_growth_latest, sales_growth_3yr, sales_growth_latest, eps_growth_3yr, eps_latest, cfo_3yr, net_block, net_block_3yr_back, net_block_preceding_year, cwip, cwip_preceding_year, cfo_last_year, net_profit_last_year, vol_1w_avg, vol_1m_avg, vol_1y_avg, piotroski_score, promoter_holding, pledged_pct, debt_to_equity, interest_coverage, peg_ratio, order_book, fii_holding, dii_holding, total_assets, dma_50, dma_200, shares_count, shares_count_10yr_back, updated_at)
-                       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                       ON CONFLICT(symbol) DO UPDATE SET
+                           company_name = EXCLUDED.company_name,
+                           market_cap = EXCLUDED.market_cap,
+                           current_price = EXCLUDED.current_price,
+                           volume = EXCLUDED.volume,
+                           high_52w = EXCLUDED.high_52w,
+                           low_52w = EXCLUDED.low_52w,
+                           roe_3yr = EXCLUDED.roe_3yr,
+                           roe_latest = EXCLUDED.roe_latest,
+                           roce_3yr = EXCLUDED.roce_3yr,
+                           roce_latest = EXCLUDED.roce_latest,
+                           opm_5yr = EXCLUDED.opm_5yr,
+                           opm_latest = EXCLUDED.opm_latest,
+                           operating_profit = EXCLUDED.operating_profit,
+                           op_growth = EXCLUDED.op_growth,
+                           pat_growth_3yr = EXCLUDED.pat_growth_3yr,
+                           pat_growth_latest = EXCLUDED.pat_growth_latest,
+                           sales_growth_3yr = EXCLUDED.sales_growth_3yr,
+                           sales_growth_latest = EXCLUDED.sales_growth_latest,
+                           eps_growth_3yr = EXCLUDED.eps_growth_3yr,
+                           eps_latest = EXCLUDED.eps_latest,
+                           cfo_3yr = EXCLUDED.cfo_3yr,
+                           net_block = EXCLUDED.net_block,
+                           net_block_3yr_back = EXCLUDED.net_block_3yr_back,
+                           net_block_preceding_year = EXCLUDED.net_block_preceding_year,
+                           cwip = EXCLUDED.cwip,
+                           cwip_preceding_year = EXCLUDED.cwip_preceding_year,
+                           cfo_last_year = EXCLUDED.cfo_last_year,
+                           net_profit_last_year = EXCLUDED.net_profit_last_year,
+                           vol_1w_avg = EXCLUDED.vol_1w_avg,
+                           vol_1m_avg = EXCLUDED.vol_1m_avg,
+                           vol_1y_avg = EXCLUDED.vol_1y_avg,
+                           piotroski_score = EXCLUDED.piotroski_score,
+                           promoter_holding = EXCLUDED.promoter_holding,
+                           pledged_pct = EXCLUDED.pledged_pct,
+                           debt_to_equity = EXCLUDED.debt_to_equity,
+                           interest_coverage = EXCLUDED.interest_coverage,
+                           peg_ratio = EXCLUDED.peg_ratio,
+                           order_book = EXCLUDED.order_book,
+                           fii_holding = EXCLUDED.fii_holding,
+                           dii_holding = EXCLUDED.dii_holding,
+                           total_assets = EXCLUDED.total_assets,
+                           dma_50 = EXCLUDED.dma_50,
+                           dma_200 = EXCLUDED.dma_200,
+                           shares_count = EXCLUDED.shares_count,
+                           shares_count_10yr_back = EXCLUDED.shares_count_10yr_back,
+                           updated_at = EXCLUDED.updated_at""",
                     (
                         item["symbol"],
                         item["company_name"],
@@ -1104,14 +1151,30 @@ class ScreenerCloudConnector:
 
     @staticmethod
     def get_company_fundamentals(symbol: str) -> Optional[Dict[str, Any]]:
-        """Fetch fundamental data for a single company symbol via fast indexed read-only query."""
+        """Fetch fundamental data for a single company symbol via fast indexed read-only query (alias-aware)."""
         conn = get_connection()
         try:
             norm = symbol.strip().upper()
             clean = norm.replace(".NS", "").replace(".BO", "")
+            candidates = [norm, clean, f"{clean}.NS", f"{clean}.BO"]
+            try:
+                from app.services.research.security_master import SecurityMaster
+                rec = SecurityMaster.resolve_record(symbol)
+                if rec:
+                    for extra in (
+                        rec.yahoo_ticker,
+                        f"{rec.nse_symbol}.NS" if rec.nse_symbol else None,
+                        f"{rec.canonical_symbol}.NS" if rec.canonical_symbol else None,
+                        f"{rec.bse_code}.BO" if rec.bse_code else None,
+                    ):
+                        if extra and extra.upper() not in candidates:
+                            candidates.append(extra.upper())
+            except Exception:
+                pass
+            placeholders = ",".join("?" for _ in candidates)
             row = conn.execute(
-                "SELECT * FROM company_fundamentals WHERE UPPER(symbol) = ? OR UPPER(symbol) = ? OR UPPER(symbol) LIKE ? LIMIT 1",
-                (norm, clean, f"{clean}.%")
+                f"SELECT * FROM company_fundamentals WHERE UPPER(symbol) IN ({placeholders}) OR UPPER(symbol) LIKE ? LIMIT 1",
+                tuple(candidates) + (f"{clean}.%",),
             ).fetchone()
             return dict(row) if row else None
         finally:

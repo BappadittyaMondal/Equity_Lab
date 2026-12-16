@@ -64,7 +64,15 @@ def run_expectation_gap_engine(
 
     # 2. Market-Implied Growth Rate (Reverse DCF C9)
     c9_res = run_reverse_dcf_c9(norm_symbol, discount_rate=discount_rate, terminal_growth=terminal_growth)
-    market_implied_growth = float(c9_res.metrics.get("implied_growth_rate_pct", 0.0))
+    raw_mig = (
+        c9_res.metrics.get("implied_growth_rate_pct")
+        if hasattr(c9_res, "metrics") and isinstance(c9_res.metrics, dict)
+        else None
+    )
+    try:
+        market_implied_growth: Optional[float] = float(raw_mig) if raw_mig is not None else None
+    except (TypeError, ValueError):
+        market_implied_growth = None
 
     # 3. Internal Forecast Growth Rate Calculation
     financials = []
@@ -123,22 +131,23 @@ def run_expectation_gap_engine(
         # Fallback 1: Derived earnings yield baseline if P/E ratio is available
         internal_forecast_growth = round(min(50.0, max(5.0, 100.0 / pe)), 2)
         forecast_source = "Derived Earnings Yield Baseline (100 / PE)"
-    elif cmp is not None:
+    elif cmp is not None and market_implied_growth is not None:
         # Fallback 2: Market implied baseline
         internal_forecast_growth = round(market_implied_growth, 2)
         forecast_source = "Reverse DCF Market Implied Baseline"
 
     # 4. Data Insufficiency Handling
-    if cmp is None or pe is None or internal_forecast_growth is None:
+    if cmp is None or pe is None or market_implied_growth is None or internal_forecast_growth is None:
+        mig_display = f"{market_implied_growth:.2f}%" if market_implied_growth is not None else "UNAVAILABLE"
         evidence = [
-            "DATA_INSUFFICIENT: Live market quote or valid P/E ratio unavailable.",
-            f"Reverse DCF market-implied growth: {market_implied_growth}%.",
+            "DATA_INSUFFICIENT: Live market quote or valid P/E / Reverse DCF ratio unavailable.",
+            f"Reverse DCF market-implied growth: {mig_display}.",
             "Internal forecast growth calculation requires valid price and valuation metrics."
         ]
         return ExpectationGapResponse(
             symbol=norm_symbol,
             executed_at=retrieved_at,
-            market_implied_growth=market_implied_growth,
+            market_implied_growth=float(market_implied_growth) if market_implied_growth is not None else 0.0,
             internal_forecast_growth=0.0,
             expectation_gap=0.0,
             gap_classification="DATA_INSUFFICIENT",

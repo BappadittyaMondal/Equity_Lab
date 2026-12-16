@@ -77,47 +77,61 @@ FIELD_MAP: Dict[str, str] = {
     # 2. Growth Metrics
     "sales growth 3 years": "sales_growth_3yr",
     "sales growth 3years": "sales_growth_3yr",
-    "sales growth 5 years": "sales_growth_3yr",
-    "sales growth 5years": "sales_growth_3yr",
-    "sales growth 7 years": "sales_growth_3yr",
-    "sales growth 7years": "sales_growth_3yr",
-    "sales growth 10 years": "sales_growth_3yr",
-    "sales growth 10years": "sales_growth_3yr",
-    "sales growth 5 years median": "sales_growth_3yr",
-    "sales growth 10 years median": "sales_growth_3yr",
+    "sales growth 5 years": "sales_growth_5yr",
+    "sales growth 5years": "sales_growth_5yr",
+    "sales growth 7 years": "sales_growth_7yr",
+    "sales growth 7years": "sales_growth_7yr",
+    "sales growth 10 years": "sales_growth_10yr",
+    "sales growth 10years": "sales_growth_10yr",
+    "sales growth 5 years median": "sales_growth_5yr",
+    "sales growth 10 years median": "sales_growth_10yr",
     "profit growth 3 years": "pat_growth_3yr",
     "profit growth 3years": "pat_growth_3yr",
-    "profit growth 5 years": "pat_growth_3yr",
-    "profit growth 5years": "pat_growth_3yr",
-    "profit growth 7 years": "pat_growth_3yr",
-    "profit growth 7years": "pat_growth_3yr",
-    "profit growth 10 years": "pat_growth_3yr",
-    "profit growth 10years": "pat_growth_3yr",
+    "profit growth 5 years": "pat_growth_5yr",
+    "profit growth 5years": "pat_growth_5yr",
+    "profit growth 7 years": "pat_growth_7yr",
+    "profit growth 7years": "pat_growth_7yr",
+    "profit growth 10 years": "pat_growth_10yr",
+    "profit growth 10years": "pat_growth_10yr",
     "ebitda growth 3 years": "op_growth",
-    "ebitda growth 5 years": "op_growth",
-    "ebitda growth 7 years": "op_growth",
-    "ebitda growth 10 years": "op_growth",
+    "ebitda growth 5 years": "op_growth_5yr",
+    "ebitda growth 7 years": "op_growth_7yr",
+    "ebitda growth 10 years": "op_growth_10yr",
     "eps growth 3 years": "eps_growth_3yr",
     "eps growth 3years": "eps_growth_3yr",
-    "eps growth 5 years": "eps_growth_3yr",
-    "eps growth 5years": "eps_growth_3yr",
-    "eps growth 7 years": "eps_growth_3yr",
-    "eps growth 7years": "eps_growth_3yr",
-    "eps growth 10 years": "eps_growth_3yr",
-    "eps growth 10years": "eps_growth_3yr",
+    "eps growth 5 years": "eps_growth_5yr",
+    "eps growth 5years": "eps_growth_5yr",
+    "eps growth 7 years": "eps_growth_7yr",
+    "eps growth 7years": "eps_growth_7yr",
+    "eps growth 10 years": "eps_growth_10yr",
+    "eps growth 10years": "eps_growth_10yr",
     "operating profit growth": "op_growth",
 
     # 3. Profitability Metrics
     "average return on equity 3 years": "roe_3yr",
     "average return on equity 3years": "roe_3yr",
-    "average return on equity 5 years": "roe_3yr",
-    "average return on equity 7 years": "roe_3yr",
-    "average return on equity 10 years": "roe_3yr",
+    "average return on equity 5 years": "roe_5yr",
+    "average return on equity 5years": "roe_5yr",
+    "average return on equity 7 years": "roe_7yr",
+    "average return on equity 7years": "roe_7yr",
+    "average return on equity 10 years": "roe_10yr",
+    "average return on equity 10years": "roe_10yr",
     "average return on capital employed 3 years": "roce_3yr",
     "average return on capital employed 3years": "roce_3yr",
-    "average return on capital employed 5 years": "roce_3yr",
-    "average return on capital employed 7 years": "roce_3yr",
-    "average return on capital employed 10 years": "roce_3yr",
+    "average return on capital employed 5 years": "roce_5yr",
+    "average return on capital employed 5years": "roce_5yr",
+    "average return on capital employed 7 years": "roce_7yr",
+    "average return on capital employed 7years": "roce_7yr",
+    "average return on capital employed 10 years": "roce_10yr",
+    "average return on capital employed 10years": "roce_10yr",
+    "return on equity 5 years": "roe_5yr",
+    "return on equity 5years": "roe_5yr",
+    "return on equity 10 years": "roe_10yr",
+    "return on equity 10years": "roe_10yr",
+    "return on capital employed 5 years": "roce_5yr",
+    "return on capital employed 5years": "roce_5yr",
+    "return on capital employed 10 years": "roce_10yr",
+    "return on capital employed 10years": "roce_10yr",
     "return on equity 5 years growth": "roe_latest",
     "return on assets 3 years": "roe_3yr",
     "return on assets 5 years": "roe_3yr",
@@ -521,6 +535,35 @@ class CustomScreenerEngine:
                 return round(((cp - low) / low) * 100.0 * 0.7, 2)
             return 25.0
 
+        # Nominal GDP Hurdle (12% = ~7% real GDP + ~5% inflation benchmark for Compounder/SIP)
+        if m in ("nominal gdp hurdle", "nominal_gdp_hurdle_pass", "nominal gdp pass"):
+            sg = item.get("sales_growth_5yr")
+            if sg is None:
+                sg = item.get("sales_growth_3yr")
+            if sg is None:
+                sg = item.get("sales_growth_latest")
+            return 1.0 if (sg is not None and float(sg) >= 12.0) else 0.0
+
+        # Promoter Optimal Band (25.0% <= holding <= 74.9%: avoids weak skin-in-game <25% & PSU OFS supply >75%)
+        if m in ("promoter optimal band", "promoter_optimal_band"):
+            prom = item.get("promoter_holding")
+            if prom is None:
+                return 0.0
+            p = float(prom)
+            return 1.0 if (25.0 <= p <= 74.9) else 0.0
+
+        # Nifty Safety Tier (Opt-in compounder weighting: 3=Core Mega/N50 >=1L Cr, 2=N200 >=25k Cr, 1=N500 >=5k Cr, 0=<5k Cr)
+        if m in ("nifty safety tier", "nifty_safety_tier"):
+            raw_mcap = float(item.get("market_cap_cr") or item.get("market_cap") or 0.0)
+            mcap_cr = raw_mcap / 1e7 if raw_mcap > 5_000_000 else raw_mcap
+            if mcap_cr >= 100_000.0:
+                return 3.0
+            if mcap_cr >= 25_000.0:
+                return 2.0
+            if mcap_cr >= 5_000.0:
+                return 1.0
+            return 0.0
+
         # Relative Strength Index (14-day Wilder's RSI)
         if m in ("rsi", "rsi_14", "rsi 14", "relative strength index"):
             if "rsi_14" in item and item["rsi_14"] is not None:
@@ -570,10 +613,19 @@ class CustomScreenerEngine:
                     db_col = v
                     break
 
-        if db_col and db_col in item:
-            val = item.get(db_col)
-            if val is not None:
-                return float(val)
+        if db_col:
+            if db_col in item and item.get(db_col) is not None:
+                return float(item.get(db_col))
+            # Backward-compatible 3Y fallback ONLY when exact 5Y/7Y/10Y horizon field is unobserved in fixture/DB
+            for suffix in ("_5yr", "_7yr", "_10yr"):
+                if db_col.endswith(suffix):
+                    fallback_3y = db_col[:-len(suffix)] + "_3yr"
+                    if fallback_3y in item and item.get(fallback_3y) is not None:
+                        return float(item.get(fallback_3y))
+                    fallback_plain = db_col[:-len(suffix)]
+                    if fallback_plain in item and item.get(fallback_plain) is not None:
+                        return float(item.get(fallback_plain))
+                    break
 
         # Direct key lookup in item
         if t in item and item[t] is not None:
@@ -894,8 +946,17 @@ class CustomScreenerEngine:
             gate_res = evaluation.get("hard_risk_gate", {})
             passed_gate = gate_res.get("passed", False)
 
-            # Evaluate Intent-Adaptive Constraints
-            adaptive_eval = QueryAdaptiveConstraintEngine.evaluate_adaptive_constraints(effective_intent, full_data)
+            # Evaluate Intent-Adaptive Constraints (derive cfo_pat_ratio from raw DB columns when needed)
+            adaptive_input = dict(full_data)
+            if adaptive_input.get("cfo_pat_ratio") is None:
+                _cfo_v = adaptive_input.get("cfo_last_year")
+                _pat_v = adaptive_input.get("net_profit_last_year")
+                if _cfo_v is not None and _pat_v not in (None, 0, 0.0):
+                    try:
+                        adaptive_input["cfo_pat_ratio"] = round(float(_cfo_v) / float(_pat_v), 2)
+                    except (TypeError, ValueError, ZeroDivisionError):
+                        pass
+            adaptive_eval = QueryAdaptiveConstraintEngine.evaluate_adaptive_constraints(effective_intent, adaptive_input)
             if not adaptive_eval.get("passed", True):
                 passed_gate = False  # Vetoed under archetype non-negotiable gates
 

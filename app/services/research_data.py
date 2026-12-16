@@ -199,11 +199,11 @@ class ResearchDataStore:
                 symbol TEXT NOT NULL REFERENCES companies(symbol),
                 period_end TEXT NOT NULL,
                 promoter_pct REAL NOT NULL,
-                fii_pct REAL NOT NULL,
-                dii_pct REAL NOT NULL,
+                fii_pct REAL,
+                dii_pct REAL,
                 mutual_fund_pct REAL,
                 insurance_pct REAL,
-                public_pct REAL NOT NULL,
+                public_pct REAL,
                 aif_pct REAL,
                 promoter_pledge_pct REAL,
                 published_at TEXT NOT NULL,
@@ -280,11 +280,63 @@ class ResearchDataStore:
                 ingested_at TEXT NOT NULL
             )
             """,
-            "CREATE INDEX IF NOT EXISTS idx_bulk_deals_lookup ON bulk_block_deals(symbol, deal_date, published_at)"
+            "CREATE INDEX IF NOT EXISTS idx_bulk_deals_lookup ON bulk_block_deals(symbol, deal_date, published_at)",
+            f"""
+            CREATE TABLE IF NOT EXISTS smart_money_holdings (
+                id {auto_pk},
+                symbol TEXT NOT NULL REFERENCES companies(symbol),
+                quarter_end TEXT NOT NULL,
+                holder_name TEXT NOT NULL,
+                canonical_name TEXT,
+                tier TEXT NOT NULL DEFAULT 'UNCLASSIFIED',
+                holding_pct REAL NOT NULL,
+                shares_count INTEGER DEFAULT 0,
+                source_name TEXT NOT NULL,
+                published_at TEXT NOT NULL,
+                ingested_at TEXT NOT NULL,
+                UNIQUE(symbol, quarter_end, holder_name)
+            )
+            """,
+            "CREATE INDEX IF NOT EXISTS idx_smh_lookup ON smart_money_holdings(symbol, quarter_end, published_at)",
+            "CREATE INDEX IF NOT EXISTS idx_smh_entity ON smart_money_holdings(canonical_name, tier)"
         ]
         with self._connect() as conn:
             for stmt in ddl_statements:
                 conn.execute(stmt)
+            if not is_pg:
+                try:
+                    cols = conn.execute("PRAGMA table_info(ownership_snapshots)").fetchall()
+                    col_notnull = {c[1]: c[3] for c in cols}
+                    if col_notnull.get("fii_pct") == 1 or col_notnull.get("dii_pct") == 1 or col_notnull.get("public_pct") == 1:
+                        conn.execute("PRAGMA foreign_keys = OFF")
+                        conn.execute(
+                            """
+                            CREATE TABLE ownership_snapshots_migrated (
+                                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                                symbol TEXT NOT NULL REFERENCES companies(symbol),
+                                period_end TEXT NOT NULL,
+                                promoter_pct REAL NOT NULL,
+                                fii_pct REAL,
+                                dii_pct REAL,
+                                mutual_fund_pct REAL,
+                                insurance_pct REAL,
+                                public_pct REAL,
+                                aif_pct REAL,
+                                promoter_pledge_pct REAL,
+                                published_at TEXT NOT NULL,
+                                source_name TEXT NOT NULL,
+                                source_url TEXT NOT NULL,
+                                confidence REAL NOT NULL,
+                                ingested_at TEXT NOT NULL
+                            )
+                            """
+                        )
+                        conn.execute("INSERT INTO ownership_snapshots_migrated SELECT * FROM ownership_snapshots")
+                        conn.execute("DROP TABLE ownership_snapshots")
+                        conn.execute("ALTER TABLE ownership_snapshots_migrated RENAME TO ownership_snapshots")
+                        conn.execute("PRAGMA foreign_keys = ON")
+                except Exception:
+                    pass
         # Ensure universe discovery is seeded
         with self._connect() as conn:
             row = conn.execute("SELECT COUNT(*) FROM companies").fetchone()
@@ -322,8 +374,25 @@ class ResearchDataStore:
 
     def get_company(self, symbol: str) -> CompanyResponse:
         normalized = normalize_symbol(symbol)
+        candidates = [normalized]
+        try:
+            from app.services.research.security_master import SecurityMaster
+            rec = SecurityMaster.resolve_record(symbol)
+            if rec:
+                for extra in (
+                    rec.yahoo_ticker,
+                    f"{rec.nse_symbol}.NS" if rec.nse_symbol else None,
+                    f"{rec.nse_symbol}.BO" if rec.nse_symbol else None,
+                    f"{rec.bse_code}.BO" if rec.bse_code else None,
+                    f"{rec.canonical_symbol}.NS" if rec.canonical_symbol else None,
+                ):
+                    if extra and extra.upper() not in candidates:
+                        candidates.append(extra.upper())
+        except Exception:
+            pass
         with self._connect() as conn:
-            row = conn.execute("SELECT * FROM companies WHERE symbol = ?", (normalized,)).fetchone()
+            placeholders = ",".join("?" for _ in candidates)
+            row = conn.execute(f"SELECT * FROM companies WHERE symbol IN ({placeholders}) LIMIT 1", tuple(candidates)).fetchone()
         if row is None:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"No research-data company record for '{normalized}'.")
         return CompanyResponse(
@@ -351,22 +420,49 @@ class ResearchDataStore:
         symbol = normalize_symbol(request.symbol)
         self.get_company(symbol)
         now = _utc_now().isoformat()
+        pe_iso = request.period_end.isoformat()
+        pub_iso = _as_utc(request.published_at).isoformat()
         with self._connect() as conn:
-            cursor = conn.execute(
+            existing = conn.execute(
                 """
-                INSERT INTO financial_observations(
-                    symbol, metric, value, unit, currency, period_end, period_type, statement_scope,
-                    published_at, source_name, source_url, source_reference, confidence, notes, ingested_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                SELECT id FROM financial_observations
+                WHERE symbol = ? AND metric = ? AND period_end = ? AND period_type = ? AND statement_scope = ?
+                  AND (published_at = ? OR ABS(value - ?) < 1e-6)
+                ORDER BY id DESC LIMIT 1
                 """,
-                (
-                    symbol, request.metric, request.value, request.unit, request.currency,
-                    request.period_end.isoformat(), request.period_type, request.statement_scope,
-                    _as_utc(request.published_at).isoformat(), request.source_name, str(request.source_url),
-                    request.source_reference, request.confidence, request.notes, now,
-                ),
-            )
-            observation_id = cursor.lastrowid
+                (symbol, request.metric, pe_iso, request.period_type, request.statement_scope, pub_iso, float(request.value)),
+            ).fetchone()
+            if existing:
+                observation_id = existing["id"]
+                conn.execute(
+                    """
+                    UPDATE financial_observations
+                    SET value = ?, unit = ?, currency = ?, published_at = ?, source_name = ?,
+                        source_url = ?, source_reference = ?, confidence = ?, notes = ?, ingested_at = ?
+                    WHERE id = ?
+                    """,
+                    (
+                        request.value, request.unit, request.currency, pub_iso,
+                        request.source_name, str(request.source_url), request.source_reference,
+                        request.confidence, request.notes, now, observation_id,
+                    ),
+                )
+            else:
+                cursor = conn.execute(
+                    """
+                    INSERT INTO financial_observations(
+                        symbol, metric, value, unit, currency, period_end, period_type, statement_scope,
+                        published_at, source_name, source_url, source_reference, confidence, notes, ingested_at
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        symbol, request.metric, request.value, request.unit, request.currency,
+                        pe_iso, request.period_type, request.statement_scope,
+                        pub_iso, request.source_name, str(request.source_url),
+                        request.source_reference, request.confidence, request.notes, now,
+                    ),
+                )
+                observation_id = cursor.lastrowid
         if not request.source_tier:
             request.source_tier = get_source_tier(request.source_name, request.confidence)
         return FinancialObservationResponse(id=observation_id, ingested_at=_parse_datetime(now), **request.model_dump())
@@ -436,8 +532,7 @@ class ResearchDataStore:
                 request = OwnershipSnapshotIn(**request)
             except Exception as exc:
                 raise HTTPException(status_code=400, detail=f"Invalid ownership snapshot fields: {exc}")
-        symbol = normalize_symbol(request.symbol)
-        self.get_company(symbol)
+        symbol = self.get_company(request.symbol).symbol
         now = _utc_now().isoformat()
         with self._connect() as conn:
             cursor = conn.execute(
@@ -550,6 +645,21 @@ class ResearchDataStore:
                 (company.symbol, cutoff),
             ).fetchall()
 
+        # Deduplicate exact duplicate rows per (metric, period_end, period_type, statement_scope, published_at, value)
+        # while preserving distinct append-only point-in-time revisions/restatements.
+        dedup_fin_map = {}
+        for row in financial_rows:
+            k = (
+                row["metric"],
+                row["period_end"],
+                row["period_type"],
+                row["statement_scope"],
+                row["published_at"],
+                round(float(row["value"]), 6),
+            )
+            dedup_fin_map[k] = row
+        dedup_financial_rows = sorted(dedup_fin_map.values(), key=lambda r: (r["period_end"], r["published_at"], r["id"]))
+
         financials = [
             FinancialObservationResponse(
                 id=row["id"], symbol=row["symbol"], metric=row["metric"], value=row["value"], unit=row["unit"],
@@ -558,7 +668,7 @@ class ResearchDataStore:
                 source_name=row["source_name"], source_url=row["source_url"], source_reference=row["source_reference"],
                 confidence=row["confidence"], source_tier=get_source_tier(row["source_name"], row["confidence"]),
                 notes=row["notes"], ingested_at=_parse_datetime(row["ingested_at"]),
-            ) for row in financial_rows
+            ) for row in dedup_financial_rows
         ]
         events = [
             BusinessEventResponse(
@@ -670,8 +780,7 @@ class ResearchDataStore:
 
     def add_bulk_deal(self, deal: Dict[str, Any]) -> Dict[str, Any]:
         """Ingests a single bulk/block deal record into point-in-time storage."""
-        symbol = normalize_symbol(deal["symbol"])
-        self.get_company(symbol)
+        symbol = self.get_company(deal["symbol"]).symbol
         now = _utc_now().isoformat()
 
         deal_date = str(deal.get("deal_date") or now[:10])
@@ -695,8 +804,25 @@ class ResearchDataStore:
         pub_at = _as_utc(datetime.fromisoformat(str(raw_pub)) if raw_pub else _utc_now()).isoformat()
         src_name = str(deal.get("source_name") or "BSE_NSE_EXCHANGE_DISCLOSURE")
         conf = float(deal.get("confidence") or 0.95)
+        deduplicate = bool(deal.get("deduplicate", True))
 
         with self._connect() as conn:
+            if deduplicate:
+                existing = conn.execute(
+                    """
+                    SELECT * FROM bulk_block_deals
+                    WHERE symbol = ? AND deal_date = ? AND deal_type = ?
+                      AND UPPER(client_name) = UPPER(?) AND transaction_type = ?
+                      AND ABS(quantity - ?) <= 1.0 AND ABS(trade_price - ?) <= 0.05
+                    LIMIT 1
+                    """,
+                    (symbol, deal_date, deal_type, client_name, tx_type, qty, price),
+                ).fetchone()
+                if existing is not None:
+                    ex = dict(existing)
+                    ex["is_smart_money"] = bool(ex.get("is_smart_money"))
+                    ex["deduplicated"] = True
+                    return ex
             cursor = conn.execute(
                 """
                 INSERT INTO bulk_block_deals(
@@ -749,6 +875,214 @@ class ResearchDataStore:
                 ORDER BY deal_date DESC, id DESC LIMIT ?
                 """,
                 (norm_symbol, cutoff_iso, limit)
+            ).fetchall()
+        return [dict(r) for r in rows]
+
+    def get_latest_bulk_deals_feed(
+        self,
+        smart_money_only: bool = False,
+        transaction_type: Optional[str] = None,
+        entity: Optional[str] = None,
+        symbol: Optional[str] = None,
+        as_of: Optional[Union[datetime, str]] = None,
+        limit: int = 100,
+    ) -> List[Dict[str, Any]]:
+        """Query live persisted bulk/block/MF/SAST smart-money deals across the universe."""
+        if isinstance(as_of, str):
+            cutoff_iso = _as_utc(_parse_datetime(as_of.replace("Z", "+00:00"))).isoformat()
+        elif isinstance(as_of, datetime):
+            cutoff_iso = _as_utc(as_of).isoformat()
+        else:
+            cutoff_iso = _utc_now().isoformat()
+
+        clauses = ["published_at <= ?"]
+        params: List[Any] = [cutoff_iso]
+        if smart_money_only:
+            clauses.append("is_smart_money = 1")
+        if transaction_type and transaction_type.upper() != "ALL":
+            clauses.append("UPPER(transaction_type) = ?")
+            params.append(transaction_type.upper().strip())
+        if entity:
+            clauses.append("UPPER(smart_money_entity) = ?")
+            params.append(entity.upper().strip())
+        if symbol:
+            clauses.append("symbol = ?")
+            params.append(normalize_symbol(symbol))
+        params.append(limit)
+        sql = f"SELECT * FROM bulk_block_deals WHERE {' AND '.join(clauses)} ORDER BY deal_date DESC, id DESC LIMIT ?"
+        with self._connect() as conn:
+            rows = conn.execute(sql, tuple(params)).fetchall()
+        return [dict(r) for r in rows]
+
+    def upsert_ownership_snapshot(self, request: Any) -> OwnershipSnapshotResponse:
+        """Idempotently store an ownership snapshot keyed by (symbol, period_end, source_name)."""
+        if isinstance(request, dict):
+            request = OwnershipSnapshotIn(**request)
+        symbol = self.get_company(request.symbol).symbol
+        period_str = request.period_end.isoformat()
+        with self._connect() as conn:
+            row = conn.execute(
+                "SELECT * FROM ownership_snapshots WHERE symbol = ? AND period_end = ? AND source_name = ? LIMIT 1",
+                (symbol, period_str, request.source_name),
+            ).fetchone()
+            if row is not None:
+                now = _utc_now().isoformat()
+                conn.execute(
+                    """
+                    UPDATE ownership_snapshots
+                    SET promoter_pct=?, fii_pct=?, dii_pct=?, mutual_fund_pct=?, insurance_pct=?,
+                        public_pct=?, aif_pct=?, promoter_pledge_pct=?, published_at=?, source_url=?, confidence=?, ingested_at=?
+                    WHERE id=?
+                    """,
+                    (
+                        request.promoter_pct, request.fii_pct, request.dii_pct, request.mutual_fund_pct,
+                        request.insurance_pct, request.public_pct, request.aif_pct, request.promoter_pledge_pct,
+                        _as_utc(request.published_at).isoformat(), str(request.source_url), request.confidence, now, row["id"],
+                    ),
+                )
+                return OwnershipSnapshotResponse(id=row["id"], ingested_at=_parse_datetime(now), **request.model_dump())
+        return self.add_ownership_snapshot(request)
+
+    def get_ownership_snapshots(
+        self, symbol: str, as_of: Optional[Union[datetime, str]] = None, limit: int = 8
+    ) -> List[Dict[str, Any]]:
+        """Retrieve point-in-time quarterly ownership snapshots newest first."""
+        norm_symbol = normalize_symbol(symbol)
+        if isinstance(as_of, str):
+            cutoff_iso = _as_utc(_parse_datetime(as_of.replace("Z", "+00:00"))).isoformat()
+        elif isinstance(as_of, datetime):
+            cutoff_iso = _as_utc(as_of).isoformat()
+        else:
+            cutoff_iso = _utc_now().isoformat()
+        with self._connect() as conn:
+            rows = conn.execute(
+                """
+                SELECT * FROM ownership_snapshots
+                WHERE symbol = ? AND published_at <= ?
+                ORDER BY period_end DESC, published_at DESC, id DESC LIMIT ?
+                """,
+                (norm_symbol, cutoff_iso, limit),
+            ).fetchall()
+        return [dict(r) for r in rows]
+
+    def upsert_smart_money_holding(self, record: Dict[str, Any]) -> Dict[str, Any]:
+        """Store or update a quarterly public >1% / institutional shareholder disclosure."""
+        symbol = self.get_company(record["symbol"]).symbol
+        quarter_end = str(record["quarter_end"])[:10]
+        holder_name = str(record["holder_name"]).strip()
+        canonical_name = record.get("canonical_name")
+        tier = str(record.get("tier") or "UNCLASSIFIED")
+        holding_pct = float(record.get("holding_pct") or 0.0)
+        shares_count = int(record.get("shares_count") or 0)
+        source_name = str(record.get("source_name") or "NSE_XBRL_SHP")
+        raw_pub = record.get("published_at")
+        pub_at = _as_utc(_parse_datetime(str(raw_pub)) if raw_pub else _utc_now()).isoformat()
+        now = _utc_now().isoformat()
+        with self._connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO smart_money_holdings(
+                    symbol, quarter_end, holder_name, canonical_name, tier,
+                    holding_pct, shares_count, source_name, published_at, ingested_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(symbol, quarter_end, holder_name) DO UPDATE SET
+                    canonical_name=excluded.canonical_name,
+                    tier=excluded.tier,
+                    holding_pct=excluded.holding_pct,
+                    shares_count=excluded.shares_count,
+                    source_name=excluded.source_name,
+                    published_at=excluded.published_at,
+                    ingested_at=excluded.ingested_at
+                """,
+                (symbol, quarter_end, holder_name, canonical_name, tier, holding_pct, shares_count, source_name, pub_at, now),
+            )
+        return {
+            "symbol": symbol,
+            "quarter_end": quarter_end,
+            "holder_name": holder_name,
+            "canonical_name": canonical_name,
+            "tier": tier,
+            "holding_pct": holding_pct,
+            "shares_count": shares_count,
+        }
+
+    def get_smart_money_holdings_quarters(
+        self, symbol: str, as_of: Optional[Union[datetime, str]] = None
+    ) -> Dict[str, Any]:
+        """Return latest and prior quarter named holder disclosures with PIT enforcement."""
+        norm_symbol = normalize_symbol(symbol)
+        if isinstance(as_of, str):
+            cutoff_iso = _as_utc(_parse_datetime(as_of.replace("Z", "+00:00"))).isoformat()
+        elif isinstance(as_of, datetime):
+            cutoff_iso = _as_utc(as_of).isoformat()
+        else:
+            cutoff_iso = _utc_now().isoformat()
+        with self._connect() as conn:
+            q_rows = conn.execute(
+                """
+                SELECT DISTINCT quarter_end FROM smart_money_holdings
+                WHERE symbol = ? AND published_at <= ?
+                ORDER BY quarter_end DESC LIMIT 2
+                """,
+                (norm_symbol, cutoff_iso),
+            ).fetchall()
+            quarters = [r["quarter_end"] for r in q_rows]
+            curr_holders: List[Dict[str, Any]] = []
+            hist_holders: List[Dict[str, Any]] = []
+            if len(quarters) >= 1:
+                c_rows = conn.execute(
+                    "SELECT * FROM smart_money_holdings WHERE symbol = ? AND quarter_end = ? AND published_at <= ?",
+                    (norm_symbol, quarters[0], cutoff_iso),
+                ).fetchall()
+                curr_holders = [
+                    {
+                        "holder_name": r["holder_name"],
+                        "holding_pct": r["holding_pct"],
+                        "shares_held": r["shares_count"],
+                        "quarter": r["quarter_end"],
+                        "canonical_name": r["canonical_name"],
+                        "tier": r["tier"],
+                    }
+                    for r in c_rows
+                ]
+            if len(quarters) >= 2:
+                h_rows = conn.execute(
+                    "SELECT * FROM smart_money_holdings WHERE symbol = ? AND quarter_end = ? AND published_at <= ?",
+                    (norm_symbol, quarters[1], cutoff_iso),
+                ).fetchall()
+                hist_holders = [
+                    {
+                        "holder_name": r["holder_name"],
+                        "holding_pct": r["holding_pct"],
+                        "shares_held": r["shares_count"],
+                        "quarter": r["quarter_end"],
+                        "canonical_name": r["canonical_name"],
+                        "tier": r["tier"],
+                    }
+                    for r in h_rows
+                ]
+        return {
+            "latest_quarter": quarters[0] if len(quarters) >= 1 else None,
+            "prior_quarter": quarters[1] if len(quarters) >= 2 else None,
+            "current_holders": curr_holders,
+            "historical_holders": hist_holders,
+        }
+
+    def get_corporate_actions(
+        self, symbol: str, as_of: Optional[Union[datetime, str]] = None
+    ) -> List[Dict[str, Any]]:
+        """Retrieve stored splits, bonuses, and dividends with PIT enforcement."""
+        norm_symbol = normalize_symbol(symbol)
+        if isinstance(as_of, str):
+            cutoff_iso = _as_utc(_parse_datetime(as_of.replace("Z", "+00:00"))).isoformat()
+        elif isinstance(as_of, datetime):
+            cutoff_iso = _as_utc(as_of).isoformat()
+        else:
+            cutoff_iso = _utc_now().isoformat()
+        with self._connect() as conn:
+            rows = conn.execute(
+                "SELECT * FROM corporate_actions WHERE symbol = ? AND announced_at <= ? ORDER BY ex_date ASC",
+                (norm_symbol, cutoff_iso),
             ).fetchall()
         return [dict(r) for r in rows]
 

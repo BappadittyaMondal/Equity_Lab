@@ -22,6 +22,10 @@ class ConcallEarningsTriage:
         exceptional_items_detected: Optional[List[str]] = None,
         revenue_growth_yoy_pct: float = 15.0,
         concall_capex_guidance_positive: bool = True,
+        full_year_guidance_yoy_pct: Optional[float] = None,
+        h1_actual_yoy_pct: Optional[float] = None,
+        trailing_pe: Optional[float] = None,
+        standalone_pat_growth_yoy_pct: Optional[float] = None,
     ) -> Dict[str, Any]:
         """Classify quarterly earnings reaction into genuine degradation vs. panic arbitrage opportunity."""
         exceptional_items = exceptional_items_detected or []
@@ -43,6 +47,15 @@ class ConcallEarningsTriage:
                 f"but core EBITDA margin expanded by {ebitda_margin_bps_change:+.0f} bps and order inflows surged {order_inflow_growth_yoy_pct:+.1f}%. "
                 "The selloff represents transient noise masking underlying structural operating leverage."
             )
+        elif headline_pat_growth_yoy_pct >= 0.0 and has_one_offs and ebitda_margin_bps_change <= -50.0:
+            classification = "ARTIFICIAL_ONE_OFF_PAT_INFLATION"
+            action = "DISCOUNT_NON_RECURRING_GAIN_AUDIT_CORE"
+            is_panic_overdone = False
+            confidence_score = 90.0
+            thesis = (
+                f"Headline PAT growth ({headline_pat_growth_yoy_pct:+.1f}%) is artificially supported by non-recurring items "
+                f"({', '.join(exceptional_items)}), while core EBITDA margin compressed by {ebitda_margin_bps_change:.0f} bps."
+            )
         elif headline_pat_growth_yoy_pct >= 15.0 and ebitda_margin_bps_change >= 0.0:
             classification = "CLEAN_OPERATING_BEAT"
             action = "MAINTAIN_OR_ADD"
@@ -62,6 +75,24 @@ class ConcallEarningsTriage:
             confidence_score = 70.0
             thesis = "Mixed operational results without clear asymmetric distortion."
 
+        h2_runrate_audit = (
+            ConcallEarningsTriage.evaluate_implied_h2_runrate(
+                full_year_guidance_yoy_pct=full_year_guidance_yoy_pct,
+                h1_actual_yoy_pct=h1_actual_yoy_pct,
+                trailing_pe=trailing_pe,
+            )
+            if full_year_guidance_yoy_pct is not None and h1_actual_yoy_pct is not None
+            else None
+        )
+        consol_vs_sa_audit = (
+            ConcallEarningsTriage.audit_consol_vs_standalone(
+                standalone_pat_yoy_pct=standalone_pat_growth_yoy_pct,
+                consol_pat_yoy_pct=headline_pat_growth_yoy_pct,
+            )
+            if standalone_pat_growth_yoy_pct is not None
+            else None
+        )
+
         return {
             "symbol": symbol.upper(),
             "classification": classification,
@@ -69,6 +100,8 @@ class ConcallEarningsTriage:
             "is_panic_overdone": is_panic_overdone,
             "confidence_score": confidence_score,
             "thesis": thesis,
+            "h2_runrate_audit": h2_runrate_audit,
+            "consol_vs_standalone_audit": consol_vs_sa_audit,
             "metrics": {
                 "headline_pat_growth_yoy_pct": headline_pat_growth_yoy_pct,
                 "ebitda_margin_bps_change": ebitda_margin_bps_change,
@@ -77,4 +110,39 @@ class ConcallEarningsTriage:
                 "exceptional_items": exceptional_items,
                 "concall_capex_guidance_positive": concall_capex_guidance_positive,
             },
+        }
+
+    @staticmethod
+    def evaluate_implied_h2_runrate(
+        full_year_guidance_yoy_pct: float,
+        h1_actual_yoy_pct: float,
+        trailing_pe: Optional[float] = None,
+    ) -> Dict[str, Any]:
+        """Compute implied H2 YoY growth required to meet full-year management guidance."""
+        implied_h2 = round((2.0 * float(full_year_guidance_yoy_pct)) - float(h1_actual_yoy_pct), 2)
+        gap_acceleration = round(implied_h2 - float(h1_actual_yoy_pct), 2)
+        execution_cliff = bool(
+            gap_acceleration >= 25.0
+            or (implied_h2 >= 45.0 and (trailing_pe or 0.0) >= 60.0)
+        )
+        return {
+            "full_year_guidance_yoy_pct": full_year_guidance_yoy_pct,
+            "h1_actual_yoy_pct": h1_actual_yoy_pct,
+            "implied_h2_required_yoy_pct": implied_h2,
+            "h2_minus_h1_acceleration_pct": gap_acceleration,
+            "execution_cliff_risk": execution_cliff,
+        }
+
+    @staticmethod
+    def audit_consol_vs_standalone(
+        standalone_pat_yoy_pct: float,
+        consol_pat_yoy_pct: float,
+    ) -> Dict[str, Any]:
+        """Flag sharp Consolidated vs Standalone profit divergence masking subsidiary drag."""
+        div = round(float(standalone_pat_yoy_pct) - float(consol_pat_yoy_pct), 2)
+        return {
+            "standalone_pat_yoy_pct": standalone_pat_yoy_pct,
+            "consol_pat_yoy_pct": consol_pat_yoy_pct,
+            "sa_minus_consol_pct": div,
+            "subsidiary_drag_detected": div >= 15.0,
         }

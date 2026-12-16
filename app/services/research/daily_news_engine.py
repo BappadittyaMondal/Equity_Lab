@@ -12,6 +12,7 @@ Zero conflict: entirely new module. No existing engine modification.
 
 import json
 import logging
+import os
 import re
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
@@ -28,22 +29,38 @@ logger = logging.getLogger(__name__)
 # ─────────────────────────────────────────────────────────────────────────────
 
 RSS_SOURCES = [
-    # ── Tier 1: Primary Exchange & Global Wires (Weight: 1.00) ──────────────
+    # ── Tier 1: Primary Exchange, Regulators & Global Wires (Weight: 1.00) ────
     {
         "name": "BSE_Corp_Announcements",
-        "url": "https://www.bseindia.com/data/xml/corporate_announcements.xml",
+        "url": "https://www.bseindia.com/data/xml/announcements.xml",
         "category": "REGULATORY",
         "tier": 1,
         "authority_weight": 1.00,
-        "description": "SEBI LODR regulatory disclosures & official corporate filings",
+        "description": "SEBI LODR regulatory disclosures & official BSE corporate filings",
+    },
+    {
+        "name": "SEBI_Regulatory_Feed",
+        "url": "https://www.sebi.gov.in/sebirss.xml",
+        "category": "REGULATORY",
+        "tier": 1,
+        "authority_weight": 1.00,
+        "description": "Official SEBI orders, circulars, and regulatory directives",
+    },
+    {
+        "name": "RBI_Monetary_Press",
+        "url": "https://www.rbi.org.in/pressreleases_rss.xml",
+        "category": "MACRO_POLICY",
+        "tier": 1,
+        "authority_weight": 1.00,
+        "description": "Official Reserve Bank of India monetary policy and banking directions",
     },
     {
         "name": "Reuters_India",
-        "url": "https://www.reutersagency.com/feed/?taxonomy=markets&post_type=best",
+        "url": "https://news.google.com/rss/search?q=site:reuters.com+India+markets+OR+economy&hl=en-IN&gl=IN&ceid=IN:en",
         "category": "GLOBAL_WIRE",
         "tier": 1,
         "authority_weight": 1.00,
-        "description": "Global wire service; objective reporting on M&A, GDP, and FII flows (Rank #15)",
+        "description": "Global wire service coverage on Indian M&A, GDP, and FII flows",
     },
 
     # ── Tier 2: Premier Institutional Financial Dailies (Weight: 0.90) ──────
@@ -53,7 +70,7 @@ RSS_SOURCES = [
         "category": "BUSINESS_DAILY",
         "tier": 2,
         "authority_weight": 0.90,
-        "description": "Top-ranked financial daily; corporate announcements & RBI policy (Rank #2)",
+        "description": "Top-ranked financial daily; corporate announcements & RBI policy",
     },
     {
         "name": "Livemint_Markets",
@@ -61,7 +78,7 @@ RSS_SOURCES = [
         "category": "BUSINESS_DAILY",
         "tier": 2,
         "authority_weight": 0.90,
-        "description": "Sharp macroeconomic analysis and clean data journalism (Rank #3)",
+        "description": "Sharp macroeconomic analysis and clean data journalism",
     },
     {
         "name": "Business_Standard",
@@ -69,41 +86,41 @@ RSS_SOURCES = [
         "category": "BUSINESS_DAILY",
         "tier": 2,
         "authority_weight": 0.90,
-        "description": "High editorial authority; banking, capex, and corporate commentary (Rank #4)",
+        "description": "High editorial authority; banking, capex, and corporate commentary",
     },
     {
         "name": "NDTV_Profit",
-        "url": "https://www.ndtvprofit.com/rss/feed",
+        "url": "https://news.google.com/rss/search?q=site:ndtvprofit.com+markets+OR+stocks&hl=en-IN&gl=IN&ceid=IN:en",
         "category": "BROADCAST_DIGITAL",
         "tier": 2,
         "authority_weight": 0.90,
-        "description": "Formerly BloombergQuint; institutional-grade equity research (Rank #7)",
+        "description": "Institutional-grade Indian equity research & markets news",
     },
     {
         "name": "The_Financial_Express",
-        "url": "https://www.financialexpress.com/market/feed/",
+        "url": "https://news.google.com/rss/search?q=site:financialexpress.com+market+OR+economy&hl=en-IN&gl=IN&ceid=IN:en",
         "category": "BUSINESS_DAILY",
         "tier": 2,
         "authority_weight": 0.85,
-        "description": "Public policy, banking sector health, and Union Budgets (Rank #6)",
+        "description": "Public policy, banking sector health, and Union Budgets",
     },
 
     # ── Tier 3: Real-Time Market Broadcast & Concalls (Weight: 0.85) ────────
     {
         "name": "CNBC_TV18",
-        "url": "https://www.cnbctv18.com/commonfeeds/v1/cns/rss/market.xml",
+        "url": "https://news.google.com/rss/search?q=site:cnbctv18.com+markets+OR+stocks&hl=en-IN&gl=IN&ceid=IN:en",
         "category": "BROADCAST_DIGITAL",
         "tier": 3,
         "authority_weight": 0.85,
-        "description": "Live brokerage calls, management interviews, and intraday triggers (Rank #5)",
+        "description": "Brokerage calls, management commentary, and market triggers",
     },
     {
         "name": "ET_Now",
-        "url": "https://www.timesnownews.com/et-now/rss",
+        "url": "https://news.google.com/rss/search?q=site:etnownews.com+stocks+OR+markets&hl=en-IN&gl=IN&ceid=IN:en",
         "category": "BROADCAST_DIGITAL",
         "tier": 3,
         "authority_weight": 0.85,
-        "description": "Times Network business channel; tracks live earnings & global cues (Rank #12)",
+        "description": "Times Network business channel; tracks earnings & global cues",
     },
 
     # ── Tier 4: Market Portals & Aggregators (Weight: 0.80) ──────────────────
@@ -113,15 +130,15 @@ RSS_SOURCES = [
         "category": "MARKET_PORTAL",
         "tier": 4,
         "authority_weight": 0.85,
-        "description": "Highest-traffic Indian investing site; NSE/BSE real-time news (Rank #1)",
+        "description": "Indian investing market reports & NSE/BSE real-time news",
     },
     {
         "name": "Pulse_by_Zerodha",
-        "url": "https://pulse.zerodha.com/feed",
+        "url": "https://news.google.com/rss/search?q=stock+market+India+OR+NSE+OR+SEBI&hl=en-IN&gl=IN&ceid=IN:en",
         "category": "AGGREGATOR",
         "tier": 4,
         "authority_weight": 0.85,
-        "description": "Curates and deduplicates breaking headlines from all business outlets (Rank #13)",
+        "description": "Aggregated Indian capital market and regulatory headlines",
     },
     {
         "name": "Investing_com_India",
@@ -129,7 +146,7 @@ RSS_SOURCES = [
         "category": "MARKET_DATA",
         "tier": 4,
         "authority_weight": 0.80,
-        "description": "Real-time Indian/global indices, commodities, and economic calendar (Rank #14)",
+        "description": "Indian/global indices, commodities, and economic calendar",
     },
     {
         "name": "The_Hindu_BusinessLine",
@@ -137,17 +154,17 @@ RSS_SOURCES = [
         "category": "BUSINESS_DAILY",
         "tier": 4,
         "authority_weight": 0.80,
-        "description": "Commodities, agriculture, logistics, and traditional manufacturing (Rank #11)",
+        "description": "Commodities, agriculture, logistics, and traditional manufacturing",
     },
 
     # ── Tier 5: Forensic & Whistleblower Watchdogs (Weight: 0.95 for Governance)
     {
         "name": "Moneylife",
-        "url": "https://www.moneylife.in/rss/articles.xml",
+        "url": "https://news.google.com/rss/search?q=site:moneylife.in+stocks+OR+SEBI&hl=en-IN&gl=IN&ceid=IN:en",
         "category": "FORENSIC_GOVERNANCE",
         "tier": 5,
         "authority_weight": 0.95,
-        "description": "Independent digital watchdog; investor protection & corporate scams (Rank #19)",
+        "description": "Independent watchdog; investor protection & corporate governance",
     },
     {
         "name": "Finshots",
@@ -155,41 +172,41 @@ RSS_SOURCES = [
         "category": "EXPLAINER",
         "tier": 5,
         "authority_weight": 0.75,
-        "description": "Daily newsletter breaking down complex financial/economic events (Rank #18)",
+        "description": "Daily newsletter breaking down complex financial/economic events",
     },
 
     # ── Tier 6: Dedicated Equity Research & Value Portals (Weight: 0.75) ─────
     {
         "name": "Dalal_Street_Journal_DSIJ",
-        "url": "https://www.dsij.in/rss/feed",
+        "url": "https://news.google.com/rss/search?q=site:dsij.in+stocks+OR+market&hl=en-IN&gl=IN&ceid=IN:en",
         "category": "EQUITY_RESEARCH",
         "tier": 6,
         "authority_weight": 0.75,
-        "description": "Mid-cap/small-cap analysis, IPO reviews, and corporate actions (Rank #17)",
+        "description": "Mid-cap/small-cap analysis, IPO reviews, and corporate actions",
     },
     {
         "name": "Equitymaster",
-        "url": "https://www.equitymaster.com/rss/daily-profit-hunter.xml",
+        "url": "https://news.google.com/rss/search?q=site:equitymaster.com+stocks+OR+market&hl=en-IN&gl=IN&ceid=IN:en",
         "category": "EQUITY_RESEARCH",
         "tier": 6,
         "authority_weight": 0.75,
-        "description": "Value investing views, daily market wrap-ups, and sector research (Rank #20)",
+        "description": "Value investing views, daily market wrap-ups, and sector research",
     },
     {
         "name": "Business_Today",
-        "url": "https://www.businesstoday.in/rssfeeds/1912952.cms",
+        "url": "https://news.google.com/rss/search?q=site:businesstoday.in+markets+OR+stocks&hl=en-IN&gl=IN&ceid=IN:en",
         "category": "BUSINESS_MAGAZINE",
         "tier": 6,
         "authority_weight": 0.75,
-        "description": "Corporate leadership, industry trends, and market summaries (Rank #8)",
+        "description": "Corporate leadership, industry trends, and market summaries",
     },
     {
         "name": "Businessworld",
-        "url": "https://www.businessworld.in/rss/corporate.xml",
+        "url": "https://news.google.com/rss/search?q=site:businessworld.in+economy+OR+markets&hl=en-IN&gl=IN&ceid=IN:en",
         "category": "BUSINESS_MAGAZINE",
         "tier": 6,
         "authority_weight": 0.70,
-        "description": "Corporate strategy, economic policy, startups, and market trends (Rank #16)",
+        "description": "Corporate strategy, economic policy, startups, and market trends",
     },
     {
         "name": "TradeBrains_All",
@@ -203,19 +220,19 @@ RSS_SOURCES = [
     # ── Tier 7: Retail & Broadcast Alerts (Weight: 0.50 - Strict Clickbait Filter)
     {
         "name": "Goodreturns",
-        "url": "https://www.goodreturns.in/rss/money-business-news-fb.xml",
+        "url": "https://news.google.com/rss/search?q=site:goodreturns.in+stock+market+OR+gold+OR+RBI&hl=en-IN&gl=IN&ceid=IN:en",
         "category": "RETAIL_FINANCE",
         "tier": 7,
         "authority_weight": 0.50,
-        "description": "Retail gold/silver rates, stock updates, and personal wealth (Rank #9)",
+        "description": "Retail gold/silver rates, stock updates, and personal wealth",
     },
     {
         "name": "Zee_Business",
-        "url": "https://www.zeebiz.com/market-news.xml",
+        "url": "https://news.google.com/rss/search?q=site:zeebiz.com+markets+OR+stocks&hl=en-IN&gl=IN&ceid=IN:en",
         "category": "RETAIL_BROADCAST",
         "tier": 7,
         "authority_weight": 0.50,
-        "description": "Bilingual stock recommendations, commodity trends, and alerts (Rank #10)",
+        "description": "Stock recommendations, commodity trends, and market alerts",
     },
 ]
 
@@ -362,22 +379,54 @@ CATALYST_TAXONOMY: Dict[str, Dict[str, Any]] = {
             "institutional exit", "promoter reduces stake",
         ],
     },
+    "MULTI_LEG_RPT_RESTRUCTURING": {
+        "description": "Complex multi-leg asset transfer + promoter buyout / related-party restructuring",
+        "investment_implication": "CRITICAL_GOVERNANCE_SCRUTINY",
+        "keywords": [
+            "scrap asset sale", "scrapped asset sale", "proxy advisor", "related party",
+            "asset transfer", "multi-leg deal", "restructuring deal", "open offer terms",
+            "minority shareholder backlash", "composite scheme",
+        ],
+    },
+    "SIN_TAX_PASSTHROUGH_LAG": {
+        "description": "Statutory GST/excise slab jump creating temporary OPM compression during staggered MRP pass-through",
+        "investment_implication": "CAUTION_MARGIN_PASSTHROUGH_LAG",
+        "keywords": [
+            "40% gst", "sin tax", "excise duty hike", "tobacco cess", "nccd hike",
+            "gst slab hike", "gst council tax", "mrp pass-through", "cigarette tax",
+        ],
+    },
 }
 
 
 def classify_catalyst_class(title: str) -> Optional[str]:
-    """Phase 198 NEW-C1: Classify a headline into one of 6 catalyst taxonomy classes.
+    """Phase 198 NEW-C1 + Phase 221 + Phase 227: Classify a headline into structural catalyst taxonomy classes.
 
-    Returns the catalyst_class string or None if no match.
-    Priority order: SOVEREIGN_ORDER_WIN > REGULATORY_SHOCK > PE_SECONDARY_EXIT >
-                    GLOBAL_TECH_JV > OPERATING_LEVERAGE_BLOWOUT > TECH_ECOSYSTEM_CERT
+    Enforces Reg 30(11) unconfirmed rumour/L1-bid precedence ahead of SOVEREIGN_ORDER_WIN and
+    Tier-1 MF/DII absorption override ahead of unconditional PE_SECONDARY_EXIT traps.
     """
     title_lower = title.lower()
+
+    # Check Tier-1 Reg 30(11) rumour/unconfirmed award precedence before SOVEREIGN_ORDER_WIN
+    unconfirmed_tokens = (
+        "not officially informed", "reg 30(11)", "regulation 30(11)", "media report",
+        "unconfirmed", "rumour", "rumor", "clarification sought", "l1 bidder", "lowest bidder",
+    )
+    is_signed_contract = any(t in title_lower for t in ("signed contract", "signed loa", "formal award", "work order received"))
+    if any(tok in title_lower for tok in unconfirmed_tokens) and not is_signed_contract:
+        return "UNCONFIRMED_L1_OR_RUMOUR_PENDING_AWARD"
+
+    # Tier-1 MF / DII block absorption override before PE_SECONDARY_EXIT penalty
+    dii_absorbers = ("sbi mutual fund", "uti mutual fund", "hdfc mutual fund", "icici pru", "helios", "whiteoak", "absorbed by mf", "dii absorbed")
+    if any(k in title_lower for k in CATALYST_TAXONOMY["PE_SECONDARY_EXIT"]["keywords"]) and any(d in title_lower for d in dii_absorbers):
+        return "PE_BLOCK_DII_ABSORBED"
 
     # Ordered priority matching
     priority_order = [
         "SOVEREIGN_ORDER_WIN",
         "REGULATORY_SHOCK",
+        "MULTI_LEG_RPT_RESTRUCTURING",
+        "SIN_TAX_PASSTHROUGH_LAG",
         "PE_SECONDARY_EXIT",
         "GLOBAL_TECH_JV",
         "OPERATING_LEVERAGE_BLOWOUT",
@@ -452,8 +501,8 @@ def compute_book_to_bill(order_book_cr: Optional[float], ttm_revenue_cr: Optiona
 # T6: News Ingestion & Impact Mapper
 # ─────────────────────────────────────────────────────────────────────────────
 
-def fetch_rss_headlines(source: Dict[str, str], timeout: int = 15) -> List[Dict[str, str]]:
-    """Fetch headlines from a single RSS source.
+def fetch_rss_headlines(source: Dict[str, str], timeout: int = 8) -> List[Dict[str, str]]:
+    """Fetch headlines from a single RSS source with XML ampersand sanitization.
 
     Returns list of dicts: [{title, link, published, source_name, category}]
     """
@@ -469,7 +518,9 @@ def fetch_rss_headlines(source: Dict[str, str], timeout: int = 15) -> List[Dict[
         with urlopen(req, timeout=timeout) as response:
             xml_data = response.read()
 
-        root = ET.fromstring(xml_data)
+        xml_text = xml_data.decode("utf-8", errors="replace")
+        xml_text = re.sub(r"&(?!amp;|lt;|gt;|quot;|apos;|#)", "&amp;", xml_text)
+        root = ET.fromstring(xml_text)
 
         # Handle both RSS 2.0 (<channel><item>) and Atom (<entry>) formats
         items = root.findall(".//item")
@@ -754,14 +805,26 @@ def classify_headline(title: str, item_financials: Optional[Dict[str, Any]] = No
 
 
 def generate_daily_digest(max_per_source: int = 15) -> Dict[str, Any]:
-    """Fetch from all RSS sources, classify, and assemble daily digest.
+    """Fetch from all RSS sources concurrently, classify, and assemble daily digest.
 
     Returns a structured digest dict ready for JSON serialization.
     """
+    import concurrent.futures
+
     all_headlines = []
-    for source in RSS_SOURCES:
-        headlines = fetch_rss_headlines(source)
-        all_headlines.extend(headlines[:max_per_source])
+    active_sources = []
+    failed_sources = []
+
+    def _fetch_one(src):
+        return src["name"], fetch_rss_headlines(src, timeout=8)
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+        for src_name, headlines in pool.map(_fetch_one, RSS_SOURCES):
+            if headlines:
+                active_sources.append(src_name)
+                all_headlines.extend(headlines[:max_per_source])
+            else:
+                failed_sources.append(src_name)
 
     classified = []
     for h in all_headlines:
@@ -779,14 +842,94 @@ def generate_daily_digest(max_per_source: int = 15) -> Dict[str, Any]:
     capsules = [h["news_capsule"] for h in classified if "news_capsule" in h]
     high_risk_hype = [h for h in classified if h.get("is_clickbait_hype")]
 
+    # Phase 227: Wire elibrary.sansad.in Parliamentary Committee Harvester non-blockingly when online
+    sansad_signals: Dict[str, Any] = {"status": "SKIPPED_OFFLINE", "records_fetched": 0}
+    if os.getenv("OFFLINE_TEST_MODE", "false").lower() != "true":
+        try:
+            from app.services.ingestion.sansad_committee_harvester import fetch_latest_committee_reports
+            sansad_signals = fetch_latest_committee_reports(rows=5, timeout=4)
+        except Exception as exc:
+            sansad_signals = {"status": "ERROR", "error": str(exc), "records_fetched": 0}
+
+    disruption_resolutions = pair_corporate_disruption_resolution([
+        {
+            "symbol": h.get("matched_symbol") or "",
+            "event_family": h.get("catalyst_class") or "GENERAL",
+            "status": (
+                "RESOLVED"
+                if any(k in str(h.get("title", "")).lower() for k in ("restart", "resumes", "resumption", "quashed", "dropped", "stay vacated"))
+                else "OPEN"
+            ),
+            "title": h.get("title", ""),
+        }
+        for h in classified
+        if any(k in str(h.get("title", "")).lower() for k in ("shutdown", "closure", "gst", "tax demand", "restart", "resumes", "resumption", "quashed", "penalty"))
+    ])
+    consortium_and_offer_audits: List[Dict[str, Any]] = []
+    news_smart_money_bridges: List[Dict[str, Any]] = []
+    for h in classified[:30]:
+        t_low = str(h.get("title", "")).lower()
+        if "consortium" in t_low and h.get("order_value_cr"):
+            consortium_and_offer_audits.append({
+                "title": h.get("title"),
+                "consortium_tenure": evaluate_consortium_tenure_order(
+                    total_order_cr=float(h["order_value_cr"]),
+                    consortium_share_pct=float(h.get("consortium_share_pct") or 50.0),
+                    execution_months=float(h.get("execution_months") or 12.0),
+                ),
+            })
+        elif "open offer" in t_low and h.get("open_offer_price"):
+            consortium_and_offer_audits.append({
+                "title": h.get("title"),
+                "deferred_open_offer": evaluate_deferred_open_offer(
+                    base_offer_price=float(h["open_offer_price"]),
+                    months_to_dps=float(h.get("months_to_dps") or 6.0),
+                ),
+            })
+        if h.get("catalyst_class") == "PE_BLOCK_DII_ABSORBED":
+            news_smart_money_bridges.append({
+                "symbol": h.get("resolved_ticker") or h.get("matched_symbol"),
+                "headline": h.get("title"),
+                "published": h.get("published"),
+                "catalyst_class": "PE_BLOCK_DII_ABSORBED",
+            })
+            # Persist priced institutional block absorption disclosures into bulk_block_deals when symbol+price+qty exist
+            sym_b = h.get("resolved_ticker") or h.get("matched_symbol")
+            buyer_b = h.get("buyer_name") or h.get("client_name")
+            qty_b = h.get("quantity")
+            px_b = h.get("trade_price")
+            if sym_b and buyer_b and qty_b and px_b:
+                try:
+                    from app.services.research_data import ResearchDataStore
+                    ResearchDataStore().add_bulk_deal({
+                        "symbol": sym_b,
+                        "deal_date": str(h.get("published") or "")[:10] or datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+                        "deal_type": "BLOCK",
+                        "client_name": str(buyer_b),
+                        "transaction_type": "BUY",
+                        "quantity": float(qty_b),
+                        "trade_price": float(px_b),
+                        "source_name": "NEWS_REG30_BRIDGE",
+                    })
+                except Exception:
+                    pass
+
     digest = {
         "date": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "total_headlines": len(classified),
         "sources_checked": len(RSS_SOURCES),
+        "sources_active": len(active_sources),
+        "sources_failed": len(failed_sources),
+        "sources_active_names": active_sources,
+        "sources_failed_names": failed_sources,
         "headlines": classified[:30],  # Top 30 most impactful
         "news_capsules": capsules[:10],  # Top 10 institutional capsules
         "high_risk_hype_count": len(high_risk_hype),
+        "disruption_resolution_pairs": disruption_resolutions,
+        "consortium_and_open_offer_audits": consortium_and_offer_audits,
+        "news_smart_money_bridges": news_smart_money_bridges,
+        "parliamentary_committee_signals": sansad_signals,
         "sector_summary": _compute_sector_summary(classified),
     }
 
@@ -928,6 +1071,10 @@ def feed_news_to_self_learning(
             target_entity_id = "GLOBAL_TECH_JV_PLI_MOAT"
         elif catalyst_class == "PE_SECONDARY_EXIT":
             target_entity_id = "PE_SECONDARY_BLOCK_EXIT_TRAP"
+        elif catalyst_class == "MULTI_LEG_RPT_RESTRUCTURING":
+            target_entity_id = "MULTI_LEG_RPT_GOVERNANCE_SCRUTINY"
+        elif catalyst_class == "SIN_TAX_PASSTHROUGH_LAG":
+            target_entity_id = "INDIRECT_TAX_MRP_PASSTHROUGH_LAG"
         elif tier == "TIER_1_MOMENTUM_CATALYST" and any(k in title.lower() for k in ["order", "contract", "bags", "wins", "awarded"]):
             target_entity_id = "REG30_MEGA_ORDER_CATALYST"
         elif any(k in title.lower() for k in ["pat jumps", "pat surges", "net profit", "results"]):
@@ -947,4 +1094,67 @@ def feed_news_to_self_learning(
                 logger.warning("Failed to learn news entity %s: %s", target_entity_id, e)
 
     return learned_records
+
+
+def pair_corporate_disruption_resolution(events: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Pair open disruption / tax-demand filings with Reg 30 restart or quashing notices."""
+    open_disruptions: Dict[tuple, Dict[str, Any]] = {}
+    paired: List[Dict[str, Any]] = []
+    for ev in events:
+        sym = str(ev.get("symbol") or "").upper()
+        etype = str(ev.get("event_family") or ev.get("type") or "").upper()
+        status = str(ev.get("status") or "OPEN").upper()
+        key = (sym, etype)
+        if status in ("CLOSED", "RESOLVED", "RESTARTED", "QUASHED", "DROPPED"):
+            prev = open_disruptions.pop(key, None)
+            paired.append({**ev, "state": "RESOLVED_POSITIVE_REVERSAL", "prior_open_event": prev})
+        else:
+            open_disruptions[key] = ev
+    for remaining in open_disruptions.values():
+        paired.append({**remaining, "state": "ACTIVE_OVERHANG"})
+    return paired
+
+
+def evaluate_consortium_tenure_order(
+    total_order_cr: float,
+    consortium_share_pct: float = 100.0,
+    execution_months: float = 12.0,
+) -> Dict[str, float]:
+    """Prorate gross order headline value by consortium stake (%) and contract execution tenure."""
+    share = max(0.0, min(100.0, float(consortium_share_pct))) / 100.0
+    years = max(1.0, float(execution_months) / 12.0)
+    attributable = round(float(total_order_cr) * share, 2)
+    annualized = round(attributable / years, 2)
+    return {
+        "gross_order_cr": round(float(total_order_cr), 2),
+        "consortium_share_pct": round(share * 100.0, 2),
+        "attributable_order_cr": attributable,
+        "execution_years": round(years, 2),
+        "annualized_revenue_runrate_cr": annualized,
+    }
+
+
+def evaluate_deferred_open_offer(
+    base_offer_price: float,
+    months_to_dps: float,
+    offer_size_pct: float = 26.0,
+    eligible_non_promoter_float_pct: float = 26.0,
+    cci_overlap_risk: bool = False,
+) -> Dict[str, Any]:
+    """SEBI SAST Reg 5(1) + Reg 13(4) + Reg 8(12) +10.00% p.a. simple interest deferred Open Offer engine."""
+    base = max(0.0, float(base_offer_price))
+    yrs = max(0.0, float(months_to_dps) / 12.0)
+    interest_accrued = round(base * 0.10 * yrs, 2)
+    effective_dps_price = round(base + interest_accrued, 2)
+    el_float = max(float(offer_size_pct), float(eligible_non_promoter_float_pct))
+    pro_rata_acceptance_pct = round(min(100.0, (float(offer_size_pct) / max(1e-6, el_float)) * 100.0), 2)
+    return {
+        "base_offer_price": base,
+        "reg8_12_annual_interest_rate_pct": 10.0,
+        "months_to_dps": months_to_dps,
+        "accrued_interest_inr": interest_accrued,
+        "accrued_dps_floor_inr": effective_dps_price,
+        "pro_rata_acceptance_pct": pro_rata_acceptance_pct,
+        "cci_antitrust_risk": "ELEVATED_HORIZONTAL_OVERLAP" if cci_overlap_risk else "LOW_NICHE_CLEAR",
+    }
 

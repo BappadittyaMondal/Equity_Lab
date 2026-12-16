@@ -10,11 +10,13 @@ from app.services.research.thesis_tracker import ThesisTracker, KillCondition
 from app.services.ml.champion_challenger import ChampionChallengerEvaluator
 
 
-def test_conformal_prediction_intervals():
+def test_conformal_prediction_intervals(monkeypatch, tmp_path):
+    from app.core.config import settings
+    monkeypatch.setattr(settings, "CONFORMAL_CACHE_PATH", str(tmp_path / "conformal_calibration_cache.json"), raising=False)
     y_true = np.array([0.10, 0.15, -0.05, 0.20, 0.08, 0.12, -0.02, 0.25])
     y_pred = np.array([0.08, 0.12,  0.00, 0.18, 0.10, 0.10,  0.02, 0.20])
 
-    cp = ConformalPredictor(alpha=0.10)
+    cp = ConformalPredictor(alpha=0.10, auto_load=False)
     cp.fit(y_true, y_pred, strata="SMALL_CAP")
 
     res = cp.predict_interval(point_estimate=0.15, strata="SMALL_CAP")

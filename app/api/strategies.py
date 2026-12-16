@@ -104,7 +104,88 @@ def run_multibagger_screener(
 ):
     """Executes Strategy E4: Multi-Factor Multibagger Intelligence & Screening Engine."""
     target_sym = symbol or "RELIANCE"
-    return evaluate_multibagger_score(symbol=target_sym, as_of=as_of)
+    res = evaluate_multibagger_score(symbol=target_sym, as_of=as_of)
+
+    # Honor explicit query filters and finder_type without changing core evaluate_multibagger_score() contract
+    if any(v is not None for v in (finder_type, min_cagr, min_roce, max_de)):
+        from app.services.research.intent_adaptive_engine import QueryAdaptiveConstraintEngine
+        from app.services.data_ingestion.screener_connector import ScreenerCloudConnector
+        from app.services.research_data import ResearchDataStore
+        from app.services.strategies.growth_market_gap import evaluate_growth_market_gap
+
+        fund = ScreenerCloudConnector.get_company_fundamentals(target_sym) if as_of is None else None
+        fund = fund or {}
+        if not fund:
+            try:
+                _, obs, _, _, _, _ = ResearchDataStore().get_timeline(target_sym, as_of=as_of)
+                for o in obs or []:
+                    m = str(getattr(o, "metric", "")).lower()
+                    v = getattr(o, "value", None)
+                    if v is not None:
+                        if m in ("roce", "roce_pct") and fund.get("roce_latest") is None:
+                            fund["roce_latest"] = float(v)
+                        elif m in ("debt_to_equity",) and fund.get("debt_to_equity") is None:
+                            fund["debt_to_equity"] = float(v)
+            except Exception:
+                pass
+
+        filter_failures: List[str] = []
+        sales_cagr = fund.get("sales_growth_3yr") or fund.get("sales_cagr_3y")
+        if sales_cagr is None:
+            try:
+                sales_cagr = evaluate_growth_market_gap(target_sym, as_of=as_of).sales_cagr_pct
+            except Exception:
+                sales_cagr = None
+        roce_val = fund.get("roce_annualized") or fund.get("roce_latest") or fund.get("roce_3yr")
+        de_val = fund.get("debt_to_equity")
+
+        if min_cagr is not None:
+            if sales_cagr is None or float(sales_cagr) < float(min_cagr):
+                filter_failures.append(f"Filter min_cagr>={min_cagr:.1f}% not met (observed: {sales_cagr if sales_cagr is not None else 'UNOBSERVED'}).")
+        if min_roce is not None:
+            if roce_val is None or float(roce_val) < float(min_roce):
+                filter_failures.append(f"Filter min_roce>={min_roce:.1f}% not met (observed: {roce_val if roce_val is not None else 'UNOBSERVED'}).")
+        if max_de is not None:
+            if de_val is None or float(de_val) > float(max_de):
+                filter_failures.append(f"Filter max_de<={max_de:.2f} not met (observed: {de_val if de_val is not None else 'UNOBSERVED'}).")
+
+        norm_finder = QueryAdaptiveConstraintEngine.normalize_intent_alias(finder_type) if finder_type else "MULTIBAGGER"
+        if finder_type:
+            constraint_payload = dict(fund)
+            if sales_cagr is not None and constraint_payload.get("sales_growth_3yr") is None:
+                constraint_payload["sales_growth_3yr"] = float(sales_cagr)
+            if roce_val is not None and constraint_payload.get("roce_latest") is None:
+                constraint_payload["roce_latest"] = float(roce_val)
+            if de_val is not None and constraint_payload.get("debt_to_equity") is None:
+                constraint_payload["debt_to_equity"] = float(de_val)
+            if constraint_payload.get("market_cap") is None and constraint_payload.get("market_cap_cr") is None:
+                try:
+                    from app.services.market_data import get_quote
+                    _q = get_quote(target_sym)
+                    _qm = (_q.get("market_cap_cr") or _q.get("market_cap")) if isinstance(_q, dict) else (getattr(_q, "market_cap_cr", None) or getattr(_q, "market_cap", None))
+                    if _qm is not None and float(_qm) > 0:
+                        constraint_payload["market_cap"] = round(float(_qm) / 10_000_000.0, 2) if float(_qm) > 5_000_000.0 else float(_qm)
+                except Exception:
+                    pass
+            # Preserve existing explicit metric filters when finder_type is queried alongside custom thresholds
+            iac = QueryAdaptiveConstraintEngine.evaluate_adaptive_constraints(norm_finder, constraint_payload)
+            for blk in (iac.get("objective_blocks") or []) + (iac.get("fatal_vetoes") or []):
+                if blk not in filter_failures:
+                    filter_failures.append(f"[{norm_finder}] {blk}")
+
+        res.component_scores["finder_type"] = norm_finder
+        res.component_scores["requested_filters"] = {
+            "finder_type": finder_type,
+            "min_cagr": min_cagr,
+            "min_roce": min_roce,
+            "max_de": max_de,
+            "passed": len(filter_failures) == 0,
+        }
+        if filter_failures:
+            res.key_risks = list(res.key_risks) + filter_failures
+            res.conviction_category = "AVOID_OR_HIGH_RISK"
+
+    return res
 
 
 @router.get("/research/growth-arbitrage", response_model=GrowthArbitrageResponse)
@@ -291,6 +372,18 @@ def get_sip_policy(symbol: str):
         thesis_intact=thesis_ok,
         is_price_below_200sma=is_below_200,
     )
+    if fund and fund.get("pledged_pct") is not None:
+        try:
+            _pledge_val = float(fund["pledged_pct"])
+            if _pledge_val > 0.0:
+                res["policy_action"] = "SIP_VETO_PROMOTER_PLEDGE"
+                res["allocation_multiplier"] = 0.0
+                res["recommended_tranche_multiplier"] = 0.0
+                res["warnings"] = list(res.get("warnings") or []) + [
+                    f"OBJECTIVE_BLOCK: Promoter pledge ({_pledge_val:.2f}%) violates SIP Compounder zero-tolerance pledge policy."
+                ]
+        except (TypeError, ValueError):
+            pass
     res["roce_evaluated_horizon"] = roce_horizon
     if roce_horizon in ["3Y_INTERIM_FALLBACK", "1Y_LATEST_FALLBACK"]:
         res["warnings"] = res.get("warnings", []) + [f"ROCE evaluated on {roce_horizon} horizon. True 10Y decade average unverified."]

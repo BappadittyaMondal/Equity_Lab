@@ -44,7 +44,8 @@ def test_get_weight_profile_alias_parity():
     """Verify get_weight_profile returns dedicated archetype profiles for shorthand aliases."""
     w_sip = QueryAdaptiveConstraintEngine.get_weight_profile("SIP")
     assert w_sip == ARCHETYPE_WEIGHT_PROFILES["SIP_COMPOUNDER"]
-    assert w_sip["FUNDAMENTAL"] == 0.40
+    assert w_sip["FUNDAMENTAL"] == 0.35
+    assert w_sip["MACRO"] == 0.05
     assert w_sip["TECHNICAL"] == 0.00
 
     w_swing = QueryAdaptiveConstraintEngine.get_weight_profile("SWING")

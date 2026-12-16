@@ -27,9 +27,9 @@ logger = logging.getLogger(__name__)
 ENGINE_CATEGORIES: Dict[str, str] = {
     # Phase 1 & 2 Core Fundamentals & Valuations
     "E1": "FUNDAMENTAL", "E2": "FUNDAMENTAL", "E3": "FUNDAMENTAL",
-    "E4": "FUNDAMENTAL", "E5": "FUNDAMENTAL", "E6": "FUNDAMENTAL",
+    "E4": "FUNDAMENTAL", "E5": "VALUATION", "E6": "FUNDAMENTAL",
     "E7": "VALUATION",
-    "E8": "FUNDAMENTAL", "E9": "FUNDAMENTAL", "E10": "FUNDAMENTAL",
+    "E8": "FUNDAMENTAL", "E9": "GOVERNANCE", "E10": "GOVERNANCE",
     "E11": "FUNDAMENTAL", "E12": "FUNDAMENTAL", "E13": "FUNDAMENTAL",
     "E14": "FUNDAMENTAL",
     "E15": "TECHNICAL", "E16": "TECHNICAL", "E17": "GOVERNANCE",

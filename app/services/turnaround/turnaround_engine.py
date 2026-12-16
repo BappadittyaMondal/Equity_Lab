@@ -70,7 +70,7 @@ def run_turnaround_engine(symbol: str, as_of: Optional[str] = None) -> StrategyR
                     period_map[p_end]["revenue_inr"] = val
                 elif m_name in ("opm", "opm_pct", "operating_margin", "ebitda_margin_pct"):
                     period_map[p_end]["opm_pct"] = val
-                elif m_name in ("pat", "pat_inr", "net_profit"):
+                elif m_name in ("pat", "pat_inr", "net_profit", "net_income"):
                     period_map[p_end]["pat_inr"] = val
                 elif m_name in ("cfo", "cfo_inr", "cash_from_ops", "operating_cash_flow"):
                     period_map[p_end]["cfo_inr"] = val
@@ -80,7 +80,7 @@ def run_turnaround_engine(symbol: str, as_of: Optional[str] = None) -> StrategyR
                     period_map[p_end]["debt_inr"] = val
 
             sorted_periods = sorted(period_map.keys())
-            financials = [period_map[p] for p in sorted_periods]
+            financials = [{"period_end": p, **period_map[p]} for p in sorted_periods]
     except Exception as err:
         logger.debug("Failed to query ResearchDataStore financial timeline for %s: %s", symbol, err)
 
@@ -141,7 +141,7 @@ def run_turnaround_engine(symbol: str, as_of: Optional[str] = None) -> StrategyR
     stage_label = classify_turnaround_stage(
         historical_damage=damage_info["damage_state"],
         improving_quarters=features.get("improving_quarters", 0),
-        cfo_pat_ratio=features.get("cfo_to_pat", 0.0),
+        cfo_pat_ratio=features.get("cfo_to_pat") or 0.0,
         relapse_flags=1 if model_output["p_relapse"] > 0.6 else 0
     )
 
@@ -295,3 +295,30 @@ def run_turnaround_engine(symbol: str, as_of: Optional[str] = None) -> StrategyR
         disclaimer="Institutional 2-layer turnaround probability model and expectation gap analysis.",
         meta=meta
     )
+
+
+def evaluate_asset_monetization_recovery(
+    monetization_proceeds_cr: float,
+    bank_default_principal_cr: float,
+    total_debt_cr: float,
+) -> Dict[str, Any]:
+    """Computes PSU/distressed asset-monetization debt-recovery ratios to avoid headline over-crediting."""
+    proceeds = max(0.0, float(monetization_proceeds_cr or 0.0))
+    bank_def = float(bank_default_principal_cr or 0.0)
+    tot_debt = float(total_debt_cr or 0.0)
+
+    bank_cov_pct = round((proceeds / bank_def) * 100.0, 2) if bank_def > 0 else None
+    total_cov_pct = round((proceeds / tot_debt) * 100.0, 2) if tot_debt > 0 else None
+    is_partial_only = (total_cov_pct is not None and total_cov_pct < 25.0) or (bank_cov_pct is not None and bank_cov_pct < 25.0)
+
+    return {
+        "monetization_proceeds_cr": round(proceeds, 2),
+        "bank_default_coverage_pct": bank_cov_pct,
+        "total_debt_coverage_pct": total_cov_pct,
+        "is_cosmetic_or_partial_relief": bool(is_partial_only),
+        "verdict": "PARTIAL_COSMETIC_DELEVERAGING_ONLY" if is_partial_only else "MATERIAL_SOLVENCY_RECOVERY",
+        "rationale": (
+            f"Asset monetization (Rs {proceeds:,.0f} Cr) covers {bank_cov_pct if bank_cov_pct is not None else 'N/A'}% of bank defaults "
+            f"and {total_cov_pct if total_cov_pct is not None else 'N/A'}% of total debt."
+        ),
+    }

@@ -1,0 +1,2841 @@
+{
+  "date": "2026-12-13",
+  "generated_at": "2026-12-13T02:41:11.110640+00:00",
+  "total_headlines": 503,
+  "sources_checked": 24,
+  "sources_active": 23,
+  "sources_failed": 1,
+  "sources_active_names": [
+    "BSE_Corp_Announcements",
+    "SEBI_Regulatory_Feed",
+    "RBI_Monetary_Press",
+    "Reuters_India",
+    "The_Economic_Times",
+    "Livemint_Markets",
+    "Business_Standard",
+    "NDTV_Profit",
+    "The_Financial_Express",
+    "CNBC_TV18",
+    "ET_Now",
+    "Moneycontrol_Markets",
+    "Pulse_by_Zerodha",
+    "Investing_com_India",
+    "The_Hindu_BusinessLine",
+    "Moneylife",
+    "Dalal_Street_Journal_DSIJ",
+    "Equitymaster",
+    "Business_Today",
+    "Businessworld",
+    "TradeBrains_All",
+    "Goodreturns",
+    "Zee_Business"
+  ],
+  "sources_failed_names": [
+    "Finshots"
+  ],
+  "headlines": [
+    {
+      "title": "IT Stocks Decline: Wipro, Infosys, TCS Shares Fall As US Finalises H-1B Visa Wage Hike Rule - NDTV Profit",
+      "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOWWE3aTBVb1MtdVlYSjJhWlVKZVE0Mi0tdlBIaVptSi14MnBucDNxU1kyOEFRVENxeG9KSm9wc29FWTd6YWUtTmNXeWEyNHFxanFLLTBobnFOOFRBUTFScl9MUnBvZktITDdyMWoxXzhqTXlIa2hVNXQ0eUpYcjEtb3hmRzJkRlplekdoeXRSQjZ5YmdkdF9FdmxIZFRHUmJ6bF9KNmlITUlwc1pHMnpuUnZCbl9DQmhnOUtJOXpXZGo0cHhlQTFLQnBR0gHSAUFVX3lxTE5RYU5XSU9FenN4R0JjUjlDRHFOZmF2VWlQTVN1bm0xTU1hR05Mdkx1WlZuS0V1a1E5all6UnF5NTFOVVNqX0pTTERQbGFGTUh2UVBWT1R0V21waExUMTh4cThTSC1kRXc3ZGNza3VSNDBUTjZFQWZxSVVmSGlOUE5BV3d5NzJ1T045bHp6N2FSZU9hRElYUXRvdnlRZXRscU1LTVpvdUVLckVIa1Y3YWFnV1ZFX1FKTjFMWXNMbUNfeEFQU2FwcXQwVVZLSXFJNXFKZw?oc=5",
+      "published": "Fri, 11 Dec 2026 04:17:46 GMT",
+      "source_name": "NDTV_Profit",
+      "category": "BROADCAST_DIGITAL",
+      "sectors": [
+        "IT_TECH"
+      ],
+      "direction": "NEGATIVE",
+      "magnitude": "HIGH",
+      "resolved_ticker": "TCS",
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "TCS",
+        "headline": "IT Stocks Decline: Wipro, Infosys, TCS Shares Fall As US Finalises H-1B Visa Wage Hike Rule - NDTV Profit",
+        "sector": "IT_TECH",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "NEGATIVE",
+        "magnitude": "HIGH",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: IT Stocks Decline: Wipro, Infosys, TCS Shares Fall As US Finalises H-1B Visa Wage Hike Rule - NDTV Profit",
+          "Entity: TCS (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [NEGATIVE/HIGH]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "Omnitech Engineering, Shadowfax Technologies among top 5 stocks to rally up to 187% after weak IPO listings in 2026",
+      "link": "https://economictimes.indiatimes.com/markets/stocks/news/omnitech-engineering-shadowfax-technologies-among-top-5-stocks-to-rally-up-to-187-after-weak-ipo-listings-in-2026/slideshow/136675905.cms",
+      "published": "Sat, 12 Dec 2026 13:28:53 +0530",
+      "source_name": "The_Economic_Times",
+      "category": "BUSINESS_DAILY",
+      "sectors": [
+        "IT_TECH"
+      ],
+      "direction": "POSITIVE",
+      "magnitude": "HIGH",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "Omnitech Engineering, Shadowfax Technologies among top 5 stocks to rally up to 187% after weak IPO listings in 2026",
+        "sector": "IT_TECH",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "POSITIVE",
+        "magnitude": "HIGH",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: Omnitech Engineering, Shadowfax Technologies among top 5 stocks to rally up to 187% after weak IPO listings in 2026",
+          "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [POSITIVE/HIGH]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "Atomberg IPO Opens Today: Issue Subscribed 0.92x So Far; Check Subscription, Allotment, Listing Details - NDTV Profit",
+      "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNWmYxTmU4d3Q2bzhJUTR4Q1drRkp5OVJrd1cwT2JXVTlQSzhTNzIzUXNMVjlweDRpQTAzRmNEaExrZDFwelh5MVhlZHhVSXZEejFsOEM0aFA2QkMwU0c4ai1BVDlPaGF6UmUyd1pWQjZRQ1Z6SUJOMTFxOGxpYnNRanFqb1FXS0tEYV9ZczFIdzRkMk5WUEk2cUJveHJRY0FFNnNxVlRUNGFZdXZtd295SXFfdHdZWklWVkJGbllBN3dOODdod09ILTVNWUZRYXQ1RXBv0gHbAUFVX3lxTE04NTFoOG1PcnE0VW9LWTBDS00taHhURlJwWXJfY1MySkJ3aGZrRWhGSkh0QlhCV1Fvd1E3cXJEclAxaVp1Z3JxdXdEYkI5SGw4R21kY2FTM1hZakc4eVJnRXNic2xER3c2cWhGbGl4NUxGZWFjeWl6eENuU2JvZmhxQVpYWWxoQVpsaEFpeDFRUkdpdkhGa0ZPSmE1eGtmaVMxbHRCRFluVUZUWlYwbHEzLW1rTEt3d05rQ0VsbVprM082amVYY2NUeG41T0Q2WlVxcTJnYXQ0WEk5RQ?oc=5",
+      "published": "Fri, 11 Dec 2026 04:37:01 GMT",
+      "source_name": "NDTV_Profit",
+      "category": "BROADCAST_DIGITAL",
+      "sectors": [
+        "IT_TECH"
+      ],
+      "direction": "POSITIVE",
+      "magnitude": "HIGH",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "Atomberg IPO Opens Today: Issue Subscribed 0.92x So Far; Check Subscription, Allotment, Listing Details - NDTV Profit",
+        "sector": "IT_TECH",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "POSITIVE",
+        "magnitude": "HIGH",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: Atomberg IPO Opens Today: Issue Subscribed 0.92x So Far; Check Subscription, Allotment, Listing Details - NDTV Profit",
+          "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [POSITIVE/HIGH]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "Five Multibaggers, Rs 1.97 Lakh Crore Raised: India's IPO Boom Hits Record For Third Straight Year - NDTV Profit",
+      "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNZkt6QXF2Wi1DR2tQYWRrMUhpenFHUWpDbzhmOElodzE4TG5CM3QwNGpCMXVNVFlVazVsLWhPMDdOc2VTUjhDX0VnTy1JbHlNQ3BYTy1PQkJsTEpRZ1VUR1BQTUFCQmtpNXQzdERQQmpadVFsUDNlVXUwNTdsR0NpOUsxa1hDNE9uUlBRN1lRVTlicFdRY2RRd2hSM0hfUTNjUnMyNHF6ZE9mYkhnODdteHhTQVBMQ1ZHLTFGRThYVnotTEI0cjRsaGJ1MEpZa3F6dWY3eTFleDNQWG0xSFJzblBISDhHVW9kSFI3TExNMkkyd9IB-gFBVV95cUxPR01qZE1IZDJXaEVpNXN4Wm1ybXREdTUxdU5GWW5DR3NsUngxM2ZBUEQzSDd3TF9LWGdhdmoxZEJhTFBOV1JmeDZvZjZPUGdscEE0WGU1YjBFQzZOdHQ4QXRXWXVXTjV5YVJEZl96czdjckU3TWJVajhaRGNMdk1YQXRqbzRsaHZ5d1FfUGtGdnI2clZEdzVrZ0sxQUw5TGp2X2kzSVVzOVBqZy05dmZQLVlSMDNyUDRkd21zVFdsOEFCekl5QzFDQmUzdG03VHlKYXdVSHdhem1wMy0tcE1PcG1ENWtNdEhyanBjYXcwaTB6STNLeEt1QldB?oc=5",
+      "published": "Fri, 11 Dec 2026 13:12:45 GMT",
+      "source_name": "NDTV_Profit",
+      "category": "BROADCAST_DIGITAL",
+      "sectors": [
+        "IT_TECH",
+        "TELECOM"
+      ],
+      "direction": "POSITIVE",
+      "magnitude": "HIGH",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "Five Multibaggers, Rs 1.97 Lakh Crore Raised: India's IPO Boom Hits Record For Third Straight Year - NDTV Profit",
+        "sector": "IT_TECH",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "POSITIVE",
+        "magnitude": "HIGH",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: Five Multibaggers, Rs 1.97 Lakh Crore Raised: India's IPO Boom Hits Record For Third Straight Year - NDTV Profit",
+          "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [POSITIVE/HIGH]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "Indian IT stocks rally, but weak earnings growth raises questions over valuations: Kotak - CNBC TV18",
+      "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPMVlNTElQdFlBT21IT1dpLWE2d0NIR1EyWHF0WGMtelUySkN6TFFtTmYyMVZBbGRnZDNlNWZhNkZxeGRhZkdrY0loZU9EWThoUFQwTGE2QUlDT1ZTdXdKb2hQUWh5MHBYS2dPRGNoc3F3M21FT1NEWm1YbFJQR1E1TzdrZ3pXVjc5c2N3ZklVZDRpSzRSXzZrUjVGMGVVY3VqOFU2REdGYlpXak1kWWZZOHRhWUZQazJUalQ4YkplUWRlZlV1NEpSakVjS0MzMjQ2RnNkV2xHdVh3bm_SAeABQVVfeXFMTnNZT0hhcXFKaTRMVW5VeUxlQTB0XzYwZVZqdE43MFhlWTNwZHdoWUN2bjU0UmlfaC10ME9vUF95c2g0R244NnJsYjdrZ3BIek01ZzFHdU4tU3Z2Y1I1T2lLeXhRenlHa2ozUDNDdmFSRWljQ1FQWm5ucENZZVQtQ3piaFRsMnM4LVlaZ2FzQ3prVVFrTWZwckJuTlZJRFp3Y0s2MFdOUTlsRFA2VS1lY2ptUXV2VVNTSmxiTzlBWE9MS2J6S2NpY2pCR1BpVk5zTEV1cUhMWEFqZ21NR0J5Szk?oc=5",
+      "published": "Wed, 09 Dec 2026 07:23:20 GMT",
+      "source_name": "CNBC_TV18",
+      "category": "BROADCAST_DIGITAL",
+      "sectors": [
+        "IT_TECH",
+        "BANKING_FINANCE"
+      ],
+      "direction": "POSITIVE",
+      "magnitude": "HIGH",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "Indian IT stocks rally, but weak earnings growth raises questions over valuations: Kotak - CNBC TV18",
+        "sector": "IT_TECH",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "POSITIVE",
+        "magnitude": "HIGH",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: Indian IT stocks rally, but weak earnings growth raises questions over valuations: Kotak - CNBC TV18",
+          "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [POSITIVE/HIGH]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "Closing Bell: Sensex Surges 765 Points, Nifty 50 Gains 202 Points to Close Above 25,900 as Auto and Banking Stocks Rally - Dalal Street Investment Journal",
+      "link": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQRTJwWXVUVDB6d1RDLTNnMWRRQ0ZHeHZNYVFzR3kzMnJJTXFreGJ2Q05ib1Y4UVJiZk5GX2xpUHNtWHBLYXVxdFZFYTY3ZUlWWG4xZlcxMUYwY2FHZllWQlZUR0g1Nm1OUmJTWVc5MzBkcmtfVzdQMGZDTE8wNlFXV2FVeVNBVHJGRkh4QUVnVTVjOWlvMjJmb2FrcUVXQ01QdFJOaThyYXpuUXcyTVJtTHk3YWZJNlRUN2MzRU1nRWY4ejZyWDNIY211WjZTcjFWaEVZSDFZOTY4REU2RWt0aHA5WENPTk1lNUVpSjJlbW42TlVuSHBWQ21n?oc=5",
+      "published": "Fri, 11 Dec 2026 10:50:11 GMT",
+      "source_name": "Dalal_Street_Journal_DSIJ",
+      "category": "EQUITY_RESEARCH",
+      "sectors": [
+        "IT_TECH",
+        "BANKING_FINANCE",
+        "AUTO",
+        "DEFENCE"
+      ],
+      "direction": "POSITIVE",
+      "magnitude": "HIGH",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "Closing Bell: Sensex Surges 765 Points, Nifty 50 Gains 202 Points to Close Above 25,900 as Auto and Banking Stocks Rally - Dalal Street Investment Journal",
+        "sector": "IT_TECH",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "POSITIVE",
+        "magnitude": "HIGH",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: Closing Bell: Sensex Surges 765 Points, Nifty 50 Gains 202 Points to Close Above 25,900 as Auto and Banking Stocks Rally - Dalal Street Investment Journal",
+          "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [POSITIVE/HIGH]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "PROMO | Harsh Goenka Flags India's Missing AI Boom Amid Strong Economic Growth | India's Best CEOs - Business Today",
+      "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNOUdIcWc4MnB4OF9BdFphaXNUaWE3MTRKX3NhQktjVV82WWxDd2ZrUDZHdWVjY1l5azltVDRRd3B4TTFZNTB5aTVRbEZKSEJkZm9YckxQc3JLM0dIU084bUJXR0VhRDd5ZmoxNlRGdnp4TVpTdllibUxBSmxvS0FOSUdETUJfT2tBbkV5dm5KV1FkWWxPWkFRbnZtU1FyVEZEVEIxTlN2Ry1kY1RZb3ZTRllHZEc3d0ZkX1duTUh1ZjZOaU9YMDlSNzBFNE1lRWpzQ29MLVZ4Ynp3QVZWQmdKcHdrYmZpbW01RXRaVmFLX0XSAfYBQVVfeXFMT2lnUWt2UmVhODBQUWlwX1JqM0w2Qm9kVnZSNzh1empwNzdTSE1lWU8yUjM4bHdHeldpRy1BT3BIZnFCTmtISjNTV1ZvZTlBNV9weTNDd0RBeUsyWXFVeTNkeTdqMUQ2bU9fdlh4b0p1clZmS2lyb2F2YVZDT1R3Tlp0YUdTQ05ER01MWk9ndG03S1RMWkFtb1NEUVgweWJTekxreUk3TU80S21PZnRGMjc0OFNYMmwwNTg2NUdReGxQNkdyVXo5Y2xJMi04Z21EWUlud3RIT29PbGxVMWhYTmtpU2gyT2FUaFZZcTBhNjgxejgzai1n?oc=5",
+      "published": "Thu, 10 Dec 2026 04:59:32 GMT",
+      "source_name": "Business_Today",
+      "category": "BUSINESS_MAGAZINE",
+      "sectors": [
+        "IT_TECH"
+      ],
+      "direction": "POSITIVE",
+      "magnitude": "HIGH",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "PROMO | Harsh Goenka Flags India's Missing AI Boom Amid Strong Economic Growth | India's Best CEOs - Business Today",
+        "sector": "IT_TECH",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "POSITIVE",
+        "magnitude": "HIGH",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: PROMO | Harsh Goenka Flags India's Missing AI Boom Amid Strong Economic Growth | India's Best CEOs - Business Today",
+          "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [POSITIVE/HIGH]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "General Remittance Order against Secunderabad Healthcare Limited [Defaulter] PAN: AACCS8246B in the matter of Secunderabad Healthcare Limited under Recovery Certificate No. 7734 of 2024",
+      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/general-remittance-order-against-secunderabad-healthcare-limited-defaulter-pan-aaccs8246b-in-the-matter-of-secunderabad-healthcare-limited-under-recovery-certificate-no-7734-of-2024_106242.html",
+      "published": "10 Dec, 2026 +0530",
+      "source_name": "SEBI_Regulatory_Feed",
+      "category": "REGULATORY",
+      "sectors": [
+        "IT_TECH",
+        "PHARMA_HEALTHCARE",
+        "AUTO"
+      ],
+      "direction": "NEGATIVE",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "General Remittance Order against Secunderabad Healthcare Limited [Defaulter] PAN: AACCS8246B in the matter of Secunderabad Healthcare Limited under Recovery Certificate No. 7734 of 2024",
+        "sector": "IT_TECH",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "NEGATIVE",
+        "magnitude": "MEDIUM",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: General Remittance Order against Secunderabad Healthcare Limited [Defaulter] PAN: AACCS8246B in the matter of Secunderabad Healthcare Limited under Recovery Certificate No. 7734 of 2024",
+          "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [NEGATIVE/MEDIUM]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "General Remittance Order against Chennai Commodities [Defaulter] PAN: AGOPG2342M in the matter of First Futures and Stocks Private Limited under Recovery Certificate No. 7470 of 2023",
+      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/general-remittance-order-against-chennai-commodities-defaulter-pan-agopg2342m-in-the-matter-of-first-futures-and-stocks-private-limited-under-recovery-certificate-no-7470-of-2023_106240.html",
+      "published": "10 Dec, 2026 +0530",
+      "source_name": "SEBI_Regulatory_Feed",
+      "category": "REGULATORY",
+      "sectors": [
+        "IT_TECH"
+      ],
+      "direction": "NEGATIVE",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "General Remittance Order against Chennai Commodities [Defaulter] PAN: AGOPG2342M in the matter of First Futures and Stocks Private Limited under Recovery Certificate No. 7470 of 2023",
+        "sector": "IT_TECH",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "NEGATIVE",
+        "magnitude": "MEDIUM",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: General Remittance Order against Chennai Commodities [Defaulter] PAN: AGOPG2342M in the matter of First Futures and Stocks Private Limited under Recovery Certificate No. 7470 of 2023",
+          "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [NEGATIVE/MEDIUM]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "General Remittance Order against First Futures and Stocks Private Limited [Defaulter] PAN: AABCF1127B in the matter of First Futures and Stocks Private Limited under Recovery Certificate No. 7469 of 2023",
+      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/general-remittance-order-against-first-futures-and-stocks-private-limited-defaulter-pan-aabcf1127b-in-the-matter-of-first-futures-and-stocks-private-limited-under-recovery-certificate-no-7469-of-2-_106238.html",
+      "published": "10 Dec, 2026 +0530",
+      "source_name": "SEBI_Regulatory_Feed",
+      "category": "REGULATORY",
+      "sectors": [
+        "IT_TECH"
+      ],
+      "direction": "NEGATIVE",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "General Remittance Order against First Futures and Stocks Private Limited [Defaulter] PAN: AABCF1127B in the matter of First Futures and Stocks Private Limited under Recovery Certificate No. 7469 of 2023",
+        "sector": "IT_TECH",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "NEGATIVE",
+        "magnitude": "MEDIUM",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: General Remittance Order against First Futures and Stocks Private Limited [Defaulter] PAN: AABCF1127B in the matter of First Futures and Stocks Private Limited under Recovery Certificate No. 7469 of 2023",
+          "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [NEGATIVE/MEDIUM]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "General Remittance Order against R Ravichandran [Defaulter] PAN: AHJPR6079C in the matter of Teledata Technology Solutions Limited under Recovery Certificate No. 6735 of 2023",
+      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/general-remittance-order-against-r-ravichandran-defaulter-pan-ahjpr6079c-in-the-matter-of-teledata-technology-solutions-limited-under-recovery-certificate-no-6735-of-2023_106236.html",
+      "published": "10 Dec, 2026 +0530",
+      "source_name": "SEBI_Regulatory_Feed",
+      "category": "REGULATORY",
+      "sectors": [
+        "IT_TECH"
+      ],
+      "direction": "NEGATIVE",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "General Remittance Order against R Ravichandran [Defaulter] PAN: AHJPR6079C in the matter of Teledata Technology Solutions Limited under Recovery Certificate No. 6735 of 2023",
+        "sector": "IT_TECH",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "NEGATIVE",
+        "magnitude": "MEDIUM",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: General Remittance Order against R Ravichandran [Defaulter] PAN: AHJPR6079C in the matter of Teledata Technology Solutions Limited under Recovery Certificate No. 6735 of 2023",
+          "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [NEGATIVE/MEDIUM]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "Release Order – Priyanka Jain [Defaulter] PAN: BAZPJ9596E in the matter of Vedic Ayurveda Ltd (formerly known as KD Leisures Ltd.): under Certificate No. 9318 of 2026.",
+      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/release-order-priyanka-jain-defaulter-pan-bazpj9596e-in-the-matter-of-vedic-ayurveda-ltd-formerly-known-as-kd-leisures-ltd-under-certificate-no-9318-of-2026-_106207.html",
+      "published": "10 Dec, 2026 +0530",
+      "source_name": "SEBI_Regulatory_Feed",
+      "category": "REGULATORY",
+      "sectors": [
+        "IT_TECH"
+      ],
+      "direction": "NEGATIVE",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "Release Order – Priyanka Jain [Defaulter] PAN: BAZPJ9596E in the matter of Vedic Ayurveda Ltd (formerly known as KD Leisures Ltd.): under Certificate No. 9318 of 2026.",
+        "sector": "IT_TECH",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "NEGATIVE",
+        "magnitude": "MEDIUM",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: Release Order – Priyanka Jain [Defaulter] PAN: BAZPJ9596E in the matter of Vedic Ayurveda Ltd (formerly known as KD Leisures Ltd.): under Certificate No. 9318 of 2026.",
+          "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [NEGATIVE/MEDIUM]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "Completion of Recovery Certificate No. 9318 of 2026 dated November 05, 2026 issued to Priyanka Jain [Defaulter] PAN: BAZPJ9596E in the matter of Vedic Ayurveda Ltd (formerly known as KD Leisures Ltd.).",
+      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/completion-of-recovery-certificate-no-9318-of-2026-dated-november-05-2026-issued-to-priyanka-jain-defaulter-pan-bazpj9596e-in-the-matter-of-vedic-ayurveda-ltd-formerly-known-as-kd-leisures-ltd-_106205.html",
+      "published": "10 Dec, 2026 +0530",
+      "source_name": "SEBI_Regulatory_Feed",
+      "category": "REGULATORY",
+      "sectors": [
+        "IT_TECH"
+      ],
+      "direction": "NEGATIVE",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "Completion of Recovery Certificate No. 9318 of 2026 dated November 05, 2026 issued to Priyanka Jain [Defaulter] PAN: BAZPJ9596E in the matter of Vedic Ayurveda Ltd (formerly known as KD Leisures Ltd.).",
+        "sector": "IT_TECH",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "NEGATIVE",
+        "magnitude": "MEDIUM",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: Completion of Recovery Certificate No. 9318 of 2026 dated November 05, 2026 issued to Priyanka Jain [Defaulter] PAN: BAZPJ9596E in the matter of Vedic Ayurveda Ltd (formerly known as KD Leisures Ltd.).",
+          "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [NEGATIVE/MEDIUM]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "Notice of Demand issued under RC No. 9335 of 2026 drawn against- Shares Bazaar Private Limited (ABECS9026N) [Defaulter] in the matter of- Shares Bazaar Pvt. Ltd.- Research Analyst",
+      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/notice-of-demand-issued-under-rc-no-9335-of-2026-drawn-against-shares-bazaar-private-limited-abecs9026n-defaulter-in-the-matter-of-shares-bazaar-pvt-ltd-research-analyst_106198.html",
+      "published": "10 Dec, 2026 +0530",
+      "source_name": "SEBI_Regulatory_Feed",
+      "category": "REGULATORY",
+      "sectors": [
+        "IT_TECH"
+      ],
+      "direction": "NEGATIVE",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "Notice of Demand issued under RC No. 9335 of 2026 drawn against- Shares Bazaar Private Limited (ABECS9026N) [Defaulter] in the matter of- Shares Bazaar Pvt. Ltd.- Research Analyst",
+        "sector": "IT_TECH",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "NEGATIVE",
+        "magnitude": "MEDIUM",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: Notice of Demand issued under RC No. 9335 of 2026 drawn against- Shares Bazaar Private Limited (ABECS9026N) [Defaulter] in the matter of- Shares Bazaar Pvt. Ltd.- Research Analyst",
+          "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [NEGATIVE/MEDIUM]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "Notice of Demand under Recovery certificate number 9336 of 2026 dated December 10, 2026 issued to Ms. Prasanna Lakshmi Atluri (BUTPA3403M) [Defaulter] in the matter of Shares Bazaar Pvt. Ltd. – Research Analyst",
+      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/notice-of-demand-under-recovery-certificate-number-9336-of-2026-dated-december-10-2026-issued-to-ms-prasanna-lakshmi-atluri-butpa3403m-defaulter-in-the-matter-of-shares-bazaar-pvt-ltd-resear-_106183.html",
+      "published": "10 Dec, 2026 +0530",
+      "source_name": "SEBI_Regulatory_Feed",
+      "category": "REGULATORY",
+      "sectors": [
+        "GENERAL"
+      ],
+      "direction": "NEGATIVE",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "Notice of Demand under Recovery certificate number 9336 of 2026 dated December 10, 2026 issued to Ms. Prasanna Lakshmi Atluri (BUTPA3403M) [Defaulter] in the matter of Shares Bazaar Pvt. Ltd. – Research Analyst",
+        "sector": "GENERAL",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "NEGATIVE",
+        "magnitude": "MEDIUM",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: Notice of Demand under Recovery certificate number 9336 of 2026 dated December 10, 2026 issued to Ms. Prasanna Lakshmi Atluri (BUTPA3403M) [Defaulter] in the matter of Shares Bazaar Pvt. Ltd. – Research Analyst",
+          "Entity: UNRESOLVED (GENERAL) | Catalyst: STANDARD_ANNOUNCEMENT [NEGATIVE/MEDIUM]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "Notice of Attachment of Bank and Post Office Accounts 15925 of 2026 dated December 09, 2026, against Sarang Wadhawan [Defaulter] (PAN: AAAPW2530R) in the matter of Dewan Housing Finance Corporation Ltd (DHFL) under Recovery Certificate No. 9268 of 2026.",
+      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/notice-of-attachment-of-bank-and-post-office-accounts-15925-of-2026-dated-december-09-2026-against-sarang-wadhawan-defaulter-pan-aaapw2530r-in-the-matter-of-dewan-housing-finance-corporation-lt-_106234.html",
+      "published": "09 Dec, 2026 +0530",
+      "source_name": "SEBI_Regulatory_Feed",
+      "category": "REGULATORY",
+      "sectors": [
+        "IT_TECH",
+        "BANKING_FINANCE"
+      ],
+      "direction": "NEGATIVE",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "Notice of Attachment of Bank and Post Office Accounts 15925 of 2026 dated December 09, 2026, against Sarang Wadhawan [Defaulter] (PAN: AAAPW2530R) in the matter of Dewan Housing Finance Corporation Ltd (DHFL) under Recovery Certificate No. 9268 of 2026.",
+        "sector": "IT_TECH",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "NEGATIVE",
+        "magnitude": "MEDIUM",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: Notice of Attachment of Bank and Post Office Accounts 15925 of 2026 dated December 09, 2026, against Sarang Wadhawan [Defaulter] (PAN: AAAPW2530R) in the matter of Dewan Housing Finance Corporation Ltd (DHFL) under Recovery Certificate No. 9268 of 2026.",
+          "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [NEGATIVE/MEDIUM]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "Notice of Attachment of Bank and Post Office Accounts 15925 of 2026 dated December 09, 2026, against Sarang Wadhawan [Defaulter] (PAN: AAAPW2530R) in the matter of Dewan Housing Finance Corporation Ltd (DHFL) under Recovery Certificate No. 9268 of 2026.",
+      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/notice-of-attachment-of-bank-and-post-office-accounts-15925-of-2026-dated-december-09-2026-against-sarang-wadhawan-defaulter-pan-aaapw2530r-in-the-matter-of-dewan-housing-finance-corporation-lt-_106232.html",
+      "published": "09 Dec, 2026 +0530",
+      "source_name": "SEBI_Regulatory_Feed",
+      "category": "REGULATORY",
+      "sectors": [
+        "IT_TECH",
+        "BANKING_FINANCE"
+      ],
+      "direction": "NEGATIVE",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "Notice of Attachment of Bank and Post Office Accounts 15925 of 2026 dated December 09, 2026, against Sarang Wadhawan [Defaulter] (PAN: AAAPW2530R) in the matter of Dewan Housing Finance Corporation Ltd (DHFL) under Recovery Certificate No. 9268 of 2026.",
+        "sector": "IT_TECH",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "NEGATIVE",
+        "magnitude": "MEDIUM",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: Notice of Attachment of Bank and Post Office Accounts 15925 of 2026 dated December 09, 2026, against Sarang Wadhawan [Defaulter] (PAN: AAAPW2530R) in the matter of Dewan Housing Finance Corporation Ltd (DHFL) under Recovery Certificate No. 9268 of 2026.",
+          "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [NEGATIVE/MEDIUM]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "Extension of timelines for compliance with the implementation of Separate Business Unit and the revised Half Yearly Report submission.",
+      "link": "https://www.sebi.gov.in/https://www.sebi.gov.in/sebi_data/commondocs/dec-2026/Extension%20of%20timelines%20for%20compliance_p.pdf",
+      "published": "09 Dec, 2026 +0530",
+      "source_name": "SEBI_Regulatory_Feed",
+      "category": "REGULATORY",
+      "sectors": [
+        "IT_TECH",
+        "BANKING_FINANCE",
+        "AUTO",
+        "DEFENCE"
+      ],
+      "direction": "NEGATIVE",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "Extension of timelines for compliance with the implementation of Separate Business Unit and the revised Half Yearly Report submission.",
+        "sector": "IT_TECH",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "NEGATIVE",
+        "magnitude": "MEDIUM",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: Extension of timelines for compliance with the implementation of Separate Business Unit and the revised Half Yearly Report submission.",
+          "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [NEGATIVE/MEDIUM]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "Reserve Bank (Securitisation Transactions) Amendment Directions, 2026",
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64028",
+      "published": "Mon, 23 Nov 2026 17:00:00",
+      "source_name": "RBI_Monetary_Press",
+      "category": "MACRO_POLICY",
+      "sectors": [
+        "IT_TECH",
+        "BANKING_FINANCE"
+      ],
+      "direction": "NEGATIVE",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "Reserve Bank (Securitisation Transactions) Amendment Directions, 2026",
+        "sector": "IT_TECH",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "NEGATIVE",
+        "magnitude": "MEDIUM",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: Reserve Bank (Securitisation Transactions) Amendment Directions, 2026",
+          "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [NEGATIVE/MEDIUM]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "RBI issues Draft Amendment Directions for ‘Preventive Safeguards for Electronic Banking Transactions (EBTs)’",
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64026",
+      "published": "Mon, 23 Nov 2026 16:35:00",
+      "source_name": "RBI_Monetary_Press",
+      "category": "MACRO_POLICY",
+      "sectors": [
+        "BANKING_FINANCE",
+        "AUTO"
+      ],
+      "direction": "NEGATIVE",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "RBI issues Draft Amendment Directions for ‘Preventive Safeguards for Electronic Banking Transactions (EBTs)’",
+        "sector": "BANKING_FINANCE",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "NEGATIVE",
+        "magnitude": "MEDIUM",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: RBI issues Draft Amendment Directions for ‘Preventive Safeguards for Electronic Banking Transactions (EBTs)’",
+          "Entity: UNRESOLVED (BANKING_FINANCE) | Catalyst: STANDARD_ANNOUNCEMENT [NEGATIVE/MEDIUM]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "RBI releases 2026 list of Domestic Systemically Important Banks (D-SIBs)",
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64025",
+      "published": "Mon, 23 Nov 2026 16:30:00",
+      "source_name": "RBI_Monetary_Press",
+      "category": "MACRO_POLICY",
+      "sectors": [
+        "BANKING_FINANCE"
+      ],
+      "direction": "NEGATIVE",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "RBI releases 2026 list of Domestic Systemically Important Banks (D-SIBs)",
+        "sector": "BANKING_FINANCE",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "NEGATIVE",
+        "magnitude": "MEDIUM",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: RBI releases 2026 list of Domestic Systemically Important Banks (D-SIBs)",
+          "Entity: UNRESOLVED (BANKING_FINANCE) | Catalyst: STANDARD_ANNOUNCEMENT [NEGATIVE/MEDIUM]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "IT, Reliance lead decline as Indian shares fall after US rate hike - Reuters",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOcWxNQlZHWndidDNrSkZJT3FXa3lCamIwQzFUR2lBdV85R2RKcVJPTWJGaDFSMHkwdVhCWDFqSTNJcVZJYy16QlpZTDJ3eUdJbEx1b3hxTXVjMjRuemQtNmdkcnNLSlJ3ZnRnRVl2RmdrUVVXU0hVam4tcmI3a08yS3dQNFVvNlhrOWphYjFlSUpWSFl6ZFFNMVd6TW9kVUN6Ui1rMWg1YldUWXM?oc=5",
+      "published": "Thu, 10 Dec 2026 10:22:03 GMT",
+      "source_name": "Reuters_India",
+      "category": "GLOBAL_WIRE",
+      "sectors": [
+        "IT_TECH"
+      ],
+      "direction": "NEGATIVE",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "IT, Reliance lead decline as Indian shares fall after US rate hike - Reuters",
+        "sector": "IT_TECH",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "NEGATIVE",
+        "magnitude": "MEDIUM",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: IT, Reliance lead decline as Indian shares fall after US rate hike - Reuters",
+          "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [NEGATIVE/MEDIUM]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "India, Bangladesh face fresh diplomatic challenge as water treaty set to expire - Reuters",
+      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOWE5GSWl5bzd5QUh6TElqdWQ1eDl3MU13elRPYU5WakZydS12ZXFkSGMzdUplMEVQQmpQYmk1VlNaaS1TRndKV2llRUl2UzZHUzVhY3NucVgyZFNUNlU1Y3NaRlFPX0FmRzNLemU2NjZiTkdoSzlDMnN2bEVQanNXYUFqb3JvVDcxZnFsQlg0d0Z5d1k3dm1ZcEVwbjU2UUgxR2ZYN29tOFBSckRMb1hycENZR0pNRmx2cGxpQg?oc=5",
+      "published": "Tue, 08 Dec 2026 15:10:06 GMT",
+      "source_name": "Reuters_India",
+      "category": "GLOBAL_WIRE",
+      "sectors": [
+        "DEFENCE"
+      ],
+      "direction": "NEGATIVE",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "India, Bangladesh face fresh diplomatic challenge as water treaty set to expire - Reuters",
+        "sector": "DEFENCE",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "NEGATIVE",
+        "magnitude": "MEDIUM",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: India, Bangladesh face fresh diplomatic challenge as water treaty set to expire - Reuters",
+          "Entity: UNRESOLVED (DEFENCE) | Catalyst: STANDARD_ANNOUNCEMENT [NEGATIVE/MEDIUM]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "Retail investors give SAIL OFS a miss; issue subscribed 16.5%",
+      "link": "https://economictimes.indiatimes.com/markets/stocks/news/retail-investors-give-sail-ofs-a-miss-issue-subscribed-16-5/articleshow/136672203.cms",
+      "published": "Sat, 12 Dec 2026 09:56:24 +0530",
+      "source_name": "The_Economic_Times",
+      "category": "BUSINESS_DAILY",
+      "sectors": [
+        "IT_TECH"
+      ],
+      "direction": "NEGATIVE",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "Retail investors give SAIL OFS a miss; issue subscribed 16.5%",
+        "sector": "IT_TECH",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "NEGATIVE",
+        "magnitude": "MEDIUM",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: Retail investors give SAIL OFS a miss; issue subscribed 16.5%",
+          "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [NEGATIVE/MEDIUM]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "Europe's STOXX 600 ends at two-week low as energy and banks weigh; rate outlook in focus",
+      "link": "https://economictimes.indiatimes.com/markets/us-stocks/news/europes-stoxx-600-ends-at-two-week-low-as-energy-and-banks-weigh-rate-outlook-in-focus/articleshow/136671864.cms",
+      "published": "Sat, 12 Dec 2026 09:29:39 +0530",
+      "source_name": "The_Economic_Times",
+      "category": "BUSINESS_DAILY",
+      "sectors": [
+        "POWER_ENERGY",
+        "BANKING_FINANCE"
+      ],
+      "direction": "NEGATIVE",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "Europe's STOXX 600 ends at two-week low as energy and banks weigh; rate outlook in focus",
+        "sector": "POWER_ENERGY",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "NEGATIVE",
+        "magnitude": "MEDIUM",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: Europe's STOXX 600 ends at two-week low as energy and banks weigh; rate outlook in focus",
+          "Entity: UNRESOLVED (POWER_ENERGY) | Catalyst: STANDARD_ANNOUNCEMENT [NEGATIVE/MEDIUM]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "Gold rebounds as dollar, Treasury yields retreat; on track for weekly loss",
+      "link": "https://economictimes.indiatimes.com/markets/commodities/news/gold-rebounds-as-dollar-treasury-yields-retreat-on-track-for-weekly-loss/articleshow/136671799.cms",
+      "published": "Sat, 12 Dec 2026 09:24:46 +0530",
+      "source_name": "The_Economic_Times",
+      "category": "BUSINESS_DAILY",
+      "sectors": [
+        "MACRO_POLICY"
+      ],
+      "direction": "NEGATIVE",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "Gold rebounds as dollar, Treasury yields retreat; on track for weekly loss",
+        "sector": "MACRO_POLICY",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "NEGATIVE",
+        "magnitude": "MEDIUM",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: Gold rebounds as dollar, Treasury yields retreat; on track for weekly loss",
+          "Entity: UNRESOLVED (MACRO_POLICY) | Catalyst: STANDARD_ANNOUNCEMENT [NEGATIVE/MEDIUM]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "Nasdaq, S&amp;P 500 end higher with pause in tech selling, decline in oil: Stock Market Highlights",
+      "link": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/stock-market-live-updates-dow-jones-nasdaq-sp-500-fed-meta-tesla-micron-broadcom-dell-meta-treasury-yield-news-11th-december-2026/liveblog/136657375.cms",
+      "published": "Fri, 11 Dec 2026 19:01:00 +0530",
+      "source_name": "The_Economic_Times",
+      "category": "BUSINESS_DAILY",
+      "sectors": [
+        "IT_TECH"
+      ],
+      "direction": "NEGATIVE",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "Nasdaq, S&amp;P 500 end higher with pause in tech selling, decline in oil: Stock Market Highlights",
+        "sector": "IT_TECH",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "NEGATIVE",
+        "magnitude": "MEDIUM",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: Nasdaq, S&amp;P 500 end higher with pause in tech selling, decline in oil: Stock Market Highlights",
+          "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [NEGATIVE/MEDIUM]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "Top Nifty laggards of 2026: Infosys, HDFC Bank and 8 others that weighed on the index. See the full list",
+      "link": "https://economictimes.indiatimes.com/markets/stocks/news/top-nifty-laggards-of-2026-infosys-hdfc-bank-and-8-others-that-weighed-on-the-index-see-the-full-list/slideshow/136649745.cms",
+      "published": "Fri, 11 Dec 2026 14:26:55 +0530",
+      "source_name": "The_Economic_Times",
+      "category": "BUSINESS_DAILY",
+      "sectors": [
+        "IT_TECH",
+        "BANKING_FINANCE"
+      ],
+      "direction": "NEGATIVE",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": "INFY",
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "INFY",
+        "headline": "Top Nifty laggards of 2026: Infosys, HDFC Bank and 8 others that weighed on the index. See the full list",
+        "sector": "IT_TECH",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "NEGATIVE",
+        "magnitude": "MEDIUM",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: Top Nifty laggards of 2026: Infosys, HDFC Bank and 8 others that weighed on the index. See the full list",
+          "Entity: INFY (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [NEGATIVE/MEDIUM]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "AI Boom’s Biggest Leveraged ETF Bet Ends in Crash and Reckoning",
+      "link": "https://www.livemint.com/market/ai-boom-s-biggest-leveraged-etf-bet-ends-in-crash-and-reckoning-11797121420512.html",
+      "published": "Sun, 13 Dec 2026 05:53:40 +0530",
+      "source_name": "Livemint_Markets",
+      "category": "BUSINESS_DAILY",
+      "sectors": [
+        "IT_TECH",
+        "AUTO"
+      ],
+      "direction": "NEGATIVE",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "AI Boom’s Biggest Leveraged ETF Bet Ends in Crash and Reckoning",
+        "sector": "IT_TECH",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "NEGATIVE",
+        "magnitude": "MEDIUM",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: AI Boom’s Biggest Leveraged ETF Bet Ends in Crash and Reckoning",
+          "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [NEGATIVE/MEDIUM]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "Gold's 2026 roller coaster: Prices fall 31% from peak - How often has gold crashed but still ended year with gains?",
+      "link": "https://www.livemint.com/market/commodities/golds-2026-roller-coaster-prices-fall-31-from-peak-how-often-has-gold-crashed-but-still-ended-year-with-gains-11797091092423.html",
+      "published": "Sat, 12 Dec 2026 21:33:25 +0530",
+      "source_name": "Livemint_Markets",
+      "category": "BUSINESS_DAILY",
+      "sectors": [
+        "IT_TECH"
+      ],
+      "direction": "NEGATIVE",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "Gold's 2026 roller coaster: Prices fall 31% from peak - How often has gold crashed but still ended year with gains?",
+        "sector": "IT_TECH",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "NEGATIVE",
+        "magnitude": "MEDIUM",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: Gold's 2026 roller coaster: Prices fall 31% from peak - How often has gold crashed but still ended year with gains?",
+          "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [NEGATIVE/MEDIUM]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    }
+  ],
+  "news_capsules": [
+    {
+      "ticker": "TCS",
+      "headline": "IT Stocks Decline: Wipro, Infosys, TCS Shares Fall As US Finalises H-1B Visa Wage Hike Rule - NDTV Profit",
+      "sector": "IT_TECH",
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "direction": "NEGATIVE",
+      "magnitude": "HIGH",
+      "order_value_cr": null,
+      "is_clickbait_hype": false,
+      "forensic_grade": "STANDARD_DISCLOSURE",
+      "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+      "executive_briefing": [
+        "Headline: IT Stocks Decline: Wipro, Infosys, TCS Shares Fall As US Finalises H-1B Visa Wage Hike Rule - NDTV Profit",
+        "Entity: TCS (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [NEGATIVE/HIGH]",
+        "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+      ]
+    },
+    {
+      "ticker": "UNRESOLVED",
+      "headline": "Omnitech Engineering, Shadowfax Technologies among top 5 stocks to rally up to 187% after weak IPO listings in 2026",
+      "sector": "IT_TECH",
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "direction": "POSITIVE",
+      "magnitude": "HIGH",
+      "order_value_cr": null,
+      "is_clickbait_hype": false,
+      "forensic_grade": "STANDARD_DISCLOSURE",
+      "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+      "executive_briefing": [
+        "Headline: Omnitech Engineering, Shadowfax Technologies among top 5 stocks to rally up to 187% after weak IPO listings in 2026",
+        "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [POSITIVE/HIGH]",
+        "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+      ]
+    },
+    {
+      "ticker": "UNRESOLVED",
+      "headline": "Atomberg IPO Opens Today: Issue Subscribed 0.92x So Far; Check Subscription, Allotment, Listing Details - NDTV Profit",
+      "sector": "IT_TECH",
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "direction": "POSITIVE",
+      "magnitude": "HIGH",
+      "order_value_cr": null,
+      "is_clickbait_hype": false,
+      "forensic_grade": "STANDARD_DISCLOSURE",
+      "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+      "executive_briefing": [
+        "Headline: Atomberg IPO Opens Today: Issue Subscribed 0.92x So Far; Check Subscription, Allotment, Listing Details - NDTV Profit",
+        "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [POSITIVE/HIGH]",
+        "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+      ]
+    },
+    {
+      "ticker": "UNRESOLVED",
+      "headline": "Five Multibaggers, Rs 1.97 Lakh Crore Raised: India's IPO Boom Hits Record For Third Straight Year - NDTV Profit",
+      "sector": "IT_TECH",
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "direction": "POSITIVE",
+      "magnitude": "HIGH",
+      "order_value_cr": null,
+      "is_clickbait_hype": false,
+      "forensic_grade": "STANDARD_DISCLOSURE",
+      "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+      "executive_briefing": [
+        "Headline: Five Multibaggers, Rs 1.97 Lakh Crore Raised: India's IPO Boom Hits Record For Third Straight Year - NDTV Profit",
+        "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [POSITIVE/HIGH]",
+        "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+      ]
+    },
+    {
+      "ticker": "UNRESOLVED",
+      "headline": "Indian IT stocks rally, but weak earnings growth raises questions over valuations: Kotak - CNBC TV18",
+      "sector": "IT_TECH",
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "direction": "POSITIVE",
+      "magnitude": "HIGH",
+      "order_value_cr": null,
+      "is_clickbait_hype": false,
+      "forensic_grade": "STANDARD_DISCLOSURE",
+      "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+      "executive_briefing": [
+        "Headline: Indian IT stocks rally, but weak earnings growth raises questions over valuations: Kotak - CNBC TV18",
+        "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [POSITIVE/HIGH]",
+        "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+      ]
+    },
+    {
+      "ticker": "UNRESOLVED",
+      "headline": "Closing Bell: Sensex Surges 765 Points, Nifty 50 Gains 202 Points to Close Above 25,900 as Auto and Banking Stocks Rally - Dalal Street Investment Journal",
+      "sector": "IT_TECH",
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "direction": "POSITIVE",
+      "magnitude": "HIGH",
+      "order_value_cr": null,
+      "is_clickbait_hype": false,
+      "forensic_grade": "STANDARD_DISCLOSURE",
+      "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+      "executive_briefing": [
+        "Headline: Closing Bell: Sensex Surges 765 Points, Nifty 50 Gains 202 Points to Close Above 25,900 as Auto and Banking Stocks Rally - Dalal Street Investment Journal",
+        "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [POSITIVE/HIGH]",
+        "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+      ]
+    },
+    {
+      "ticker": "UNRESOLVED",
+      "headline": "PROMO | Harsh Goenka Flags India's Missing AI Boom Amid Strong Economic Growth | India's Best CEOs - Business Today",
+      "sector": "IT_TECH",
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "direction": "POSITIVE",
+      "magnitude": "HIGH",
+      "order_value_cr": null,
+      "is_clickbait_hype": false,
+      "forensic_grade": "STANDARD_DISCLOSURE",
+      "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+      "executive_briefing": [
+        "Headline: PROMO | Harsh Goenka Flags India's Missing AI Boom Amid Strong Economic Growth | India's Best CEOs - Business Today",
+        "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [POSITIVE/HIGH]",
+        "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+      ]
+    },
+    {
+      "ticker": "UNRESOLVED",
+      "headline": "General Remittance Order against Secunderabad Healthcare Limited [Defaulter] PAN: AACCS8246B in the matter of Secunderabad Healthcare Limited under Recovery Certificate No. 7734 of 2024",
+      "sector": "IT_TECH",
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "direction": "NEGATIVE",
+      "magnitude": "MEDIUM",
+      "order_value_cr": null,
+      "is_clickbait_hype": false,
+      "forensic_grade": "STANDARD_DISCLOSURE",
+      "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+      "executive_briefing": [
+        "Headline: General Remittance Order against Secunderabad Healthcare Limited [Defaulter] PAN: AACCS8246B in the matter of Secunderabad Healthcare Limited under Recovery Certificate No. 7734 of 2024",
+        "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [NEGATIVE/MEDIUM]",
+        "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+      ]
+    },
+    {
+      "ticker": "UNRESOLVED",
+      "headline": "General Remittance Order against Chennai Commodities [Defaulter] PAN: AGOPG2342M in the matter of First Futures and Stocks Private Limited under Recovery Certificate No. 7470 of 2023",
+      "sector": "IT_TECH",
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "direction": "NEGATIVE",
+      "magnitude": "MEDIUM",
+      "order_value_cr": null,
+      "is_clickbait_hype": false,
+      "forensic_grade": "STANDARD_DISCLOSURE",
+      "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+      "executive_briefing": [
+        "Headline: General Remittance Order against Chennai Commodities [Defaulter] PAN: AGOPG2342M in the matter of First Futures and Stocks Private Limited under Recovery Certificate No. 7470 of 2023",
+        "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [NEGATIVE/MEDIUM]",
+        "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+      ]
+    },
+    {
+      "ticker": "UNRESOLVED",
+      "headline": "General Remittance Order against First Futures and Stocks Private Limited [Defaulter] PAN: AABCF1127B in the matter of First Futures and Stocks Private Limited under Recovery Certificate No. 7469 of 2023",
+      "sector": "IT_TECH",
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "direction": "NEGATIVE",
+      "magnitude": "MEDIUM",
+      "order_value_cr": null,
+      "is_clickbait_hype": false,
+      "forensic_grade": "STANDARD_DISCLOSURE",
+      "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+      "executive_briefing": [
+        "Headline: General Remittance Order against First Futures and Stocks Private Limited [Defaulter] PAN: AABCF1127B in the matter of First Futures and Stocks Private Limited under Recovery Certificate No. 7469 of 2023",
+        "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [NEGATIVE/MEDIUM]",
+        "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+      ]
+    }
+  ],
+  "high_risk_hype_count": 1,
+  "sector_summary": {
+    "IT_TECH": {
+      "POSITIVE": 71,
+      "NEGATIVE": 47,
+      "NEUTRAL": 185,
+      "total": 303
+    },
+    "TELECOM": {
+      "POSITIVE": 6,
+      "NEGATIVE": 2,
+      "NEUTRAL": 4,
+      "total": 12
+    },
+    "BANKING_FINANCE": {
+      "POSITIVE": 8,
+      "NEGATIVE": 21,
+      "NEUTRAL": 46,
+      "total": 75
+    },
+    "AUTO": {
+      "POSITIVE": 15,
+      "NEGATIVE": 12,
+      "NEUTRAL": 40,
+      "total": 67
+    },
+    "DEFENCE": {
+      "POSITIVE": 5,
+      "NEGATIVE": 4,
+      "NEUTRAL": 16,
+      "total": 25
+    },
+    "PHARMA_HEALTHCARE": {
+      "POSITIVE": 7,
+      "NEGATIVE": 4,
+      "NEUTRAL": 10,
+      "total": 21
+    },
+    "GENERAL": {
+      "POSITIVE": 14,
+      "NEGATIVE": 8,
+      "NEUTRAL": 102,
+      "total": 124
+    },
+    "POWER_ENERGY": {
+      "POSITIVE": 2,
+      "NEGATIVE": 2,
+      "NEUTRAL": 14,
+      "total": 18
+    },
+    "MACRO_POLICY": {
+      "POSITIVE": 6,
+      "NEGATIVE": 6,
+      "NEUTRAL": 14,
+      "total": 26
+    },
+    "INFRA_REALTY": {
+      "POSITIVE": 4,
+      "NEGATIVE": 2,
+      "NEUTRAL": 9,
+      "total": 15
+    },
+    "CHEMICALS_MATERIALS": {
+      "POSITIVE": 5,
+      "NEGATIVE": 1,
+      "NEUTRAL": 8,
+      "total": 14
+    }
+  },
+  "generated_at_ist": "2026-12-13T08:11:11.673458+05:30",
+  "curated_headlines": [
+    {
+      "title": "Sun Pharma completes $11.75 billion all-cash acquisition of Organon & Co. ahead of schedule",
+      "link": "https://nsearchives.nseindia.com/corporate/SUNSEC_11122026191730_Sun_Organon_Completion_SE_Intimation.pdf",
+      "published": "Fri, 11 Dec 2026 19:17:48 +0530",
+      "source_name": "NSE_Corp_Announcements",
+      "category": "REGULATORY",
+      "sectors": [
+        "IT_TECH",
+        "PHARMA_HEALTHCARE"
+      ],
+      "direction": "POSITIVE",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": "SUNPHARMA",
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "Sun Pharma completes $11.75 billion all-cash acquisition of Organon & Co. ahead of schedule",
+        "sector": "IT_TECH",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "POSITIVE",
+        "magnitude": "MEDIUM",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: Sun Pharma completes $11.75 billion all-cash acquisition of Organon & Co. ahead of schedule",
+          "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [POSITIVE/MEDIUM]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "BHEL bags Rs 10,049.36 crore Odisha OPGC 1,320 MW EPC order and Rs 2,000-2,500 crore Dangote export order",
+      "link": "https://nsearchives.nseindia.com/corporate/BHEL_11122026152149_order-io-nigeria11122026.pdf",
+      "published": "Fri, 11 Dec 2026 15:22:03 +0530",
+      "source_name": "NSE_Corp_Announcements",
+      "category": "REGULATORY",
+      "sectors": [
+        "GENERAL"
+      ],
+      "direction": "POSITIVE",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": "BHEL",
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": 10049.36,
+      "catalyst_tier": "TIER_1_MOMENTUM_CATALYST",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "BHEL bags Rs 10,049.36 crore Odisha OPGC 1,320 MW EPC order and Rs 2,000-2,500 crore Dangote export order",
+        "sector": "GENERAL",
+        "catalyst_tier": "TIER_1_MOMENTUM_CATALYST",
+        "direction": "POSITIVE",
+        "magnitude": "MEDIUM",
+        "order_value_cr": 10049.36,
+        "is_clickbait_hype": false,
+        "forensic_grade": "CLEAN_FUNDAMENTAL",
+        "actionable_verdict": "HIGH-IMPACT CATALYST: Verified material corporate event (₹10049.36 Cr). Check PEAD continuation.",
+        "executive_briefing": [
+          "Headline: BHEL bags Rs 10,049.36 crore Odisha OPGC 1,320 MW EPC order and Rs 2,000-2,500 crore Dangote export order",
+          "Entity: UNRESOLVED (GENERAL) | Catalyst: TIER_1_MOMENTUM_CATALYST [POSITIVE/MEDIUM]",
+          "Verdict: HIGH-IMPACT CATALYST: Verified material corporate event (₹10049.36 Cr). Check PEAD continuation."
+        ]
+      }
+    },
+    {
+      "title": "Patel Engineering emerges L1 bidder for Rs 4,534 crore 1,125 MW Dorjilung hydropower contract in Bhutan",
+      "link": "https://nsearchives.nseindia.com/corporate/PATELENG_11122026175609_NSE_Intimation_Final_Revised_signed.pdf",
+      "published": "Fri, 11 Dec 2026 17:57:13 +0530",
+      "source_name": "NSE_Corp_Announcements",
+      "category": "REGULATORY",
+      "sectors": [
+        "POWER_ENERGY"
+      ],
+      "direction": "NEUTRAL",
+      "magnitude": "LOW",
+      "resolved_ticker": "PATELENG",
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": 4534.0,
+      "catalyst_tier": "TIER_1_MOMENTUM_CATALYST",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "Patel Engineering emerges L1 bidder for Rs 4,534 crore 1,125 MW Dorjilung hydropower contract in Bhutan",
+        "sector": "POWER_ENERGY",
+        "catalyst_tier": "TIER_1_MOMENTUM_CATALYST",
+        "direction": "NEUTRAL",
+        "magnitude": "LOW",
+        "order_value_cr": 4534.0,
+        "is_clickbait_hype": false,
+        "forensic_grade": "CLEAN_FUNDAMENTAL",
+        "actionable_verdict": "HIGH-IMPACT CATALYST: Verified material corporate event (₹4534.0 Cr). Check PEAD continuation.",
+        "executive_briefing": [
+          "Headline: Patel Engineering emerges L1 bidder for Rs 4,534 crore 1,125 MW Dorjilung hydropower contract in Bhutan",
+          "Entity: UNRESOLVED (POWER_ENERGY) | Catalyst: TIER_1_MOMENTUM_CATALYST [NEUTRAL/LOW]",
+          "Verdict: HIGH-IMPACT CATALYST: Verified material corporate event (₹4534.0 Cr). Check PEAD continuation."
+        ]
+      }
+    },
+    {
+      "title": "RailTel bags Rs 525.31 crore Indian Navy IP MPLS and Captive SATCOM network order under Ministry of Defence",
+      "link": "https://nsearchives.nseindia.com/corporate/RAILTEL_11122026110917_Railtel_Order_Book_Company_Rep_101226.pdf",
+      "published": "Fri, 11 Dec 2026 11:09:33 +0530",
+      "source_name": "NSE_Corp_Announcements",
+      "category": "REGULATORY",
+      "sectors": [
+        "IT_TECH",
+        "DEFENCE"
+      ],
+      "direction": "POSITIVE",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": "RAILTEL",
+      "catalyst_class": "SOVEREIGN_ORDER_WIN",
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": 525.31,
+      "catalyst_tier": "TIER_1_MOMENTUM_CATALYST",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "RailTel bags Rs 525.31 crore Indian Navy IP MPLS and Captive SATCOM network order under Ministry of Defence",
+        "sector": "IT_TECH",
+        "catalyst_tier": "TIER_1_MOMENTUM_CATALYST",
+        "direction": "POSITIVE",
+        "magnitude": "MEDIUM",
+        "order_value_cr": 525.31,
+        "is_clickbait_hype": false,
+        "forensic_grade": "CLEAN_FUNDAMENTAL",
+        "actionable_verdict": "HIGH-IMPACT CATALYST: Verified material corporate event (₹525.31 Cr). Check PEAD continuation.",
+        "executive_briefing": [
+          "Headline: RailTel bags Rs 525.31 crore Indian Navy IP MPLS and Captive SATCOM network order under Ministry of Defence",
+          "Entity: UNRESOLVED (IT_TECH) | Catalyst: TIER_1_MOMENTUM_CATALYST [POSITIVE/MEDIUM]",
+          "Verdict: HIGH-IMPACT CATALYST: Verified material corporate event (₹525.31 Cr). Check PEAD continuation."
+        ]
+      }
+    },
+    {
+      "title": "Carborundum Universal partners Infineon Technologies for $141M SiC semiconductor wafer fab joint venture under ISM 2.0 PLI scheme",
+      "link": "https://www.nseindia.com",
+      "published": "Fri, 11 Dec 2026 15:30:00 +0530",
+      "source_name": "Reuters_India",
+      "category": "GLOBAL_WIRE",
+      "sectors": [
+        "IT_TECH",
+        "AUTO"
+      ],
+      "direction": "NEGATIVE",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": "CARBORUNIV",
+      "catalyst_class": "GLOBAL_TECH_JV",
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "Carborundum Universal partners Infineon Technologies for $141M SiC semiconductor wafer fab joint venture under ISM 2.0 PLI scheme",
+        "sector": "IT_TECH",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "NEGATIVE",
+        "magnitude": "MEDIUM",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: Carborundum Universal partners Infineon Technologies for $141M SiC semiconductor wafer fab joint venture under ISM 2.0 PLI scheme",
+          "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [NEGATIVE/MEDIUM]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "Shilpa Medicare signs strategic MoU technology collaboration with Fujifilm and ITOCHU for semiconductor process materials",
+      "link": "https://nsearchives.nseindia.com/corporate/SHILPAMED_11122026103830_Intimation_PR.pdf",
+      "published": "Fri, 11 Dec 2026 10:38:52 +0530",
+      "source_name": "NSE_Corp_Announcements",
+      "category": "REGULATORY",
+      "sectors": [
+        "IT_TECH",
+        "AUTO"
+      ],
+      "direction": "NEUTRAL",
+      "magnitude": "LOW",
+      "resolved_ticker": "SHILPAMED",
+      "catalyst_class": "GLOBAL_TECH_JV",
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "Shilpa Medicare signs strategic MoU technology collaboration with Fujifilm and ITOCHU for semiconductor process materials",
+        "sector": "IT_TECH",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "NEUTRAL",
+        "magnitude": "LOW",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: Shilpa Medicare signs strategic MoU technology collaboration with Fujifilm and ITOCHU for semiconductor process materials",
+          "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [NEUTRAL/LOW]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "JSW Energy institutional stake sale: GQG Partners executes Rs 713 crore secondary bulk deal exit absorbed at 41.34% delivery",
+      "link": "https://economictimes.indiatimes.com",
+      "published": "Fri, 11 Dec 2026 20:12:25 +0530",
+      "source_name": "The_Economic_Times",
+      "category": "BUSINESS_DAILY",
+      "sectors": [
+        "POWER_ENERGY",
+        "IT_TECH"
+      ],
+      "direction": "POSITIVE",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": "JSWENERGY",
+      "catalyst_class": "PE_SECONDARY_EXIT",
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": 713.0,
+      "catalyst_tier": "TIER_1_MOMENTUM_CATALYST",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "JSW Energy institutional stake sale: GQG Partners executes Rs 713 crore secondary bulk deal exit absorbed at 41.34% delivery",
+        "sector": "POWER_ENERGY",
+        "catalyst_tier": "TIER_1_MOMENTUM_CATALYST",
+        "direction": "POSITIVE",
+        "magnitude": "MEDIUM",
+        "order_value_cr": 713.0,
+        "is_clickbait_hype": false,
+        "forensic_grade": "CLEAN_FUNDAMENTAL",
+        "actionable_verdict": "HIGH-IMPACT CATALYST: Verified material corporate event (₹713.0 Cr). Check PEAD continuation.",
+        "executive_briefing": [
+          "Headline: JSW Energy institutional stake sale: GQG Partners executes Rs 713 crore secondary bulk deal exit absorbed at 41.34% delivery",
+          "Entity: UNRESOLVED (POWER_ENERGY) | Catalyst: TIER_1_MOMENTUM_CATALYST [POSITIVE/MEDIUM]",
+          "Verdict: HIGH-IMPACT CATALYST: Verified material corporate event (₹713.0 Cr). Check PEAD continuation."
+        ]
+      }
+    },
+    {
+      "title": "Shadowfax Technologies Rs 65.50 crore block deal: Qualcomm Ventures secondary sale absorbed by Capital Group Smallcap World Fund",
+      "link": "https://archives.nseindia.com/content/equities/block.csv",
+      "published": "Fri, 11 Dec 2026 16:00:00 +0530",
+      "source_name": "NSE_Block_Deals",
+      "category": "REGULATORY",
+      "sectors": [
+        "IT_TECH",
+        "PHARMA_HEALTHCARE",
+        "CHEMICALS_MATERIALS"
+      ],
+      "direction": "POSITIVE",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": "SHADOWFAX",
+      "catalyst_class": "PE_SECONDARY_EXIT",
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": 65.5,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "Shadowfax Technologies Rs 65.50 crore block deal: Qualcomm Ventures secondary sale absorbed by Capital Group Smallcap World Fund",
+        "sector": "IT_TECH",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "POSITIVE",
+        "magnitude": "MEDIUM",
+        "order_value_cr": 65.5,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: Shadowfax Technologies Rs 65.50 crore block deal: Qualcomm Ventures secondary sale absorbed by Capital Group Smallcap World Fund",
+          "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [POSITIVE/MEDIUM]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "Faze Three Ashish Kacholia sells Rs 8.44 crore stake amid 110x HFT churn; HPL Electric 214x and Quick Heal 18x penny-churn alert",
+      "link": "https://archives.nseindia.com/content/equities/bulk.csv",
+      "published": "Fri, 11 Dec 2026 16:00:00 +0530",
+      "source_name": "NSE_Bulk_Deals",
+      "category": "REGULATORY",
+      "sectors": [
+        "GENERAL"
+      ],
+      "direction": "NEUTRAL",
+      "magnitude": "LOW",
+      "resolved_ticker": "FAZE3Q",
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": true,
+      "operator_risk_tier": "HIGH_SPECULATIVE_RISK",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "OPERATOR_HYPE_TRAP",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "Faze Three Ashish Kacholia sells Rs 8.44 crore stake amid 110x HFT churn; HPL Electric 214x and Quick Heal 18x penny-churn alert",
+        "sector": "GENERAL",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "NEUTRAL",
+        "magnitude": "LOW",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: Faze Three Ashish Kacholia sells Rs 8.44 crore stake amid 110x HFT churn; HPL Electric 214x and Quick Heal 18x penny-churn alert",
+          "Entity: UNRESOLVED (GENERAL) | Catalyst: STANDARD_ANNOUNCEMENT [NEUTRAL/LOW]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "BSE suspends SpiceJet trading as SEBI probes financial violations; SAT reserves order; RBI hikes repo 50 bps to 6.00% and sets Dec 14 VRR",
+      "link": "https://www.reuters.com",
+      "published": "Fri, 11 Dec 2026 18:04:01 +0530",
+      "source_name": "Reuters_India",
+      "category": "REGULATORY",
+      "sectors": [
+        "BANKING_FINANCE"
+      ],
+      "direction": "NEUTRAL",
+      "magnitude": "LOW",
+      "resolved_ticker": "SPICEJET",
+      "catalyst_class": "REGULATORY_SHOCK",
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "BSE suspends SpiceJet trading as SEBI probes financial violations; SAT reserves order; RBI hikes repo 50 bps to 6.00% and sets Dec 14 VRR",
+        "sector": "BANKING_FINANCE",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "NEUTRAL",
+        "magnitude": "LOW",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: BSE suspends SpiceJet trading as SEBI probes financial violations; SAT reserves order; RBI hikes repo 50 bps to 6.00% and sets Dec 14 VRR",
+          "Entity: UNRESOLVED (BANKING_FINANCE) | Catalyst: STANDARD_ANNOUNCEMENT [NEUTRAL/LOW]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "IRFC conferred Maharatna CPSE status — fastest 21-month elevation and first Maharatna under Ministry of Railways",
+      "link": "https://nsearchives.nseindia.com/corporate/IRFC_11122026153726_SEINTIMATIONMAHARATNA11122026.pdf",
+      "published": "Fri, 11 Dec 2026 15:38:06 +0530",
+      "source_name": "NSE_Corp_Announcements",
+      "category": "REGULATORY",
+      "sectors": [
+        "IT_TECH",
+        "AUTO",
+        "INFRA_REALTY"
+      ],
+      "direction": "NEUTRAL",
+      "magnitude": "LOW",
+      "resolved_ticker": "IRFC",
+      "catalyst_class": "SOVEREIGN_ORDER_WIN",
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "IRFC conferred Maharatna CPSE status — fastest 21-month elevation and first Maharatna under Ministry of Railways",
+        "sector": "IT_TECH",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "NEUTRAL",
+        "magnitude": "LOW",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: IRFC conferred Maharatna CPSE status — fastest 21-month elevation and first Maharatna under Ministry of Railways",
+          "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [NEUTRAL/LOW]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "AU Small Finance Bank closes record Rs 6,000 crore QIP at Rs 960/share; Edelweiss CMD Rashesh Shah buys 17.39L shares in open market",
+      "link": "https://nsearchives.nseindia.com/corporate/EDELWEISS_11122026094336_EFSL_-_Exchange_Intimation_RS_trade_v1.pdf",
+      "published": "Fri, 11 Dec 2026 11:32:00 +0530",
+      "source_name": "NSE_Corp_Announcements",
+      "category": "REGULATORY",
+      "sectors": [
+        "BANKING_FINANCE"
+      ],
+      "direction": "NEUTRAL",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": "AUBANK",
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "AU Small Finance Bank closes record Rs 6,000 crore QIP at Rs 960/share; Edelweiss CMD Rashesh Shah buys 17.39L shares in open market",
+        "sector": "BANKING_FINANCE",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "NEUTRAL",
+        "magnitude": "MEDIUM",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: AU Small Finance Bank closes record Rs 6,000 crore QIP at Rs 960/share; Edelweiss CMD Rashesh Shah buys 17.39L shares in open market",
+          "Entity: UNRESOLVED (BANKING_FINANCE) | Catalyst: STANDARD_ANNOUNCEMENT [NEUTRAL/MEDIUM]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    }
+  ],
+  "self_learning_updates": [
+    {
+      "entity_id": "REG30_MEGA_ORDER_CATALYST",
+      "status": "CERTIFIED_FACT",
+      "confidence": 0.73
+    },
+    {
+      "entity_id": "SOVEREIGN_MEGA_ORDER_BOOK_TO_BILL",
+      "status": "CERTIFIED_FACT",
+      "confidence": 0.73
+    },
+    {
+      "entity_id": "GLOBAL_TECH_JV_PLI_MOAT",
+      "status": "CERTIFIED_FACT",
+      "confidence": 0.73
+    },
+    {
+      "entity_id": "PE_SECONDARY_BLOCK_EXIT_TRAP",
+      "status": "CERTIFIED_FACT",
+      "confidence": 0.73
+    },
+    {
+      "entity_id": "OPERATOR_CHURN_PENNY_HYPE",
+      "status": "CERTIFIED_FACT",
+      "confidence": 0.73
+    },
+    {
+      "entity_id": "RBI_REGULATORY_PANIC_VS_STRUCTURAL_DERATE",
+      "status": "CERTIFIED_FACT",
+      "confidence": 0.73
+    },
+    {
+      "entity_id": "EARNINGS_SUE_DRIFT_CATALYST",
+      "status": "CERTIFIED_FACT",
+      "confidence": 0.73
+    }
+  ],
+  "macro_indicators": {
+    "gift_nifty_range": "26,000 - 26,087",
+    "prev_nifty_close": 25921.8,
+    "prev_nifty_change_pct": 0.79,
+    "prev_sensex_close": 84605.19,
+    "prev_sensex_change_pct": 0.91,
+    "prev_banknifty_close": 64552.9,
+    "prev_banknifty_change_pct": 1.07,
+    "india_vix": 14.85,
+    "india_vix_change_pct": 2.27,
+    "fii_net_cr_dec11": -444.45,
+    "fii_gross_buy_cr_dec11": 13120.61,
+    "fii_gross_sell_cr_dec11": 13565.06,
+    "dii_net_cr_dec11": 1272.32,
+    "dii_gross_buy_cr_dec11": 15314.1,
+    "dii_gross_sell_cr_dec11": 14041.78,
+    "combined_net_flow_cr_dec11": 827.87,
+    "fii_3d_net_cr_dec9_11": 7953.34,
+    "dii_3d_net_cr_dec9_11": 4562.27,
+    "rbi_repo_rate_pct": 6.0,
+    "rbi_dec4_hike_bps": 50,
+    "us_fed_rate_range_pct": "4.00 - 4.25",
+    "us_fed_dec9_hike_bps": 25,
+    "brent_crude_usd": 84.77,
+    "brent_crude_chg_pct": -6.0,
+    "wti_crude_usd": 77.2,
+    "usd_inr": 92.42,
+    "gold_usd": 3743.7,
+    "silver_usd": 43.29,
+    "sp500_close": 7066.17,
+    "nasdaq_close": 23587.96,
+    "us_10y_yield_pct": 4.88,
+    "scheduled_events": [
+      "RBI 14-day Variable Rate Repo (VRR) auction of Rs 50,000 Cr (Mon, Dec 14, 2026)",
+      "AU Small Finance Bank Rs 6,000 Cr QIP listing & trading approval (Mon, Dec 14, 2026)",
+      "Atomberg Technologies (Rs 1,329 Cr) and PRISM/OYO (Rs 3,350 Cr) IPOs close Dec 15",
+      "US DOL H-1B / EB-2 / EB-3 prevailing wage rule effective Feb 9, 2027 (finalized Dec 10-11)"
+    ]
+  },
+  "order_wins": [
+    {
+      "ticker": "YATHARTH",
+      "company_name": "Yatharth Hospital & Trauma Care Services Ltd",
+      "order_description": "Preferential allotment of 1.30 Cr equity shares + 1.89 Cr warrants (~Rs 3,150 Cr) to Rasmalai Limited (24.87% diluted stake)",
+      "order_value_cr": 3150.0,
+      "ttm_sales_cr": 1486.0,
+      "emr_pct": 211.98,
+      "classification": "Transformative Growth Equity Infusion (Tier 1)",
+      "market_cap_cr": 10582.0,
+      "roce_pct": 12.9,
+      "pe": 55.5,
+      "de": 0.25,
+      "cfo_pat": 1.21,
+      "pledge_pct": 9.59,
+      "current_price": 1098.2,
+      "delivery_pct": 46.12
+    },
+    {
+      "ticker": "SUNPHARMA",
+      "company_name": "Sun Pharmaceutical Industries Ltd",
+      "order_description": "Completed $11.75 billion (~Rs 1,08,594 Cr) all-cash acquisition of Organon & Co. ahead of schedule",
+      "order_value_cr": 108594.0,
+      "ttm_sales_cr": 61631.0,
+      "emr_pct": 176.2,
+      "classification": "Transformative Global M&A Expansion (Tier 1)",
+      "market_cap_cr": 462352.0,
+      "roce_pct": 20.5,
+      "pe": 37.6,
+      "de": 0.04,
+      "cfo_pat": 1.08,
+      "current_price": 1927.0,
+      "delivery_pct": 59.27
+    },
+    {
+      "ticker": "PATELENG",
+      "company_name": "Patel Engineering Ltd",
+      "order_description": "L1 bidder for 3 civil packages of 1,125 MW Dorjilung Hydropower Project in Bhutan (excl. taxes)",
+      "order_value_cr": 4534.0,
+      "ttm_sales_cr": 5152.0,
+      "emr_pct": 88.0,
+      "classification": "Transformative L1 Bid — Pledge & Churn Red Flag",
+      "market_cap_cr": 2560.0,
+      "roce_pct": 13.3,
+      "pe": 6.62,
+      "de": 0.29,
+      "cfo_pat": 2.08,
+      "pledge_pct": 66.8,
+      "current_price": 25.8,
+      "delivery_pct": 6.71
+    },
+    {
+      "ticker": "BHEL",
+      "company_name": "Bharat Heavy Electricals Ltd",
+      "order_description": "Odisha Cabinet clears Rs 10,049.36 Cr OPGC Ib Thermal Stage-III (1,320 MW) EPC + Rs 2,000-2,500 Cr Dangote Nigeria/Ethiopia GTG export order",
+      "order_value_cr": 12299.36,
+      "ttm_sales_cr": 37782.0,
+      "emr_pct": 32.55,
+      "classification": "Transformative Sovereign + Export Orders (Tier 1)",
+      "market_cap_cr": 151034.0,
+      "roce_pct": 9.14,
+      "pe": 52.5,
+      "de": 0.22,
+      "cfo_pat": 3.65,
+      "current_price": 433.75,
+      "delivery_pct": 39.76
+    },
+    {
+      "ticker": "CARBORUNIV",
+      "company_name": "Carborundum Universal Ltd",
+      "order_description": "Strategic partnership with Infineon Technologies AG for $141M (~Rs 1,303 Cr) SiC semiconductor wafer fab under ISM 2.0",
+      "order_value_cr": 1303.12,
+      "ttm_sales_cr": 5585.0,
+      "emr_pct": 23.33,
+      "classification": "Transformative Tech JV — Low-Delivery Churn Caution",
+      "market_cap_cr": 20745.0,
+      "roce_pct": 10.5,
+      "pe": 93.0,
+      "de": 0.12,
+      "cfo_pat": 2.18,
+      "pledge_pct": 0.0,
+      "current_price": 1088.9,
+      "delivery_pct": 10.51
+    },
+    {
+      "ticker": "RAILTEL",
+      "company_name": "RailTel Corporation of India Ltd",
+      "order_description": "3-year Indian Navy AMC order for IP MPLS and Captive SATCOM Naval Communication Network",
+      "order_value_cr": 525.31,
+      "ttm_sales_cr": 4622.0,
+      "emr_pct": 11.37,
+      "classification": "Moderate Defence Catalyst (Tier 2)",
+      "market_cap_cr": 7798.0,
+      "roce_pct": 22.8,
+      "pe": 21.0,
+      "de": 0.03,
+      "cfo_pat": 0.91,
+      "current_price": 242.97,
+      "delivery_pct": 12.91
+    },
+    {
+      "ticker": "UNIDT",
+      "company_name": "United Drilling Tools Ltd",
+      "order_description": "Export order from Titan Tubulars Nigeria Ltd for Leopard Connectors",
+      "order_value_cr": 2.58,
+      "ttm_sales_cr": 146.0,
+      "emr_pct": 1.77,
+      "classification": "Routine Announcement (< 5%)",
+      "market_cap_cr": 330.0,
+      "roce_pct": 10.4,
+      "pe": 20.3,
+      "de": 0.05,
+      "cfo_pat": 2.05,
+      "current_price": 162.73,
+      "delivery_pct": 77.82
+    },
+    {
+      "ticker": "CROMPTON",
+      "company_name": "Crompton Greaves Consumer Electricals Ltd",
+      "order_description": "5,000 PM Surya Ghar solar rooftop units from NREDCAP (Rs 53.20 Cr) + Industrial Motor foray under Energion",
+      "order_value_cr": 53.2,
+      "ttm_sales_cr": 8680.0,
+      "emr_pct": 0.61,
+      "classification": "Routine Solar Order + Strategic Segment Expansion",
+      "market_cap_cr": 13053.0,
+      "roce_pct": 19.0,
+      "pe": 27.3,
+      "de": 0.07,
+      "cfo_pat": 2.0,
+      "current_price": 202.72,
+      "delivery_pct": 30.54
+    }
+  ],
+  "superstar_deals": [
+    {
+      "ticker": "FAZE3Q",
+      "company_name": "Faze Three Ltd",
+      "investor_name": "Ashish Kacholia (Seller, 0.54% stake) + 6 HFT Prop Desks churning Rs 193 Cr two-way",
+      "deal_type": "NSE Bulk Deal Trim into HFT Churn",
+      "shares_traded": 133477,
+      "value_cr": 8.44,
+      "price": 632.25,
+      "delivery_pct": 5.32,
+      "source": "NSE Bulk CSV (Dec 11)"
+    },
+    {
+      "ticker": "JSWENERGY",
+      "company_name": "JSW Energy Ltd",
+      "investor_name": "GQG Partners (Seller, 0.84% stake / 1.54+ Cr sh) / Domestic Institutional Buyers",
+      "deal_type": "Institutional Secondary Stake Trim",
+      "value_cr": 713.0,
+      "price": 460.01,
+      "delivery_pct": 41.34,
+      "source": "Exchange Block / ET Markets (Dec 11)"
+    },
+    {
+      "ticker": "SHADOWFAX",
+      "company_name": "Shadowfax Technologies Ltd",
+      "investor_name": "Smallcap World Fund Inc (Rs 63.82 Cr) & American Funds (Rs 1.68 Cr) [Buyers] / Qualcomm Ventures LLC [Seller]",
+      "deal_type": "Official NSE Block Deal",
+      "shares_traded": 2180331,
+      "value_cr": 65.5,
+      "price": 300.4,
+      "delivery_pct": 48.32,
+      "source": "NSE Block CSV (Dec 11)"
+    },
+    {
+      "ticker": "TATAPOWER",
+      "company_name": "Tata Power Company Ltd",
+      "investor_name": "Life Insurance Corporation of India (LIC)",
+      "deal_type": "SEBI SAST Stake Increase (5.01% -> 7.02%)",
+      "delivery_pct": 38.52,
+      "source": "Exchange SAST Disclosure (Dec 11)"
+    },
+    {
+      "ticker": "STYLEBAAZA",
+      "company_name": "Baazar Style Retail Ltd",
+      "investor_name": "Dinesh Agarwal (HUF) [Seller] | Cupid Ltd [Warrant Conversion of 39L sh @ Rs 328.25]",
+      "deal_type": "NSE Bulk Sale + Strategic Warrant Conversion",
+      "shares_traded": 520000,
+      "value_cr": 31.87,
+      "price": 612.95,
+      "delivery_pct": 40.93,
+      "source": "NSE Bulk CSV & Reg 30 (Dec 11)"
+    },
+    {
+      "ticker": "HUBTOWN",
+      "company_name": "Hubtown Ltd",
+      "investor_name": "Nomura Singapore Limited (Buyer)",
+      "deal_type": "NSE Bulk Deal + QIP Allotment (2.73 Cr sh)",
+      "shares_traded": 1275000,
+      "value_cr": 30.22,
+      "price": 237.0,
+      "delivery_pct": 42.69,
+      "source": "NSE Bulk CSV & Reg 30 (Dec 11)"
+    },
+    {
+      "ticker": "INTEGRIS",
+      "company_name": "Integris Medtech Ltd",
+      "investor_name": "BNP Paribas Financial Markets (Seller)",
+      "deal_type": "NSE Bulk Deal",
+      "shares_traded": 634485,
+      "value_cr": 30.86,
+      "price": 486.41,
+      "source": "NSE Bulk CSV (Dec 11)"
+    }
+  ],
+  "promoter_insider": [
+    {
+      "ticker": "SHALPAINTS",
+      "company_name": "Shalimar Paints Ltd",
+      "person_entity": "Hella Infra Market Ltd (Promoter)",
+      "transaction_type": "BULLISH SOLVENCY EXPANSION: Repaid borrowings to release pledge on entire 32.6% stake (4,42,42,921 sh)",
+      "shares": 44242921,
+      "pledge_pct_total_equity": 0.0,
+      "source": "NSE Reg 30 Press Release (Dec 11)"
+    },
+    {
+      "ticker": "EDELWEISS",
+      "company_name": "Edelweiss Financial Services Ltd",
+      "person_entity": "Rashesh Shah (Promoter, CMD)",
+      "transaction_type": "Open-Market Purchase (17,38,817 sh -> promoter family 25.35% to 25.54%)",
+      "shares": 1738817,
+      "source": "NSE Reg 30 Filing (Dec 10-11)"
+    },
+    {
+      "ticker": "YATHARTH",
+      "company_name": "Yatharth Hospital & Trauma Care Services Ltd",
+      "person_entity": "Rasmalai Limited (Strategic Investor)",
+      "transaction_type": "Preferential Allotment (1,30,26,516 shares + 1,89,47,664 warrants, ~Rs 3,150 Cr / 24.87% diluted)",
+      "shares": 31974180,
+      "pledge_pct_total_equity": 9.59,
+      "source": "NSE Reg 30 Allotment (Dec 11)"
+    },
+    {
+      "ticker": "STYLEBAAZA",
+      "company_name": "Baazar Style Retail Ltd",
+      "person_entity": "Cupid Limited (Strategic Warrant Holder)",
+      "transaction_type": "Warrant Conversion (39,00,000 warrants @ Rs 328.25 -> 84L shares; Rs 289.69 Cr deployed)",
+      "shares": 3900000,
+      "source": "NSE Reg 30 Press Release (Dec 11)"
+    },
+    {
+      "ticker": "KAPSTON",
+      "company_name": "Kapston Services Ltd",
+      "person_entity": "Srikanth Kodali (Promoter)",
+      "transaction_type": "SEBI PIT Reg 7(2) & SAST Reg 29(2) Open-Market Disposal (Dec 10)",
+      "source": "NSE Reg 30 / PIT Filing (Dec 11)"
+    },
+    {
+      "ticker": "TOKYOPLAST",
+      "company_name": "Tokyo Plast International Ltd",
+      "person_entity": "Priti Haresh Shah (Promoter Group)",
+      "transaction_type": "SEBI PIT Reg 7(2) Acquisition",
+      "source": "NSE Reg 30 / PIT Filing (Dec 11)"
+    },
+    {
+      "ticker": "TEMBO",
+      "company_name": "Tembo Global Industries Ltd",
+      "person_entity": "Karta and Company (Statutory Auditor)",
+      "transaction_type": "GOVERNANCE ALERT: Mid-term Statutory Auditor Resignation (replaced by RSSA & Associates)",
+      "red_flag": true,
+      "source": "NSE Reg 30 Filing (Dec 11)"
+    },
+    {
+      "ticker": "PATELENG",
+      "company_name": "Patel Engineering Ltd",
+      "person_entity": "Promoter Group",
+      "transaction_type": "HIGH PLEDGE WARNING: ~66.8% of promoter holding remains pledged (> 20% hard gate)",
+      "pledge_pct_total_equity": 66.8,
+      "red_flag": true,
+      "source": "Screener / Shareholding Disclosures"
+    }
+  ],
+  "volume_anomalies": [
+    {
+      "ticker": "HPL",
+      "vol_vs_200d": 214.53,
+      "shares_traded": 45127891,
+      "close": 329.17,
+      "chg_pct": 14.14,
+      "delivery_pct": 3.16,
+      "grade": "Pure HFT / Algo Churn Trap (Grade D)"
+    },
+    {
+      "ticker": "BANCOINDIA",
+      "vol_vs_200d": 110.18,
+      "shares_traded": 22173759,
+      "close": 798.1,
+      "chg_pct": 14.74,
+      "delivery_pct": 6.74,
+      "grade": "Intraday Momentum Churn — Wait for Delivery >= 25% (Grade D)"
+    },
+    {
+      "ticker": "FAZE3Q",
+      "vol_vs_200d": 110.07,
+      "shares_traded": 7511512,
+      "close": 661.0,
+      "chg_pct": 12.88,
+      "delivery_pct": 5.32,
+      "grade": "Superstar Trim into HFT Churn (Grade D)"
+    },
+    {
+      "ticker": "HIKAL",
+      "vol_vs_200d": 46.6,
+      "shares_traded": 37084170,
+      "close": 257.12,
+      "chg_pct": 11.19,
+      "delivery_pct": 3.88,
+      "grade": "HFT Churn + Loss-Making TTM Trap (Grade D)"
+    },
+    {
+      "ticker": "CARBORUNIV",
+      "vol_vs_200d": 43.21,
+      "shares_traded": 13532906,
+      "close": 1088.9,
+      "chg_pct": 5.19,
+      "delivery_pct": 10.51,
+      "grade": "Event Spike / Sub-15% Delivery Churn (Grade D)"
+    },
+    {
+      "ticker": "ORICONENT",
+      "vol_vs_200d": 25.37,
+      "shares_traded": 5245399,
+      "close": 56.9,
+      "chg_pct": 7.5,
+      "delivery_pct": 43.24,
+      "grade": "Institutional Buyback Accumulation (Grade B+ — Low CFO Watch)"
+    },
+    {
+      "ticker": "QUICKHEAL",
+      "vol_vs_200d": 18.41,
+      "shares_traded": 30797689,
+      "close": 232.21,
+      "chg_pct": 3.37,
+      "delivery_pct": 5.72,
+      "grade": "Severe Speculative Trap — Negative PAT + HFT Churn (Grade D)"
+    },
+    {
+      "ticker": "SHALPAINTS",
+      "vol_vs_200d": 17.5,
+      "shares_traded": 18289053,
+      "close": 134.92,
+      "chg_pct": 1.15,
+      "delivery_pct": 14.11,
+      "grade": "Pledge Release News + HFT Churn (Grade D)"
+    },
+    {
+      "ticker": "PIIND",
+      "vol_vs_200d": 17.28,
+      "shares_traded": 8287247,
+      "close": 1348.1,
+      "chg_pct": -15.27,
+      "delivery_pct": 27.31,
+      "grade": "Institutional Capitulation Post BofA Downgrade (Grade B Distribution)"
+    },
+    {
+      "ticker": "PATELENG",
+      "vol_vs_200d": 15.36,
+      "shares_traded": 81621014,
+      "close": 25.8,
+      "chg_pct": 6.35,
+      "delivery_pct": 6.71,
+      "grade": "Intraday Bid Spike + 66.8% Pledge Red Flag (Grade D)"
+    },
+    {
+      "ticker": "SWIGGY",
+      "vol_vs_200d": 13.6,
+      "shares_traded": 242289392,
+      "close": 217.23,
+      "chg_pct": 12.67,
+      "delivery_pct": 19.59,
+      "grade": "Sub-25% Delivery / Graviton Prop Churn + Negative CFO (Grade C/D)"
+    },
+    {
+      "ticker": "AFIL",
+      "vol_vs_200d": 11.73,
+      "shares_traded": 16452191,
+      "close": 9.57,
+      "chg_pct": 12.59,
+      "delivery_pct": 40.19,
+      "grade": "High Delivery Micro-NBFC Spike — Negative CFO Watch (Grade B)"
+    },
+    {
+      "ticker": "PFIZER",
+      "vol_vs_200d": 10.42,
+      "shares_traded": 349495,
+      "close": 3774.0,
+      "chg_pct": 0.78,
+      "delivery_pct": 84.4,
+      "grade": "Institutional Accumulation (Grade A)"
+    },
+    {
+      "ticker": "JUBLPHARMA",
+      "vol_vs_200d": 7.02,
+      "shares_traded": 1370529,
+      "close": 1113.15,
+      "chg_pct": 4.04,
+      "delivery_pct": 29.64,
+      "grade": "Institutional Accumulation (Grade A)"
+    },
+    {
+      "ticker": "PATANJALI",
+      "vol_vs_200d": 4.66,
+      "shares_traded": 17620224,
+      "close": 333.5,
+      "chg_pct": -15.47,
+      "delivery_pct": 31.85,
+      "grade": "Institutional Liquidation / 52W Low Breakdown (Grade B Distribution)"
+    },
+    {
+      "ticker": "KARURVYSYA",
+      "vol_vs_200d": 4.63,
+      "shares_traded": 16901680,
+      "close": 325.75,
+      "chg_pct": -3.09,
+      "delivery_pct": 41.87,
+      "grade": "Institutional Rebalancing / Support Watch (Grade B+)"
+    },
+    {
+      "ticker": "APOLLOTYRE",
+      "vol_vs_200d": 4.59,
+      "shares_traded": 4882732,
+      "close": 456.8,
+      "chg_pct": 4.84,
+      "delivery_pct": 25.83,
+      "grade": "Institutional Accumulation (Grade A)"
+    },
+    {
+      "ticker": "AIAENG",
+      "vol_vs_200d": 4.07,
+      "shares_traded": 333522,
+      "close": 3107.2,
+      "chg_pct": -1.51,
+      "delivery_pct": 58.82,
+      "grade": "High-Delivery Value Absorption near 52W Low (Grade B+)"
+    },
+    {
+      "ticker": "CROMPTON",
+      "vol_vs_200d": 3.96,
+      "shares_traded": 15573801,
+      "close": 202.72,
+      "chg_pct": 4.97,
+      "delivery_pct": 30.54,
+      "grade": "Institutional Accumulation (Grade A)"
+    },
+    {
+      "ticker": "SAIL",
+      "vol_vs_200d": 3.28,
+      "shares_traded": 69234041,
+      "close": 156.9,
+      "chg_pct": -1.16,
+      "delivery_pct": 53.11,
+      "grade": "GoI OFS Absorption (Grade A)"
+    },
+    {
+      "ticker": "HUBTOWN",
+      "vol_vs_200d": 3.21,
+      "shares_traded": 4716810,
+      "close": 238.14,
+      "chg_pct": 0.01,
+      "delivery_pct": 42.69,
+      "grade": "QIP + Nomura Bulk Absorption (Grade A)"
+    },
+    {
+      "ticker": "JSWENERGY",
+      "vol_vs_200d": 3.17,
+      "shares_traded": 9318568,
+      "close": 493.75,
+      "chg_pct": 3.23,
+      "delivery_pct": 41.34,
+      "grade": "Institutional Block Absorption of GQG Trim (Grade A)"
+    },
+    {
+      "ticker": "CUB",
+      "vol_vs_200d": 3.03,
+      "shares_traded": 10939445,
+      "close": 205.2,
+      "chg_pct": -2.33,
+      "delivery_pct": 52.71,
+      "grade": "Institutional Rebalancing (Grade B+)"
+    }
+  ],
+  "core_watchlist_updates": [
+    {
+      "ticker": "MAYURUNIQ",
+      "cmp": 650.2,
+      "mcap_cr": 2825,
+      "pe": 12.6,
+      "roce_pct": 24.5,
+      "de": 0.0,
+      "pledge_pct": 0.0,
+      "cfo_pat_fy26": 0.69,
+      "rsi14": 39.27,
+      "delivery_pct": 56.33,
+      "vol_vs_200d": 0.28,
+      "verdict": "HIGH-CONVICTION VALUE COMPOUNDER (Zero Debt, 12.6x P/E)"
+    },
+    {
+      "ticker": "FRONTSP",
+      "cmp": 1474.9,
+      "mcap_cr": 1743,
+      "pe": 27.1,
+      "roce_pct": 50.6,
+      "de": 0.02,
+      "pledge_pct": 0.0,
+      "cfo_pat_fy26": 0.51,
+      "rsi14": 53.78,
+      "delivery_pct": 47.34,
+      "vol_vs_200d": 0.17,
+      "verdict": "ELITE RAIL COMPOUNDER HOLD (50.6% ROCE, Q2 PAT +31% YoY)"
+    },
+    {
+      "ticker": "DYCL",
+      "cmp": 331.6,
+      "mcap_cr": 1607,
+      "pe": 17.2,
+      "roce_pct": 26.2,
+      "de": 0.08,
+      "pledge_pct": 0.0,
+      "cfo_pat_fy26": 0.74,
+      "rsi14": 39.3,
+      "delivery_pct": 53.14,
+      "vol_vs_200d": 0.11,
+      "verdict": "GARP HOLD — CHURN COOLED TO 53.14% DELIVERY POST DEC 8 SPIKE"
+    },
+    {
+      "ticker": "JSLL",
+      "cmp": 312.95,
+      "mcap_cr": 3891,
+      "pe": 18.2,
+      "roce_pct": 64.4,
+      "de": 0.32,
+      "pledge_pct": 0.0,
+      "cfo_pat_fy26": 1.14,
+      "rsi14": 40.21,
+      "delivery_pct": 33.53,
+      "vol_vs_200d": 0.48,
+      "verdict": "ELITE-ROCE HEALTHCARE COMPOUNDER (64.4% ROCE, 1.14x CFO/PAT)"
+    },
+    {
+      "ticker": "NITTAGELA",
+      "cmp": 1620.5,
+      "mcap_cr": 1471,
+      "pe": 12.2,
+      "roce_pct": 27.7,
+      "de": 0.01,
+      "pledge_pct": 0.0,
+      "cfo_pat_fy26": 1.26,
+      "rsi14": 42.58,
+      "delivery_pct": 75.67,
+      "vol_vs_200d": 0.11,
+      "verdict": "DEEP-VALUE EARNINGS COMPOUNDER (12.2x P/E, 75.7% Delivery)"
+    }
+  ],
+  "raw_rss_summary": {
+    "total_rss_headlines": 503,
+    "sources_checked": 24,
+    "sources_active": 23,
+    "nse_bhavcopy_audited": "11-12-2026",
+    "nse_bulk_deal_rows_audited": 141,
+    "nse_block_deal_rows_audited": 3,
+    "nse_reg30_announcements_audited": 562,
+    "nse_sast_recent_rows_audited": 171,
+    "volume_anomalies_ge_3x_found": 54,
+    "low_delivery_traps_flagged": 11
+  }
+}

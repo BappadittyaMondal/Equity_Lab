@@ -1,0 +1,1861 @@
+{
+  "video_id": "8bihZvuT7lk",
+  "status": "SUCCESS",
+  "source": "NETWORK_FETCH",
+  "language": "hi",
+  "language_name": "Hindi (auto-generated)",
+  "is_generated": true,
+  "segment_count": 308,
+  "total_duration_sec": 254.5,
+  "segments": [
+    {
+      "start": 0.1,
+      "duration": 1.42,
+      "timestamp": "00:00",
+      "text": "क्या तुम्हें"
+    },
+    {
+      "start": 0.53,
+      "duration": 1.47,
+      "timestamp": "00:00",
+      "text": "समस्या दिख रही"
+    },
+    {
+      "start": 1.01,
+      "duration": 1.09,
+      "timestamp": "00:01",
+      "text": "है?"
+    },
+    {
+      "start": 1.19,
+      "duration": 1.54,
+      "timestamp": "00:01",
+      "text": "जी सर।"
+    },
+    {
+      "start": 1.84,
+      "duration": 1.64,
+      "timestamp": "00:01",
+      "text": "तुम्हें केवल"
+    },
+    {
+      "start": 2.5,
+      "duration": 1.66,
+      "timestamp": "00:02",
+      "text": "एक रेखा हटानी"
+    },
+    {
+      "start": 3.17,
+      "duration": 1.17,
+      "timestamp": "00:03",
+      "text": "है।"
+    },
+    {
+      "start": 3.44,
+      "duration": 1.53,
+      "timestamp": "00:03",
+      "text": "ठीक है।"
+    },
+    {
+      "start": 4.07,
+      "duration": 1.73,
+      "timestamp": "00:04",
+      "text": "सिर्फ एक रेखा।"
+    },
+    {
+      "start": 4.91,
+      "duration": 1.24,
+      "timestamp": "00:04",
+      "text": "हाँ।"
+    },
+    {
+      "start": 5.6,
+      "duration": 1.93,
+      "timestamp": "00:05",
+      "text": "समीकरण को सही"
+    },
+    {
+      "start": 6.56,
+      "duration": 1.4,
+      "timestamp": "00:06",
+      "text": "बनाओ।"
+    },
+    {
+      "start": 7.39,
+      "duration": 1.49,
+      "timestamp": "00:07",
+      "text": "मैं एक रेखा ले"
+    },
+    {
+      "start": 7.9,
+      "duration": 1.36,
+      "timestamp": "00:07",
+      "text": "रही हूँ और"
+    },
+    {
+      "start": 8.27,
+      "duration": 1.48,
+      "timestamp": "00:08",
+      "text": "समीकरण को सही"
+    },
+    {
+      "start": 8.77,
+      "duration": 1.4,
+      "timestamp": "00:08",
+      "text": "कर रही हूँ।"
+    },
+    {
+      "start": 9.26,
+      "duration": 1.55,
+      "timestamp": "00:09",
+      "text": "हाँ।"
+    },
+    {
+      "start": 9.92,
+      "duration": 3.26,
+      "timestamp": "00:09",
+      "text": "ठीक है, 3 + 2 = 17, जो"
+    },
+    {
+      "start": 12.24,
+      "duration": 3.01,
+      "timestamp": "00:12",
+      "text": "सही नहीं है।"
+    },
+    {
+      "start": 14.4,
+      "duration": 2.2,
+      "timestamp": "00:14",
+      "text": "ठीक है, मैं इसे"
+    },
+    {
+      "start": 15.63,
+      "duration": 2.14,
+      "timestamp": "00:15",
+      "text": "प्लस से हटाकर"
+    },
+    {
+      "start": 16.8,
+      "duration": 2.14,
+      "timestamp": "00:16",
+      "text": "माइनस बना रही"
+    },
+    {
+      "start": 17.97,
+      "duration": 1.95,
+      "timestamp": "00:17",
+      "text": "हूँ। मैं इसमें"
+    },
+    {
+      "start": 18.94,
+      "duration": 1.53,
+      "timestamp": "00:18",
+      "text": "से एक रेखा ले"
+    },
+    {
+      "start": 19.48,
+      "duration": 1.62,
+      "timestamp": "00:19",
+      "text": "रही हूँ और यहाँ"
+    },
+    {
+      "start": 20.12,
+      "duration": 1.59,
+      "timestamp": "00:20",
+      "text": "लगा रही हूँ, सर"
+    },
+    {
+      "start": 20.71,
+      "duration": 2.52,
+      "timestamp": "00:20",
+      "text": "। बराबर नहीं। 3-2"
+    },
+    {
+      "start": 22.23,
+      "duration": 2.0,
+      "timestamp": "00:22",
+      "text": ", 17 के बराबर"
+    },
+    {
+      "start": 23.27,
+      "duration": 2.74,
+      "timestamp": "00:23",
+      "text": "नहीं है। सरल है"
+    },
+    {
+      "start": 25.0,
+      "duration": 1.78,
+      "timestamp": "00:25",
+      "text": "। हमेशा"
+    },
+    {
+      "start": 25.81,
+      "duration": 1.55,
+      "timestamp": "00:25",
+      "text": "होशियार।"
+    },
+    {
+      "start": 26.96,
+      "duration": 1.59,
+      "timestamp": "00:26",
+      "text": "होशियार।"
+    },
+    {
+      "start": 27.65,
+      "duration": 1.71,
+      "timestamp": "00:27",
+      "text": "धन्यवाद, सर।"
+    },
+    {
+      "start": 28.46,
+      "duration": 1.63,
+      "timestamp": "00:28",
+      "text": "नमस्ते, प्रो."
+    },
+    {
+      "start": 29.19,
+      "duration": 1.61,
+      "timestamp": "00:29",
+      "text": "वीकेजे आपके"
+    },
+    {
+      "start": 29.82,
+      "duration": 2.41,
+      "timestamp": "00:29",
+      "text": "साथ। पहेलियों"
+    },
+    {
+      "start": 31.25,
+      "duration": 1.76,
+      "timestamp": "00:31",
+      "text": "को हल करने का"
+    },
+    {
+      "start": 32.04,
+      "duration": 1.6,
+      "timestamp": "00:32",
+      "text": "तरीका, सभी"
+    },
+    {
+      "start": 32.66,
+      "duration": 2.27,
+      "timestamp": "00:32",
+      "text": "पहेलियाँ। यह"
+    },
+    {
+      "start": 33.95,
+      "duration": 1.91,
+      "timestamp": "00:33",
+      "text": "एक रूपरेखा है।"
+    },
+    {
+      "start": 35.78,
+      "duration": 1.75,
+      "timestamp": "00:35",
+      "text": "पहली बात यह है"
+    },
+    {
+      "start": 36.55,
+      "duration": 1.6,
+      "timestamp": "00:36",
+      "text": "कि यदि आपकी"
+    },
+    {
+      "start": 37.17,
+      "duration": 1.71,
+      "timestamp": "00:37",
+      "text": "मेमोरी स्पेस"
+    },
+    {
+      "start": 37.9,
+      "duration": 1.56,
+      "timestamp": "00:37",
+      "text": "भरी हुई है,"
+    },
+    {
+      "start": 38.48,
+      "duration": 1.73,
+      "timestamp": "00:38",
+      "text": "बहुत सी चीजें"
+    },
+    {
+      "start": 39.23,
+      "duration": 1.56,
+      "timestamp": "00:39",
+      "text": "चल रही हैं,"
+    },
+    {
+      "start": 39.81,
+      "duration": 1.73,
+      "timestamp": "00:39",
+      "text": "आपके पास खाली"
+    },
+    {
+      "start": 40.55,
+      "duration": 1.71,
+      "timestamp": "00:40",
+      "text": "मेमोरी स्पेस"
+    },
+    {
+      "start": 41.28,
+      "duration": 1.56,
+      "timestamp": "00:41",
+      "text": "नहीं है, तो"
+    },
+    {
+      "start": 41.86,
+      "duration": 1.6,
+      "timestamp": "00:41",
+      "text": "कहें कि मैं"
+    },
+    {
+      "start": 42.48,
+      "duration": 1.73,
+      "timestamp": "00:42",
+      "text": "पहेली हल नहीं"
+    },
+    {
+      "start": 43.23,
+      "duration": 1.71,
+      "timestamp": "00:43",
+      "text": "करूँगा। कहें"
+    },
+    {
+      "start": 43.95,
+      "duration": 1.54,
+      "timestamp": "00:43",
+      "text": "कि मेरी मेमोरी"
+    },
+    {
+      "start": 44.5,
+      "duration": 1.41,
+      "timestamp": "00:44",
+      "text": "भरी हुई है।"
+    },
+    {
+      "start": 45.02,
+      "duration": 1.84,
+      "timestamp": "00:45",
+      "text": "प्रयास न करें।"
+    },
+    {
+      "start": 47.17,
+      "duration": 2.01,
+      "timestamp": "00:47",
+      "text": "मेमोरी स्पेस"
+    },
+    {
+      "start": 48.2,
+      "duration": 2.12,
+      "timestamp": "00:48",
+      "text": "अभी खाली करें।"
+    },
+    {
+      "start": 49.43,
+      "duration": 1.52,
+      "timestamp": "00:49",
+      "text": "इसे खाली होना"
+    },
+    {
+      "start": 49.96,
+      "duration": 1.86,
+      "timestamp": "00:49",
+      "text": "चाहिए। पहला"
+    },
+    {
+      "start": 50.85,
+      "duration": 2.08,
+      "timestamp": "00:50",
+      "text": "नियम। ठीक है,"
+    },
+    {
+      "start": 51.96,
+      "duration": 1.64,
+      "timestamp": "00:51",
+      "text": "नियम नहीं,"
+    },
+    {
+      "start": 52.62,
+      "duration": 1.93,
+      "timestamp": "00:52",
+      "text": "समाधान का पहला"
+    },
+    {
+      "start": 53.58,
+      "duration": 2.29,
+      "timestamp": "00:53",
+      "text": "चरण। ठीक है?"
+    },
+    {
+      "start": 55.36,
+      "duration": 1.75,
+      "timestamp": "00:55",
+      "text": "दूसरी बात है"
+    },
+    {
+      "start": 56.14,
+      "duration": 1.28,
+      "timestamp": "00:56",
+      "text": "आपका"
+    },
+    {
+      "start": 56.44,
+      "duration": 1.64,
+      "timestamp": "00:56",
+      "text": "भावनात्मक"
+    },
+    {
+      "start": 57.1,
+      "duration": 3.09,
+      "timestamp": "00:57",
+      "text": "संतुलन। उत्तर"
+    },
+    {
+      "start": 59.22,
+      "duration": 1.59,
+      "timestamp": "00:59",
+      "text": "मिलना या न"
+    },
+    {
+      "start": 59.83,
+      "duration": 1.7,
+      "timestamp": "00:59",
+      "text": "मिलना मायने"
+    },
+    {
+      "start": 60.55,
+      "duration": 1.63,
+      "timestamp": "01:00",
+      "text": "नहीं रखता।"
+    },
+    {
+      "start": 61.6,
+      "duration": 1.48,
+      "timestamp": "01:01",
+      "text": "लेकिन क्या"
+    },
+    {
+      "start": 62.1,
+      "duration": 1.47,
+      "timestamp": "01:02",
+      "text": "होता है, एक"
+    },
+    {
+      "start": 62.58,
+      "duration": 1.66,
+      "timestamp": "01:02",
+      "text": "भावना होती है।"
+    },
+    {
+      "start": 63.78,
+      "duration": 1.59,
+      "timestamp": "01:03",
+      "text": "क्या मुझे अगर"
+    },
+    {
+      "start": 64.39,
+      "duration": 1.48,
+      "timestamp": "01:04",
+      "text": "उत्तर नहीं"
+    },
+    {
+      "start": 64.88,
+      "duration": 1.46,
+      "timestamp": "01:04",
+      "text": "मिला, तो यह"
+    },
+    {
+      "start": 65.36,
+      "duration": 1.66,
+      "timestamp": "01:05",
+      "text": "शर्म की बात है।"
+    },
+    {
+      "start": 66.52,
+      "duration": 1.57,
+      "timestamp": "01:06",
+      "text": "सबूत के तौर पर,"
+    },
+    {
+      "start": 67.1,
+      "duration": 1.23,
+      "timestamp": "01:07",
+      "text": "मैंने"
+    },
+    {
+      "start": 67.35,
+      "duration": 1.59,
+      "timestamp": "01:07",
+      "text": "समस्याओं को हल"
+    },
+    {
+      "start": 67.95,
+      "duration": 1.34,
+      "timestamp": "01:07",
+      "text": "किया है।"
+    },
+    {
+      "start": 68.4,
+      "duration": 1.37,
+      "timestamp": "01:08",
+      "text": "छात्रों ने"
+    },
+    {
+      "start": 68.78,
+      "duration": 1.46,
+      "timestamp": "01:08",
+      "text": "मेरे सामने ये"
+    },
+    {
+      "start": 69.26,
+      "duration": 2.03,
+      "timestamp": "01:09",
+      "text": "रखी हैं। कई बार"
+    },
+    {
+      "start": 70.31,
+      "duration": 1.91,
+      "timestamp": "01:10",
+      "text": "मैं इसे हल नहीं"
+    },
+    {
+      "start": 71.25,
+      "duration": 2.15,
+      "timestamp": "01:11",
+      "text": "कर पाता। यह ठीक"
+    },
+    {
+      "start": 72.43,
+      "duration": 1.49,
+      "timestamp": "01:12",
+      "text": "है। मैं"
+    },
+    {
+      "start": 72.93,
+      "duration": 1.49,
+      "timestamp": "01:12",
+      "text": "छात्रों को भी"
+    },
+    {
+      "start": 73.44,
+      "duration": 1.54,
+      "timestamp": "01:13",
+      "text": "यही बताता हूँ।"
+    },
+    {
+      "start": 74.08,
+      "duration": 1.57,
+      "timestamp": "01:14",
+      "text": "ठीक है? तो,"
+    },
+    {
+      "start": 74.68,
+      "duration": 2.08,
+      "timestamp": "01:14",
+      "text": "उत्तर मिलना या"
+    },
+    {
+      "start": 75.78,
+      "duration": 2.1,
+      "timestamp": "01:15",
+      "text": "न मिलना ठीक है।"
+    },
+    {
+      "start": 76.99,
+      "duration": 1.89,
+      "timestamp": "01:16",
+      "text": "यह ठीक है। बस"
+    },
+    {
+      "start": 77.89,
+      "duration": 1.61,
+      "timestamp": "01:17",
+      "text": "कहते रहें कि यह"
+    },
+    {
+      "start": 78.52,
+      "duration": 1.8,
+      "timestamp": "01:18",
+      "text": "ठीक है। यह ठीक"
+    },
+    {
+      "start": 79.34,
+      "duration": 1.75,
+      "timestamp": "01:19",
+      "text": "है। मायने नहीं"
+    },
+    {
+      "start": 80.11,
+      "duration": 1.64,
+      "timestamp": "01:20",
+      "text": "रखता। तो, एक"
+    },
+    {
+      "start": 80.78,
+      "duration": 1.6,
+      "timestamp": "01:20",
+      "text": "भावनात्मक"
+    },
+    {
+      "start": 81.4,
+      "duration": 1.85,
+      "timestamp": "01:21",
+      "text": "संतुलन में आएं"
+    },
+    {
+      "start": 82.25,
+      "duration": 2.14,
+      "timestamp": "01:22",
+      "text": "। गहरी सांस लें"
+    },
+    {
+      "start": 83.39,
+      "duration": 3.02,
+      "timestamp": "01:23",
+      "text": "। कुछ करें। तो,"
+    },
+    {
+      "start": 85.43,
+      "duration": 1.74,
+      "timestamp": "01:25",
+      "text": "मेमोरी स्पेस,"
+    },
+    {
+      "start": 86.19,
+      "duration": 1.57,
+      "timestamp": "01:26",
+      "text": "भावनात्मक"
+    },
+    {
+      "start": 86.78,
+      "duration": 1.44,
+      "timestamp": "01:26",
+      "text": "संतुलन।"
+    },
+    {
+      "start": 88.16,
+      "duration": 1.76,
+      "timestamp": "01:28",
+      "text": "समाधान का"
+    },
+    {
+      "start": 88.95,
+      "duration": 1.97,
+      "timestamp": "01:28",
+      "text": "तीसरा चरण है"
+    },
+    {
+      "start": 89.94,
+      "duration": 1.95,
+      "timestamp": "01:29",
+      "text": "नियम। नियमों"
+    },
+    {
+      "start": 90.92,
+      "duration": 2.07,
+      "timestamp": "01:30",
+      "text": "को समझें। इस"
+    },
+    {
+      "start": 92.01,
+      "duration": 2.04,
+      "timestamp": "01:32",
+      "text": "पहेली में केवल"
+    },
+    {
+      "start": 93.08,
+      "duration": 1.98,
+      "timestamp": "01:33",
+      "text": "एक ही नियम है।"
+    },
+    {
+      "start": 94.18,
+      "duration": 1.62,
+      "timestamp": "01:34",
+      "text": "आपको केवल एक"
+    },
+    {
+      "start": 94.82,
+      "duration": 1.74,
+      "timestamp": "01:34",
+      "text": "तीली हिलानी है"
+    },
+    {
+      "start": 95.56,
+      "duration": 2.08,
+      "timestamp": "01:35",
+      "text": "। यही नियम है।"
+    },
+    {
+      "start": 96.74,
+      "duration": 1.47,
+      "timestamp": "01:36",
+      "text": "आप नियम नहीं"
+    },
+    {
+      "start": 97.22,
+      "duration": 1.58,
+      "timestamp": "01:37",
+      "text": "बदल सकते, लेकिन"
+    },
+    {
+      "start": 97.81,
+      "duration": 1.56,
+      "timestamp": "01:37",
+      "text": "अगर आपको उत्तर"
+    },
+    {
+      "start": 98.39,
+      "duration": 1.53,
+      "timestamp": "01:38",
+      "text": "नहीं मिलता है,"
+    },
+    {
+      "start": 98.94,
+      "duration": 1.43,
+      "timestamp": "01:38",
+      "text": "तो देखें कि"
+    },
+    {
+      "start": 99.38,
+      "duration": 1.58,
+      "timestamp": "01:39",
+      "text": "क्या आप नियम को"
+    },
+    {
+      "start": 99.97,
+      "duration": 1.46,
+      "timestamp": "01:39",
+      "text": "थोड़ा लचीला"
+    },
+    {
+      "start": 100.44,
+      "duration": 1.52,
+      "timestamp": "01:40",
+      "text": "बना सकते हैं।"
+    },
+    {
+      "start": 101.06,
+      "duration": 1.67,
+      "timestamp": "01:41",
+      "text": "इसका मतलब है कि"
+    },
+    {
+      "start": 101.75,
+      "duration": 1.57,
+      "timestamp": "01:41",
+      "text": "अगर आप इसे इस"
+    },
+    {
+      "start": 102.34,
+      "duration": 1.62,
+      "timestamp": "01:42",
+      "text": "तरफ से हल नहीं"
+    },
+    {
+      "start": 102.98,
+      "duration": 1.59,
+      "timestamp": "01:42",
+      "text": "कर पा रहे हैं,"
+    },
+    {
+      "start": 103.59,
+      "duration": 1.5,
+      "timestamp": "01:43",
+      "text": "तो देखें कि"
+    },
+    {
+      "start": 104.11,
+      "duration": 1.61,
+      "timestamp": "01:44",
+      "text": "क्या आपको इसे"
+    },
+    {
+      "start": 104.73,
+      "duration": 1.57,
+      "timestamp": "01:44",
+      "text": "उलटना है, इसे"
+    },
+    {
+      "start": 105.32,
+      "duration": 1.61,
+      "timestamp": "01:45",
+      "text": "किसी अन्य कोण"
+    },
+    {
+      "start": 105.94,
+      "duration": 1.43,
+      "timestamp": "01:45",
+      "text": "से देखें।"
+    },
+    {
+      "start": 106.47,
+      "duration": 2.1,
+      "timestamp": "01:46",
+      "text": "तिरछी तीली याद"
+    },
+    {
+      "start": 107.6,
+      "duration": 2.29,
+      "timestamp": "01:47",
+      "text": "रखें। वह माचिस"
+    },
+    {
+      "start": 108.91,
+      "duration": 1.44,
+      "timestamp": "01:48",
+      "text": "की तीली जो"
+    },
+    {
+      "start": 109.36,
+      "duration": 1.65,
+      "timestamp": "01:49",
+      "text": "तिरछी थी, मैंने"
+    },
+    {
+      "start": 110.03,
+      "duration": 1.83,
+      "timestamp": "01:50",
+      "text": "वह किया था। तो,"
+    },
+    {
+      "start": 110.89,
+      "duration": 1.92,
+      "timestamp": "01:50",
+      "text": "यह क्षैतिज है"
+    },
+    {
+      "start": 111.83,
+      "duration": 1.95,
+      "timestamp": "01:51",
+      "text": "या लेटी हुई या"
+    },
+    {
+      "start": 112.81,
+      "duration": 2.31,
+      "timestamp": "01:52",
+      "text": "तिरछी। कुछ न"
+    },
+    {
+      "start": 114.14,
+      "duration": 1.78,
+      "timestamp": "01:54",
+      "text": "कुछ होगा, लेकिन"
+    },
+    {
+      "start": 114.94,
+      "duration": 1.64,
+      "timestamp": "01:54",
+      "text": "आपने देखा कि"
+    },
+    {
+      "start": 115.59,
+      "duration": 1.56,
+      "timestamp": "01:55",
+      "text": "वैष्णवी ने"
+    },
+    {
+      "start": 116.17,
+      "duration": 1.78,
+      "timestamp": "01:56",
+      "text": "क्या किया, उसने"
+    },
+    {
+      "start": 116.97,
+      "duration": 1.74,
+      "timestamp": "01:56",
+      "text": "'बराबर नहीं' का"
+    },
+    {
+      "start": 117.72,
+      "duration": 1.76,
+      "timestamp": "01:57",
+      "text": "निशान लगा दिया"
+    },
+    {
+      "start": 118.48,
+      "duration": 1.64,
+      "timestamp": "01:58",
+      "text": "। उसने हल तो"
+    },
+    {
+      "start": 119.13,
+      "duration": 1.51,
+      "timestamp": "01:59",
+      "text": "किया, लेकिन"
+    },
+    {
+      "start": 119.66,
+      "duration": 1.61,
+      "timestamp": "01:59",
+      "text": "उसने नियम बदल"
+    },
+    {
+      "start": 120.29,
+      "duration": 2.03,
+      "timestamp": "02:00",
+      "text": "दिए। यह उस तरह"
+    },
+    {
+      "start": 121.33,
+      "duration": 1.59,
+      "timestamp": "02:01",
+      "text": "काम नहीं करता।"
+    },
+    {
+      "start": 122.06,
+      "duration": 2.49,
+      "timestamp": "02:02",
+      "text": "ठीक है? तो, नियम"
+    },
+    {
+      "start": 123.56,
+      "duration": 1.89,
+      "timestamp": "02:03",
+      "text": "। नियम क्या हैं"
+    },
+    {
+      "start": 124.44,
+      "duration": 1.97,
+      "timestamp": "02:04",
+      "text": "? केवल एक तीली।"
+    },
+    {
+      "start": 125.51,
+      "duration": 1.59,
+      "timestamp": "02:05",
+      "text": "अब, समस्या पर"
+    },
+    {
+      "start": 126.12,
+      "duration": 1.9,
+      "timestamp": "02:06",
+      "text": "आते हैं। ठीक है"
+    },
+    {
+      "start": 127.02,
+      "duration": 1.82,
+      "timestamp": "02:07",
+      "text": "? एक तीली।"
+    },
+    {
+      "start": 127.94,
+      "duration": 1.69,
+      "timestamp": "02:07",
+      "text": "सिर्फ एक तीली।"
+    },
+    {
+      "start": 128.73,
+      "duration": 1.78,
+      "timestamp": "02:08",
+      "text": "तो, वह एक तीली"
+    },
+    {
+      "start": 129.53,
+      "duration": 1.89,
+      "timestamp": "02:09",
+      "text": "कहाँ हो सकती है"
+    },
+    {
+      "start": 130.42,
+      "duration": 1.78,
+      "timestamp": "02:10",
+      "text": "? चलिए तीन लेते"
+    },
+    {
+      "start": 131.22,
+      "duration": 2.02,
+      "timestamp": "02:11",
+      "text": "हैं। तीन। तो,"
+    },
+    {
+      "start": 132.26,
+      "duration": 1.58,
+      "timestamp": "02:12",
+      "text": "तीन में, वह एक"
+    },
+    {
+      "start": 132.86,
+      "duration": 1.62,
+      "timestamp": "02:12",
+      "text": "तीली कौन सी हो"
+    },
+    {
+      "start": 133.5,
+      "duration": 1.63,
+      "timestamp": "02:13",
+      "text": "सकती है? मान"
+    },
+    {
+      "start": 134.14,
+      "duration": 1.5,
+      "timestamp": "02:14",
+      "text": "लीजिए मैं बीच"
+    },
+    {
+      "start": 134.66,
+      "duration": 1.56,
+      "timestamp": "02:14",
+      "text": "की तीली हटा दूँ"
+    },
+    {
+      "start": 135.23,
+      "duration": 1.45,
+      "timestamp": "02:15",
+      "text": ", तो वहाँ कोई"
+    },
+    {
+      "start": 135.69,
+      "duration": 1.55,
+      "timestamp": "02:15",
+      "text": "अंक नहीं बचेगा"
+    },
+    {
+      "start": 136.24,
+      "duration": 2.01,
+      "timestamp": "02:16",
+      "text": "। तो, सभी अंकों"
+    },
+    {
+      "start": 137.26,
+      "duration": 2.05,
+      "timestamp": "02:17",
+      "text": "को देखें। सभी"
+    },
+    {
+      "start": 138.33,
+      "duration": 1.71,
+      "timestamp": "02:18",
+      "text": "अंकों को देखें"
+    },
+    {
+      "start": 139.04,
+      "duration": 1.7,
+      "timestamp": "02:19",
+      "text": "। सभी तीलियों"
+    },
+    {
+      "start": 139.76,
+      "duration": 1.72,
+      "timestamp": "02:19",
+      "text": "को देखें। तो,"
+    },
+    {
+      "start": 140.5,
+      "duration": 1.92,
+      "timestamp": "02:20",
+      "text": "तीन लें। क्या"
+    },
+    {
+      "start": 141.44,
+      "duration": 1.75,
+      "timestamp": "02:21",
+      "text": "वह एक तीली है?"
+    },
+    {
+      "start": 142.28,
+      "duration": 1.66,
+      "timestamp": "02:22",
+      "text": "वह एक तीली कहाँ"
+    },
+    {
+      "start": 142.97,
+      "duration": 1.56,
+      "timestamp": "02:22",
+      "text": "से आनी चाहिए?"
+    },
+    {
+      "start": 143.63,
+      "duration": 1.5,
+      "timestamp": "02:23",
+      "text": "पूरी समस्या"
+    },
+    {
+      "start": 144.15,
+      "duration": 1.57,
+      "timestamp": "02:24",
+      "text": "सिर्फ एक तीली"
+    },
+    {
+      "start": 144.74,
+      "duration": 1.9,
+      "timestamp": "02:24",
+      "text": "की है। एक तीली।"
+    },
+    {
+      "start": 145.74,
+      "duration": 1.95,
+      "timestamp": "02:25",
+      "text": "एक तीली। यही सब"
+    },
+    {
+      "start": 146.7,
+      "duration": 1.6,
+      "timestamp": "02:26",
+      "text": "आप अपने मन में"
+    },
+    {
+      "start": 147.32,
+      "duration": 1.58,
+      "timestamp": "02:27",
+      "text": "कह रहे होंगे।"
+    },
+    {
+      "start": 148.0,
+      "duration": 1.69,
+      "timestamp": "02:27",
+      "text": "बस इसे बंद करें"
+    },
+    {
+      "start": 148.69,
+      "duration": 2.07,
+      "timestamp": "02:28",
+      "text": "। एक तीली। तो,"
+    },
+    {
+      "start": 149.78,
+      "duration": 1.79,
+      "timestamp": "02:29",
+      "text": "कौन सी एक तीली?"
+    },
+    {
+      "start": 150.68,
+      "duration": 1.8,
+      "timestamp": "02:30",
+      "text": "क्या वह तीन में"
+    },
+    {
+      "start": 151.5,
+      "duration": 1.61,
+      "timestamp": "02:31",
+      "text": "है? क्या तीन"
+    },
+    {
+      "start": 152.12,
+      "duration": 1.64,
+      "timestamp": "02:32",
+      "text": "में है? तो, अगर"
+    },
+    {
+      "start": 152.78,
+      "duration": 1.54,
+      "timestamp": "02:32",
+      "text": "मैं तीन में से"
+    },
+    {
+      "start": 153.33,
+      "duration": 1.54,
+      "timestamp": "02:33",
+      "text": "एक तीली हटाऊँ,"
+    },
+    {
+      "start": 153.89,
+      "duration": 1.5,
+      "timestamp": "02:33",
+      "text": "तो क्या होगा?"
+    },
+    {
+      "start": 154.49,
+      "duration": 1.94,
+      "timestamp": "02:34",
+      "text": "कुछ नहीं। मैं"
+    },
+    {
+      "start": 155.45,
+      "duration": 1.65,
+      "timestamp": "02:35",
+      "text": "गणितीय संबंध,"
+    },
+    {
+      "start": 156.12,
+      "duration": 1.65,
+      "timestamp": "02:36",
+      "text": "प्लस या माइनस"
+    },
+    {
+      "start": 156.78,
+      "duration": 1.72,
+      "timestamp": "02:36",
+      "text": "के साथ कुछ नहीं"
+    },
+    {
+      "start": 157.52,
+      "duration": 1.65,
+      "timestamp": "02:37",
+      "text": "कर सकता, है ना?"
+    },
+    {
+      "start": 158.27,
+      "duration": 1.44,
+      "timestamp": "02:38",
+      "text": "मैं बराबर के"
+    },
+    {
+      "start": 158.73,
+      "duration": 1.44,
+      "timestamp": "02:38",
+      "text": "निशान के साथ"
+    },
+    {
+      "start": 159.19,
+      "duration": 1.4,
+      "timestamp": "02:39",
+      "text": "कुछ नहीं कर"
+    },
+    {
+      "start": 159.6,
+      "duration": 2.17,
+      "timestamp": "02:39",
+      "text": "सकता। तो, दो पर"
+    },
+    {
+      "start": 160.8,
+      "duration": 1.99,
+      "timestamp": "02:40",
+      "text": "आते हैं। दो के"
+    },
+    {
+      "start": 161.8,
+      "duration": 1.51,
+      "timestamp": "02:41",
+      "text": "साथ मुझे क्या"
+    },
+    {
+      "start": 162.32,
+      "duration": 1.43,
+      "timestamp": "02:42",
+      "text": "मिल सकता है?"
+    },
+    {
+      "start": 163.44,
+      "duration": 1.43,
+      "timestamp": "02:43",
+      "text": "ज्यादा से"
+    },
+    {
+      "start": 163.89,
+      "duration": 1.62,
+      "timestamp": "02:43",
+      "text": "ज्यादा, मैं दो"
+    },
+    {
+      "start": 164.52,
+      "duration": 1.6,
+      "timestamp": "02:44",
+      "text": "को पांच बनाने"
+    },
+    {
+      "start": 165.15,
+      "duration": 1.5,
+      "timestamp": "02:45",
+      "text": "की कोशिश कर"
+    },
+    {
+      "start": 165.66,
+      "duration": 1.67,
+      "timestamp": "02:45",
+      "text": "सकता हूँ, लेकिन"
+    },
+    {
+      "start": 166.35,
+      "duration": 1.38,
+      "timestamp": "02:46",
+      "text": "इसमें दो"
+    },
+    {
+      "start": 166.75,
+      "duration": 1.66,
+      "timestamp": "02:46",
+      "text": "तीलियों का काम"
+    },
+    {
+      "start": 167.42,
+      "duration": 2.08,
+      "timestamp": "02:47",
+      "text": "होगा। ठीक है?"
+    },
+    {
+      "start": 168.7,
+      "duration": 1.67,
+      "timestamp": "02:48",
+      "text": "तो, वह भी काम"
+    },
+    {
+      "start": 169.39,
+      "duration": 1.67,
+      "timestamp": "02:49",
+      "text": "नहीं करेगा।"
+    },
+    {
+      "start": 170.16,
+      "duration": 1.55,
+      "timestamp": "02:50",
+      "text": "अगला, आखिरी"
+    },
+    {
+      "start": 170.73,
+      "duration": 1.74,
+      "timestamp": "02:50",
+      "text": "वाले पर आते हैं"
+    },
+    {
+      "start": 171.46,
+      "duration": 2.93,
+      "timestamp": "02:51",
+      "text": "। जो कि 17 है। तो,"
+    },
+    {
+      "start": 173.41,
+      "duration": 1.62,
+      "timestamp": "02:53",
+      "text": "17 में, मैं कौन"
+    },
+    {
+      "start": 174.05,
+      "duration": 1.54,
+      "timestamp": "02:54",
+      "text": "सी तीली हटा"
+    },
+    {
+      "start": 174.62,
+      "duration": 1.68,
+      "timestamp": "02:54",
+      "text": "सकता हूँ? मैं"
+    },
+    {
+      "start": 175.31,
+      "duration": 1.65,
+      "timestamp": "02:55",
+      "text": "कौन सी हटा सकता"
+    },
+    {
+      "start": 175.98,
+      "duration": 2.0,
+      "timestamp": "02:55",
+      "text": "हूँ? तो, सिर्फ"
+    },
+    {
+      "start": 177.01,
+      "duration": 1.95,
+      "timestamp": "02:57",
+      "text": "एक तीली। सिर्फ"
+    },
+    {
+      "start": 177.98,
+      "duration": 1.92,
+      "timestamp": "02:57",
+      "text": "एक तीली। तो, आप"
+    },
+    {
+      "start": 178.93,
+      "duration": 1.8,
+      "timestamp": "02:58",
+      "text": "अपने मन में"
+    },
+    {
+      "start": 179.76,
+      "duration": 1.99,
+      "timestamp": "02:59",
+      "text": "नियम याद रखें,"
+    },
+    {
+      "start": 180.78,
+      "duration": 2.05,
+      "timestamp": "03:00",
+      "text": "सिर्फ एक तीली।"
+    },
+    {
+      "start": 181.93,
+      "duration": 1.88,
+      "timestamp": "03:01",
+      "text": "सिर्फ एक तीली।"
+    },
+    {
+      "start": 183.16,
+      "duration": 1.62,
+      "timestamp": "03:03",
+      "text": "तो, वहाँ वह एक"
+    },
+    {
+      "start": 183.8,
+      "duration": 1.68,
+      "timestamp": "03:03",
+      "text": "तीली कौन सी है?"
+    },
+    {
+      "start": 184.58,
+      "duration": 2.79,
+      "timestamp": "03:04",
+      "text": "17 को देखें। तो,"
+    },
+    {
+      "start": 186.4,
+      "duration": 1.89,
+      "timestamp": "03:06",
+      "text": "वहाँ चार खड़ी"
+    },
+    {
+      "start": 187.31,
+      "duration": 2.08,
+      "timestamp": "03:07",
+      "text": "तीलियाँ हैं, और"
+    },
+    {
+      "start": 188.42,
+      "duration": 1.8,
+      "timestamp": "03:08",
+      "text": "एक लेटी हुई"
+    },
+    {
+      "start": 189.25,
+      "duration": 2.48,
+      "timestamp": "03:09",
+      "text": "तीली है। तो,"
+    },
+    {
+      "start": 190.76,
+      "duration": 1.97,
+      "timestamp": "03:10",
+      "text": "अगर मैं इसे हटा"
+    },
+    {
+      "start": 191.75,
+      "duration": 1.74,
+      "timestamp": "03:11",
+      "text": "दूँ, अगर मैं"
+    },
+    {
+      "start": 192.52,
+      "duration": 1.92,
+      "timestamp": "03:12",
+      "text": "इसे हटा दूँ, तो"
+    },
+    {
+      "start": 193.46,
+      "duration": 1.94,
+      "timestamp": "03:13",
+      "text": "मुझे वहाँ क्या"
+    },
+    {
+      "start": 194.43,
+      "duration": 2.7,
+      "timestamp": "03:14",
+      "text": "मिलता है? 11. अरे,"
+    },
+    {
+      "start": 196.15,
+      "duration": 1.81,
+      "timestamp": "03:16",
+      "text": "मुझे कुछ मिला।"
+    },
+    {
+      "start": 197.18,
+      "duration": 1.69,
+      "timestamp": "03:17",
+      "text": "इसे हटाने से"
+    },
+    {
+      "start": 197.89,
+      "duration": 1.81,
+      "timestamp": "03:17",
+      "text": "आपको वहाँ 11 मिल"
+    },
+    {
+      "start": 198.72,
+      "duration": 2.94,
+      "timestamp": "03:18",
+      "text": "गया। ठीक है? तो,"
+    },
+    {
+      "start": 200.68,
+      "duration": 1.62,
+      "timestamp": "03:20",
+      "text": "हम इसे हटाते"
+    },
+    {
+      "start": 201.32,
+      "duration": 2.41,
+      "timestamp": "03:21",
+      "text": "हैं। एक तीली,"
+    },
+    {
+      "start": 202.75,
+      "duration": 1.54,
+      "timestamp": "03:22",
+      "text": "और आपको 11 मिल"
+    },
+    {
+      "start": 203.31,
+      "duration": 1.67,
+      "timestamp": "03:23",
+      "text": "जाता है। अब, वह"
+    },
+    {
+      "start": 204.0,
+      "duration": 1.42,
+      "timestamp": "03:24",
+      "text": "एक तीली, मैं"
+    },
+    {
+      "start": 204.43,
+      "duration": 1.41,
+      "timestamp": "03:24",
+      "text": "उसे कहाँ रख"
+    },
+    {
+      "start": 204.85,
+      "duration": 1.55,
+      "timestamp": "03:24",
+      "text": "सकता हूँ? मैं"
+    },
+    {
+      "start": 205.42,
+      "duration": 1.55,
+      "timestamp": "03:25",
+      "text": "वह एक तीली कहाँ"
+    },
+    {
+      "start": 205.98,
+      "duration": 1.42,
+      "timestamp": "03:25",
+      "text": "रख सकता हूँ?"
+    },
+    {
+      "start": 206.5,
+      "duration": 1.47,
+      "timestamp": "03:26",
+      "text": "क्या मैं उसे"
+    },
+    {
+      "start": 206.98,
+      "duration": 1.57,
+      "timestamp": "03:26",
+      "text": "यहाँ भी रख सकता"
+    },
+    {
+      "start": 207.56,
+      "duration": 1.65,
+      "timestamp": "03:27",
+      "text": "हूँ? तो, दो में,"
+    },
+    {
+      "start": 208.22,
+      "duration": 1.53,
+      "timestamp": "03:28",
+      "text": "अगर मैं वह एक"
+    },
+    {
+      "start": 208.77,
+      "duration": 1.53,
+      "timestamp": "03:28",
+      "text": "तीली रखूँ, तो"
+    },
+    {
+      "start": 209.31,
+      "duration": 1.35,
+      "timestamp": "03:29",
+      "text": "कुछ नहीं"
+    },
+    {
+      "start": 209.68,
+      "duration": 1.65,
+      "timestamp": "03:29",
+      "text": "मिलेगा। मुझे"
+    },
+    {
+      "start": 210.34,
+      "duration": 1.51,
+      "timestamp": "03:30",
+      "text": "कोई और तीली"
+    },
+    {
+      "start": 210.86,
+      "duration": 1.59,
+      "timestamp": "03:30",
+      "text": "हिलानी होगी।"
+    },
+    {
+      "start": 211.56,
+      "duration": 1.71,
+      "timestamp": "03:31",
+      "text": "तो, कोई अंक"
+    },
+    {
+      "start": 212.29,
+      "duration": 1.81,
+      "timestamp": "03:32",
+      "text": "नहीं बनेगा।"
+    },
+    {
+      "start": 213.2,
+      "duration": 1.5,
+      "timestamp": "03:33",
+      "text": "क्या मैं वह एक"
+    },
+    {
+      "start": 213.72,
+      "duration": 1.45,
+      "timestamp": "03:33",
+      "text": "तीली यहाँ रख"
+    },
+    {
+      "start": 214.18,
+      "duration": 1.56,
+      "timestamp": "03:34",
+      "text": "सकता हूँ? मैं"
+    },
+    {
+      "start": 214.76,
+      "duration": 1.45,
+      "timestamp": "03:34",
+      "text": "उसे कहाँ रख"
+    },
+    {
+      "start": 215.22,
+      "duration": 1.59,
+      "timestamp": "03:35",
+      "text": "सकता हूँ? मैं"
+    },
+    {
+      "start": 215.83,
+      "duration": 1.56,
+      "timestamp": "03:35",
+      "text": "वह एक तीली कहाँ"
+    },
+    {
+      "start": 216.4,
+      "duration": 1.43,
+      "timestamp": "03:36",
+      "text": "रख सकता हूँ?"
+    },
+    {
+      "start": 216.93,
+      "duration": 1.51,
+      "timestamp": "03:36",
+      "text": "मैं उसे कहाँ रख"
+    },
+    {
+      "start": 217.45,
+      "duration": 1.65,
+      "timestamp": "03:37",
+      "text": "सकता हूँ? मैं"
+    },
+    {
+      "start": 218.12,
+      "duration": 1.46,
+      "timestamp": "03:38",
+      "text": "उसे कहाँ रख"
+    },
+    {
+      "start": 218.59,
+      "duration": 1.61,
+      "timestamp": "03:38",
+      "text": "सकता हूँ? और"
+    },
+    {
+      "start": 219.22,
+      "duration": 1.63,
+      "timestamp": "03:39",
+      "text": "मुझे 11 मिलना"
+    },
+    {
+      "start": 219.87,
+      "duration": 2.8,
+      "timestamp": "03:39",
+      "text": "चाहिए। तो,"
+    },
+    {
+      "start": 221.7,
+      "duration": 1.99,
+      "timestamp": "03:41",
+      "text": "जाहिर है, आपको"
+    },
+    {
+      "start": 222.72,
+      "duration": 2.45,
+      "timestamp": "03:42",
+      "text": "समझ आ गया। क्या"
+    },
+    {
+      "start": 224.19,
+      "duration": 1.57,
+      "timestamp": "03:44",
+      "text": "आपको समझ आया?"
+    },
+    {
+      "start": 224.86,
+      "duration": 1.84,
+      "timestamp": "03:44",
+      "text": "तो, वह एक तीली"
+    },
+    {
+      "start": 225.73,
+      "duration": 1.97,
+      "timestamp": "03:45",
+      "text": "यहाँ आ जाती है।"
+    },
+    {
+      "start": 227.12,
+      "duration": 4.02,
+      "timestamp": "03:47",
+      "text": "9 + 2 = 11. आपने इसे"
+    },
+    {
+      "start": 230.15,
+      "duration": 1.89,
+      "timestamp": "03:50",
+      "text": "सुलझा लिया। तो,"
+    },
+    {
+      "start": 231.07,
+      "duration": 1.72,
+      "timestamp": "03:51",
+      "text": "फिर से, दोहराएं"
+    },
+    {
+      "start": 231.78,
+      "duration": 2.66,
+      "timestamp": "03:51",
+      "text": "। समाधान, शांत"
+    },
+    {
+      "start": 233.48,
+      "duration": 1.5,
+      "timestamp": "03:53",
+      "text": "दिमाग,"
+    },
+    {
+      "start": 234.01,
+      "duration": 1.75,
+      "timestamp": "03:54",
+      "text": "पर्याप्त"
+    },
+    {
+      "start": 234.8,
+      "duration": 2.16,
+      "timestamp": "03:54",
+      "text": "मेमोरी स्पेस।"
+    },
+    {
+      "start": 237.24,
+      "duration": 1.76,
+      "timestamp": "03:57",
+      "text": "शांत रहें।"
+    },
+    {
+      "start": 238.94,
+      "duration": 1.73,
+      "timestamp": "03:58",
+      "text": "उत्तर हमेशा"
+    },
+    {
+      "start": 239.69,
+      "duration": 1.83,
+      "timestamp": "03:59",
+      "text": "खेल के नियमों"
+    },
+    {
+      "start": 240.54,
+      "duration": 1.76,
+      "timestamp": "04:00",
+      "text": "में होता है।"
+    },
+    {
+      "start": 241.8,
+      "duration": 1.53,
+      "timestamp": "04:01",
+      "text": "इसलिए आपको"
+    },
+    {
+      "start": 242.34,
+      "duration": 1.66,
+      "timestamp": "04:02",
+      "text": "नियम पता होने"
+    },
+    {
+      "start": 243.02,
+      "duration": 1.84,
+      "timestamp": "04:03",
+      "text": "चाहिए। उत्तर"
+    },
+    {
+      "start": 243.89,
+      "duration": 1.96,
+      "timestamp": "04:03",
+      "text": "है, मैं दोहराता"
+    },
+    {
+      "start": 244.87,
+      "duration": 1.66,
+      "timestamp": "04:04",
+      "text": "हूं, कोई भी"
+    },
+    {
+      "start": 245.56,
+      "duration": 1.78,
+      "timestamp": "04:05",
+      "text": "पहेली, उत्तर"
+    },
+    {
+      "start": 246.36,
+      "duration": 1.93,
+      "timestamp": "04:06",
+      "text": "हमेशा नियम में"
+    },
+    {
+      "start": 247.32,
+      "duration": 1.92,
+      "timestamp": "04:07",
+      "text": "होता है। कभी-"
+    },
+    {
+      "start": 248.24,
+      "duration": 1.49,
+      "timestamp": "04:08",
+      "text": "कभी आपको मिल"
+    },
+    {
+      "start": 248.75,
+      "duration": 1.48,
+      "timestamp": "04:08",
+      "text": "जाता है, कभी-"
+    },
+    {
+      "start": 249.23,
+      "duration": 1.6,
+      "timestamp": "04:09",
+      "text": "कभी आप नहीं समझ"
+    },
+    {
+      "start": 249.85,
+      "duration": 1.79,
+      "timestamp": "04:09",
+      "text": "पाते। कोई बात"
+    },
+    {
+      "start": 250.66,
+      "duration": 2.06,
+      "timestamp": "04:10",
+      "text": "नहीं। ठीक है?"
+    },
+    {
+      "start": 251.82,
+      "duration": 1.56,
+      "timestamp": "04:11",
+      "text": "इसके बारे में"
+    },
+    {
+      "start": 252.4,
+      "duration": 1.57,
+      "timestamp": "04:12",
+      "text": "सोचें। आपको"
+    },
+    {
+      "start": 252.99,
+      "duration": 1.51,
+      "timestamp": "04:12",
+      "text": "शुभकामनाएँ।"
+    }
+  ],
+  "full_text": "क्या तुम्हें समस्या दिख रही है? जी सर। तुम्हें केवल एक रेखा हटानी है। ठीक है। सिर्फ एक रेखा। हाँ। समीकरण को सही बनाओ। मैं एक रेखा ले रही हूँ और समीकरण को सही कर रही हूँ। हाँ। ठीक है, 3 + 2 = 17, जो सही नहीं है। ठीक है, मैं इसे प्लस से हटाकर माइनस बना रही हूँ। मैं इसमें से एक रेखा ले रही हूँ और यहाँ लगा रही हूँ, सर । बराबर नहीं। 3-2 , 17 के बराबर नहीं है। सरल है । हमेशा होशियार। होशियार। धन्यवाद, सर। नमस्ते, प्रो. वीकेजे आपके साथ। पहेलियों को हल करने का तरीका, सभी पहेलियाँ। यह एक रूपरेखा है। पहली बात यह है कि यदि आपकी मेमोरी स्पेस भरी हुई है, बहुत सी चीजें चल रही हैं, आपके पास खाली मेमोरी स्पेस नहीं है, तो कहें कि मैं पहेली हल नहीं करूँगा। कहें कि मेरी मेमोरी भरी हुई है। प्रयास न करें। मेमोरी स्पेस अभी खाली करें। इसे खाली होना चाहिए। पहला नियम। ठीक है, नियम नहीं, समाधान का पहला चरण। ठीक है? दूसरी बात है आपका भावनात्मक संतुलन। उत्तर मिलना या न मिलना मायने नहीं रखता। लेकिन क्या होता है, एक भावना होती है। क्या मुझे अगर उत्तर नहीं मिला, तो यह शर्म की बात है। सबूत के तौर पर, मैंने समस्याओं को हल किया है। छात्रों ने मेरे सामने ये रखी हैं। कई बार मैं इसे हल नहीं कर पाता। यह ठीक है। मैं छात्रों को भी यही बताता हूँ। ठीक है? तो, उत्तर मिलना या न मिलना ठीक है। यह ठीक है। बस कहते रहें कि यह ठीक है। यह ठीक है। मायने नहीं रखता। तो, एक भावनात्मक संतुलन में आएं । गहरी सांस लें । कुछ करें। तो, मेमोरी स्पेस, भावनात्मक संतुलन। समाधान का तीसरा चरण है नियम। नियमों को समझें। इस पहेली में केवल एक ही नियम है। आपको केवल एक तीली हिलानी है । यही नियम है। आप नियम नहीं बदल सकते, लेकिन अगर आपको उत्तर नहीं मिलता है, तो देखें कि क्या आप नियम को थोड़ा लचीला बना सकते हैं। इसका मतलब है कि अगर आप इसे इस तरफ से हल नहीं कर पा रहे हैं, तो देखें कि क्या आपको इसे उलटना है, इसे किसी अन्य कोण से देखें। तिरछी तीली याद रखें। वह माचिस की तीली जो तिरछी थी, मैंने वह किया था। तो, यह क्षैतिज है या लेटी हुई या तिरछी। कुछ न कुछ होगा, लेकिन आपने देखा कि वैष्णवी ने क्या किया, उसने 'बराबर नहीं' का निशान लगा दिया । उसने हल तो किया, लेकिन उसने नियम बदल दिए। यह उस तरह काम नहीं करता। ठीक है? तो, नियम । नियम क्या हैं ? केवल एक तीली। अब, समस्या पर आते हैं। ठीक है ? एक तीली। सिर्फ एक तीली। तो, वह एक तीली कहाँ हो सकती है ? चलिए तीन लेते हैं। तीन। तो, तीन में, वह एक तीली कौन सी हो सकती है? मान लीजिए मैं बीच की तीली हटा दूँ , तो वहाँ कोई अंक नहीं बचेगा । तो, सभी अंकों को देखें। सभी अंकों को देखें । सभी तीलियों को देखें। तो, तीन लें। क्या वह एक तीली है? वह एक तीली कहाँ से आनी चाहिए? पूरी समस्या सिर्फ एक तीली की है। एक तीली। एक तीली। यही सब आप अपने मन में कह रहे होंगे। बस इसे बंद करें । एक तीली। तो, कौन सी एक तीली? क्या वह तीन में है? क्या तीन में है? तो, अगर मैं तीन में से एक तीली हटाऊँ, तो क्या होगा? कुछ नहीं। मैं गणितीय संबंध, प्लस या माइनस के साथ कुछ नहीं कर सकता, है ना? मैं बराबर के निशान के साथ कुछ नहीं कर सकता। तो, दो पर आते हैं। दो के साथ मुझे क्या मिल सकता है? ज्यादा से ज्यादा, मैं दो को पांच बनाने की कोशिश कर सकता हूँ, लेकिन इसमें दो तीलियों का काम होगा। ठीक है? तो, वह भी काम नहीं करेगा। अगला, आखिरी वाले पर आते हैं । जो कि 17 है। तो, 17 में, मैं कौन सी तीली हटा सकता हूँ? मैं कौन सी हटा सकता हूँ? तो, सिर्फ एक तीली। सिर्फ एक तीली। तो, आप अपने मन में नियम याद रखें, सिर्फ एक तीली। सिर्फ एक तीली। तो, वहाँ वह एक तीली कौन सी है? 17 को देखें। तो, वहाँ चार खड़ी तीलियाँ हैं, और एक लेटी हुई तीली है। तो, अगर मैं इसे हटा दूँ, अगर मैं इसे हटा दूँ, तो मुझे वहाँ क्या मिलता है? 11. अरे, मुझे कुछ मिला। इसे हटाने से आपको वहाँ 11 मिल गया। ठीक है? तो, हम इसे हटाते हैं। एक तीली, और आपको 11 मिल जाता है। अब, वह एक तीली, मैं उसे कहाँ रख सकता हूँ? मैं वह एक तीली कहाँ रख सकता हूँ? क्या मैं उसे यहाँ भी रख सकता हूँ? तो, दो में, अगर मैं वह एक तीली रखूँ, तो कुछ नहीं मिलेगा। मुझे कोई और तीली हिलानी होगी। तो, कोई अंक नहीं बनेगा। क्या मैं वह एक तीली यहाँ रख सकता हूँ? मैं उसे कहाँ रख सकता हूँ? मैं वह एक तीली कहाँ रख सकता हूँ? मैं उसे कहाँ रख सकता हूँ? मैं उसे कहाँ रख सकता हूँ? और मुझे 11 मिलना चाहिए। तो, जाहिर है, आपको समझ आ गया। क्या आपको समझ आया? तो, वह एक तीली यहाँ आ जाती है। 9 + 2 = 11. आपने इसे सुलझा लिया। तो, फिर से, दोहराएं । समाधान, शांत दिमाग, पर्याप्त मेमोरी स्पेस। शांत रहें। उत्तर हमेशा खेल के नियमों में होता है। इसलिए आपको नियम पता होने चाहिए। उत्तर है, मैं दोहराता हूं, कोई भी पहेली, उत्तर हमेशा नियम में होता है। कभी- कभी आपको मिल जाता है, कभी- कभी आप नहीं समझ पाते। कोई बात नहीं। ठीक है? इसके बारे में सोचें। आपको शुभकामनाएँ।"
+}

@@ -10,12 +10,13 @@ free-float index inclusion catalysts, and ownership concentration risks.
 
 
 
+import os
 import re
 from typing import Dict, Any, Optional, List
 
 from datetime import datetime
 
-from app.services.market_data import normalize_symbol, create_meta_header
+from app.services.market_data import normalize_symbol, create_meta_header, get_quote
 
 from app.models.schemas import ShareholdingPatternIntelligence
 
@@ -39,55 +40,149 @@ def evaluate_shareholding_pattern(
 
     
 
-    if not shareholding_data:
+    if shareholding_data is None or (isinstance(shareholding_data, dict) and len(shareholding_data) > 0):
+        caller_dict = dict(shareholding_data) if isinstance(shareholding_data, dict) else None
+        _auto_data: Dict[str, Any] = {}
+        try:
+            from app.services.research_data import ResearchDataStore
+            store = ResearchDataStore()
+            ow_snaps = store.get_ownership_snapshots(norm_symbol, as_of=as_of, limit=12)
+            if ow_snaps:
+                # Prefer institutional-complete quarterly snapshots (Screener/NSE XBRL) over partial yfinance rows.
+                dedup_by_period: Dict[str, Dict[str, Any]] = {}
+                for snap in ow_snaps:
+                    p_key = str(snap.get("period_end") or "")
+                    has_inst = snap.get("fii_pct") is not None or snap.get("dii_pct") is not None
+                    conf_val = float(snap.get("confidence") or 0.0)
+                    prev = dedup_by_period.get(p_key)
+                    if prev is None:
+                        dedup_by_period[p_key] = snap
+                    else:
+                        prev_has_inst = prev.get("fii_pct") is not None or prev.get("dii_pct") is not None
+                        prev_conf = float(prev.get("confidence") or 0.0)
+                        if (has_inst and not prev_has_inst) or (has_inst == prev_has_inst and conf_val > prev_conf):
+                            dedup_by_period[p_key] = snap
+                ordered_snaps = [
+                    dedup_by_period[k] for k in sorted(dedup_by_period.keys(), reverse=True)
+                ]
+                inst_snaps = [
+                    s for s in ordered_snaps
+                    if s.get("fii_pct") is not None or s.get("dii_pct") is not None
+                ]
+                trend_snaps = inst_snaps if inst_snaps else ordered_snaps
+                latest_ow = trend_snaps[0]
+                prior_ow = trend_snaps[1] if len(trend_snaps) >= 2 else None
+                fii_cur = latest_ow.get("fii_pct")
+                dii_cur = latest_ow.get("dii_pct")
+                prom_cur = latest_ow.get("promoter_pct")
+                pub_cur = latest_ow.get("public_pct")
+                fii_prev = prior_ow.get("fii_pct") if prior_ow else None
+                dii_prev = prior_ow.get("dii_pct") if prior_ow else None
+                pub_prev = prior_ow.get("public_pct") if prior_ow else None
+                fii_qoq = round(float(fii_cur) - float(fii_prev), 2) if (fii_cur is not None and fii_prev is not None) else None
+                dii_qoq = round(float(dii_cur) - float(dii_prev), 2) if (dii_cur is not None and dii_prev is not None) else None
+
+                # Count consecutive quarters with positive net institutional (FII + DII) accumulation
+                acc_q = 0
+                if len(trend_snaps) >= 2:
+                    for qi in range(len(trend_snaps) - 1):
+                        cur_i = trend_snaps[qi]
+                        prv_i = trend_snaps[qi + 1]
+                        if cur_i.get("fii_pct") is None and cur_i.get("dii_pct") is None:
+                            break
+                        cur_tot = float(cur_i.get("fii_pct") or 0.0) + float(cur_i.get("dii_pct") or 0.0)
+                        prv_tot = float(prv_i.get("fii_pct") or 0.0) + float(prv_i.get("dii_pct") or 0.0)
+                        if cur_tot > prv_tot:
+                            acc_q += 1
+                        else:
+                            break
+
+                retail_tr = "UNKNOWN"
+                if pub_cur is not None and pub_prev is not None:
+                    retail_tr = "DECREASING" if float(pub_cur) < float(pub_prev) else ("INCREASING" if float(pub_cur) > float(pub_prev) else "FLAT")
+
+                pledge_resolved = next(
+                    (s.get("promoter_pledge_pct") for s in ordered_snaps if s.get("promoter_pledge_pct") is not None),
+                    None,
+                )
+
+                _auto_data.update({
+                    "promoter_holding_pct": prom_cur,
+                    "promoter_pledge_pct": pledge_resolved,
+                    "fii_holding_pct": fii_cur,
+                    "fii_qoq_change": fii_qoq,
+                    "dii_mf_holding_pct": dii_cur,
+                    "dii_qoq_change": dii_qoq,
+                    "institutional_accumulation_quarters": acc_q if prior_ow else None,
+                    "retail_holding_trend": retail_tr,
+                })
+
+            sm_q = store.get_smart_money_holdings_quarters(norm_symbol, as_of=as_of)
+            if sm_q.get("current_holders"):
+                _auto_data["tracked_holders"] = sm_q["current_holders"]
+            if sm_q.get("historical_holders"):
+                _auto_data["historical_holders"] = sm_q["historical_holders"]
+
+            db_deals = store.get_bulk_deals(norm_symbol, as_of=as_of, limit=50)
+            if db_deals:
+                _auto_data["daily_bulk_deals"] = db_deals
+        except Exception:
+            pass
 
         try:
-
             from app.services.db import get_connection
-
             conn = get_connection()
-
             sym_clean = norm_symbol.replace(".NS", "").replace(".BO", "")
-
             row = conn.execute(
-
-                "SELECT fii_holding, dii_holding, market_cap FROM company_fundamentals WHERE symbol = ? OR symbol = ?",
-
-                (norm_symbol, sym_clean)
-
+                "SELECT fii_holding, dii_holding, market_cap, current_price FROM company_fundamentals WHERE symbol = ? OR symbol = ?",
+                (norm_symbol, sym_clean),
             ).fetchone()
-
             conn.close()
-
-            if row and row[0] is not None:
-
-                fii_h = float(row[0])
-
-                dii_h = float(row[1]) if row[1] is not None else 10.0
-
-                mcap = float(row[2]) if row[2] is not None else 2500.0
-
-                shareholding_data = {
-
-                    "fii_holding_pct": fii_h,
-
-                    "fii_qoq_change": 0.5,
-
-                    "dii_mf_holding_pct": dii_h,
-
-                    "dii_qoq_change": 0.5,
-
-                    "institutional_accumulation_quarters": 2,
-
-                    "retail_holding_trend": "DECREASING",
-
-                    "free_float_market_cap_cr": mcap * 0.4,
-
-                }
-
+            if row:
+                fii_h = float(row[0]) if row[0] is not None else None
+                dii_h = float(row[1]) if row[1] is not None else None
+                mcap = float(row[2]) if row[2] is not None else None
+                if mcap is not None and mcap > 5_000_000.0:
+                    mcap = mcap / 1e7
+                if _auto_data.get("fii_holding_pct") is None and fii_h is not None:
+                    _auto_data["fii_holding_pct"] = fii_h
+                if _auto_data.get("dii_mf_holding_pct") is None and dii_h is not None:
+                    _auto_data["dii_mf_holding_pct"] = dii_h
+                if mcap is not None:
+                    _auto_data["free_float_market_cap_cr"] = round(mcap * 0.4, 2)
+                if row[3] is not None:
+                    _auto_data["current_price"] = float(row[3])
         except Exception:
-
             pass
+
+        if caller_dict is not None:
+            # Merge only keys NOT explicitly passed by caller (preserving test-passed empty lists/zeros)
+            if "tracked_holders" not in caller_dict and "public_shareholders_above_1pct" not in caller_dict and "tracked_holders" in _auto_data:
+                caller_dict["tracked_holders"] = _auto_data["tracked_holders"]
+            if "historical_holders" not in caller_dict and "prior_quarter_holders" not in caller_dict and "historical_holders" in _auto_data:
+                caller_dict["historical_holders"] = _auto_data["historical_holders"]
+            if "daily_bulk_deals" not in caller_dict and "bulk_deals" not in caller_dict and "daily_bulk_deals" in _auto_data:
+                caller_dict["daily_bulk_deals"] = _auto_data["daily_bulk_deals"]
+            for opt_k in (
+                "promoter_pledge_pct", "fii_qoq_change", "dii_qoq_change",
+                "institutional_accumulation_quarters", "retail_holding_trend",
+                "free_float_market_cap_cr", "current_price",
+            ):
+                if caller_dict.get(opt_k) is None and _auto_data.get(opt_k) is not None:
+                    caller_dict[opt_k] = _auto_data[opt_k]
+            if caller_dict.get("fii_holding_pct") is None and caller_dict.get("fii_holding") is None and _auto_data.get("fii_holding_pct") is not None:
+                caller_dict["fii_holding_pct"] = _auto_data["fii_holding_pct"]
+            if caller_dict.get("dii_mf_holding_pct") is None and caller_dict.get("dii_holding_pct") is None and caller_dict.get("dii_holding") is None and _auto_data.get("dii_mf_holding_pct") is not None:
+                caller_dict["dii_mf_holding_pct"] = _auto_data["dii_mf_holding_pct"]
+            shareholding_data = caller_dict
+        elif _auto_data and (
+            _auto_data.get("fii_holding_pct") is not None
+            or _auto_data.get("dii_mf_holding_pct") is not None
+            or _auto_data.get("promoter_holding_pct") is not None
+            or _auto_data.get("daily_bulk_deals")
+            or _auto_data.get("tracked_holders")
+        ):
+            shareholding_data = _auto_data
 
 
 
@@ -129,23 +224,47 @@ def evaluate_shareholding_pattern(
 
     # Fix: cap institutional_flow_score at 50.0 when key QoQ/streak data missing.
 
-    fii_pct = float(data.get("fii_holding_pct") or 14.5)
+    fii_raw = data.get("fii_holding_pct")
+
+    fii_pct = float(fii_raw) if fii_raw is not None else 0.0
 
     fii_qoq_raw = data.get("fii_qoq_change")
 
-    dii_pct = float(data.get("dii_mf_holding_pct") or 19.8)
+    dii_raw = data.get("dii_mf_holding_pct")
+
+    dii_pct = float(dii_raw) if dii_raw is not None else 0.0
 
     dii_qoq_raw = data.get("dii_qoq_change")
 
     accum_q_raw = data.get("institutional_accumulation_quarters")
 
-    retail_trend = str(data.get("retail_holding_trend", "DECREASING")).upper()
+    retail_raw = data.get("retail_holding_trend")
 
-    mcap_crores = float(data.get("free_float_market_cap_cr") or 4500.0)
+    retail_trend = str(retail_raw).upper() if retail_raw is not None else "UNKNOWN"
+
+    mcap_raw = data.get("free_float_market_cap_cr")
+
+    mcap_crores = float(mcap_raw) if mcap_raw is not None else 0.0
+
+    if mcap_crores > 5_000_000.0:
+
+        mcap_crores = mcap_crores / 1e7
 
 
 
-    _shareholding_data_incomplete = (fii_qoq_raw is None or dii_qoq_raw is None or accum_q_raw is None)
+    _shareholding_data_incomplete = (
+
+        fii_raw is None
+
+        or dii_raw is None
+
+        or fii_qoq_raw is None
+
+        or dii_qoq_raw is None
+
+        or accum_q_raw is None
+
+    )
 
 
 
@@ -330,6 +449,25 @@ def evaluate_shareholding_pattern(
 
 
 
+    _inst_tot = round(fii_pct + dii_pct, 2) if (fii_raw is not None or dii_raw is not None) else None
+    widely_held_eval = evaluate_widely_held_governance(
+        promoter_pct=data.get("promoter_holding_pct") or data.get("promoter_pct"),
+        institutional_pct=_inst_tot,
+        pledge_pct=data.get("promoter_pledge_pct") or data.get("pledged_pct"),
+        adtv_cr=data.get("adtv_cr"),
+    )
+    _post_q_sells = data.get("subsequent_sell_pcts")
+    if _post_q_sells is None and data.get("post_quarter_block_sale_pct") is not None:
+        _post_q_sells = [float(data.get("post_quarter_block_sale_pct") or 0.0)]
+    mps_eval = (
+        reconcile_post_quarter_mps(
+            quarterly_promoter_pct=float(data.get("promoter_holding_pct") or data.get("promoter_pct") or 75.0),
+            subsequent_sell_pcts=_post_q_sells,
+        )
+        if (data.get("promoter_holding_pct") is not None or data.get("promoter_pct") is not None)
+        else None
+    )
+
     return {
 
         "symbol": norm_symbol,
@@ -357,6 +495,10 @@ def evaluate_shareholding_pattern(
         "sme_liquidity_guard": sme_eval,
 
         "preferential_allotment_quality": pref_eval,
+
+        "widely_held_governance": widely_held_eval,
+
+        "post_quarter_mps_reconciliation": mps_eval,
 
         "evidence": evidence,
 
@@ -456,7 +598,7 @@ TRACKED_SMART_MONEY_PATTERNS: Dict[str, list[str]] = {
 
     "VIJAY_KEDIA": ["vijay kedia", "vijay kishanchand kedia", "vijay kishanlal kedia", "kedia securities"],
 
-    "ASHISH_KACHOLIA": ["ashish kacholia", "kacholia ashish", "kacholia", "lucky investment"],
+    "ASHISH_KACHOLIA": ["ashish kacholia", "kacholia ashish", "lucky investment", "lucky securities"],
 
     "MUKUL_AGRAWAL": ["mukul agrawal", "mukul agarwal", "mukul mahavir agrawal", "param capital"],
 
@@ -526,6 +668,10 @@ TRACKED_SMART_MONEY_PATTERNS: Dict[str, list[str]] = {
 
     "BAILLIE_GIFFORD": ["baillie gifford", "scottish mortgage"],
 
+    "PGIM_INDIA_MF": ["pgim india mutual fund", "pgim india trustee", "pgim india asset"],
+    "BUOYANT_CAPITAL": ["buoyant capital", "jiten doshi"],
+    "ALPHA_ALTERNATIVES": ["alpha alternatives"],
+    "SAMIT_VARTAK_SAGEONE": ["samit vartak", "sageone flagship", "sageone investment", "sageone"],
     "SOVEREIGN_GLOBAL_FII": ["vanguard", "blackrock", "fidelity"]
 
 }
@@ -592,7 +738,7 @@ SUPERSTAR_PORTFOLIO_REGISTRY: Dict[str, list[str]] = {
 
     "MADHUSUDAN_KELA": [
 
-        "MVELECTRO", "EMKAY", "RPTECH", "REPRO", "NIYOGIN", "BOMDYEING"
+        "MVELECTRO", "EMKAY", "RPTECH", "NIYOGIN", "BOMDYEING"
 
     ],
 
@@ -668,6 +814,10 @@ def match_smart_money_entity(name: str) -> Optional[str]:
 
         return "VIJAY_KEDIA"
 
+    if ("ashish" in tokens and "kacholia" in tokens) or ("lucky investment" in clean_name) or ("lucky securities" in clean_name):
+
+        return "ASHISH_KACHOLIA"
+
     if "mukul" in tokens and ("agrawal" in tokens or "agarwal" in tokens):
 
         return "MUKUL_AGRAWAL"
@@ -675,6 +825,17 @@ def match_smart_money_entity(name: str) -> Optional[str]:
     if "sushil" in tokens and "kedia" in tokens:
 
         return None
+
+    # Scheme-name aware AMC matching when NSE/XBRL prints fund scheme names without "mutual fund"
+    for scheme_pat, canon_amc in (
+        (r"\bhdfc\b.*\bfund\b", "HDFC_MUTUAL_FUND"),
+        (r"\bsbi\b.*\bfund\b", "SBI_MUTUAL_FUND"),
+        (r"\bquant\b.*\bfund\b", "QUANT_MUTUAL_FUND"),
+        (r"\bpgim india\b.*\bfund\b", "PGIM_INDIA_MF"),
+        (r"\bmotilal oswal\b.*\bfund\b", "MOTILAL_OSWAL_MUTUAL_FUND"),
+    ):
+        if re.search(scheme_pat, clean_name):
+            return canon_amc
 
     # 4. Word-boundary matching against TRACKED_SMART_MONEY_PATTERNS
 
@@ -1660,6 +1821,11 @@ TRI_TIER_SMART_MONEY_REGISTRY: Dict[str, Dict[str, List[str]]] = {
         "EDELWEISS_MF": ["edelweiss mutual fund", "edelweiss asset management"],
         "TATA_MUTUAL_FUND": ["tata mutual fund", "tata asset management"],
         "ADITYA_BIRLA_SUN_LIFE_MF": ["aditya birla sun life mutual fund", "birla sun life trustee"],
+        "JM_FINANCIAL_MF": ["jm financial mutual fund", "jm financial asset management"],
+        "INVESCO_INDIA_MF": ["invesco mutual fund", "invesco asset management india"],
+        "PGIM_INDIA_MF": ["pgim india mutual fund", "pgim india trustee", "pgim india"],
+        "BUOYANT_CAPITAL": ["buoyant capital", "jiten doshi"],
+        "ALPHA_ALTERNATIVES": ["alpha alternatives"],
         "LIFE_INSURANCE_CORP_LIC": ["life insurance corporation of india", "lic of india", "life insurance corporation"],
         "SBI_LIFE_INSURANCE": ["sbi life insurance"],
         "HDFC_LIFE_INSURANCE": ["hdfc life insurance"],
@@ -1669,10 +1835,12 @@ TRI_TIER_SMART_MONEY_REGISTRY: Dict[str, Dict[str, List[str]]] = {
     "INDIVIDUAL": {
         "RADHAKISHAN_DAMANI": ["radhakishan damani", "rk damani", "bright star investments", "derive trading", "gopikishan damani"],
         "RAMESH_DAMANI": ["ramesh damani", "ramesh s damani"],
-        "ASHISH_KACHOLIA": ["ashish kacholia", "lucky investment managers", "lucky securities", "kacholia"],
+        "ASHISH_KACHOLIA": ["ashish kacholia", "lucky investment managers", "lucky securities"],
         "RAAMDEO_AGRAWAL": ["raamdeo agrawal", "ramdeo agarwal", "motilal oswal financial", "raamdeo agarwal"],
         "MUKUL_AGRAWAL": ["mukul agrawal", "mukul agarwal", "mukul mahavir agrawal", "param capital"],
         "VIJAY_KEDIA": ["vijay kedia", "vijay kishanchand kedia", "vijay kishanlal kedia", "kedia securities"],
+        "NIKHIL_KAMATH": ["nikhil kamath", "kamath associates", "nksquared", "gruhas"],
+        "SAMIT_VARTAK_SAGEONE": ["samit vartak", "sageone flagship", "sageone investment", "sageone"],
         "AKASH_BHANSHALI": ["akash bhanshali", "enam holdings", "akash bhanshali group"],
         "MADHUSUDAN_KELA": ["madhusudan kela", "mkventures", "madhu kela"],
         "DOLLY_KHANNA": ["dolly khanna", "rajiv khanna"],
@@ -1719,6 +1887,8 @@ TRI_TIER_SMART_MONEY_REGISTRY: Dict[str, Dict[str, List[str]]] = {
         "NOMURA": ["nomura", "nomura india investment fund"],
         "SOCIETE_GENERALE": ["societe generale"],
         "CLSA": ["clsa", "clsa global markets"],
+        "JPMORGAN_AM": ["jpmorgan asset management", "jp morgan funds", "jpmorgan india"],
+        "T_ROWE_PRICE": ["t rowe price", "t. rowe price", "t rowe price international"],
     }
 }
 
@@ -1732,13 +1902,21 @@ def classify_smart_money_entity(name: str) -> Dict[str, Any]:
     clean = re.sub(r"[\.,\(\)\[\]]", " ", clean)
     clean = re.sub(r"\s+", " ", clean).strip()
 
-    # Token-safe Vijay Kedia match supporting arbitrary middle names while blocking Sushil Kedia
+    # Token-safe Vijay Kedia & Ashish Kacholia match (blocking Sushil Kedia / unrelated Kacholias)
     tokens = set(clean.split())
     if ("vijay" in tokens and "kedia" in tokens) or ("kedia securities" in clean):
         return {
             "matched": True,
             "canonical_name": "VIJAY_KEDIA",
             "display_name": "Vijay Kedia",
+            "tier": "INDIVIDUAL",
+            "confidence": 0.95,
+        }
+    if ("ashish" in tokens and "kacholia" in tokens) or ("lucky investment" in clean) or ("lucky securities" in clean):
+        return {
+            "matched": True,
+            "canonical_name": "ASHISH_KACHOLIA",
+            "display_name": "Ashish Kacholia",
             "tier": "INDIVIDUAL",
             "confidence": 0.95,
         }
@@ -1758,6 +1936,27 @@ def classify_smart_money_entity(name: str) -> Dict[str, Any]:
                         "is_caution_fpi": tier == "GRAYZONE_FPI_CAUTION",
                     }
 
+    # Flexible AMC scheme regex matching (e.g., "HDFC Flexi Cap Fund", "Quant Flexi Cap Fund")
+    for scheme_pat, canonical in (
+        (r"\bhdfc\b.*\bfund\b", "HDFC_MUTUAL_FUND"),
+        (r"\bsbi\b.*\bfund\b", "SBI_MUTUAL_FUND"),
+        (r"\bicici pru(?:dential)?\b.*\bfund\b", "ICICI_PRU_MUTUAL_FUND"),
+        (r"\bnippon\b.*\bfund\b", "NIPPON_INDIA_MUTUAL_FUND"),
+        (r"\bkotak\b.*\bfund\b", "KOTAK_MAHINDRA_MUTUAL_FUND"),
+        (r"\bquant\b.*\bfund\b", "QUANT_MUTUAL_FUND"),
+        (r"\bmotilal oswal\b.*\bfund\b", "MOTILAL_OSWAL_MUTUAL_FUND"),
+        (r"\bpgim india\b.*\bfund\b", "PGIM_INDIA_MF"),
+    ):
+        if re.search(scheme_pat, clean):
+            return {
+                "matched": True,
+                "canonical_name": canonical,
+                "display_name": canonical.replace("_", " ").title(),
+                "tier": "DOMESTIC_DII",
+                "confidence": 0.90,
+                "is_caution_fpi": False,
+            }
+
     return {
         "matched": False,
         "canonical_name": None,
@@ -1767,69 +1966,187 @@ def classify_smart_money_entity(name: str) -> Dict[str, Any]:
     }
 
 
+def _compute_split_bonus_multiplier(symbol: str, deal_date: Optional[str], as_of: Optional[Any] = None) -> float:
+    """Compute post-deal corporate action adjustment divisor from stored splits/bonuses."""
+    if not deal_date:
+        return 1.0
+    try:
+        from app.services.research_data import ResearchDataStore
+        actions = ResearchDataStore().get_corporate_actions(symbol, as_of=as_of)
+    except Exception:
+        return 1.0
+    mult = 1.0
+    d_str = str(deal_date)[:10]
+    for ca in actions:
+        ex_dt = str(ca.get("ex_date") or "")[:10]
+        if not ex_dt or ex_dt <= d_str:
+            continue
+        atype = str(ca.get("action_type") or "").lower()
+        num = float(ca.get("ratio_numerator") or 0.0)
+        den = float(ca.get("ratio_denominator") or 1.0)
+        if atype == "split" and num > 0 and den > 0:
+            mult *= (num / den)
+        elif atype == "bonus" and num > 0 and den > 0:
+            mult *= (1.0 + (num / den))
+    return mult if mult > 0 else 1.0
+
+
 def reconstruct_superstar_transactions(
     symbol: str,
     current_holders: Optional[List[Dict[str, Any]]] = None,
     historical_holders: Optional[List[Dict[str, Any]]] = None,
     bulk_deals: Optional[List[Dict[str, Any]]] = None,
+    as_of: Optional[Any] = None,
+    current_price: Optional[float] = None,
 ) -> Dict[str, Any]:
-    """Reconstructs exact stock entries, additions, trims, and exits with deal reconciliation."""
+    """Reconstructs exact stock entries, additions, trims, and exits with VWAP deal reconciliation."""
+    norm_sym = normalize_symbol(symbol)
+    if current_holders is None or historical_holders is None or bulk_deals is None:
+        try:
+            from app.services.research_data import ResearchDataStore
+            store = ResearchDataStore()
+            if current_holders is None or historical_holders is None:
+                sm_q = store.get_smart_money_holdings_quarters(norm_sym, as_of=as_of)
+                if current_holders is None:
+                    current_holders = sm_q.get("current_holders") or []
+                if historical_holders is None:
+                    historical_holders = sm_q.get("historical_holders") or []
+            if bulk_deals is None:
+                bulk_deals = store.get_bulk_deals(norm_sym, as_of=as_of, limit=100)
+        except Exception:
+            pass
+
+    if current_price is None:
+        try:
+            from app.services.data_ingestion.screener_connector import ScreenerCloudConnector
+            cf = ScreenerCloudConnector.get_company_fundamentals(norm_sym)
+            if cf and cf.get("current_price"):
+                current_price = float(cf["current_price"])
+        except Exception:
+            pass
+    if current_price is None:
+        try:
+            from app.services.research_data import ResearchDataStore
+            m_snap = ResearchDataStore().get_market_daily_snapshot(norm_sym)
+            if m_snap and m_snap.get("close_price") and float(m_snap["close_price"]) > 0:
+                current_price = float(m_snap["close_price"])
+        except Exception:
+            pass
+    if current_price is None and os.getenv("OFFLINE_TEST_MODE", "false").lower() != "true":
+        try:
+            q_live = get_quote(norm_sym)
+            px_live = (q_live.get("price") or q_live.get("close_price")) if isinstance(q_live, dict) else None
+            if px_live is not None and float(px_live) > 0:
+                current_price = float(px_live)
+        except Exception:
+            pass
+
     c_holders = current_holders if isinstance(current_holders, list) else []
     h_holders = historical_holders if isinstance(historical_holders, list) else []
     b_deals = bulk_deals if isinstance(bulk_deals, list) else []
 
-    curr_map: Dict[str, Dict[str, Any]] = {}
-    for h in c_holders:
-        if isinstance(h, dict):
+    if as_of is not None:
+        as_of_str = as_of.isoformat() if isinstance(as_of, datetime) else str(as_of)
+        b_deals = [
+            d for d in b_deals
+            if not (str(d.get("published_at") or d.get("deal_date") or "") > as_of_str)
+        ]
+
+    def _aggregate_holders(rows: List[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
+        agg: Dict[str, Dict[str, Any]] = {}
+        for h in rows:
+            if not isinstance(h, dict):
+                continue
             h_name = str(h.get("holder_name") or h.get("name") or "").strip()
+            if not h_name:
+                continue
             pct = float(h.get("holding_pct") or h.get("stake_pct") or 0.0)
             shares = int(h.get("shares_count") or h.get("shares_held") or h.get("shares") or 0)
             classified = classify_smart_money_entity(h_name)
             key = classified["canonical_name"] or h_name.upper()
-            curr_map[key] = {
-                "raw_name": h_name,
-                "canonical_name": classified["canonical_name"],
-                "tier": classified["tier"],
-                "pct": pct,
-                "shares": shares
-            }
+            if key not in agg:
+                agg[key] = {
+                    "raw_name": h_name,
+                    "canonical_name": classified["canonical_name"],
+                    "tier": classified["tier"],
+                    "pct": pct,
+                    "shares": shares,
+                    "disclosed_names": [h_name],
+                    "tranches_count": 1,
+                }
+            else:
+                agg[key]["pct"] = round(agg[key]["pct"] + pct, 4)
+                agg[key]["shares"] += shares
+                if h_name not in agg[key]["disclosed_names"]:
+                    agg[key]["disclosed_names"].append(h_name)
+                agg[key]["tranches_count"] += 1
+        return agg
 
-    hist_map: Dict[str, Dict[str, Any]] = {}
-    for h in h_holders:
-        if isinstance(h, dict):
-            h_name = str(h.get("holder_name") or h.get("name") or "").strip()
-            pct = float(h.get("holding_pct") or h.get("stake_pct") or 0.0)
-            shares = int(h.get("shares_count") or h.get("shares_held") or h.get("shares") or 0)
-            classified = classify_smart_money_entity(h_name)
-            key = classified["canonical_name"] or h_name.upper()
-            hist_map[key] = {
-                "raw_name": h_name,
-                "canonical_name": classified["canonical_name"],
-                "tier": classified["tier"],
-                "pct": pct,
-                "shares": shares
-            }
+    curr_map = _aggregate_holders(c_holders)
+    hist_map = _aggregate_holders(h_holders)
 
-    all_keys = set(curr_map.keys()).union(set(hist_map.keys()))
+    # Index bulk/block/PIT/MF deals canonically so deals without Q-end filings still surface immediately
+    deals_by_key: Dict[str, List[Dict[str, Any]]] = {}
+    for d in b_deals:
+        if not isinstance(d, dict):
+            continue
+        client = str(d.get("client_name") or d.get("name") or "").strip()
+        if not client:
+            continue
+        tri_d = classify_smart_money_entity(client)
+        d_canon = d.get("smart_money_entity") or tri_d.get("canonical_name") or match_smart_money_entity(client)
+        if not d_canon or tri_d.get("is_caution_fpi"):
+            continue
+        deals_by_key.setdefault(d_canon, []).append(d)
+
+    all_keys = set(curr_map.keys()).union(set(hist_map.keys())).union(set(deals_by_key.keys()))
     reconstructed_events: List[Dict[str, Any]] = []
 
     for key in sorted(all_keys):
         c_item = curr_map.get(key)
         h_item = hist_map.get(key)
+        matched_deals = deals_by_key.get(key, [])
 
-        curr_pct = c_item["pct"] if c_item else 0.0
-        hist_pct = h_item["pct"] if h_item else 0.0
+        # Fallback raw substring match if unmapped retail name
+        if not matched_deals:
+            raw_probe = (c_item["raw_name"] if c_item else (h_item["raw_name"] if h_item else "")).lower()
+            for d in b_deals:
+                client = str(d.get("client_name") or d.get("name") or "").lower()
+                if raw_probe and raw_probe in client:
+                    matched_deals.append(d)
+
+        curr_pct = round(c_item["pct"], 2) if c_item else 0.0
+        hist_pct = round(h_item["pct"], 2) if h_item else 0.0
         curr_shares = c_item["shares"] if c_item else 0
         hist_shares = h_item["shares"] if h_item else 0
         delta_pct = round(curr_pct - hist_pct, 2)
         delta_shares = curr_shares - hist_shares
 
-        tier = (c_item["tier"] if c_item else (h_item["tier"] if h_item else "UNCLASSIFIED"))
-        raw_name = (c_item["raw_name"] if c_item else (h_item["raw_name"] if h_item else key))
-        canon_name = (c_item["canonical_name"] if c_item else (h_item["canonical_name"] if h_item else key))
+        if c_item:
+            tier = c_item["tier"]
+            raw_name = c_item["raw_name"]
+            canon_name = c_item["canonical_name"]
+        elif h_item:
+            tier = h_item["tier"]
+            raw_name = h_item["raw_name"]
+            canon_name = h_item["canonical_name"]
+        else:
+            d0_client = str(matched_deals[0].get("client_name") or key)
+            d0_cls = classify_smart_money_entity(d0_client)
+            tier = d0_cls.get("tier") or "INDIVIDUAL"
+            raw_name = d0_cls.get("display_name") or d0_client
+            canon_name = key
 
-        # Classify transaction type
-        if hist_pct < 0.1 and curr_pct >= 1.0:
+        # Classify transaction type cleanly (bulk-only entries also classified!)
+        if c_item is None and h_item is None and matched_deals:
+            net_qty_signed = 0
+            for d in matched_deals:
+                q_d = int(float(d.get("quantity") or 0))
+                tx_d = str(d.get("transaction_type") or d.get("deal_type") or "BUY").upper()
+                net_qty_signed += (-q_d if "SEL" in tx_d else q_d)
+            delta_shares = net_qty_signed
+            action = "FRESH_ENTRY" if net_qty_signed >= 0 else "EXIT_OR_SUB_1_PCT"
+        elif hist_pct < 0.1 and curr_pct >= 1.0:
             action = "FRESH_ENTRY"
         elif curr_pct < 0.1 and hist_pct >= 1.0:
             action = "EXIT_OR_SUB_1_PCT"
@@ -1840,18 +2157,35 @@ def reconstruct_superstar_transactions(
         else:
             action = "POSITION_UNCHANGED"
 
-        # Reconcile with bulk deals if available
-        matched_deals = []
-        for d in b_deals:
-            client = str(d.get("client_name") or d.get("name") or "").lower()
-            if (raw_name and raw_name.lower() in client) or (canon_name and canon_name.lower().replace("_", " ") in client):
-                matched_deals.append(d)
+        # Aggregate VWAP price, earliest entry date, latest deal date, total value Cr across tranches
+        deal_dates = sorted([str(d.get("deal_date"))[:10] for d in matched_deals if d.get("deal_date")])
+        deal_date = deal_dates[-1] if deal_dates else None
+        first_deal_date = deal_dates[0] if deal_dates else None
+        tot_qty = 0
+        tot_weighted_val = 0.0
+        tot_val_cr = 0.0
+        adj_weighted_val = 0.0
+        for d in matched_deals:
+            px = float(d.get("trade_price") or d.get("trade_price_inr") or 0.0)
+            qty = int(float(d.get("quantity") or 0))
+            v_cr = float(d.get("value_cr") or d.get("trade_value_cr") or (round((px * qty) / 1e7, 2) if px > 0 and qty > 0 else 0.0))
+            tot_val_cr += v_cr
+            if px > 0 and qty > 0:
+                tot_qty += qty
+                tot_weighted_val += px * qty
+                split_div = _compute_split_bonus_multiplier(norm_sym, d.get("deal_date"), as_of=as_of)
+                adj_weighted_val += (px / split_div) * qty
 
-        deal_date = matched_deals[0].get("deal_date") if matched_deals else None
-        trade_price = float(matched_deals[0].get("trade_price") or matched_deals[0].get("trade_price_inr") or 0.0) if matched_deals else None
-        trade_qty = int(matched_deals[0].get("quantity") or 0) if matched_deals else None
-        calc_val_cr = round((trade_price * trade_qty) / 1e7, 2) if trade_price and trade_qty else 0.0
-        trade_val_cr = float(matched_deals[0].get("trade_value_cr") or calc_val_cr) if matched_deals else None
+        trade_price = round(tot_weighted_val / tot_qty, 2) if tot_qty > 0 else (
+            float(matched_deals[0].get("trade_price") or matched_deals[0].get("trade_price_inr") or 0.0) if matched_deals else None
+        )
+        split_adj_price = round(adj_weighted_val / tot_qty, 2) if tot_qty > 0 else trade_price
+        trade_val_cr = round(tot_val_cr, 2) if matched_deals else None
+        cmp_vs_exec_pct = (
+            round(((float(current_price) - split_adj_price) / split_adj_price) * 100.0, 2)
+            if (current_price is not None and current_price > 0 and split_adj_price and split_adj_price > 0)
+            else None
+        )
 
         reconstructed_events.append({
             "investor_name": raw_name,
@@ -1864,17 +2198,47 @@ def reconstruct_superstar_transactions(
             "current_shares": curr_shares,
             "delta_shares": delta_shares,
             "deal_date": deal_date,
+            "first_deal_date": first_deal_date,
+            "tranches_count": max(
+                len(matched_deals),
+                c_item["tranches_count"] if c_item else 0,
+                h_item["tranches_count"] if h_item else 0,
+            ),
             "trade_price_inr": trade_price,
+            "split_adjusted_price_inr": split_adj_price,
+            "cmp_vs_exec_pct": cmp_vs_exec_pct,
             "trade_value_cr": trade_val_cr,
             "is_phantom_exit_risk": (action == "EXIT_OR_SUB_1_PCT" and hist_pct >= 1.0),
             "sub_1_pct_exit": (action == "EXIT_OR_SUB_1_PCT" and hist_pct >= 1.0),
-            "disclosure_note": "Stake fell below mandatory 1% public reporting threshold; investor may have completely exited or trimmed below 1%." if (action == "EXIT_OR_SUB_1_PCT") else None
+            "disclosure_note": "Stake fell below mandatory 1% public reporting threshold; investor may have completely exited or trimmed below 1%." if (action == "EXIT_OR_SUB_1_PCT" and hist_pct >= 1.0) else None
         })
 
+    action_rank = {
+        "FRESH_ENTRY": 0,
+        "EXIT_OR_SUB_1_PCT": 1,
+        "STAKE_INCREASE": 2,
+        "STAKE_TRIM": 3,
+        "POSITION_UNCHANGED": 4,
+    }
+    tier_rank = {
+        "INDIVIDUAL": 0,
+        "DOMESTIC_DII": 1,
+        "FOREIGN_FII": 2,
+        "GRAYZONE_FPI_CAUTION": 3,
+        "RETAIL_OTHER": 4,
+    }
+    reconstructed_events.sort(
+        key=lambda e: (
+            action_rank.get(str(e.get("action") or ""), 9),
+            tier_rank.get(str(e.get("tier") or ""), 9),
+            str(e.get("canonical_name") or e.get("investor_name") or ""),
+        )
+    )
+
     tier_counts = {
-        "INDIVIDUAL": sum(1 for e in reconstructed_events if e["tier"] == "INDIVIDUAL" and e["current_holding_pct"] > 0),
-        "DOMESTIC_DII": sum(1 for e in reconstructed_events if e["tier"] == "DOMESTIC_DII" and e["current_holding_pct"] > 0),
-        "FOREIGN_FII": sum(1 for e in reconstructed_events if e["tier"] == "FOREIGN_FII" and e["current_holding_pct"] > 0),
+        "INDIVIDUAL": sum(1 for e in reconstructed_events if e["tier"] == "INDIVIDUAL" and (e["current_holding_pct"] > 0 or e["action"] == "FRESH_ENTRY")),
+        "DOMESTIC_DII": sum(1 for e in reconstructed_events if e["tier"] == "DOMESTIC_DII" and (e["current_holding_pct"] > 0 or e["action"] == "FRESH_ENTRY")),
+        "FOREIGN_FII": sum(1 for e in reconstructed_events if e["tier"] == "FOREIGN_FII" and (e["current_holding_pct"] > 0 or e["action"] == "FRESH_ENTRY")),
     }
 
     return {
@@ -1892,8 +2256,10 @@ def attribute_smart_money_action(
     investor_name: str,
     action: str,
     stock_data: Optional[Dict[str, Any]] = None,
+    exec_price_inr: Optional[float] = None,
+    cmp_vs_exec_pct: Optional[float] = None,
 ) -> Dict[str, Any]:
-    """Generates forensic reasoning explaining the fundamental, technical, or macro catalyst driving an entry or exit."""
+    """Generates forensic reasoning explaining the catalyst/hazards and followability of a smart-money entry or exit."""
     data = stock_data or {}
     pat_growth = float(data.get("pat_growth_latest") or data.get("pat_growth_yoy") or 0.0)
     opm = float(data.get("operating_margin") or data.get("opm") or 14.0)
@@ -1903,11 +2269,28 @@ def attribute_smart_money_action(
     cap_emp = float(data.get("capital_employed") or 100.0)
     debt_eq = float(data.get("debt_to_equity") or 0.2)
     runup_15d = float(data.get("runup_15d_pct") or 0.0)
-    cfo = float(data.get("cfo_last_year") or 0.0)
+
+    cfo_raw = data.get("cfo_last_year") if data.get("cfo_last_year") is not None else (data.get("cfo") if data.get("cfo") is not None else data.get("cfo_cr"))
+    cfo = float(cfo_raw) if cfo_raw is not None else 0.0
+    cfo_observed = cfo_raw is not None
+    pledge_raw = data.get("promoter_pledge_pct") if data.get("promoter_pledge_pct") is not None else data.get("pledged_pct")
+    pledge = float(pledge_raw) if pledge_raw is not None else 0.0
+    bvps_raw = data.get("book_value") if data.get("book_value") is not None else data.get("bvps")
+    bvps = float(bvps_raw) if bvps_raw is not None else None
+    qualified_audit = bool(data.get("qualified_audit", False))
+    net_inst_qoq_raw = data.get("net_fii_dii_qoq_pct")
+    net_inst_qoq = float(net_inst_qoq_raw) if net_inst_qoq_raw is not None else None
+
+    if cmp_vs_exec_pct is None:
+        cmp_val = data.get("current_price") or data.get("cmp")
+        px_ref = exec_price_inr or data.get("split_adjusted_price_inr") or data.get("trade_price_inr")
+        if cmp_val and px_ref and float(px_ref) > 0:
+            cmp_vs_exec_pct = round(((float(cmp_val) - float(px_ref)) / float(px_ref)) * 100.0, 2)
 
     clean_action = (action or "").upper().strip()
     catalysts: List[str] = []
     hazards: List[str] = []
+    trap_flags: List[str] = []
 
     if clean_action in ["FRESH_ENTRY", "STAKE_INCREASE", "ACCUMULATION"]:
         if pat_growth >= 25.0:
@@ -1923,16 +2306,50 @@ def attribute_smart_money_action(
         if not catalysts:
             catalysts.append("Special Situation / Turnaround Reinvestment: Capital deployed ahead of anticipated sector inflection.")
 
+        # Anti-trap verification on FRESH_ENTRY (blocks blind coattailing of ghost/trap buys)
+        if cfo_observed and cfo <= 0.0:
+            trap_flags.append(f"NEGATIVE_CFO_ENTRY_TRAP: Reported CFO is Rs {cfo:.1f} Cr despite smart-money buy.")
+        if bvps is not None and bvps < 0.0:
+            trap_flags.append(f"NEGATIVE_BOOK_VALUE: Book value per share ({bvps:.2f}) is negative.")
+        if qualified_audit:
+            trap_flags.append("QUALIFIED_AUDIT_RISK: Statutory auditor qualification present.")
+        if pledge > 5.0:
+            trap_flags.append(f"PROMOTER_PLEDGE_RISK: Promoter pledge {pledge:.1f}% > 5.0% safety ceiling.")
+        if net_inst_qoq is not None and net_inst_qoq <= -2.0:
+            trap_flags.append(f"AGGREGATE_FII_DII_EXIT: Broad institutional holding fell {net_inst_qoq:+.2f}% QoQ.")
+        if cmp_vs_exec_pct is not None and cmp_vs_exec_pct > 50.0:
+            trap_flags.append(f"OVEREXTENDED_COST_BASIS: CMP is +{cmp_vs_exec_pct:.1f}% above smart-money execution price.")
+
+        if trap_flags:
+            conviction = "LOW"
+            follow_status = "FORENSIC_GHOST_TRAP" if any(f.startswith(("NEGATIVE_CFO", "NEGATIVE_BOOK", "QUALIFIED_AUDIT", "PROMOTER_PLEDGE")) for f in trap_flags) else "OVEREXTENDED_DO_NOT_CHASE"
+            guidance = "Do NOT chase blindly: forensic/cost-basis trap detected (" + "; ".join(trap_flags[:2]) + ")."
+        elif cmp_vs_exec_pct is not None and -25.0 <= cmp_vs_exec_pct <= 5.0:
+            conviction = "HIGH"
+            follow_status = "FRESH_VALUE_WINDOW"
+            guidance = f"Favorable risk/reward: trading {cmp_vs_exec_pct:+.1f}% vs smart-money execution price with clean fundamentals."
+        elif cmp_vs_exec_pct is not None and cmp_vs_exec_pct > 25.0:
+            conviction = "MEDIUM"
+            follow_status = "EXTENDED_WAIT_FOR_PULLBACK"
+            guidance = f"Wait for pullback: CMP is +{cmp_vs_exec_pct:.1f}% above smart-money cost basis."
+        else:
+            conviction = "HIGH"
+            follow_status = "FOLLOW_WITH_STAGGERED_ENTRY"
+            guidance = "Do not chase if stock is already extended >= 25% from base."
+
         return {
             "symbol": symbol.upper().strip(),
             "investor_name": investor_name,
             "action": clean_action,
             "thesis_type": "GROWTH_INFLECTION_OR_VALUE_RECOVERY",
-            "conviction_level": "HIGH",
+            "conviction_level": conviction,
+            "follow_status": follow_status,
+            "cmp_vs_exec_pct": cmp_vs_exec_pct,
+            "trap_flags": trap_flags,
             "primary_catalysts": catalysts,
             "drivers": catalysts,
-            "risk_considerations": ["Verify execution consistency across subsequent quarterly filings."],
-            "fiduciary_guidance": "Do not chase if stock is already extended >= 25% from base."
+            "risk_considerations": trap_flags or ["Verify execution consistency across subsequent quarterly filings."],
+            "fiduciary_guidance": guidance,
         }
     else:  # EXIT_OR_SUB_1_PCT, STAKE_TRIM, PHANTOM_EXIT
         if pe > 60.0:
@@ -1952,6 +2369,9 @@ def attribute_smart_money_action(
             "action": clean_action,
             "thesis_type": "PROFIT_HARVESTING_OR_RISK_MITIGATION",
             "conviction_level": "HIGH",
+            "follow_status": "AVOID_OR_BOOK_PROFITS",
+            "cmp_vs_exec_pct": cmp_vs_exec_pct,
+            "trap_flags": hazards,
             "primary_catalysts": hazards,
             "drivers": hazards,
             "risk_considerations": ["High probability of retail distribution trap; avoid chasing on lagging headlines."],
@@ -1986,5 +2406,57 @@ def query_superstar_radar(
         "matched_count": len(filtered),
         "records": filtered,
         "timestamp": get_ist_now_str() if 'get_ist_now_str' in globals() else "LIVE"
+    }
+
+
+def evaluate_widely_held_governance(
+    promoter_pct: Optional[float],
+    institutional_pct: Optional[float],
+    pledge_pct: Optional[float] = None,
+    adtv_cr: Optional[float] = None,
+    tier_floor_cr: float = 1.0,
+) -> Dict[str, Any]:
+    """Formal widely-held MII governance exception blocking retail-dumped shells while admitting SEBI/CERC MIIs."""
+    prom = float(promoter_pct) if promoter_pct is not None else 0.0
+    inst = float(institutional_pct) if institutional_pct is not None else 0.0
+    pledge = float(pledge_pct) if pledge_pct is not None else None
+    zero_pledge = pledge == 0.0
+    liq_ok = adtv_cr is None or float(adtv_cr) >= float(tier_floor_cr)
+
+    if prom >= 35.0:
+        path = "STANDARD_PROMOTER_MAJORITY"
+        passed = True
+    elif prom >= 30.0 and inst >= 18.0:
+        path = "INSTITUTIONAL_CO_GOVERNED"
+        passed = True
+    elif inst >= 40.0 and zero_pledge and liq_ok:
+        path = "WIDELY_HELD_MII_EXCEPTION"
+        passed = True
+    else:
+        path = "FAIL_INSUFFICIENT_SPONSOR_OR_SHELL"
+        passed = False
+
+    return {
+        "passed": passed,
+        "governance_path": path,
+        "promoter_pct": prom,
+        "institutional_pct": inst,
+        "pledge_pct": pledge,
+    }
+
+
+def reconcile_post_quarter_mps(
+    quarterly_promoter_pct: float,
+    subsequent_sell_pcts: Optional[List[float]] = None,
+) -> Dict[str, Any]:
+    """Reconcile quarter-end promoter stake (>75%) against post-quarter Reg 29(2)/block reductions for SEBI MPS."""
+    q_pct = float(quarterly_promoter_pct)
+    sold = sum(max(0.0, float(x)) for x in (subsequent_sell_pcts or []))
+    eff_pct = round(max(0.0, q_pct - sold), 2)
+    return {
+        "quarterly_promoter_pct": q_pct,
+        "post_quarter_reduction_pct": round(sold, 2),
+        "effective_promoter_pct": eff_pct,
+        "mps_compliant_75pct": eff_pct <= 75.0,
     }
 

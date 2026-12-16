@@ -1,0 +1,19 @@
+# DEC 14, 2026 QUANTUM NEWS & STOCK DUAL-RANKING V2 (FORENSIC RE-AUDIT)
+**Audit Fixes Applied:** (1) Deterministic 6-layer `Q-Score` math (`News 25 + Forensics 25 + Val 15 + Geo 13 + Inst 12 + Tech 10 - Overbought Penalty`); (2) `SBIN` upgraded on verified `1.39%` GNPA / `+14.3%` PAT; (3) `TMPV` confirmed as Trap (`-Rs 5,531 Cr` loss, `-Rs 6,300 Cr` FCF, `Rs 50,800 Cr` net debt); (4) `RSI >= 70` penalty demoted `PARAS`, `BHARATFORG`, `BEML`.
+
+| Rank | Ticker | Category | Q-Score | Dec 14 CMP | RSI / EMA | Q2 FY27 Forensic DNA | Buy / SL / T1 | Conf | `3M/6M/9M/1Y/2Y/3Y/5Y` |
+| :---: | :--- | :--- | :---: | :---: | :--- | :--- | :--- | :---: | :---: |
+| **#1** | **ASTRAMICRO** | PRE-FLY / GARP | **82.90** | `Rs 1,770.40` | `RSI 65.7` >20/50/200D | Rev +22.5% (263 Cr), PAT +113.7% (51.1 Cr), 33.8% OPM | Buy `1,675 - 1,750` / SL `1,565` / T1 `2,040` | `9/10` | `63/70/75/80/84/86/88%` |
+| **#2** | **MPHASIS** | VALUE / PE-OVERHANG CLEAR | **82.50** | `Rs 2,420.00` | `RSI 46.1` >200D (Pullback) | Rev +17.4% (4,581 Cr), PAT +19.6% (561 Cr), $466M TCV | Buy `2,340 - 2,430` / SL `2,210` / T1 `2,780` | `9/10` | `62/69/74/79/83/85/87%` |
+| **#3** | **DATAPATTNS** | PRE-FLY / LUMPY Q2 | **78.50** | `Rs 4,660.00` | `RSI 65.7` >20/50/200D | Rev -57% (133 Cr), PAT -56% (21.8 Cr), 2,698 Cr book | Buy `4,320 - 4,550` / SL `4,080` / T1 `5,350` | `8/10` | `58/65/70/75/79/81/83%` |
+| **#4** | **SBIN** | VALUE / DIP BUY | **78.30** | `Rs 1,127.10` | `RSI 48.3` >20/50/200D | PAT +14.3% (23,038 Cr), GNPA 1.39%, NNPA 0.36% | Buy `1,070 - 1,110` / SL `1,020` / T1 `1,240` | `8/10` | `58/65/70/75/79/81/83%` |
+| **#5** | **CYIENTDLM** | GARP / ORDER BOOK | **75.60** | `Rs 871.80` | `RSI 68.2` >20/50/200D | Rev +26.5% (393 Cr), Norm PAT +25.8%, 2,814 Cr book | Buy `825 - 860` / SL `775` / T1 `1,010` | `8/10` | `56/63/68/73/77/79/81%` |
+| **#6** | **ADANIPOWER** | VALUE / OVERSOLD | **73.40** | `Rs 190.79` | `RSI 27.8` <20/50/200D | Rev +44.5% (19,439 Cr), PAT +141.5% (EBITDA +18.5%) | Buy `182 - 192` / SL `171` / T1 `224` | `8/10` | `53/60/65/70/74/76/78%` |
+| **#7** | **JSWENERGY** | VALUE / CAPEX | **72.50** | `Rs 494.45` | `RSI 46.2` ~20D (<200D) | Rev +23.0% (6,368 Cr), PAT +38.4% (1,141 Cr) | Buy `475 - 498` / SL `448` / T1 `568` | `8/10` | `53/60/65/70/74/76/78%` |
+| **#8** | **PAYTM** | TURNAROUND / PE EXIT | **71.90** | `Rs 1,653.50` | `RSI 41.6` >200D (<20/50D) | Rev +28% (2,648 Cr), PAT 225 Cr (vs 21 Cr), 10% OPM | Buy `1,540 - 1,640` / SL `1,430` / T1 `1,940` | `7/10` | `52/59/64/69/73/75/77%` |
+| **#9** | **BEML** | GARP / OVERBOUGHT | **70.30** | `Rs 2,289.10` | `RSI 69.9` >20/50/200D | Rev +42% (1,192 Cr), PAT 33.3 Cr (-31%), 28,695 Cr book | Buy `2,120 - 2,240` / SL `1,990` / T1 `2,600` | `7/10` | `50/57/62/67/71/73/75%` |
+| **#10** | **ITC** | DEFENSIVE / LAGGARD | **67.20** | `Rs 300.60` | `RSI 49.6` >20/50/200D | Dec 14 FMCG drag; defensive cash anchor | Buy `285 - 296` / SL `272` / T1 `335` | `7/10` | `48/55/60/65/69/71/73%` |
+| **#11** | **BHARATFORG** | GARP / OVERBOUGHT | **65.10** | `Rs 1,914.90` | `RSI 70.0` >20/50/200D | Rev +20.8% (4,870 Cr), PAT -7.8% (276 Cr), KSSL 290 Cr | Buy `1,810 - 1,880` / SL `1,715` / T1 `2,190` | `7/10` | `45/52/57/62/66/68/70%` |
+| **#12** | **PARAS** | OVERBOUGHT / MOMENTUM | **61.50** | `Rs 1,493.10` | `RSI 75.2` >20/50/200D | Rev +43.0% (151 Cr), PAT +57.0% (30.6 Cr), 29.5% OPM | Buy `1,340 - 1,420` / SL `1,250` / T1 `1,680` | `7/10` | `42/49/54/59/63/65/67%` |
+| **#13** | **INDIGO** | SHOCK / CAUTION | **45.50** | `Rs 5,742.00` | `RSI 61.1` >20/50/200D | Rev +25.9% (23,364 Cr), Net Loss -1,879 Cr (ATF/FX) | Buy `5,250 - 5,450` / SL `4,980` / T1 `6,100` | `5/10` | `27/34/39/44/48/50/52%` |
+| **#14** | **TMPV** | TRAP / STAGE 4 AVOID | **35.00** | `Rs 262.80` | `RSI 53.8` <20/50/200D (Stage 4) | Net Loss -5,531 Cr (6,738 Cr JLR/sep chg), FCF -6,300 Cr | Buy `245 - 255` / SL `232` / T1 `290` | `4/10` | `18/25/30/35/39/41/43%` |

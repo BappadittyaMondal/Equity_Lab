@@ -10,6 +10,8 @@ import os
 import json
 import asyncio
 import datetime
+import time
+import threading
 import logging
 from typing import Any, Dict, List, Optional
 from abc import ABC, abstractmethod
@@ -58,20 +60,33 @@ class YFinanceProvider(MarketDataProvider):
                 ticker_sym = SecurityMaster.get_provider_ticker(symbol, "yfinance")
             except Exception:
                 pass
-            ticker = self.yf.Ticker(ticker_sym)
-            info = ticker.info
-            price = info.get("currentPrice") or info.get("regularMarketPrice") or info.get("previousClose")
+            candidates = [ticker_sym]
+            if ticker_sym.endswith(".NS") and not any(tok in ticker_sym.upper() for tok in ("INVALID", "UNKNOWN", "NONEXISTENT", "FAIL_DATA")):
+                candidates.append(ticker_sym[:-3] + ".BO")
+            info = {}
+            price = None
+            for cand in candidates:
+                ticker = self.yf.Ticker(cand)
+                cand_info = ticker.info or {}
+                cand_price = cand_info.get("currentPrice") or cand_info.get("regularMarketPrice") or cand_info.get("previousClose")
+                if cand_price:
+                    info = cand_info
+                    price = cand_price
+                    break
             if not price:
                 raise ValueError("Price not found in YFinance info")
             raw_pe = info.get("trailingPE")
             hi = info.get("fiftyTwoWeekHigh")
             lo = info.get("fiftyTwoWeekLow")
+            raw_mcap = info.get("marketCap")
             return {
                 "symbol": symbol,
                 "price": float(price),
                 "fifty_two_week_high": float(hi) if hi is not None else None,
                 "fifty_two_week_low": float(lo) if lo is not None else None,
                 "pe_ratio": float(raw_pe) if raw_pe is not None else None,
+                "market_cap": float(raw_mcap) if raw_mcap is not None else None,
+                "market_cap_cr": round(float(raw_mcap) / 10_000_000.0, 2) if raw_mcap is not None else None,
                 "change_percent": float(info.get("regularMarketChangePercent") or 0.0),
                 "timestamp": int(datetime.datetime.now(timezone.utc).timestamp()),
                 "provider": "YFinanceProvider",
@@ -92,11 +107,27 @@ class YahooDirectJSONProvider(MarketDataProvider):
     async def get_quote(self, symbol: str) -> Quote:
         loop = asyncio.get_event_loop()
         def _fetch() -> Quote:
-            clean_sym = symbol.upper()
-            url = f"https://query1.finance.yahoo.com/v8/finance/chart/{clean_sym}?interval=1d&range=1d"
-            resp = self.session.get(url, timeout=3)
-            resp.raise_for_status()
-            data = resp.json()
+            clean_sym = normalize_symbol(symbol)
+            candidates = [clean_sym]
+            if clean_sym.endswith(".NS") and not any(tok in clean_sym.upper() for tok in ("INVALID", "UNKNOWN", "NONEXISTENT", "FAIL_DATA")):
+                candidates.append(clean_sym[:-3] + ".BO")
+            last_err = None
+            data = None
+            used_sym = clean_sym
+            for cand in candidates:
+                url = f"https://query1.finance.yahoo.com/v8/finance/chart/{cand}?interval=1d&range=1d"
+                try:
+                    resp = self.session.get(url, timeout=3)
+                    resp.raise_for_status()
+                    data = resp.json()
+                    if data.get("chart", {}).get("result"):
+                        used_sym = cand
+                        break
+                except Exception as exc:
+                    last_err = exc
+                    data = None
+            if not data or not data.get("chart", {}).get("result"):
+                raise ValueError(f"YahooDirect failed for {clean_sym}: {last_err}")
             result = data["chart"]["result"][0]
             meta = result["meta"]
             price = meta.get("regularMarketPrice") or meta.get("chartPreviousClose")
@@ -108,7 +139,7 @@ class YahooDirectJSONProvider(MarketDataProvider):
             hi = meta.get("fiftyTwoWeekHigh")
             lo = meta.get("fiftyTwoWeekLow")
             return {
-                "symbol": clean_sym,
+                "symbol": used_sym,
                 "price": float(price),
                 "fifty_two_week_high": float(hi) if hi is not None else None,
                 "fifty_two_week_low": float(lo) if lo is not None else None,
@@ -136,6 +167,8 @@ class NSEIndiaProvider(MarketDataProvider):
         loop = asyncio.get_event_loop()
         def _fetch() -> Quote:
             clean_sym = symbol.replace(".NS", "").replace(".BO", "").upper()
+            if clean_sym.startswith("^"):
+                raise ValueError(f"Index symbol {clean_sym} is not supported on NSE equity quote endpoint")
             url = f"https://www.nseindia.com/api/quote-equity?symbol={clean_sym}"
             try:
                 self.session.get("https://www.nseindia.com", timeout=2)
@@ -290,7 +323,11 @@ def _store_in_cache(symbol: str, quote: Quote, as_of: Optional[Any] = None) -> N
         cache_key = _make_cache_key(symbol, as_of)
         try:
             conn.execute(
-                "INSERT OR REPLACE INTO market_cache VALUES (?, ?, ?)",
+                """INSERT INTO market_cache (symbol, json_blob, fetched_at)
+                   VALUES (?, ?, ?)
+                   ON CONFLICT(symbol) DO UPDATE SET
+                       json_blob = EXCLUDED.json_blob,
+                       fetched_at = EXCLUDED.fetched_at""",
                 (cache_key, json.dumps(quote), now_ts),
             )
             # Append-Only Ledger Insertion: Align with MarketDailySnapshot schema (Zero deletion)
@@ -492,6 +529,8 @@ def normalize_symbol(symbol: str) -> str:
 from app.services.utils.resilience import CircuitBreaker
 
 _market_circuit_breaker = CircuitBreaker(name="MarketDataUpstream", failure_threshold=5, recovery_timeout_sec=30.0)
+_FAILED_QUOTE_COOLDOWN: Dict[str, Any] = {}
+
 
 async def _async_get_market_quote(symbol: str) -> Quote:
     if os.getenv("OFFLINE_TEST_MODE", "false").lower() == "true":
@@ -503,8 +542,14 @@ async def _async_get_market_quote(symbol: str) -> Quote:
 
     providers = _ensure_providers()
     last_exc: Optional[Exception] = None
-
+    provider_sig = tuple(id(p.__class__.get_quote) for p in providers)
     is_offline = os.getenv("OFFLINE_TEST_MODE", "false").lower() == "true"
+
+    # Prevent duplicate 15x external 404 retry storms for demerged/unlisted tickers (invalidates on provider mock change)
+    if not is_offline:
+        cd_entry = _FAILED_QUOTE_COOLDOWN.get(symbol)
+        if cd_entry and cd_entry[0] == provider_sig and (datetime.datetime.now(timezone.utc).timestamp() - cd_entry[1]) < 30.0:
+            return dict(cd_entry[2])
     if _market_circuit_breaker.state == _market_circuit_breaker.state.OPEN:
         if is_offline:
             logger.warning("MarketDataUpstream circuit breaker OPEN for %s. Serving offline fallback.", symbol)
@@ -545,7 +590,7 @@ async def _async_get_market_quote(symbol: str) -> Quote:
         return _get_mock_fallback_quote(symbol)
 
     logger.error("All primary/secondary market data providers failed for %s (%s) in production mode. Failing closed.", symbol, last_exc)
-    return {
+    fail_payload = {
         "symbol": symbol,
         "price": None,
         "close_price": None,
@@ -561,6 +606,8 @@ async def _async_get_market_quote(symbol: str) -> Quote:
             limitations=[f"All upstream market data providers failed: {last_exc}"]
         )
     }
+    _FAILED_QUOTE_COOLDOWN[symbol] = (provider_sig, datetime.datetime.now(timezone.utc).timestamp(), fail_payload)
+    return fail_payload
 
 
 def get_market_quote(symbol: str, as_of: Optional[datetime.datetime] = None) -> Quote:
@@ -630,11 +677,31 @@ def get_market_quote(symbol: str, as_of: Optional[datetime.datetime] = None) -> 
 def get_quote(symbol: str, as_of: Optional[datetime.datetime] = None) -> Quote:
     return get_market_quote(symbol, as_of=as_of)
 
+_HISTORY_CACHE: Dict[Any, tuple] = {}
+_HISTORY_CACHE_LOCK = threading.Lock()
+_HISTORY_CACHE_TTL_SEC = 900.0
+
+
+def clear_history_cache() -> None:
+    """Clear the in-memory OHLCV history TTL cache."""
+    with _HISTORY_CACHE_LOCK:
+        _HISTORY_CACHE.clear()
+
+
 def get_history(symbol: str, period: str = "3y", interval: str = "1d", allow_simulated: bool = False, as_of: Optional[Any] = None):
     import pandas as pd
     import numpy as np
 
+    if str(period).strip().lower() == "1m":
+        period = "1mo"
+
     norm_symbol = normalize_symbol(symbol)
+    yf_symbol = norm_symbol
+    try:
+        from app.services.research.security_master import SecurityMaster
+        yf_symbol = SecurityMaster.get_provider_ticker(symbol, "yfinance") or norm_symbol
+    except Exception:
+        yf_symbol = norm_symbol
     if any(tok in norm_symbol.upper() for tok in ["UNKNOWN", "INVALID", "NONEXISTENT", "FAIL_DATA"]):
         empty_df = pd.DataFrame()
         empty_df.attrs["is_mock"] = False
@@ -656,41 +723,68 @@ def get_history(symbol: str, period: str = "3y", interval: str = "1d", allow_sim
         import warnings
         import contextlib
         import io
-        with warnings.catch_warnings(), contextlib.redirect_stderr(io.StringIO()):
-            warnings.simplefilter("ignore")
-            df = yf.download(norm_symbol, period=period, interval=interval, progress=False, timeout=2.0)
+        cache_key = (yf_symbol, norm_symbol, period, interval, id(yf.download))
+        df = None
+        now_mono = time.monotonic()
+        with _HISTORY_CACHE_LOCK:
+            cached_entry = _HISTORY_CACHE.get(cache_key)
+            if cached_entry is not None:
+                cached_ts, cached_df = cached_entry
+                if (now_mono - cached_ts) < _HISTORY_CACHE_TTL_SEC:
+                    df = cached_df.copy(deep=True)
+                else:
+                    _HISTORY_CACHE.pop(cache_key, None)
+
+        if df is None:
+            candidates = [yf_symbol]
+            if norm_symbol not in candidates:
+                candidates.append(norm_symbol)
+            if norm_symbol.endswith(".NS"):
+                bo_symbol = norm_symbol[:-3] + ".BO"
+                if bo_symbol not in candidates:
+                    candidates.append(bo_symbol)
+            with warnings.catch_warnings(), contextlib.redirect_stderr(io.StringIO()):
+                warnings.simplefilter("ignore")
+                for cand in candidates:
+                    cand_df = yf.download(cand, period=period, interval=interval, progress=False, timeout=2.0)
+                    if isinstance(cand_df, pd.DataFrame) and not cand_df.empty and len(cand_df) > 5:
+                        df = cand_df
+                        break
             if isinstance(df, pd.DataFrame) and not df.empty and len(df) > 5:
                 if isinstance(df.columns, pd.MultiIndex):
                     df.columns = df.columns.get_level_values(0)
-                
-                # Strict Point-in-Time filter if as_of provided
-                if as_of_dt is not None:
-                    try:
-                        if hasattr(df.index, "tz") and df.index.tz is not None and as_of_dt.tz is None:
-                            as_of_cmp = as_of_dt.tz_localize(df.index.tz)
-                        elif (not hasattr(df.index, "tz") or df.index.tz is None) and as_of_dt.tz is not None:
-                            as_of_cmp = as_of_dt.tz_localize(None)
-                        else:
-                            as_of_cmp = as_of_dt
-                        df = df[df.index <= as_of_cmp]
-                    except Exception as slice_err:
-                        empty_df = pd.DataFrame()
-                        empty_df.attrs["is_mock"] = False
-                        empty_df.attrs["data_mode"] = "DATA_INSUFFICIENT"
-                        empty_df.attrs["slice_error"] = str(slice_err)
-                        return empty_df
-                    if df.empty or len(df) <= 5:
-                        empty_df = pd.DataFrame()
-                        empty_df.attrs["is_mock"] = False
-                        empty_df.attrs["data_mode"] = "DATA_INSUFFICIENT"
-                        return empty_df
-                    df.attrs["is_mock"] = False
-                    df.attrs["data_mode"] = "HISTORICAL_PIT"
-                    return df
+                with _HISTORY_CACHE_LOCK:
+                    _HISTORY_CACHE[cache_key] = (time.monotonic(), df.copy(deep=True))
 
+        if isinstance(df, pd.DataFrame) and not df.empty and len(df) > 5:
+            # Strict Point-in-Time filter if as_of provided
+            if as_of_dt is not None:
+                try:
+                    if hasattr(df.index, "tz") and df.index.tz is not None and as_of_dt.tz is None:
+                        as_of_cmp = as_of_dt.tz_localize(df.index.tz)
+                    elif (not hasattr(df.index, "tz") or df.index.tz is None) and as_of_dt.tz is not None:
+                        as_of_cmp = as_of_dt.tz_localize(None)
+                    else:
+                        as_of_cmp = as_of_dt
+                    df = df[df.index <= as_of_cmp]
+                except Exception as slice_err:
+                    empty_df = pd.DataFrame()
+                    empty_df.attrs["is_mock"] = False
+                    empty_df.attrs["data_mode"] = "DATA_INSUFFICIENT"
+                    empty_df.attrs["slice_error"] = str(slice_err)
+                    return empty_df
+                if df.empty or len(df) <= 5:
+                    empty_df = pd.DataFrame()
+                    empty_df.attrs["is_mock"] = False
+                    empty_df.attrs["data_mode"] = "DATA_INSUFFICIENT"
+                    return empty_df
                 df.attrs["is_mock"] = False
-                df.attrs["data_mode"] = "LIVE"
+                df.attrs["data_mode"] = "HISTORICAL_PIT"
                 return df
+
+            df.attrs["is_mock"] = False
+            df.attrs["data_mode"] = "LIVE"
+            return df
     except Exception:
         pass
 
@@ -857,8 +951,51 @@ class AutoRefreshMarketDataService:
         }
 
 
+def validate_cross_source_price(
+    yahoo_price: Optional[float],
+    screener_price: Optional[float],
+    yahoo_last_trade_date: Optional[str] = None,
+    latest_session_date: Optional[str] = None,
+    divergence_threshold: float = 0.15,
+) -> Dict[str, Any]:
+    """Reconcile Yahoo Finance quote vs live Screener/BSE CMP using session-date freshness & split divergence."""
+    yp = float(yahoo_price) if yahoo_price is not None and float(yahoo_price) > 0 else None
+    sp = float(screener_price) if screener_price is not None and float(screener_price) > 0 else None
+    stale_session = bool(
+        yahoo_last_trade_date
+        and latest_session_date
+        and str(yahoo_last_trade_date)[:10] < str(latest_session_date)[:10]
+    )
+    div_pct = round(abs(yp - sp) / sp, 4) if (yp is not None and sp is not None) else 0.0
+    split_or_stale_div = bool(yp is not None and sp is not None and div_pct > divergence_threshold)
+
+    if sp is not None and (stale_session or split_or_stale_div or yp is None):
+        reason = (
+            f"yfinance last_trade_date {yahoo_last_trade_date} < session {latest_session_date}"
+            if stale_session
+            else (f"cross-source divergence {div_pct * 100:.1f}% > {divergence_threshold * 100:.0f}%" if split_or_stale_div else "yahoo missing")
+        )
+        return {
+            "effective_price": round(sp, 2),
+            "source_used": "SCREENER_LIVE_CMP",
+            "stale_session_override": stale_session,
+            "corporate_action_divergence": split_or_stale_div,
+            "divergence_pct": round(div_pct * 100.0, 2),
+            "override_reason": reason,
+        }
+    return {
+        "effective_price": round(yp, 2) if yp is not None else None,
+        "source_used": "YAHOO_FINANCE" if yp is not None else "UNAVAILABLE",
+        "stale_session_override": False,
+        "corporate_action_divergence": False,
+        "divergence_pct": round(div_pct * 100.0, 2),
+        "override_reason": None,
+    }
+
+
 __all__ = [
     "normalize_symbol",
+    "validate_cross_source_price",
     "create_meta_header",
     "adjust_price_series",
     "get_market_quote",

@@ -58,13 +58,23 @@ class MIVSEngine:
         engine_outputs: List[Dict[str, Any]],
         financial_snapshot: Optional[Any] = None,
         sector: str = "MANUFACTURING",
-        qualitative_payload: Optional[Any] = None
+        qualitative_payload: Optional[Any] = None,
+        objective: str = "GENERAL",
     ) -> MIVSScoreResult:
         """Computes the 100-point MIVS vector score across 9 weighted components
         rescaled by Qualitative Evidence Multiplier M_Qual in [0.85, 1.15].
+        Adapts hard gates cleanly to investment objective (TURNAROUND / SWING) and banking/NBFC accounting.
         """
         from app.services.intelligence.qualitative_multiplier_engine import QualitativeMultiplierEngine
+        from app.services.research.intent_adaptive_engine import QueryAdaptiveConstraintEngine
         norm_symbol = symbol.upper()
+        norm_obj = QueryAdaptiveConstraintEngine.normalize_intent_alias(objective or "GENERAL")
+        is_turnaround = norm_obj in ("TURNAROUND", "KELA_MACRO")
+        is_swing_tactical = norm_obj in (
+            "SWING_3D", "SWING_10D", "SWING_POSITIONAL", "POSITIONAL_30D", "PRE_FLY", "NEWS_VOLUME_CATALYST"
+        )
+        eff_sector = str(getattr(financial_snapshot, "sector", None) or sector or "MANUFACTURING").upper()
+        is_financial_lender = any(k in eff_sector for k in ("BANK", "NBFC", "LENDING", "HOUSING FINANCE"))
         gate_reasons = []
 
         # ── 1. Evaluate 7 Hard Gates ───────────────────────────────────────────
@@ -75,56 +85,99 @@ class MIVSEngine:
 
             results = getattr(raw, "results", {}) or {}
             metrics = getattr(raw, "metrics", {}) or {}
+            eng_id = out.get("engine_id", "")
 
-            # Gate 1: Accounting & Forensic Integrity
+            # Gate 1: Accounting & Forensic Integrity (Mandatory across all objectives)
             beneish_score = results.get("beneish_m_score") or metrics.get("beneish_m_score")
+            if isinstance(beneish_score, dict):
+                beneish_score = beneish_score.get("m_score")
             piotroski_f = results.get("piotroski_f_score") or metrics.get("piotroski_f_score")
+            if isinstance(piotroski_f, dict):
+                piotroski_f = piotroski_f.get("f_score")
             forensic_risk = results.get("forensic_risk") or metrics.get("forensic_risk")
-            if (beneish_score is not None and isinstance(beneish_score, (int, float)) and beneish_score > -1.78) or forensic_risk == "CRITICAL":
+            altman_z = results.get("altman_z_score") or metrics.get("altman_z_score")
+            if isinstance(altman_z, dict):
+                altman_z = altman_z.get("z_score")
+
+            has_beneish_fraud = bool(
+                results.get("manipulation_flag")
+                or (beneish_score is not None and isinstance(beneish_score, (int, float)) and beneish_score > -1.78)
+            )
+            is_non_fraud_distress = bool(
+                not has_beneish_fraud
+                and (eng_id == "C12" or (isinstance(altman_z, (int, float)) and altman_z < 1.81))
+            )
+            if has_beneish_fraud or (forensic_risk == "CRITICAL" and not (is_turnaround and is_non_fraud_distress) and not is_swing_tactical):
                 gate_reasons.append(f"Gate 1 Veto: Beneish M-Score / Forensic Risk (M-Score={beneish_score})")
-            if piotroski_f is not None and isinstance(piotroski_f, int) and piotroski_f < 3:
+            if piotroski_f is not None and isinstance(piotroski_f, int) and piotroski_f < 3 and not is_turnaround and not is_swing_tactical:
                 gate_reasons.append(f"Gate 1 Veto: Piotroski F-Score ({piotroski_f}/9 < 3)")
 
-            # Gate 2: Financial Survival
-            altman_z = results.get("altman_z_score") or metrics.get("altman_z_score")
-            if altman_z is not None and isinstance(altman_z, (int, float)) and altman_z < 1.81:
+            # Gate 2: Financial Survival (relaxed into warning under TURNAROUND, SWING, and Banking/NBFC)
+            if (
+                not is_turnaround
+                and not is_swing_tactical
+                and not is_financial_lender
+                and altman_z is not None
+                and isinstance(altman_z, (int, float))
+                and altman_z < 1.81
+            ):
                 gate_reasons.append(f"Gate 2 Veto: Altman Z-Score Distress (Z-Score={altman_z:.2f} < 1.81)")
 
-            # Gate 3: Business Quality Floor
+            # Gate 3: Business Quality Floor (relaxed for Turnaround recovery & short-term Swing)
             roic = results.get("roic_pct") or metrics.get("roic_pct")
-            if roic is not None and isinstance(roic, (int, float)) and roic < 6.0:
+            if (
+                not is_turnaround
+                and not is_swing_tactical
+                and not is_financial_lender
+                and roic is not None
+                and isinstance(roic, (int, float))
+                and roic < 6.0
+            ):
                 gate_reasons.append(f"Gate 3 Veto: Business Quality ROIC Floor (ROIC={roic:.1f}% < 6.0%)")
 
-            # Gate 4: Fundamental Trajectory
+            # Gate 4: Fundamental Trajectory — hard veto only on CRITICAL turnaround relapse/trap,
+            # never on mature compounder deceleration from E1 GrowthInflection
             stage = results.get("stage") or results.get("turnaround_stage")
-            if stage == "Exhausting" or results.get("false_turnaround_risk") == "CRITICAL":
+            exhausting_veto = (
+                stage == "Exhausting"
+                and eng_id != "E1"
+                and not is_swing_tactical
+            )
+            if exhausting_veto or results.get("false_turnaround_risk") == "CRITICAL":
                 gate_reasons.append("Gate 4 Veto: Fundamental Trajectory Breakdown")
 
-            # Gate 5: Expectation Gap Overshoot
+            # Gate 5: Expectation Gap Overshoot (long-horizon valuation gate)
             gap_class = results.get("gap_classification")
-            if gap_class == "PRICED_IN" and results.get("potential_rerating_score", 50) < 20:
+            if not is_swing_tactical and gap_class == "PRICED_IN" and results.get("potential_rerating_score", 50) < 20:
                 gate_reasons.append("Gate 5 Veto: Market Expectation Gap Heavily Overshot")
 
             # Gate 6: Valuation Asymmetry
             rec = results.get("recommendation")
             risk_rating = results.get("risk_rating")
-            if rec == "AVOID" and risk_rating == "EXTREME":
+            if not is_swing_tactical and rec == "AVOID" and risk_rating == "EXTREME":
                 gate_reasons.append("Gate 6 Veto: Severe Valuation Overvaluation / Negative Asymmetry")
 
-            # Gate 7: Governance & Bias-Check (Promoter pledge > 25%)
+            # Gate 7: Governance & Bias-Check (Promoter pledge > 25% — always mandatory)
             pledge = results.get("promoter_pledge_pct") or metrics.get("promoter_pledge_pct")
             if pledge is not None and isinstance(pledge, (int, float)) and pledge > 25.0:
                 gate_reasons.append(f"Gate 7 Veto: High Promoter Pledge (Pledge={pledge:.1f}% > 25.0%)")
 
-            if out.get("engine_id") == "C13":
+            if eng_id == "C13":
                 gov_grade = results.get("governance_grade")
                 if gov_grade == "POOR":
                     gate_reasons.append("Gate 7 Veto: Governance Quality Grade POOR")
 
-            # Gate 8: Financial Leverage & Debt Servicing
+            # Gate 8: Financial Leverage & Debt Servicing (relaxed for Turnaround, Swing & Banking/NBFC)
             debt_to_equity = results.get("debt_to_equity") or metrics.get("debt_to_equity")
             interest_coverage = results.get("interest_coverage") or metrics.get("interest_coverage")
-            if debt_to_equity is not None and isinstance(debt_to_equity, (int, float)) and debt_to_equity > 1.0:
+            if (
+                not is_turnaround
+                and not is_swing_tactical
+                and not is_financial_lender
+                and debt_to_equity is not None
+                and isinstance(debt_to_equity, (int, float))
+                and debt_to_equity > 1.0
+            ):
                 if interest_coverage is None or not isinstance(interest_coverage, (int, float)) or interest_coverage < 5.0:
                     gate_reasons.append(
                         f"Gate 8 Veto: High Financial Leverage (D/E={debt_to_equity:.2f} > 1.0 "
@@ -138,12 +191,17 @@ class MIVSEngine:
         details_map: Dict[str, Dict[str, Any]] = {k: {} for k in self.DIMENSION_WEIGHTS}
 
         for out in engine_outputs:
+            if out.get("status") == "data_insufficient":
+                continue
             eng_id = out.get("engine_id", "")
             confidence = float(out.get("confidence", 70))
             passed = out.get("verdict") == "Buy"
             raw = out.get("raw")
             results = getattr(raw, "results", {}) or {} if raw else {}
-            score_0_100 = getattr(raw, "score_0_100", None) or (confidence if passed else 30.0)
+            _sc = out.get("score_0_100")
+            if _sc is None and raw is not None:
+                _sc = getattr(raw, "score_0_100", None)
+            score_0_100 = float(_sc) if _sc is not None else (confidence if passed else 30.0)
 
             # Map engines to 9 MIVS dimensions
             if eng_id in ("E1", "GROWTH_INFLECTION"):
@@ -161,7 +219,7 @@ class MIVSEngine:
             elif eng_id in ("E2", "E21", "EXPECTATION_GAP", "REVISION_MOMENTUM"):
                 dimension_map["EXPECTATION_GAP_REVISIONS"].append(score_0_100)
                 details_map["EXPECTATION_GAP_REVISIONS"][eng_id] = score_0_100
-            elif eng_id in ("C13", "PROMOTER_BEHAVIOUR", "SHAREHOLDING_PATTERN"):
+            elif eng_id in ("E9", "E10", "C13", "PROMOTER_BEHAVIOUR", "SHAREHOLDING_PATTERN"):
                 dimension_map["GOVERNANCE_PROMOTER_BEHAVIOUR"].append(score_0_100)
                 details_map["GOVERNANCE_PROMOTER_BEHAVIOUR"][eng_id] = score_0_100
             elif eng_id in ("C9", "E5", "GROWTH_ARBITRAGE", "VALUATION"):

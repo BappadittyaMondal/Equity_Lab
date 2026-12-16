@@ -461,12 +461,32 @@ class SwingPredictiveEngine:
         ema_20_d = float(closes_d.ewm(span=20).mean().iloc[-1])
         daily_trend_up = cp > ema_20_d
         
+        effective_weekly_df = weekly_df
+        if effective_weekly_df is None and isinstance(daily_df.index, pd.DatetimeIndex) and len(daily_df) >= 35:
+            try:
+                agg_map = {"close": "last"}
+                if "open" in daily_df.columns:
+                    agg_map["open"] = "first"
+                if "high" in daily_df.columns:
+                    agg_map["high"] = "max"
+                if "low" in daily_df.columns:
+                    agg_map["low"] = "min"
+                if "volume" in daily_df.columns:
+                    agg_map["volume"] = "sum"
+                effective_weekly_df = daily_df.resample("W-FRI").agg(agg_map).dropna(subset=["close"])
+            except Exception:
+                effective_weekly_df = None
+
         weekly_trend_up = False
-        if weekly_df is not None:
-            closes_w = cls._clean_series(weekly_df['close'])
+        if effective_weekly_df is not None and not effective_weekly_df.empty and "close" in effective_weekly_df.columns:
+            closes_w = cls._clean_series(effective_weekly_df["close"])
             if len(closes_w) >= 10:
-                ema_20_w = float(closes_w.ewm(span=20).mean().iloc[-1])
+                ema_20_w = float(closes_w.ewm(span=min(20, len(closes_w))).mean().iloc[-1])
                 weekly_trend_up = float(closes_w.iloc[-1]) > ema_20_w
+            elif len(closes_d) >= 30:
+                span_w = min(len(closes_d), 50)
+                ema_higher = float(closes_d.ewm(span=span_w).mean().iloc[-1])
+                weekly_trend_up = cp > ema_higher
         else:
             # Fallback to multi-week proxy from daily series (50-day EMA)
             if len(closes_d) >= 30:
@@ -528,10 +548,10 @@ class SwingPredictiveEngine:
                     confluence_score = 45.0
         
         # Volatility & ATR-based Dynamic Model Targets across Multi-Horizons (3D, 10D, 30D)
-        # 30D Target calibrated to 4.5 * ATR vs 1.5 * ATR Stop-Loss to enforce strict 3:1 Reward-to-Risk ratio
+        # 30D Target calibrated to 4.5 * ATR vs 1.5 * ATR Stop-Loss; monotonically ordered 3D <= 10D <= 30D
         target_3d = round(cp + (1.0 * atr), 2) if confluence_score >= 60.0 else round(cp + (0.3 * atr), 2)
         target_10d = round(cp + (1.8 * atr), 2) if confluence_score >= 60.0 else round(cp + (0.5 * atr), 2)
-        target_30d = round(cp + (4.5 * atr), 2) if confluence_score >= 60.0 else round(cp, 2)
+        target_30d = round(cp + (4.5 * atr), 2) if confluence_score >= 60.0 else round(cp + (0.8 * atr), 2)
         
         if is_corporate_action_gap:
             bias = "CORPORATE_ACTION_SPLIT_HOLD (Unadjusted gap detected; wait for 3-day baseline stabilization)"
@@ -582,7 +602,7 @@ class SwingPredictiveEngine:
         mtf_res = MTFContextEngine.evaluate_mtf_context(
             symbol=sym_name,
             daily_df=daily_df,
-            weekly_df=weekly_df,
+            weekly_df=effective_weekly_df,
         )
 
         adtv_val = float(adtv_res.get("adtv_cr", 10.0))

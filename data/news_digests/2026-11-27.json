@@ -1,0 +1,1628 @@
+{
+  "date": "2026-11-27",
+  "generated_at": "2026-11-27T15:37:07.672649+00:00",
+  "total_headlines": 72,
+  "sources_checked": 24,
+  "sources_active": 24,
+  "sources_failed": 0,
+  "sources_active_names": [
+    "BSE_Corp_Announcements",
+    "SEBI_Regulatory_Feed",
+    "RBI_Monetary_Press",
+    "Reuters_India",
+    "The_Economic_Times",
+    "Livemint_Markets",
+    "Business_Standard",
+    "NDTV_Profit",
+    "The_Financial_Express",
+    "CNBC_TV18",
+    "ET_Now",
+    "Moneycontrol_Markets",
+    "Pulse_by_Zerodha",
+    "Investing_com_India",
+    "The_Hindu_BusinessLine",
+    "Moneylife",
+    "Finshots",
+    "Dalal_Street_Journal_DSIJ",
+    "Equitymaster",
+    "Business_Today",
+    "Businessworld",
+    "TradeBrains_All",
+    "Goodreturns",
+    "Zee_Business"
+  ],
+  "sources_failed_names": [],
+  "headlines": [
+    {
+      "title": "RBI Issues Amendment Directions on ‘Suspected Money Mule Accounts to Prevent Cyber-enabled Financial Frauds’",
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64062",
+      "published": "Fri, 27 Nov 2026 20:45:00",
+      "source_name": "RBI_Monetary_Press",
+      "category": "MACRO_POLICY",
+      "sectors": [
+        "BANKING_FINANCE",
+        "AUTO"
+      ],
+      "direction": "NEGATIVE",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "RBI Issues Amendment Directions on ‘Suspected Money Mule Accounts to Prevent Cyber-enabled Financial Frauds’",
+        "sector": "BANKING_FINANCE",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "NEGATIVE",
+        "magnitude": "MEDIUM",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: RBI Issues Amendment Directions on ‘Suspected Money Mule Accounts to Prevent Cyber-enabled Financial Frauds’",
+          "Entity: UNRESOLVED (BANKING_FINANCE) | Catalyst: STANDARD_ANNOUNCEMENT [NEGATIVE/MEDIUM]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "US stocks edge higher as battered AI shares claw back losses: Stock Market Live Updates",
+      "link": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/stock-market-live-updates-dow-jones-nasdaq-sp-500-gold-silver-price-coreqeave-nebius-meta-nvidia-ai-stocks-fed-rate-hike-treasury-yield-news-27th-november-2026/liveblog/136223511.cms",
+      "published": "Fri, 27 Nov 2026 18:16:59 +0530",
+      "source_name": "The_Economic_Times",
+      "category": "BUSINESS_DAILY",
+      "sectors": [
+        "IT_TECH"
+      ],
+      "direction": "NEGATIVE",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "US stocks edge higher as battered AI shares claw back losses: Stock Market Live Updates",
+        "sector": "IT_TECH",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "NEGATIVE",
+        "magnitude": "MEDIUM",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: US stocks edge higher as battered AI shares claw back losses: Stock Market Live Updates",
+          "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [NEGATIVE/MEDIUM]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "Best Federal Bank Credit Cards in November 2025 – Check Top Rewards and Cashback - ET Now",
+      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9jRFpKQjUycHdJaGN2UFMzWDQwdXRUVm11YVNmWHJvS21RS3o3WkM5QXREdVdGeWFGb3hDSEV5MEZFRnYxbU40THVlYVVKZjdhT1cyM0I1LXM0dzhOTlZSY19jY1Q?oc=5",
+      "published": "Tue, 22 Jul 2025 17:32:54 GMT",
+      "source_name": "ET_Now",
+      "category": "BROADCAST_DIGITAL",
+      "sectors": [
+        "IT_TECH",
+        "BANKING_FINANCE",
+        "AUTO"
+      ],
+      "direction": "NEGATIVE",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "Best Federal Bank Credit Cards in November 2025 – Check Top Rewards and Cashback - ET Now",
+        "sector": "IT_TECH",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "NEGATIVE",
+        "magnitude": "MEDIUM",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: Best Federal Bank Credit Cards in November 2025 – Check Top Rewards and Cashback - ET Now",
+          "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [NEGATIVE/MEDIUM]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "Why is India distributing free rations if poverty is falling?",
+      "link": "https://finshots.in/archive/why-is-india-distributing-free-rations-if-poverty-is-falling/",
+      "published": "Wed, 25 Nov 2026 01:30:10 GMT",
+      "source_name": "Finshots",
+      "category": "EXPLAINER",
+      "sectors": [
+        "GENERAL"
+      ],
+      "direction": "NEGATIVE",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "Why is India distributing free rations if poverty is falling?",
+        "sector": "GENERAL",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "NEGATIVE",
+        "magnitude": "MEDIUM",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: Why is India distributing free rations if poverty is falling?",
+          "Entity: UNRESOLVED (GENERAL) | Catalyst: STANDARD_ANNOUNCEMENT [NEGATIVE/MEDIUM]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "Why is the Indian Railways abandoning Tatkal?",
+      "link": "https://finshots.in/archive/indian-railways-abandoning-tatkal/",
+      "published": "Tue, 24 Nov 2026 01:30:58 GMT",
+      "source_name": "Finshots",
+      "category": "EXPLAINER",
+      "sectors": [
+        "IT_TECH",
+        "INFRA_REALTY"
+      ],
+      "direction": "NEGATIVE",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "Why is the Indian Railways abandoning Tatkal?",
+        "sector": "IT_TECH",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "NEGATIVE",
+        "magnitude": "MEDIUM",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: Why is the Indian Railways abandoning Tatkal?",
+          "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [NEGATIVE/MEDIUM]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "FIIs Are Back: Why Banking Stocks Are Leading - Equitymaster",
+      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE85TXU3am4wNUlWaGN4QjdYal9kU1RGd3BXb19HaWxqVGxCZm81RmpKUnp1aWthTXVaXzVJdWp4VTZDY21ubU1tQmNmWkp3S0tZMmExbk1TQVVTN1VYRDd3MXhfTmE1VWVIVlZ1dTJZSmlPdw?oc=5",
+      "published": "Fri, 27 Nov 2026 12:34:19 GMT",
+      "source_name": "Equitymaster",
+      "category": "EQUITY_RESEARCH",
+      "sectors": [
+        "IT_TECH",
+        "BANKING_FINANCE"
+      ],
+      "direction": "NEGATIVE",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "FIIs Are Back: Why Banking Stocks Are Leading - Equitymaster",
+        "sector": "IT_TECH",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "NEGATIVE",
+        "magnitude": "MEDIUM",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: FIIs Are Back: Why Banking Stocks Are Leading - Equitymaster",
+          "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [NEGATIVE/MEDIUM]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "Quant Infrastructure Fund vs Bank of India Manufacturing &amp; Infrastructure Fund: Which One Delivered Higher 10-Year Returns?",
+      "link": "https://tradebrains.in/money/quant-infrastructure-fund-vs-bank-of-india-manufacturing-infrastructure-fund-which-one-delivered-higher-10-year-returns-12844656",
+      "published": "Fri, 27 Nov 2026 20:30:37 +0530",
+      "source_name": "TradeBrains_All",
+      "category": "EQUITY_IDEAS",
+      "sectors": [
+        "BANKING_FINANCE",
+        "INFRA_REALTY"
+      ],
+      "direction": "NEGATIVE",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "Quant Infrastructure Fund vs Bank of India Manufacturing &amp; Infrastructure Fund: Which One Delivered Higher 10-Year Returns?",
+        "sector": "BANKING_FINANCE",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "NEGATIVE",
+        "magnitude": "MEDIUM",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: Quant Infrastructure Fund vs Bank of India Manufacturing &amp; Infrastructure Fund: Which One Delivered Higher 10-Year Returns?",
+          "Entity: UNRESOLVED (BANKING_FINANCE) | Catalyst: STANDARD_ANNOUNCEMENT [NEGATIVE/MEDIUM]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "Tata Steel-APL Apollo deal under Sebi scrutiny? What Chairman Tuhin Kanta Pandey said on minority shareholders",
+      "link": "https://www.livemint.com/market/tata-steel-apl-apollo-deal-under-sebi-scrutiny-what-chairman-tuhin-kanta-pandey-said-on-minority-shareholders-11795787306824.html",
+      "published": "Fri, 27 Nov 2026 19:56:30 +0530",
+      "source_name": "Livemint_Markets",
+      "category": "BUSINESS_DAILY",
+      "sectors": [
+        "IT_TECH",
+        "BANKING_FINANCE",
+        "INFRA_REALTY"
+      ],
+      "direction": "POSITIVE",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": "TATASTEEL",
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "TATASTEEL",
+        "headline": "Tata Steel-APL Apollo deal under Sebi scrutiny? What Chairman Tuhin Kanta Pandey said on minority shareholders",
+        "sector": "IT_TECH",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "POSITIVE",
+        "magnitude": "MEDIUM",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: Tata Steel-APL Apollo deal under Sebi scrutiny? What Chairman Tuhin Kanta Pandey said on minority shareholders",
+          "Entity: TATASTEEL (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [POSITIVE/MEDIUM]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "Sterlite Electric, Svatantra Microfin among 8 firms cleared for IPOs",
+      "link": "https://www.livemint.com/market/ipo/sebi-approves-eight-ipos-sterlite-electric-svatantra-microfin-11795783678926.html",
+      "published": "Fri, 27 Nov 2026 19:04:09 +0530",
+      "source_name": "Livemint_Markets",
+      "category": "BUSINESS_DAILY",
+      "sectors": [
+        "IT_TECH"
+      ],
+      "direction": "POSITIVE",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "Sterlite Electric, Svatantra Microfin among 8 firms cleared for IPOs",
+        "sector": "IT_TECH",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "POSITIVE",
+        "magnitude": "MEDIUM",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: Sterlite Electric, Svatantra Microfin among 8 firms cleared for IPOs",
+          "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [POSITIVE/MEDIUM]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "Zee Entertainment buyback to open on Dec 1, set to close on Dec 7",
+      "link": "https://www.business-standard.com/companies/news/zee-entertainment-buyback-to-open-on-dec-1-set-to-close-on-dec-7-126112701272_1.html",
+      "published": "Fri, 27 Nov 2026 20:29:33 +0530",
+      "source_name": "Business_Standard",
+      "category": "BUSINESS_DAILY",
+      "sectors": [
+        "IT_TECH"
+      ],
+      "direction": "POSITIVE",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "Zee Entertainment buyback to open on Dec 1, set to close on Dec 7",
+        "sector": "IT_TECH",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "POSITIVE",
+        "magnitude": "MEDIUM",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: Zee Entertainment buyback to open on Dec 1, set to close on Dec 7",
+          "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [POSITIVE/MEDIUM]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "HEG lists independently, plans ₹650 crore graphite electrode expansion",
+      "link": "https://www.business-standard.com/markets/news/heg-lists-independently-plans-650-crore-graphite-electrode-expansion-126112701109_1.html",
+      "published": "Fri, 27 Nov 2026 19:02:35 +0530",
+      "source_name": "Business_Standard",
+      "category": "BUSINESS_DAILY",
+      "sectors": [
+        "IT_TECH"
+      ],
+      "direction": "POSITIVE",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": 650.0,
+      "catalyst_tier": "TIER_1_MOMENTUM_CATALYST",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "HEG lists independently, plans ₹650 crore graphite electrode expansion",
+        "sector": "IT_TECH",
+        "catalyst_tier": "TIER_1_MOMENTUM_CATALYST",
+        "direction": "POSITIVE",
+        "magnitude": "MEDIUM",
+        "order_value_cr": 650.0,
+        "is_clickbait_hype": false,
+        "forensic_grade": "CLEAN_FUNDAMENTAL",
+        "actionable_verdict": "HIGH-IMPACT CATALYST: Verified material corporate event (₹650.0 Cr). Check PEAD continuation.",
+        "executive_briefing": [
+          "Headline: HEG lists independently, plans ₹650 crore graphite electrode expansion",
+          "Entity: UNRESOLVED (IT_TECH) | Catalyst: TIER_1_MOMENTUM_CATALYST [POSITIVE/MEDIUM]",
+          "Verdict: HIGH-IMPACT CATALYST: Verified material corporate event (₹650.0 Cr). Check PEAD continuation."
+        ]
+      }
+    },
+    {
+      "title": "JPMorgan's 2027 India Stock List: 33 Top Picks, And The 10 Stocks It Wants You To Avoid - NDTV Profit",
+      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPc3N5RVdtSldCUHczWjdReUlMdHZJZjM0ZTY0S000TnJqelZ4SGt5VFYzcXJtMlRmdnRtR2JEek5qVkdodk9TTlphbWdvVW9mVExRTDFPOHZoTWpPYnFTZ2gwVGsxaDJ3UW5SRFlIX2haYkEwUXcxLXdPSFR1SHlXUzBxNnlLNXFZUWNmTk9NZ2NpRWlKZjZ0a1o3VnQ2cWpzblNucnBETlJKcmJmQ2ZSUkF2RVg3ZzlVdzZtNlhyd1gxNHdydjZQQtIB0AFBVV95cUxNaWJ1Q3BXZ2tQSTgxbC02MmIxQlpNWVVJQ3JQMGV6N2xIc2FzcDU0MkZOSXBvcmt1RW5KVHVuZUpDQTVhQU00dFdFODdKcXdCdHFDMk5JZ1FDZTdjbkg0RWJsMGhpa3U4RlBsZkdhbzZNQ0VDZU1iZmhhYVVHUzZ3WXYxMXUybnNZOVpvc0ZWbjJVajBHYmxqX3EtVE5NS3VUczFnMXZ6WHRJMUxaWGFyX2x6eDNyeVQ2cGZpbUgyMGJibFl3a1VScVlidXdJSXFB?oc=5",
+      "published": "Thu, 26 Nov 2026 16:26:17 GMT",
+      "source_name": "NDTV_Profit",
+      "category": "BROADCAST_DIGITAL",
+      "sectors": [
+        "IT_TECH"
+      ],
+      "direction": "POSITIVE",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "JPMorgan's 2027 India Stock List: 33 Top Picks, And The 10 Stocks It Wants You To Avoid - NDTV Profit",
+        "sector": "IT_TECH",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "POSITIVE",
+        "magnitude": "MEDIUM",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: JPMorgan's 2027 India Stock List: 33 Top Picks, And The 10 Stocks It Wants You To Avoid - NDTV Profit",
+          "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [POSITIVE/MEDIUM]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "Business News Today: Markets, Economy & Finance - NDTV Profit - NDTV Profit",
+      "link": "https://news.google.com/rss/articles/CBMiQEFVX3lxTE1jRi05Sk1WU2F3d0Y2VlhRT1gwVDliTV9BMDNUVGNYaThMV01SZ1ZPZnhpWUR4Wm01NUxkNWpNMjg?oc=5",
+      "published": "Wed, 16 May 2018 16:34:55 GMT",
+      "source_name": "NDTV_Profit",
+      "category": "BROADCAST_DIGITAL",
+      "sectors": [
+        "IT_TECH"
+      ],
+      "direction": "POSITIVE",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "Business News Today: Markets, Economy & Finance - NDTV Profit - NDTV Profit",
+        "sector": "IT_TECH",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "POSITIVE",
+        "magnitude": "MEDIUM",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: Business News Today: Markets, Economy & Finance - NDTV Profit - NDTV Profit",
+          "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [POSITIVE/MEDIUM]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "Business News Today, Latest Finance News, India News, Share Market, Sensex, Nifty, IPO News - financialexpress.com",
+      "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE93cmJBX2tjbzZLSTdPQjJyal83NWxOVGQ2bjVhanJqLWJXTHJCd2JoSUI4YzJFZG9EcDhVUkd0NGZER1ZUNkhXVA?oc=5",
+      "published": "Thu, 14 Oct 2010 17:26:32 GMT",
+      "source_name": "The_Financial_Express",
+      "category": "BUSINESS_DAILY",
+      "sectors": [
+        "GENERAL"
+      ],
+      "direction": "POSITIVE",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "Business News Today, Latest Finance News, India News, Share Market, Sensex, Nifty, IPO News - financialexpress.com",
+        "sector": "GENERAL",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "POSITIVE",
+        "magnitude": "MEDIUM",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: Business News Today, Latest Finance News, India News, Share Market, Sensex, Nifty, IPO News - financialexpress.com",
+          "Entity: UNRESOLVED (GENERAL) | Catalyst: STANDARD_ANNOUNCEMENT [POSITIVE/MEDIUM]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "SEBI bars publishing grey market premiums for IPOs - The Financial Express",
+      "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPTFFNcURtYVJFYUU4bGRxc3A5alRzWF93TlY4RllPeHllbW9LQTI3SGxlZWp0TC1SN0dnejhyZWUwdnBEMm8xZ2pScWl4QVg1YUtMZTdWM1ZzYUhnTWRlRnBkZU1oNkptRHFOdHdRNmFhNXQxWlVPVkF3dURTV2VjSFhyb3ZIMzE1UmFLZS1aQkstTEZpZGZMekE2WVdrVGhEaWRjZ2Vac1RuQ0pJQTdZNkh0cUVPY2Y0YlR5UmNkTEpwb3hNV1hVUWJ30gHQAUFVX3lxTE9SNUZXUklDOExTajFfR0U3S2p4dExaU2p1UW1kRVFyd1p4dHBudFQwMWgtUW13ZEZ4X1BCQTNKSTJZajAxaWd4Y1IzT0wzMzlTekpfMzA3R2JyVUE5aFhIZUREczJZTGp1TG5jckdUME9uZzNmTFNhb0djREF0OWR2cGhZVTk3OVZhOHZ5WngwRUg5REFsZlRVSjI1MEZzS0VSRktqRkEwS2hZN0ZZWENHTzNrYmZlOGtZelBGLXBlTlk1TnQ5Y3ZrX3MzMGpxWmg?oc=5",
+      "published": "Mon, 23 Nov 2026 16:57:21 GMT",
+      "source_name": "The_Financial_Express",
+      "category": "BUSINESS_DAILY",
+      "sectors": [
+        "BANKING_FINANCE"
+      ],
+      "direction": "POSITIVE",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "SEBI bars publishing grey market premiums for IPOs - The Financial Express",
+        "sector": "BANKING_FINANCE",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "POSITIVE",
+        "magnitude": "MEDIUM",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: SEBI bars publishing grey market premiums for IPOs - The Financial Express",
+          "Entity: UNRESOLVED (BANKING_FINANCE) | Catalyst: STANDARD_ANNOUNCEMENT [POSITIVE/MEDIUM]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "Enigma Investment’s Viraj Mehta avoids Tata Steel and APL Apollo stocks until deal clarity emerges - CNBC TV18",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNaHl0RDBqVTRXa1Qya0JXOTZWRWQ5Z1FSNzZ0enBNeV9RaGVNcUtDOXlzQUN3N3JickJodFZBdmlCUmRkS2hpWTRRRmpOb0ViUHhSWWgyZ29lUjd6RjItUUtDMnJPaDRjaWFDREFVOWRPNXhNbU5acFJmRHExUGVxa1BHenZVczByWDFJdVdhbmtKb0RvZk81Z0RYc1NYNS04WURoV3BNQkludkFYSkpGVVJR0gG3AUFVX3lxTFBjSUktSUJzSkg4U1hHVmlQX2U1bEJUUVBQdTZIcW02VEZ6OGdtZ09xSHpUUXlVZUtKWjFFOURkNWcyWkU2QmF6SEZlV0ZxOUlKRjR4clpJa1JRbzQ5bEhVWVdzbHZyeTZsZGg0THI3X1AzUHNveDQ3TUFQaHdfb1dYaDYzQ0RWWmtUUmJjbk00eENxNVhHeTlrZDlsQTdiRlI1am1TTTVsVk1KVnU2dENlc0NGalJubw?oc=5",
+      "published": "Fri, 27 Nov 2026 08:54:51 GMT",
+      "source_name": "CNBC_TV18",
+      "category": "BROADCAST_DIGITAL",
+      "sectors": [
+        "IT_TECH",
+        "INFRA_REALTY"
+      ],
+      "direction": "POSITIVE",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": "TATASTEEL",
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "TATASTEEL",
+        "headline": "Enigma Investment’s Viraj Mehta avoids Tata Steel and APL Apollo stocks until deal clarity emerges - CNBC TV18",
+        "sector": "IT_TECH",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "POSITIVE",
+        "magnitude": "MEDIUM",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: Enigma Investment’s Viraj Mehta avoids Tata Steel and APL Apollo stocks until deal clarity emerges - CNBC TV18",
+          "Entity: TATASTEEL (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [POSITIVE/MEDIUM]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "Don’t Rely on Grey Market Premium for IPOs, SEBI Asks Intermediaries to Stop Publishing GMP Figures - Moneylife",
+      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQMU85UHZqOTNpWU9IS1Jjc190dXJZNlZVZ05MSzZTUkFkSHktYWk2YVFrbTYxVHNCYnBnVFI4VHB6ZlJrMUxoNTV3Q3ZDQnBKZlNLMG8teWJaZWJIeUNRWk9mdFBmNWdVRThEXy1XRmdKOVpFT1VaeHlZb2NJT2hJanlfR0wyNXNoM3d4emxQN0x2aFBENkVXbHg2d1NtTzRFcmNvbUhJd24tTVI1UEdzNkphWjFBYXlTZjJnQURQY1NYdWx2OW9ES2tpZXpZUmpQbXJaNTNSeUw?oc=5",
+      "published": "Tue, 24 Nov 2026 07:22:59 GMT",
+      "source_name": "Moneylife",
+      "category": "FORENSIC_GOVERNANCE",
+      "sectors": [
+        "BANKING_FINANCE"
+      ],
+      "direction": "POSITIVE",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "Don’t Rely on Grey Market Premium for IPOs, SEBI Asks Intermediaries to Stop Publishing GMP Figures - Moneylife",
+        "sector": "BANKING_FINANCE",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "POSITIVE",
+        "magnitude": "MEDIUM",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: Don’t Rely on Grey Market Premium for IPOs, SEBI Asks Intermediaries to Stop Publishing GMP Figures - Moneylife",
+          "Entity: UNRESOLVED (BANKING_FINANCE) | Catalyst: STANDARD_ANNOUNCEMENT [POSITIVE/MEDIUM]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "I.T. Stocks Rally: Is More Upside Ahead? AI Consolidation & Growth Outlook Explained - Business Today",
+      "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOSlhlNUJPSFRBdk1nR1ctUXdOaHBZVTZpZHhwSDBNVWVjUGJUeUJ2MjFqcmZXaXZHTGxGUzFjdGt6NVB5X3pLeWVaVUdKWjg5UjNxdGFwQ3RvcFl2S0xyeERSeV9La1V3VDM1c3E2YkRVMzU4b3VLMkVHSWM5b0g3eTJaVTZ0a0pZNko4cTdFbnphZ0VFU1IzdnlNQzNSWjI5S3lRamZFT2JxX0JReFVMcWhvb2s1UFEycEstc0Vxay0xb2RLS2lrTlllQ3RKVXp4TExNb05zbGVHQXlpQ2ExdVo4VWzSAeoBQVVfeXFMT19DSmNKTlpPR04wQVBPazFaWVlWd0Ezcmw4NkZYRVlJMG1yUndVemwzSzVXZHFyRkNJSWdqNjVGQmFQSGtVT0pjd0FtOEdHcGRqbTdwQzZBQjc2ZlVPeFotWmZ2eGxsODNkY083YlJ5aDZGdmwwMC1VZnJhSklpc2F3ZV9TclZkLVk5ekpRdTM0YTlZMmFpNFdXbkZIN0k1SXQyamVreVJEcFRmSkc4RlV0eUZudGl1WHpQd3B2d1NUSTZLUmRzZWtJNVVId05jRkFXaldRV2JacHNmWWJRZkJPZDdteDJQR3hn?oc=5",
+      "published": "Fri, 27 Nov 2026 05:54:47 GMT",
+      "source_name": "Business_Today",
+      "category": "BUSINESS_MAGAZINE",
+      "sectors": [
+        "IT_TECH"
+      ],
+      "direction": "POSITIVE",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "I.T. Stocks Rally: Is More Upside Ahead? AI Consolidation & Growth Outlook Explained - Business Today",
+        "sector": "IT_TECH",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "POSITIVE",
+        "magnitude": "MEDIUM",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: I.T. Stocks Rally: Is More Upside Ahead? AI Consolidation & Growth Outlook Explained - Business Today",
+          "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [POSITIVE/MEDIUM]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "Power Stock With an Order Book 166% Higher Than Its Market Cap and FY27 Growth Guidance to Keep an Eye On",
+      "link": "https://tradebrains.in/indian-markets/power-stock-with-an-order-book-166-higher-than-its-market-cap-and-fy27-growth-guidance-to-keep-an-eye-on-12843611",
+      "published": "Fri, 27 Nov 2026 21:00:37 +0530",
+      "source_name": "TradeBrains_All",
+      "category": "EQUITY_IDEAS",
+      "sectors": [
+        "POWER_ENERGY",
+        "IT_TECH"
+      ],
+      "direction": "POSITIVE",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": null,
+      "catalyst_class": "SOVEREIGN_ORDER_WIN",
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "Power Stock With an Order Book 166% Higher Than Its Market Cap and FY27 Growth Guidance to Keep an Eye On",
+        "sector": "POWER_ENERGY",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "POSITIVE",
+        "magnitude": "MEDIUM",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: Power Stock With an Order Book 166% Higher Than Its Market Cap and FY27 Growth Guidance to Keep an Eye On",
+          "Entity: UNRESOLVED (POWER_ENERGY) | Catalyst: STANDARD_ANNOUNCEMENT [POSITIVE/MEDIUM]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "TCI Express Ltd Stock Signals Downside After Strong Pattern Formation on Its Chart",
+      "link": "https://tradebrains.in/indian-markets/tci-express-ltd-stock-signals-downside-after-strong-pattern-formation-on-its-chart-12846200",
+      "published": "Fri, 27 Nov 2026 20:30:37 +0530",
+      "source_name": "TradeBrains_All",
+      "category": "EQUITY_IDEAS",
+      "sectors": [
+        "IT_TECH"
+      ],
+      "direction": "POSITIVE",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "TCI Express Ltd Stock Signals Downside After Strong Pattern Formation on Its Chart",
+        "sector": "IT_TECH",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "POSITIVE",
+        "magnitude": "MEDIUM",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: TCI Express Ltd Stock Signals Downside After Strong Pattern Formation on Its Chart",
+          "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [POSITIVE/MEDIUM]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "ICICI Bank, RIL, SBI: Jefferies Names 10 Stocks To Buy As India Defies A 20-Year Earnings Trend - NDTV Profit",
+      "link": "https://news.google.com/rss/articles/CBMimAJBVV95cUxOQk9TUzRQUEZpaVFpbG96NFpkSE45UTRGYU5tU3VJdlljQkZjZTdjTmtZb3dEakNSS0l6dGNSZUVmdFNuMEV1N21BMU8xemtKUmkyOC1acjV1VWlneDgySV9ab0hnU0JBNVNRVXlUeVM4c0J3eHNkcllUTzJ6R3F1bFA4SWxWaXF6ZjdqYVY3cUJhNkRLWkxpb1ZWaFlRRVJLTHhUWTN3NjhNbHZBWUpZUGpCNUxscmFpYUdud0NtX2x6VHFjMzFHVjliV0IxWTE4dURhZXhnRTEyWVVPWmFqSVFVeHVqTy1ZQzl1TncxNmFaOTVXb0tVVFlZMHlsSmNzNk5fSTV5cnF6ZDJ6d2JhT2ZfbXBiR1ZR0gGgAkFVX3lxTE9ZcVNqY3Q5SGpHZVF3aHZzNVFWLWRJMkNpTjZPMFpWVHRNSHdIby14MFdEU3pDQ3gwOWlUajhzeDdwSXRrVXl1OVN5QmZyMjJvWldWSjlyV0hqUUhkQ1ZSV2VLUnVtNkN2ZWVUUW90MGFEa0hIR0s1ZmdpR1JhQ1RJN09LYXN5QVo0STV1bndWZG9TMDhXcmtVUElwYnJjbVRjOU9nV2JxaXRRNE5QWXFPOFJOb0ZiSjRGMzAxN1hmUHZOQkpxNElHMUpPOW5KWldyWFJpYUpMYnN6eGlSamFOM0JjVU90c0FyTnVCOGFjNHBuX2FPckNxZzBHSWJnaGcwaC01d0VRbmZpVkp0eVlZdFZPWHd4OEEzaHYtYmpFZQ?oc=5",
+      "published": "Fri, 27 Nov 2026 01:54:48 GMT",
+      "source_name": "NDTV_Profit",
+      "category": "BROADCAST_DIGITAL",
+      "sectors": [
+        "IT_TECH",
+        "BANKING_FINANCE"
+      ],
+      "direction": "NEUTRAL",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": "RELIANCE",
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "RELIANCE",
+        "headline": "ICICI Bank, RIL, SBI: Jefferies Names 10 Stocks To Buy As India Defies A 20-Year Earnings Trend - NDTV Profit",
+        "sector": "IT_TECH",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "NEUTRAL",
+        "magnitude": "MEDIUM",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: ICICI Bank, RIL, SBI: Jefferies Names 10 Stocks To Buy As India Defies A 20-Year Earnings Trend - NDTV Profit",
+          "Entity: RELIANCE (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [NEUTRAL/MEDIUM]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "Mid-day Mood | Cooling volatility sparks market rally, India VIX sees steepest fall in 4 years",
+      "link": "https://www.moneycontrol.com/news/local-markets/mid-day-mood-|-cooling-volatility-sparks-market-rally-india-vix-sees-steepest-fall4-years_17531481.html",
+      "published": "Tue, 23 Apr 2024 12:23:21 +0530",
+      "source_name": "Moneycontrol_Markets",
+      "category": "MARKET_PORTAL",
+      "sectors": [
+        "IT_TECH"
+      ],
+      "direction": "NEUTRAL",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "Mid-day Mood | Cooling volatility sparks market rally, India VIX sees steepest fall in 4 years",
+        "sector": "IT_TECH",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "NEUTRAL",
+        "magnitude": "MEDIUM",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: Mid-day Mood | Cooling volatility sparks market rally, India VIX sees steepest fall in 4 years",
+          "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [NEUTRAL/MEDIUM]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "Stock markets decline in early trade after 2-day rally - DD News",
+      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPcl9Xdjh3cVkwNTRPSjNQZVh1a1NwR001S0FVS2xMNzlIb1hOdkNpLWs0b2FSQ0E4SUc1enFCS0U0X2pnekdEcHREU0Zhdm04V2kwYlNzRlRZcXFtWmtpRU5YNGNqUXNwZW5kcHpJcEhnS3lEcld0a1RzazhzRG5Kc3lHSkF6N2M?oc=5",
+      "published": "Fri, 27 Nov 2026 04:47:23 GMT",
+      "source_name": "Pulse_by_Zerodha",
+      "category": "AGGREGATOR",
+      "sectors": [
+        "GENERAL"
+      ],
+      "direction": "NEUTRAL",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "Stock markets decline in early trade after 2-day rally - DD News",
+        "sector": "GENERAL",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "NEUTRAL",
+        "magnitude": "MEDIUM",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: Stock markets decline in early trade after 2-day rally - DD News",
+          "Entity: UNRESOLVED (GENERAL) | Catalyst: STANDARD_ANNOUNCEMENT [NEUTRAL/MEDIUM]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "GMP: Game Over? SEBI's BIG Warning for IPO Investors Yash Jain #IPO #SEBI #StockMarket - LinkedIn",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNeGRiM2R2U0dHTU5hT1NVdUx1TVV2VHBfVHJwcVNPaDI2NDl3U3ZyWnpvUi1CaTU2d1BweGZzdmJESHhnQno1dk4yNUpmbTdQUXZERVBCVVJVZTE0RTZ6bHBySGlCdHM2ZzZEcThmSndBNHB5OHZRQzNSMmJDVTN5ZlNhbEJIS1VHa1NDbkN5RE90NHpDYnpPaXNxQQ?oc=5",
+      "published": "Wed, 25 Nov 2026 08:34:43 GMT",
+      "source_name": "Pulse_by_Zerodha",
+      "category": "AGGREGATOR",
+      "sectors": [
+        "IT_TECH",
+        "BANKING_FINANCE"
+      ],
+      "direction": "NEUTRAL",
+      "magnitude": "MEDIUM",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "GMP: Game Over? SEBI's BIG Warning for IPO Investors Yash Jain #IPO #SEBI #StockMarket - LinkedIn",
+        "sector": "IT_TECH",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "NEUTRAL",
+        "magnitude": "MEDIUM",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: GMP: Game Over? SEBI's BIG Warning for IPO Investors Yash Jain #IPO #SEBI #StockMarket - LinkedIn",
+          "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [NEUTRAL/MEDIUM]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "Bharat Coking Coal Ltd (544678)",
+      "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/e91ec6d2-371e-42ed-802c-3280a9cf8763.pdf",
+      "published": "27-Nov-2026 21:04:26",
+      "source_name": "BSE_Corp_Announcements",
+      "category": "REGULATORY",
+      "sectors": [
+        "POWER_ENERGY"
+      ],
+      "direction": "NEUTRAL",
+      "magnitude": "LOW",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "Bharat Coking Coal Ltd (544678)",
+        "sector": "POWER_ENERGY",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "NEUTRAL",
+        "magnitude": "LOW",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: Bharat Coking Coal Ltd (544678)",
+          "Entity: UNRESOLVED (POWER_ENERGY) | Catalyst: STANDARD_ANNOUNCEMENT [NEUTRAL/LOW]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "Aadi Industries Ltd (530027)",
+      "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/76319642-137e-4e56-961f-2d9f90053358.pdf",
+      "published": "27-Nov-2026 21:03:17",
+      "source_name": "BSE_Corp_Announcements",
+      "category": "REGULATORY",
+      "sectors": [
+        "GENERAL"
+      ],
+      "direction": "NEUTRAL",
+      "magnitude": "LOW",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "Aadi Industries Ltd (530027)",
+        "sector": "GENERAL",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "NEUTRAL",
+        "magnitude": "LOW",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: Aadi Industries Ltd (530027)",
+          "Entity: UNRESOLVED (GENERAL) | Catalyst: STANDARD_ANNOUNCEMENT [NEUTRAL/LOW]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "Balmer Lawrie Investments Ltd (532485)",
+      "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/60f30f45-8065-482b-a29b-752ce6443a7e.pdf",
+      "published": "27-Nov-2026 20:55:02",
+      "source_name": "BSE_Corp_Announcements",
+      "category": "REGULATORY",
+      "sectors": [
+        "GENERAL"
+      ],
+      "direction": "NEUTRAL",
+      "magnitude": "LOW",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "Balmer Lawrie Investments Ltd (532485)",
+        "sector": "GENERAL",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "NEUTRAL",
+        "magnitude": "LOW",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: Balmer Lawrie Investments Ltd (532485)",
+          "Entity: UNRESOLVED (GENERAL) | Catalyst: STANDARD_ANNOUNCEMENT [NEUTRAL/LOW]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "Release Order for Recovery Certificate No. 7696 of 2024 against S Nagarajan (PAN – ARHPN2907P) in the matter of Arvind Remedies Limited",
+      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/nov-2026/release-order-for-recovery-certificate-no-7696-of-2024-against-s-nagarajan-pan-arhpn2907p-in-the-matter-of-arvind-remedies-limited_105994.html",
+      "published": "27 Nov, 2026 +0530",
+      "source_name": "SEBI_Regulatory_Feed",
+      "category": "REGULATORY",
+      "sectors": [
+        "IT_TECH"
+      ],
+      "direction": "NEUTRAL",
+      "magnitude": "LOW",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "Release Order for Recovery Certificate No. 7696 of 2024 against S Nagarajan (PAN – ARHPN2907P) in the matter of Arvind Remedies Limited",
+        "sector": "IT_TECH",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "NEUTRAL",
+        "magnitude": "LOW",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: Release Order for Recovery Certificate No. 7696 of 2024 against S Nagarajan (PAN – ARHPN2907P) in the matter of Arvind Remedies Limited",
+          "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [NEUTRAL/LOW]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "Completion of Recovery Certificate No. 7696 of 2024 dated November 27, 2026 issued to S Nagarajan in the matter of Arvind Remedies Ltd.",
+      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/nov-2026/completion-of-recovery-certificate-no-7696-of-2024-dated-november-27-2026-issued-to-s-nagarajan-in-the-matter-of-arvind-remedies-ltd-_105992.html",
+      "published": "27 Nov, 2026 +0530",
+      "source_name": "SEBI_Regulatory_Feed",
+      "category": "REGULATORY",
+      "sectors": [
+        "GENERAL"
+      ],
+      "direction": "NEUTRAL",
+      "magnitude": "LOW",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "Completion of Recovery Certificate No. 7696 of 2024 dated November 27, 2026 issued to S Nagarajan in the matter of Arvind Remedies Ltd.",
+        "sector": "GENERAL",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "NEUTRAL",
+        "magnitude": "LOW",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: Completion of Recovery Certificate No. 7696 of 2024 dated November 27, 2026 issued to S Nagarajan in the matter of Arvind Remedies Ltd.",
+          "Entity: UNRESOLVED (GENERAL) | Catalyst: STANDARD_ANNOUNCEMENT [NEUTRAL/LOW]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    },
+    {
+      "title": "FPI Participation in Exchange Traded Commodity Derivatives (ETCDs)",
+      "link": "https://www.sebi.gov.in/legal/circulars/nov-2026/fpi-participation-in-exchange-traded-commodity-derivatives-etcds-_105989.html",
+      "published": "27 Nov, 2026 +0530",
+      "source_name": "SEBI_Regulatory_Feed",
+      "category": "REGULATORY",
+      "sectors": [
+        "IT_TECH"
+      ],
+      "direction": "NEUTRAL",
+      "magnitude": "LOW",
+      "resolved_ticker": null,
+      "catalyst_class": null,
+      "book_to_bill": {
+        "b2b_ratio": null,
+        "sovereign_capex_bonus": false,
+        "b2b_tier": "UNASSESSED",
+        "methodology_note": "Book-to-Bill requires order_book_cr and ttm_revenue_cr."
+      },
+      "sovereign_capex_bonus": false,
+      "regulatory_panic_verdict": null,
+      "panic_analysis": null,
+      "is_clickbait_hype": false,
+      "operator_risk_tier": "NORMAL_MONITORING",
+      "forensic_warning": "",
+      "order_value_cr": null,
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "news_capsule": {
+        "ticker": "UNRESOLVED",
+        "headline": "FPI Participation in Exchange Traded Commodity Derivatives (ETCDs)",
+        "sector": "IT_TECH",
+        "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+        "direction": "NEUTRAL",
+        "magnitude": "LOW",
+        "order_value_cr": null,
+        "is_clickbait_hype": false,
+        "forensic_grade": "STANDARD_DISCLOSURE",
+        "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+        "executive_briefing": [
+          "Headline: FPI Participation in Exchange Traded Commodity Derivatives (ETCDs)",
+          "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [NEUTRAL/LOW]",
+          "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+        ]
+      }
+    }
+  ],
+  "news_capsules": [
+    {
+      "ticker": "UNRESOLVED",
+      "headline": "RBI Issues Amendment Directions on ‘Suspected Money Mule Accounts to Prevent Cyber-enabled Financial Frauds’",
+      "sector": "BANKING_FINANCE",
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "direction": "NEGATIVE",
+      "magnitude": "MEDIUM",
+      "order_value_cr": null,
+      "is_clickbait_hype": false,
+      "forensic_grade": "STANDARD_DISCLOSURE",
+      "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+      "executive_briefing": [
+        "Headline: RBI Issues Amendment Directions on ‘Suspected Money Mule Accounts to Prevent Cyber-enabled Financial Frauds’",
+        "Entity: UNRESOLVED (BANKING_FINANCE) | Catalyst: STANDARD_ANNOUNCEMENT [NEGATIVE/MEDIUM]",
+        "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+      ]
+    },
+    {
+      "ticker": "UNRESOLVED",
+      "headline": "US stocks edge higher as battered AI shares claw back losses: Stock Market Live Updates",
+      "sector": "IT_TECH",
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "direction": "NEGATIVE",
+      "magnitude": "MEDIUM",
+      "order_value_cr": null,
+      "is_clickbait_hype": false,
+      "forensic_grade": "STANDARD_DISCLOSURE",
+      "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+      "executive_briefing": [
+        "Headline: US stocks edge higher as battered AI shares claw back losses: Stock Market Live Updates",
+        "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [NEGATIVE/MEDIUM]",
+        "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+      ]
+    },
+    {
+      "ticker": "UNRESOLVED",
+      "headline": "Best Federal Bank Credit Cards in November 2025 – Check Top Rewards and Cashback - ET Now",
+      "sector": "IT_TECH",
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "direction": "NEGATIVE",
+      "magnitude": "MEDIUM",
+      "order_value_cr": null,
+      "is_clickbait_hype": false,
+      "forensic_grade": "STANDARD_DISCLOSURE",
+      "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+      "executive_briefing": [
+        "Headline: Best Federal Bank Credit Cards in November 2025 – Check Top Rewards and Cashback - ET Now",
+        "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [NEGATIVE/MEDIUM]",
+        "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+      ]
+    },
+    {
+      "ticker": "UNRESOLVED",
+      "headline": "Why is India distributing free rations if poverty is falling?",
+      "sector": "GENERAL",
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "direction": "NEGATIVE",
+      "magnitude": "MEDIUM",
+      "order_value_cr": null,
+      "is_clickbait_hype": false,
+      "forensic_grade": "STANDARD_DISCLOSURE",
+      "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+      "executive_briefing": [
+        "Headline: Why is India distributing free rations if poverty is falling?",
+        "Entity: UNRESOLVED (GENERAL) | Catalyst: STANDARD_ANNOUNCEMENT [NEGATIVE/MEDIUM]",
+        "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+      ]
+    },
+    {
+      "ticker": "UNRESOLVED",
+      "headline": "Why is the Indian Railways abandoning Tatkal?",
+      "sector": "IT_TECH",
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "direction": "NEGATIVE",
+      "magnitude": "MEDIUM",
+      "order_value_cr": null,
+      "is_clickbait_hype": false,
+      "forensic_grade": "STANDARD_DISCLOSURE",
+      "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+      "executive_briefing": [
+        "Headline: Why is the Indian Railways abandoning Tatkal?",
+        "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [NEGATIVE/MEDIUM]",
+        "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+      ]
+    },
+    {
+      "ticker": "UNRESOLVED",
+      "headline": "FIIs Are Back: Why Banking Stocks Are Leading - Equitymaster",
+      "sector": "IT_TECH",
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "direction": "NEGATIVE",
+      "magnitude": "MEDIUM",
+      "order_value_cr": null,
+      "is_clickbait_hype": false,
+      "forensic_grade": "STANDARD_DISCLOSURE",
+      "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+      "executive_briefing": [
+        "Headline: FIIs Are Back: Why Banking Stocks Are Leading - Equitymaster",
+        "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [NEGATIVE/MEDIUM]",
+        "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+      ]
+    },
+    {
+      "ticker": "UNRESOLVED",
+      "headline": "Quant Infrastructure Fund vs Bank of India Manufacturing &amp; Infrastructure Fund: Which One Delivered Higher 10-Year Returns?",
+      "sector": "BANKING_FINANCE",
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "direction": "NEGATIVE",
+      "magnitude": "MEDIUM",
+      "order_value_cr": null,
+      "is_clickbait_hype": false,
+      "forensic_grade": "STANDARD_DISCLOSURE",
+      "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+      "executive_briefing": [
+        "Headline: Quant Infrastructure Fund vs Bank of India Manufacturing &amp; Infrastructure Fund: Which One Delivered Higher 10-Year Returns?",
+        "Entity: UNRESOLVED (BANKING_FINANCE) | Catalyst: STANDARD_ANNOUNCEMENT [NEGATIVE/MEDIUM]",
+        "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+      ]
+    },
+    {
+      "ticker": "TATASTEEL",
+      "headline": "Tata Steel-APL Apollo deal under Sebi scrutiny? What Chairman Tuhin Kanta Pandey said on minority shareholders",
+      "sector": "IT_TECH",
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "direction": "POSITIVE",
+      "magnitude": "MEDIUM",
+      "order_value_cr": null,
+      "is_clickbait_hype": false,
+      "forensic_grade": "STANDARD_DISCLOSURE",
+      "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+      "executive_briefing": [
+        "Headline: Tata Steel-APL Apollo deal under Sebi scrutiny? What Chairman Tuhin Kanta Pandey said on minority shareholders",
+        "Entity: TATASTEEL (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [POSITIVE/MEDIUM]",
+        "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+      ]
+    },
+    {
+      "ticker": "UNRESOLVED",
+      "headline": "Sterlite Electric, Svatantra Microfin among 8 firms cleared for IPOs",
+      "sector": "IT_TECH",
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "direction": "POSITIVE",
+      "magnitude": "MEDIUM",
+      "order_value_cr": null,
+      "is_clickbait_hype": false,
+      "forensic_grade": "STANDARD_DISCLOSURE",
+      "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+      "executive_briefing": [
+        "Headline: Sterlite Electric, Svatantra Microfin among 8 firms cleared for IPOs",
+        "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [POSITIVE/MEDIUM]",
+        "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+      ]
+    },
+    {
+      "ticker": "UNRESOLVED",
+      "headline": "Zee Entertainment buyback to open on Dec 1, set to close on Dec 7",
+      "sector": "IT_TECH",
+      "catalyst_tier": "STANDARD_ANNOUNCEMENT",
+      "direction": "POSITIVE",
+      "magnitude": "MEDIUM",
+      "order_value_cr": null,
+      "is_clickbait_hype": false,
+      "forensic_grade": "STANDARD_DISCLOSURE",
+      "actionable_verdict": "ROUTINE DISCLOSURE: Informational development; no immediate structural inflection.",
+      "executive_briefing": [
+        "Headline: Zee Entertainment buyback to open on Dec 1, set to close on Dec 7",
+        "Entity: UNRESOLVED (IT_TECH) | Catalyst: STANDARD_ANNOUNCEMENT [POSITIVE/MEDIUM]",
+        "Verdict: ROUTINE DISCLOSURE: Informational development; no immediate structural inflection."
+      ]
+    }
+  ],
+  "high_risk_hype_count": 0,
+  "sector_summary": {
+    "BANKING_FINANCE": {
+      "POSITIVE": 3,
+      "NEGATIVE": 4,
+      "NEUTRAL": 11,
+      "total": 18
+    },
+    "AUTO": {
+      "POSITIVE": 0,
+      "NEGATIVE": 2,
+      "NEUTRAL": 1,
+      "total": 3
+    },
+    "IT_TECH": {
+      "POSITIVE": 10,
+      "NEGATIVE": 4,
+      "NEUTRAL": 22,
+      "total": 36
+    },
+    "GENERAL": {
+      "POSITIVE": 1,
+      "NEGATIVE": 1,
+      "NEUTRAL": 21,
+      "total": 23
+    },
+    "INFRA_REALTY": {
+      "POSITIVE": 2,
+      "NEGATIVE": 2,
+      "NEUTRAL": 1,
+      "total": 5
+    },
+    "POWER_ENERGY": {
+      "POSITIVE": 1,
+      "NEGATIVE": 0,
+      "NEUTRAL": 2,
+      "total": 3
+    },
+    "MACRO_POLICY": {
+      "POSITIVE": 0,
+      "NEGATIVE": 0,
+      "NEUTRAL": 4,
+      "total": 4
+    },
+    "PHARMA_HEALTHCARE": {
+      "POSITIVE": 0,
+      "NEGATIVE": 0,
+      "NEUTRAL": 1,
+      "total": 1
+    },
+    "CHEMICALS_MATERIALS": {
+      "POSITIVE": 0,
+      "NEGATIVE": 0,
+      "NEUTRAL": 1,
+      "total": 1
+    }
+  }
+}

@@ -526,6 +526,7 @@ def train_baseline_model(force_retrain: bool = False, horizon: Optional[str] = N
     conn = _get_db_connection()
     query = """
         SELECT 
+            p.symbol,
             p.score,
             p.verdict,
             p.confidence,
@@ -549,25 +550,25 @@ def train_baseline_model(force_retrain: bool = False, horizon: Optional[str] = N
         if h_str.endswith("D"):
             try:
                 days = int(h_str.replace("D", ""))
-                query += " AND (o.horizon_days = ? OR o.horizon_months = ?) "
+                query += " AND (o.horizon_days = ? OR ((o.horizon_days IS NULL OR o.horizon_days = 0) AND o.horizon_months = ?)) "
                 params.extend([days, max(1, days // 30)])
             except ValueError:
-                query += " AND (o.horizon_days = ? OR o.horizon_months = ?) "
+                query += " AND (o.horizon_days = ? OR ((o.horizon_days IS NULL OR o.horizon_days = 0) AND o.horizon_months = ?)) "
                 params.extend([30, 1])
         elif h_str.endswith("M"):
             try:
                 months = int(h_str.replace("M", ""))
-                query += " AND (o.horizon_months = ? OR o.horizon_days = ?) "
-                params.extend([months, months * 30])
+                query += " AND (o.horizon_days = ? OR ((o.horizon_days IS NULL OR o.horizon_days = 0) AND o.horizon_months = ?)) "
+                params.extend([months * 30, months])
             except ValueError:
-                query += " AND (o.horizon_months = ? OR o.horizon_days = ?) "
-                params.extend([1, 30])
+                query += " AND (o.horizon_days = ? OR ((o.horizon_days IS NULL OR o.horizon_days = 0) AND o.horizon_months = ?)) "
+                params.extend([30, 1])
         elif h_str == "1Y":
             query += " AND (o.horizon_months = 12 OR o.horizon_days >= 250) "
         else:
             try:
                 val = int(h_str)
-                query += " AND (o.horizon_days = ? OR o.horizon_months = ?) "
+                query += " AND (o.horizon_days = ? OR ((o.horizon_days IS NULL OR o.horizon_days = 0) AND o.horizon_months = ?)) "
                 params.extend([val, max(1, val // 30)])
             except ValueError:
                 pass
@@ -583,6 +584,33 @@ def train_baseline_model(force_retrain: bool = False, horizon: Optional[str] = N
             "is_trained": False,
             "message": "Fewer than 20 outcomes available. Using calibrated sigmoid fallback."
         }
+
+    # Prevent single-ticker dominance (e.g. >80% RELIANCE.NS skew) when multi-stock data exists
+    from app.services.market_data import normalize_symbol
+    by_symbol: Dict[str, List[tuple]] = {}
+    for idx_r, r in enumerate(rows):
+        sym_norm = normalize_symbol(str(r["symbol"] or "UNKNOWN"))
+        by_symbol.setdefault(sym_norm, []).append((idx_r, r))
+
+    if len(rows) >= 80 and len(by_symbol) >= 5:
+        per_sym_cap = max(25, (len(rows) // len(by_symbol)) * 2)
+        kept_indexed: List[tuple] = []
+        for sym_rows in by_symbol.values():
+            if len(sym_rows) > per_sym_cap:
+                step = len(sym_rows) / float(per_sym_cap)
+                kept_indexed.extend(sym_rows[int(i * step)] for i in range(per_sym_cap))
+            else:
+                kept_indexed.extend(sym_rows)
+        kept_indexed.sort(key=lambda pair: pair[0])
+        if len(kept_indexed) >= 20:
+            rows = [pair[1] for pair in kept_indexed]
+
+    sym_counts: Dict[str, int] = {}
+    for r in rows:
+        sym_k = normalize_symbol(str(r["symbol"] or "UNKNOWN"))
+        sym_counts[sym_k] = sym_counts.get(sym_k, 0) + 1
+    distinct_symbols = len(sym_counts)
+    max_ticker_share_pct = round((max(sym_counts.values()) / len(rows)) * 100.0, 2) if rows else 0.0
 
     excess_returns = [float(r["excess_return_pct"]) for r in rows]
     has_pos_and_neg = any(e > 0 for e in excess_returns) and any(e <= 0 for e in excess_returns)
@@ -623,50 +651,67 @@ def train_baseline_model(force_retrain: bool = False, horizon: Optional[str] = N
     # 5-Fold Stratified Cross-Validation baseline evaluation (2-feature Logistic)
     cv_2feature = numpy_kfold_cross_validate(NumPyLogisticRegression, X_2f, y, n_splits=5)
 
-    _MODEL_CACHE["model"] = clf
-    _MODEL_CACHE["scaler"] = scaler
-    _MODEL_CACHE["is_trained"] = True
-    _MODEL_CACHE["sample_count"] = len(rows)
+    # Verify out-of-sample conviction monotonicity (score=85, data_backed=True > score=35, data_backed=False)
+    _probe_hi = scaler.transform(np.array([[85.0, 1.0, 1.0, 1.0, 1.0]], dtype=np.float64))
+    _probe_lo = scaler.transform(np.array([[35.0, 0.0, 0.0, 0.0, 0.0]], dtype=np.float64))
+    _cls_idx = 1 if 1 in clf.classes_ else 0
+    _score_monotonic = bool(float(clf.predict_proba(_probe_hi)[0][_cls_idx]) > float(clf.predict_proba(_probe_lo)[0][_cls_idx]))
+
+    if h_key == "ALL":
+        _MODEL_CACHE["model"] = clf
+        _MODEL_CACHE["scaler"] = scaler
+        _MODEL_CACHE["is_trained"] = True
+        _MODEL_CACHE["sample_count"] = len(rows)
+        _MODEL_CACHE["wf_roc_auc"] = round(float(wf_metrics.get("mean_roc_auc", 0.5)), 4)
+        _MODEL_CACHE["score_monotonic"] = _score_monotonic
 
     _MODEL_CACHES[h_key] = {
         "model": clf,
         "scaler": scaler,
         "is_trained": True,
         "sample_count": len(rows),
-        "horizon": h_key
+        "horizon": h_key,
+        "wf_roc_auc": round(float(wf_metrics.get("mean_roc_auc", 0.5)), 4),
+        "score_monotonic": _score_monotonic,
     }
 
-    version_str = "v1.0.0-PROD-ML-ENSEMBLE-GBDT"
+    version_str = f"v2.0.0-PIT-ENSEMBLE-{h_key or 'ALL'}-{distinct_symbols}SYMS-{len(rows)}"
     try:
         from app.services.monitoring.score_calibration import register_model_version
-        register_model_version(
-            version=version_str,
-            configuration={
-                "model_type": "NumPyEnsembleClassifier",
-                "n_estimators": 25,
-                "feature_count": 5,
-                "feature_means": scaler.mean_.tolist(),
-                "feature_scales": scaler.scale_.tolist(),
-                "sample_count": len(rows),
-                "classes": clf.classes_.tolist(),
-                "model_state": clf.to_dict(),
-                "cv_5fold_accuracy": cv_metrics["mean_accuracy"],
-                "cv_5fold_roc_auc": cv_metrics["mean_roc_auc"],
-                "cv_5fold_brier_score": cv_metrics["mean_brier_score"],
-                "cv_5fold_f1_score": cv_metrics["mean_f1"],
-                "walk_forward_roc_auc": wf_metrics["mean_roc_auc"],
-                "walk_forward_brier_score": wf_metrics["mean_brier_score"],
-                "ablation_2feature_roc_auc": cv_2feature["mean_roc_auc"],
-                "ablation_2feature_brier": cv_2feature["mean_brier_score"]
-            },
-            backtest_summary=(
-                f"NumPyEnsembleClassifier (5-Factor GBDT+Logistic) trained on {len(rows)} ledger outcomes. "
-                f"5-Fold CV: Acc={cv_metrics['mean_accuracy']:.4f}, ROC-AUC={cv_metrics['mean_roc_auc']:.4f}, "
-                f"Brier={cv_metrics['mean_brier_score']:.4f}. Walk-Forward ROC-AUC={wf_metrics['mean_roc_auc']:.4f}. "
-                f"Ablation vs 2-feat: ΔROC-AUC={cv_metrics['mean_roc_auc'] - cv_2feature['mean_roc_auc']:+.4f}"
-            ),
-            human_approved_by="institutional_lead_quant"
-        )
+        _chk_conn = _get_db_connection()
+        _already_reg = _chk_conn.execute("SELECT 1 FROM model_versions WHERE version = ?", (version_str,)).fetchone() is not None
+        _chk_conn.close()
+        if not _already_reg:
+            register_model_version(
+                version=version_str,
+                configuration={
+                    "model_type": "NumPyEnsembleClassifier",
+                    "n_estimators": 25,
+                    "feature_count": 5,
+                    "feature_means": scaler.mean_.tolist(),
+                    "feature_scales": scaler.scale_.tolist(),
+                    "sample_count": len(rows),
+                    "distinct_symbols": distinct_symbols,
+                    "max_ticker_share_pct": max_ticker_share_pct,
+                    "classes": clf.classes_.tolist(),
+                    "model_state": clf.to_dict(),
+                    "cv_5fold_accuracy": cv_metrics["mean_accuracy"],
+                    "cv_5fold_roc_auc": cv_metrics["mean_roc_auc"],
+                    "cv_5fold_brier_score": cv_metrics["mean_brier_score"],
+                    "cv_5fold_f1_score": cv_metrics["mean_f1"],
+                    "walk_forward_roc_auc": wf_metrics["mean_roc_auc"],
+                    "walk_forward_brier_score": wf_metrics["mean_brier_score"],
+                    "ablation_2feature_roc_auc": cv_2feature["mean_roc_auc"],
+                    "ablation_2feature_brier": cv_2feature["mean_brier_score"]
+                },
+                backtest_summary=(
+                    f"NumPyEnsembleClassifier (5-Factor GBDT+Logistic) trained on {len(rows)} ledger outcomes ({distinct_symbols} symbols, max_share={max_ticker_share_pct}%). "
+                    f"5-Fold CV: Acc={cv_metrics['mean_accuracy']:.4f}, ROC-AUC={cv_metrics['mean_roc_auc']:.4f}, "
+                    f"Brier={cv_metrics['mean_brier_score']:.4f}. Walk-Forward ROC-AUC={wf_metrics['mean_roc_auc']:.4f}. "
+                    f"Ablation vs 2-feat: ΔROC-AUC={cv_metrics['mean_roc_auc'] - cv_2feature['mean_roc_auc']:+.4f}"
+                ),
+                human_approved_by="institutional_lead_quant"
+            )
     except Exception:
         pass
 
@@ -674,6 +719,8 @@ def train_baseline_model(force_retrain: bool = False, horizon: Optional[str] = N
         "status": "TRAINED",
         "version": version_str,
         "sample_count": len(rows),
+        "distinct_symbols": distinct_symbols,
+        "max_ticker_share_pct": max_ticker_share_pct,
         "is_trained": True,
         "classes": clf.classes_.tolist(),
         "cv_metrics": cv_metrics,
@@ -688,6 +735,30 @@ def train_baseline_model(force_retrain: bool = False, horizon: Optional[str] = N
     }
 
 
+def _compute_calibrated_fallback_prob(composite_score: float, horizon: Optional[str] = None, gated_rejection: bool = False) -> float:
+    """Horizon-conditioned, uncertainty-shrunk logistic probability fallback.
+
+    Prevents rejected/unmonotonic short-term horizons (3D/10D/30D) from outputting
+    inflated probabilities (>70%) above trained 1Y models; preserves strict
+    monotonicity with composite_score while damping toward the empirical 0.50 prior.
+    """
+    h_upper = str(horizon or "").upper().strip()
+    h_days = int(h_upper[:-1]) if (h_upper.endswith("D") and h_upper[:-1].isdigit()) else None
+    is_short_or_mid = h_upper in ("3D", "5D", "10D", "30D", "60D", "90D", "1M", "3M") or (
+        h_days is not None and h_days <= 95
+    )
+    is_short_band = h_upper in ("3D", "5D", "10D", "30D", "1M") or (h_days is not None and h_days <= 45)
+    if gated_rejection or is_short_or_mid:
+        base_sig = 1.0 / (1.0 + math.exp(-0.025 * (float(composite_score) - 60.0)))
+        shrink = 0.25 if is_short_band else (0.30 if is_short_or_mid else 0.35)
+        upper_cap = 0.58 if is_short_band else (0.60 if is_short_or_mid else 0.62)
+        shrunk = 0.50 + shrink * (base_sig - 0.50)
+        return round(max(0.0, min(upper_cap, shrunk)), 4)
+
+    val = -0.06 * (float(composite_score) - 60.0)
+    return round(max(0.0, min(1.0, 1.0 / (1.0 + math.exp(val)))), 4)
+
+
 def predict_outperformance_prob_details(
     symbol: str,
     composite_score: float,
@@ -697,14 +768,20 @@ def predict_outperformance_prob_details(
 ) -> Dict[str, Any]:
     """Predict outperformance probability (0.0 to 1.0) with model provenance metadata (ml_status)."""
     h_key = str(horizon).upper().strip() if horizon else None
-    cache_to_use = _MODEL_CACHES.get(h_key) if (h_key and h_key in _MODEL_CACHES) else _MODEL_CACHE
-
-    if not cache_to_use.get("is_trained"):
-        try:
-            train_baseline_model(horizon=horizon)
-            cache_to_use = _MODEL_CACHES.get(h_key) if (h_key and h_key in _MODEL_CACHES) else _MODEL_CACHE
-        except Exception:
-            pass
+    if h_key:
+        if not _MODEL_CACHES.get(h_key, {}).get("is_trained"):
+            try:
+                train_baseline_model(horizon=horizon)
+            except Exception:
+                pass
+        cache_to_use = _MODEL_CACHES.get(h_key) or {}
+    else:
+        cache_to_use = _MODEL_CACHE
+        if not cache_to_use.get("is_trained"):
+            try:
+                train_baseline_model(horizon=None)
+            except Exception:
+                pass
 
     if cache_to_use.get("is_trained") and cache_to_use.get("model") is not None:
         try:
@@ -717,21 +794,41 @@ def predict_outperformance_prob_details(
             x_scaled = cache_to_use["scaler"].transform(x_vec)
             probs = cache_to_use["model"].predict_proba(x_scaled)[0]
             class_idx = 1 if 1 in cache_to_use["model"].classes_ else 0
-            prob = float(probs[class_idx])
-            return {
-                "outperformance_probability": round(max(0.0, min(1.0, prob)), 4),
+            prob = round(max(0.0, min(1.0, float(probs[class_idx]))), 4)
+            wf_auc = cache_to_use.get("wf_roc_auc")
+            score_monotonic = cache_to_use.get("score_monotonic")
+            below_auc = wf_auc is not None and float(wf_auc) < 0.52
+            non_monotonic = score_monotonic is False
+            if below_auc or non_monotonic:
+                fallback_prob = _compute_calibrated_fallback_prob(
+                    composite_score, horizon=h_key or horizon, gated_rejection=True
+                )
+                return {
+                    "outperformance_probability": fallback_prob,
+                    "ml_status": "fallback_below_wf_auc_threshold" if below_auc else "fallback_non_monotonic_model",
+                    "sample_count": cache_to_use.get("sample_count", 0),
+                    "is_fallback": True,
+                    "horizon": h_key or "ALL",
+                    "wf_roc_auc": round(float(wf_auc), 4) if wf_auc is not None else None,
+                    "score_monotonic": score_monotonic,
+                    "raw_ml_probability": prob,
+                }
+            res_ml = {
+                "outperformance_probability": prob,
                 "ml_status": "trained",
                 "sample_count": cache_to_use.get("sample_count", 0),
                 "is_fallback": False,
-                "horizon": h_key or "ALL"
+                "horizon": h_key or "ALL",
             }
+            if wf_auc is not None:
+                res_ml["wf_roc_auc"] = round(float(wf_auc), 4)
+            return res_ml
         except Exception:
             pass
 
-    val = -0.06 * (float(composite_score) - 60.0)
-    fallback_prob = 1.0 / (1.0 + math.exp(val))
+    fallback_prob = _compute_calibrated_fallback_prob(composite_score, horizon=horizon, gated_rejection=False)
     return {
-        "outperformance_probability": round(max(0.0, min(1.0, fallback_prob)), 4),
+        "outperformance_probability": fallback_prob,
         "ml_status": "fallback_formula",
         "sample_count": 0,
         "is_fallback": True
@@ -779,6 +876,8 @@ def _load_active_model_from_db() -> bool:
         _MODEL_CACHE["scaler"] = scaler
         _MODEL_CACHE["is_trained"] = True
         _MODEL_CACHE["sample_count"] = config.get("sample_count", 0)
+        if config.get("walk_forward_roc_auc") is not None:
+            _MODEL_CACHE["wf_roc_auc"] = round(float(config["walk_forward_roc_auc"]), 4)
         return True
     except Exception:
         return False

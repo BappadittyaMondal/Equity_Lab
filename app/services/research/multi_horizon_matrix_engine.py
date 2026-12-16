@@ -56,19 +56,30 @@ class MultiHorizonMatrixEngine:
         elif quote is not None:
             quote_price = float(getattr(quote, "price", 0.0) or 0.0)
 
-        price = float(data.get("current_price") or quote_price or 100.0)
-        if price <= 0:
-            price = 100.0
-        
+        import os
+        is_offline = os.getenv("OFFLINE_TEST_MODE", "false").lower() == "true"
+        raw_price = data.get("current_price") or quote_price
+        price = float(raw_price) if raw_price is not None and float(raw_price) > 0 else (100.0 if is_offline else 0.0)
+
         quote_mcap = 0.0
         if isinstance(quote, dict):
-            quote_mcap = float(quote.get("market_cap") or 0.0)
+            quote_mcap = float(quote.get("market_cap_cr") or quote.get("market_cap") or 0.0)
         elif quote is not None:
-            quote_mcap = float(getattr(quote, "market_cap", 0.0) or 0.0)
+            quote_mcap = float(getattr(quote, "market_cap_cr", None) or getattr(quote, "market_cap", 0.0) or 0.0)
 
-        market_cap = float(data.get("market_cap") or quote_mcap or 0.0)
+        market_cap_raw = float(data.get("market_cap_cr") or data.get("market_cap") or quote_mcap or 0.0)
+        market_cap = round(market_cap_raw / 10_000_000.0, 2) if market_cap_raw > 5_000_000.0 else market_cap_raw
         company_name = str(data.get("company_name") or norm_sym)
-        sector = str(data.get("sector") or "Equity / Special Situations")
+        resolved_sector = data.get("sector")
+        if not resolved_sector:
+            try:
+                from app.services.research_data import ResearchDataStore
+                comp = ResearchDataStore().get_company(norm_sym)
+                if comp and getattr(comp, "sector", None):
+                    resolved_sector = str(comp.sector).strip()
+            except Exception:
+                pass
+        sector = str(resolved_sector or "UNCLASSIFIED_EQUITY")
 
         # Evaluate company through Institutional Multibagger Engine
         scorecard = {}
@@ -78,11 +89,9 @@ class MultiHorizonMatrixEngine:
             logger.warning(f"InstitutionalMultibaggerEngine evaluation warning for {norm_sym}: {err}")
 
         # Extract underlying fundamental metrics
-        import os
-        is_offline = os.getenv("OFFLINE_TEST_MODE", "false").lower() == "true"
         has_fundamentals = bool(data and any(k in data for k in ("eps_growth_3yr", "pat_growth_3yr", "roce_latest", "roce_3yr", "cfo_pat_ratio", "debt_to_equity", "pledged_pct", "piotroski_score")))
 
-        if not has_fundamentals and not is_offline:
+        if (not has_fundamentals or price <= 0.0) and not is_offline:
             return MultiHorizonMatrixItem(
                 symbol=norm_sym,
                 company_name=company_name,
@@ -114,11 +123,23 @@ class MultiHorizonMatrixEngine:
                 forensic_invalidation_rules=["Missing audited financial statements."],
             )
 
-        eps_growth = float(data.get("eps_growth_3yr") or data.get("pat_growth_3yr") or (25.0 if is_offline else 0.0))
-        roce = float(data.get("roce_latest") or data.get("roce_3yr") or (20.0 if is_offline else 0.0))
-        cfo_pat = float(data.get("cfo_pat_ratio") or (1.0 if is_offline else 0.0))
-        if "cfo_3yr" in data and "net_profit_last_year" in data and data["net_profit_last_year"] > 0:
-            cfo_pat = float(data["cfo_3yr"]) / float(data["net_profit_last_year"])
+        eps_growth = float(
+            data.get("eps_growth_3yr")
+            or data.get("pat_growth_3yr")
+            or data.get("pat_growth_latest")
+            or data.get("sales_growth_3yr")
+            or (25.0 if is_offline else 0.0)
+        )
+        roce = float(data.get("roce_annualized") or data.get("roce_latest") or data.get("roce_3yr") or (20.0 if is_offline else 0.0))
+        cfo_pat = float(data.get("cfo_pat_ratio") or data.get("cfo_pat") or (1.0 if is_offline else 0.0))
+        cfo_3yr_v = float(data.get("cfo_3yr") or 0.0)
+        cfo_ly_v = float(data.get("cfo_last_year") or 0.0)
+        npat_ly_v = float(data.get("net_profit_last_year") or 0.0)
+        if npat_ly_v > 0:
+            if cfo_ly_v > 0:
+                cfo_pat = cfo_ly_v / npat_ly_v
+            elif cfo_3yr_v > 0 and cfo_pat == 0.0:
+                cfo_pat = cfo_3yr_v / (npat_ly_v * 3.0)
 
         de_ratio = float(data.get("debt_to_equity") or (0.1 if is_offline else 1.0))
         pledge_raw = data.get("pledged_pct")
@@ -174,7 +195,7 @@ class MultiHorizonMatrixEngine:
         archetype = str(scorecard.get("archetype") or "")
 
         if "Turnaround" in archetype or data.get("turnaround_candidate"):
-            m_stage = "T2 Candidate"
+            m_stage = "M0 / T2 Turnaround Candidate"
             bucket = "Bucket D: Turnaround & Recovery"
         elif roce >= 30.0 and cfo_pat >= 1.0 and de_ratio <= 0.2:
             m_stage = "M3 -> M4"
@@ -182,9 +203,9 @@ class MultiHorizonMatrixEngine:
         elif eps_growth >= 35.0 and overall_score >= 80.0:
             m_stage = "M2 -> M3"
             bucket = "Bucket A: High-Asymmetry Early Multibagger"
-        elif de_ratio > 0.5 or de_ratio > 0.0 and cfo_pat < 0:
-            m_stage = "M2"
-            bucket = "Bucket A: High-Asymmetry Early Multibagger"
+        elif cfo_pat < 0 or de_ratio > 0.5:
+            m_stage = "M0 (Leverage/Cash Gated)"
+            bucket = "Bucket D: Turnaround & Recovery"
         elif de_ratio <= 0.5 and piotroski >= 7:
             m_stage = "M3"
             bucket = "Bucket B: Long-Duration SIP Compounder"
@@ -219,7 +240,11 @@ class MultiHorizonMatrixEngine:
             try:
                 s_curr = float(shares_curr)
                 s_past = float(shares_past)
-                if s_past > 0 and s_curr > s_past:
+                unit_mismatch = (
+                    (s_past == 100.0 and s_curr > 100_000.0)
+                    or (s_past > 0 and s_past <= 10_000.0 and (s_curr / s_past) > 1000.0)
+                )
+                if s_past > 0 and s_curr > s_past and not unit_mismatch:
                     from app.services.research.forensic_auditor import compute_cadr
                     split_factor = float(data.get("split_adjustment_factor") or data.get("split_factor") or 1.0)
                     basis = str(data.get("series_basis") or "UNKNOWN")
@@ -290,9 +315,12 @@ class MultiHorizonMatrixEngine:
         prob_5y_5x = calculate_probability(cagr_5y, 5.0, 5.0)
 
         # 5. Build Thesis & Invalidation Rules
+        dir_prob_note = f" | 1Y P(>5% gain)={prob_1y_pos:.1f}%"
+        if abs(cagr_3y) < 10.0 and prob_1y_pos < 55.0:
+            dir_prob_note += " (moderate growth; quality score reflects balance-sheet completeness, not high-alpha certainty)"
         thesis = (
             f"EPS growth ({eps_growth:.1f}%) and ROCE ({roce:.1f}%) driving {cagr_3y}% projected 3Y CAGR "
-            f"under {conf_label} confidence."
+            f"under {conf_label} quality score{dir_prob_note}."
         )
         if data.get("thesis"):
             thesis = str(data["thesis"])

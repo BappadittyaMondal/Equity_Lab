@@ -255,26 +255,81 @@ def process_llm_query(req: QueryRequest) -> QueryResponse:
         "BAD", "WHERE", "WHEN", "WHICH", "INDIA", "NIFTY", "SENSEX", "INVEST",
         "INVESTING", "TRADE", "TRADING", "MONEY", "PORTFOLIO", "SHARE", "SHARES",
         "CURRENT", "OUTLOOK", "TREND", "GROWTH", "EARNINGS", "BUY", "SELL",
+        "EBITDA", "ROCE", "ROE", "CAGR", "SEBI", "CAS", "FII", "DII", "RBI",
+        "GCC", "FDI", "NRI", "PERM", "H1B", "PE", "PB", "DCF", "CFO", "PAT",
         "IS", "IN", "AS", "AT", "ON", "BY", "IT", "TO", "DO", "GO", "NO", "SO",
         "UP", "AN", "MY", "ME", "WE", "US", "BE", "HE", "OR", "OF", "IF", "THE",
         "FOR", "ARE", "WAS", "HAS", "HAD", "NOT", "BUT", "ALL", "ANY", "ITS",
         "NOW", "NEW", "OUR", "OUT", "SEE", "WAY", "WHO", "HIM", "HER", "THEY",
-        "THEM", "THAN", "THEN", "EACH", "ECONOMIC", "ECONOMY"
+        "THEM", "THAN", "THEN", "EACH", "ECONOMIC", "ECONOMY",
+        "DAY", "DAYS", "SWING", "POSITIONAL", "SHORT", "TERM", "LONG", "INTRADAY",
+        "WEEK", "WEEKS", "MONTH", "MONTHS", "YEAR", "YEARS", "SETUP", "BREAKOUT",
+        "TARGET", "TARGETS", "IRAN", "WAR", "CONFLICT", "OIL", "CRUDE", "BRENT",
+        "OPEC", "TARIFF", "TARIFFS", "BTA", "FOMC", "FED", "VS", "VERSUS", "IMPACT",
+        "EQUITY", "EQUITIES", "INDIAN", "STOCKS", "SIP", "TURNAROUND", "MULTIBAGGER",
+        "MICROCAP", "PREFLY", "DEADLIEST", "COMBO", "VALUE", "BUYING", "CHART",
+        "CANDLESTICK", "PATTERN", "PATTERNS", "SUPPORT", "RESISTANCE", "EXPECTED",
+        "MARGINS", "MARGIN", "VALUATION", "GEOPOLITICAL", "MACRO", "MIAMI"
     }
-    candidates = re.findall(r'\b[A-Z0-9^]{2,12}\b', query_text.upper())
+    candidates = re.findall(r'\b[A-Z0-9^]{2,14}\b', query_text.upper())
     symbol = None
-    for cand in candidates:
-        if cand not in STOP_WORDS and len(cand) >= 2:
-            symbol = cand
-            break
+    matched_symbols: List[str] = []
+    try:
+        from app.services.research.security_master import SecurityMaster
+        for cand in candidates:
+            if cand in STOP_WORDS or len(cand) < 2 or cand.isdigit() or not any(ch.isalpha() for ch in cand):
+                continue
+            resolved = SecurityMaster.resolve_symbol(cand)
+            rec = SecurityMaster.resolve_record(cand)
+            if rec is not None:
+                if not symbol:
+                    symbol = resolved
+                if resolved not in matched_symbols:
+                    matched_symbols.append(resolved)
+    except Exception:
+        pass
+    if not symbol:
+        for cand in candidates:
+            if cand not in STOP_WORDS and len(cand) >= 2 and not cand.isdigit() and any(ch.isalpha() for ch in cand) and cand not in ("RE", "RS", "FY26", "FY27", "CY26", "Q1", "Q2", "Q3", "Q4", "3D", "5D", "10D", "15D", "30D"):
+                symbol = cand
+                if cand not in matched_symbols:
+                    matched_symbols.append(cand)
+                break
 
     # If no specific company ticker found, route macro/regime queries cleanly to NIFTY context
     if not symbol:
-        is_macro = any(w in query_text.upper() for w in ["MARKET", "REGIME", "MACRO", "ECONOMY", "NIFTY", "INDEX", "TREND", "OVERVIEW"])
-        symbol = "^NSEI" if is_macro else "RELIANCE"
+        is_macro = any(w in query_text.upper() for w in [
+            "MARKET", "REGIME", "MACRO", "ECONOMY", "NIFTY", "INDEX", "TREND", "OVERVIEW",
+            "WAR", "OIL", "CRUDE", "BRENT", "OPEC", "TARIFF", "BTA", "FOMC", "H-1B", "H1B", "RBI", "INFLATION", "GEOPOLIT"
+        ])
+        symbol = "^NSEI" if is_macro else "RELIANCE.NS"
 
     # ── Build Research Context (Phase 3 core) ────────────────────────────
+    from app.services.research.intent_adaptive_engine import QueryAdaptiveConstraintEngine
+    detected_intent = QueryAdaptiveConstraintEngine.detect_query_intent(query_text)
+    horizon_weights = QueryAdaptiveConstraintEngine.get_blended_weight_profile(query_text, primary_intent=detected_intent)
     research_context = build_research_context(symbol)
+    if len(matched_symbols) >= 2 and any(w in query_text.upper() for w in ("COMPARE", "VS", "VERSUS")):
+        try:
+            from app.services.comparison import compare_stocks
+            from app.models.schemas import ComparisonRequest
+            comp_res = compare_stocks(ComparisonRequest(symbols=matched_symbols[:4], intent=detected_intent))
+            comp_summary = f"\n── PEER COMPARISON ({' vs '.join(matched_symbols[:4])}) ──\nIntent Ranking: {comp_res.intent_conditioned_ranking}\nScore Breakdown: {comp_res.score_breakdown}\n"
+            research_context = comp_summary + research_context
+        except Exception as _cmp_err:
+            logger.debug("Query comparison enrichment skipped: %s", _cmp_err)
+    if detected_intent and detected_intent != "GENERAL":
+        research_context = (
+            f"── QUERY-ADAPTIVE INTENT & HORIZON PROFILE ──\n"
+            f"Detected Strategy Intent: {detected_intent}\n"
+            f"Category Weights: FUNDAMENTAL={horizon_weights.get('FUNDAMENTAL', 0):.2f}, "
+            f"TECHNICAL={horizon_weights.get('TECHNICAL', 0):.2f}, "
+            f"VALUATION={horizon_weights.get('VALUATION', 0):.2f}, "
+            f"FORENSIC={horizon_weights.get('FORENSIC', 0):.2f}, "
+            f"GOVERNANCE={horizon_weights.get('GOVERNANCE', 0):.2f}, "
+            f"MACRO={horizon_weights.get('MACRO', 0):.2f}\n\n"
+            + research_context
+        )
 
     # ── Phase 2: RAG Filing Retrieval ─────────────────────────────────
     rag_context = ""
@@ -296,44 +351,24 @@ def process_llm_query(req: QueryRequest) -> QueryResponse:
     gemini_key = settings.GEMINI_API_KEY
     if gemini_key and "your_" not in gemini_key.lower() and not fallback:
         try:
-            candidate_models = ["gemini-3.6-flash", "gemini-flash-latest", "gemini-2.5-flash", "gemini-1.5-flash"]
+            candidate_models = ["gemini-2.5-flash", "gemini-flash-latest"]
             initial_analysis = None
             challenge_section = ""
 
-            try:
-                from google import genai
-                client = genai.Client(api_key=gemini_key)
-                analysis_prompt = _build_analysis_prompt(query_text, symbol, mode, research_context)
-                for m in candidate_models:
-                    try:
-                        resp1 = client.models.generate_content(model=m, contents=analysis_prompt)
-                        initial_analysis = resp1.text
-                        if mode.lower() in ("research", "deep", "full"):
-                            challenge_prompt = _build_challenge_prompt(initial_analysis, symbol)
-                            resp2 = client.models.generate_content(model=m, contents=challenge_prompt)
-                            challenge_section = f"\n\n━━━ DEVIL'S ADVOCATE (Challenge Mode) ━━━\n{resp2.text}"
-                        break
-                    except Exception:
-                        continue
-            except Exception:
-                pass
-
-            if initial_analysis is None:
-                import google.generativeai as genai
-                genai.configure(api_key=gemini_key)
-                analysis_prompt = _build_analysis_prompt(query_text, symbol, mode, research_context)
-                for m in candidate_models:
-                    try:
-                        model = genai.GenerativeModel(m)
-                        response1 = model.generate_content(analysis_prompt)
-                        initial_analysis = response1.text
-                        if mode.lower() in ("research", "deep", "full"):
-                            challenge_prompt = _build_challenge_prompt(initial_analysis, symbol)
-                            response2 = model.generate_content(challenge_prompt)
-                            challenge_section = f"\n\n━━━ DEVIL'S ADVOCATE (Challenge Mode) ━━━\n{response2.text}"
-                        break
-                    except Exception:
-                        continue
+            from google import genai
+            client = genai.Client(api_key=gemini_key)
+            analysis_prompt = _build_analysis_prompt(query_text, symbol, mode, research_context)
+            for m in candidate_models:
+                try:
+                    resp1 = client.models.generate_content(model=m, contents=analysis_prompt)
+                    initial_analysis = resp1.text
+                    if mode.lower() in ("research", "deep", "full"):
+                        challenge_prompt = _build_challenge_prompt(initial_analysis, symbol)
+                        resp2 = client.models.generate_content(model=m, contents=challenge_prompt)
+                        challenge_section = f"\n\n━━━ DEVIL'S ADVOCATE (Challenge Mode) ━━━\n{resp2.text}"
+                    break
+                except Exception:
+                    continue
 
             if initial_analysis is None:
                 raise RuntimeError("Failed to generate content across candidate Gemini models")
@@ -353,7 +388,7 @@ def process_llm_query(req: QueryRequest) -> QueryResponse:
             except Exception as e:
                 logger.warning("Post-generation claim verification failed: %s", e)
 
-            provider_used = f"Google Gemini 1.5 Flash — Evidence-Grounded (Skill Ver: {settings.SKILL_LIBRARY_VERSION})"
+            provider_used = f"Google Gemini 2.5 Flash — Evidence-Grounded (Skill Ver: {settings.SKILL_LIBRARY_VERSION})"
             token_count = len(final_reply.split())
             estimated_cost = (token_count / 1000.0) * settings.LLM_COST_PER_1K_TOKENS
 
@@ -388,7 +423,7 @@ def process_llm_query(req: QueryRequest) -> QueryResponse:
                 mode=mode,
                 reply=final_reply,
                 provider=provider_used,
-                meta=create_meta_header(source=f"Gemini 1.5 Flash ({settings.SKILL_LIBRARY_VERSION})"),
+                meta=create_meta_header(source=f"Gemini 2.5 Flash ({settings.SKILL_LIBRARY_VERSION})"),
                 disclaimer=(
                     "AI research assistant. All data cited from IERL ResearchDataStore. "
                     "LLM synthesizes engine outputs only — not a primary source of financial data. "
@@ -401,15 +436,27 @@ def process_llm_query(req: QueryRequest) -> QueryResponse:
     # ── Deterministic evidence-grounded fallback ──────────────────────────
     provider_used = f"IERL Deterministic Engine ({settings.SKILL_LIBRARY_VERSION})"
     quote_price = "N/A"
+    arbiter_summary = ""
     try:
         q = get_quote(symbol)
         quote_price = str(getattr(q, "price", None) or q.get("price", "N/A"))
     except Exception:
         pass
+    if not str(symbol).startswith("^"):
+        try:
+            from app.services.decision_brain.arbiter import Arbiter
+            _arb_out = Arbiter().arbitrate(symbol, objective=detected_intent or "GENERAL", query=query_text)
+            arbiter_summary = (
+                f"\nArbiter Verdict [{detected_intent}]: {_arb_out.verdict} "
+                f"(Score: {_arb_out.conviction_score}/100 | Tier: {_arb_out.confidence_tier} | Thesis: {_arb_out.primary_thesis[:240]})\n"
+            )
+        except Exception as _arb_err:
+            logger.debug("Fallback Arbiter summary skipped: %s", _arb_err)
 
     deterministic_reply = (
         f"DETERMINISTIC RESEARCH SUMMARY — {symbol}\n"
         f"─────────────────────────────────────────\n"
+        f"{arbiter_summary}"
         f"{research_context}\n\n"
         f"No LLM synthesis available (daily limit reached or key not configured).\n"
         f"Current market price: ₹{quote_price}\n"
@@ -520,19 +567,15 @@ class LLMService:
         gemini_key = settings.GEMINI_API_KEY
         if gemini_key and "your_" not in gemini_key.lower() and check_and_log_llm_budget("narrative", conviction.symbol):
             try:
-                try:
-                    from google import genai
-                    client = genai.Client(api_key=gemini_key)
-                    resp = client.models.generate_content(model="gemini-1.5-flash", contents=prompt)
-                    if resp.text:
-                        return _verify_and_annotate(resp.text.strip())
-                except Exception:
-                    import google.generativeai as genai
-                    genai.configure(api_key=gemini_key)
-                    model = genai.GenerativeModel("gemini-1.5-flash")
-                    resp = model.generate_content(prompt)
-                    if resp.text:
-                        return _verify_and_annotate(resp.text.strip())
+                from google import genai
+                client = genai.Client(api_key=gemini_key)
+                for m in ("gemini-2.5-flash", "gemini-flash-latest"):
+                    try:
+                        resp = client.models.generate_content(model=m, contents=prompt)
+                        if resp.text:
+                            return _verify_and_annotate(resp.text.strip())
+                    except Exception:
+                        continue
             except Exception as e:
                 logger.warning("Gemini narrative generation failed: %s — falling back to deterministic narrative", e)
 
@@ -583,29 +626,18 @@ def analyze_chart_image_with_vision(image_base64: str) -> Dict[str, Any]:
     )
 
     try:
-        try:
-            from google import genai
-            from google.genai import types
-            client = genai.Client(api_key=gemini_key)
-            image_bytes = base64.b64decode(raw_b64)
-            response = client.models.generate_content(
-                model="gemini-2.5-flash",
-                contents=[
-                    types.Part.from_bytes(data=image_bytes, mime_type="image/png"),
-                    prompt,
-                ]
-            )
-            resp_text = response.text.strip()
-        except Exception:
-            import google.generativeai as genai_legacy
-            genai_legacy.configure(api_key=gemini_key)
-            model = genai_legacy.GenerativeModel("gemini-1.5-flash")
-            image_bytes = base64.b64decode(raw_b64)
-            response = model.generate_content([
-                {"mime_type": "image/png", "data": image_bytes},
-                prompt
-            ])
-            resp_text = response.text.strip()
+        from google import genai
+        from google.genai import types
+        client = genai.Client(api_key=gemini_key)
+        image_bytes = base64.b64decode(raw_b64)
+        response = client.models.generate_content(
+            model="gemini-2.5-flash",
+            contents=[
+                types.Part.from_bytes(data=image_bytes, mime_type="image/png"),
+                prompt,
+            ]
+        )
+        resp_text = response.text.strip()
 
         resp_text = re.sub(r"^```(json)?", "", resp_text, flags=re.IGNORECASE).strip()
         resp_text = re.sub(r"```$", "", resp_text).strip()

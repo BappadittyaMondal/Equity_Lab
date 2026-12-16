@@ -59,11 +59,11 @@ class SelfLearningEngine:
 
     UNMAPPED_CANDIDATE_PATTERNS = {
         "EXCHANGE_CASS_MECHANISM": {
-            "patterns": [r"\b(cass|closing\s*auction\s*session\s*system|closing\s*auction)\b"],
-            "name": "Exchange Closing Auction Session System (CASS)",
+            "patterns": [r"\b(cas|cass|closing\s*auction\s*session(?:\s*system)?|closing\s*auction)\b|कैश\s*(?:रूल|विंडो|सेशन)"],
+            "name": "SEBI Revised Closing Auction Session (CAS) & Expiry VWAP Split",
             "category": "MARKET_MICROSTRUCTURE",
-            "desc": "Post-market multilateral closing auction establishing deterministic VWAP and dampening end-of-session volatility.",
-            "relevance": {"swing_3d": 0.15, "swing_10d": 0.10, "sip_compounder": 0.0, "turnaround": 0.05},
+            "desc": "Dec 7, 2026 SEBI CAS microstructure: F&O cash stocks restored to 3:30 PM, 10-min CAS runs 3:30-3:40 PM, non-expiring/stock F&O extended to 3:45 PM, expiring index F&O settles 3:30 PM on 3:00-3:30 PM 30-min VWAP, post-close 3:50-4:00 PM.",
+            "relevance": {"swing_3d": 0.20, "swing_10d": 0.15, "positional_30d": 0.10, "sip_compounder": 0.0, "turnaround": 0.05},
             "modifier": {"metric": "closing_vwap_stability", "weight_delta": 0.10},
         },
         "LITHIUM_CORRIDOR_RIGI": {
@@ -331,6 +331,70 @@ class SelfLearningEngine:
             "relevance": {"swing_3d": 0.70, "pre_fly": 0.80, "deadliest_combo": 0.65},
             "modifier": {"metric": "distribution_overhang_penalty", "weight_delta": -0.20},
         },
+        "MULTI_LEG_RPT_GOVERNANCE_SCRUTINY": {
+            "patterns": [r"\b(scrap\s*asset\s*sale|scrapped\s*asset\s*sale|multi-?leg\s*(?:deal|rpt|restructuring)|proxy\s*advisor\s*concern|composite\s*scheme\s*backlash)\b"],
+            "name": "Multi-Leg Related-Party Asset Transfer & Proxy Advisor Scrutiny",
+            "category": "ACCOUNTING_INFLECTION",
+            "desc": "Flags complex related-party asset swaps or open-offer restructurings facing institutional minority backlash for structural governance scrutiny.",
+            "relevance": {"sip_compounder": 0.90, "multibagger": 0.85, "value_buying": 0.80, "deadliest_combo": 0.85},
+            "modifier": {"metric": "rpt_governance_scrutiny_penalty", "weight_delta": -0.22},
+        },
+        "INDIRECT_TAX_MRP_PASSTHROUGH_LAG": {
+            "patterns": [r"\b(40%\s*gst|sin\s*tax|excise\s*duty\s*hike|tobacco\s*cess|nccd\s*hike|gst\s*slab\s*hike|mrp\s*pass-?through)\b"],
+            "name": "Indirect-Tax Slab Jump Temporary OPM Pass-Through Lag",
+            "category": "MARKET_MICROSTRUCTURE",
+            "desc": "Separates transient statutory GST/excise margin compression during staggered MRP hikes from permanent structural business decay.",
+            "relevance": {"swing_3d": 0.45, "swing_10d": 0.55, "positional_30d": 0.40, "value_buying": 0.25},
+            "modifier": {"metric": "tax_passthrough_opm_lag", "weight_delta": -0.08},
+        },
+        "CAPTIVE_GCC_IT_CANNIBALIZATION": {
+            "patterns": [r"\b(captive\s*gcc|global\s*capability\s*cent(?:er|re)s?|h-?1b\s*sponsorship\s*cut|perm\s*freeze|reverse\s*brain\s*drain)\b"],
+            "name": "Captive GCC Offshoring vs Third-Party IT Outsourcing Cannibalization",
+            "category": "GEOPOLITICAL_CORRIDOR",
+            "desc": "Distinguishes Grade-A CRE & domestic GCC demand tailwind from third-party IT services billing cannibalization when US multinationals insource directly to India captives.",
+            "relevance": {"sip_compounder": 0.45, "multibagger": 0.35, "positional_30d": 0.30, "swing_3d": 0.05},
+            "modifier": {"metric": "third_party_it_gcc_headwind", "weight_delta": -0.10},
+        },
+        "PSU_MONETIZATION_RECOVERY_RATIO": {
+            "patterns": [r"\b(asset\s*moneti[sz]ation|nlmc\s*land\s*sale|psu\s*debt\s*recovery|npa\s*recovery\s*coverage)\b"],
+            "name": "PSU Asset Monetization Debt-Recovery Coverage Guard",
+            "category": "ACCOUNTING_INFLECTION",
+            "desc": "Requires dividing announced PSU monetization proceeds by bank default principal & total debt so partial land auctions are never mistaken for complete solvency cures.",
+            "relevance": {"turnaround": 0.70, "value_buying": 0.55, "sip_compounder": 0.20, "swing_3d": 0.0},
+            "modifier": {"metric": "monetization_debt_coverage_pct", "weight_delta": 0.12},
+        },
+        "BANK_MA_VOTING_CAP_26PCT": {
+            "patterns": [r"\b(banking\s*regulation\s*act|26%\s*voting\s*cap|section\s*12\(2\)\s*cap|foreign\s*bank\s*stake)\b"],
+            "name": "Bank M&A Statutory 26% Voting Cap & ROE Dilution Filter",
+            "category": "REGULATORY_MECHANISM",
+            "desc": "Separates majority economic stakes in Indian private banks from the 26% statutory voting ceiling while weighing Tier-1 CAR accretion vs short-term ROE dilution.",
+            "relevance": {"sip_compounder": 0.50, "value_buying": 0.60, "positional_30d": 0.35, "swing_3d": 0.05},
+            "modifier": {"metric": "bank_ma_car_roe_spread", "weight_delta": 0.12},
+        },
+        "AI_DC_LIQUID_COOLING_SKIDS": {
+            "patterns": [r"\b(liquid\s*cooling\s*skids?|skid\s*assembly|direct-?to-?chip\s*cooling|vertiv\s*sfn)\b"],
+            "name": "AI Data-Center Liquid-Cooling Skid Assembly Supply Chain",
+            "category": "MARKET_MICROSTRUCTURE",
+            "desc": "Captures industrial thermal pivots (e.g. metal bellows -> liquid-cooling skids) strictly gated by P/E vs ROCE multiple expansion limits.",
+            "relevance": {"multibagger": 0.65, "positional_30d": 0.50, "sip_compounder": 0.25, "swing_3d": 0.10},
+            "modifier": {"metric": "datacenter_skid_scaleup_pe_gated", "weight_delta": 0.14},
+        },
+        "ILFS_ALM_SPV_CIRCULARITY": {
+            "patterns": [r"\b(alm\s*mismatch|asset-?liability\s*mismatch|commercial\s*paper\s*rollover|circular\s*spv|il&fs\s*contagion)\b"],
+            "name": "IL&FS Asset-Liability Mismatch & Circular SPV Contagion Guard",
+            "category": "ACCOUNTING_INFLECTION",
+            "desc": "Detects short-term commercial paper funding long-gestation infra/SPVs alongside parent interest/dividend recycling on negative consolidated FCF (exempting retail deposits & negative-NWC FMCG).",
+            "relevance": {"sip_compounder": 0.85, "value_buying": 0.80, "multibagger": 0.75, "turnaround": 0.55},
+            "modifier": {"metric": "alm_circular_spv_haircut", "weight_delta": -0.22},
+        },
+        "DEFENCE_PROTOTYPE_VS_PRODUCTION": {
+            "patterns": [r"\b(amca\s*prototype|5\s*prototypes?|prototype\s*bid|l1\s*prototype|legal\s*scrubbing|cbam\s*lag)\b"],
+            "name": "Defence R&D Prototype Gestation & Trade-Pact Ratification Lag Guard",
+            "category": "SECTOR_TAXONOMY",
+            "desc": "Separates multi-year prototype R&D orders and unratified trade agreements from funded commercial series manufacturing revenue and gazetted tariff schedules.",
+            "relevance": {"multibagger": 0.60, "positional_30d": 0.55, "swing_3d": 0.10, "value_buying": 0.50},
+            "modifier": {"metric": "prototype_backlog_gestation_discount", "weight_delta": -0.10},
+        },
     }
 
     def __init__(self, registry_file: Optional[str] = None):
@@ -366,6 +430,8 @@ class SelfLearningEngine:
         """Writes JSON registry atomically to disk."""
         self._ensure_store()
         data["last_updated_utc"] = datetime.now(timezone.utc).isoformat()
+        if isinstance(data.get("entities"), (list, dict)):
+            data["total_entities_count"] = len(data["entities"])
         temp_file = f"{self.registry_file}.tmp"
         try:
             with open(temp_file, "w", encoding="utf-8") as f:

@@ -59,7 +59,7 @@ export async function renderConvictionPanel(symbol, objective = "ALL", query = "
     const dataConfidence = data.data_confidence_score;
     const stale = data.stale || false;
     const activeObjective = (data.decision_manifest && data.decision_manifest.objective) ||
-      (data.executive_decision_card && data.executive_decision_card.fiduciary_guardrails && data.executive_decision_card.fiduciary_guardrails.objective) ||
+      (data.executive_decision_card && data.executive_decision_card.execution_guardrails && data.executive_decision_card.execution_guardrails.objective) ||
       (objective && objective !== "ALL" ? objective : "");
 
     // Determine Gauge & Verdict Color — matches backend ConvictionCall verdicts (§106)
@@ -121,6 +121,30 @@ export async function renderConvictionPanel(symbol, objective = "ALL", query = "
       </div>` : '';
 
     const execCard = data.executive_decision_card;
+    const rawGovStatus = (data.decision_manifest && data.decision_manifest.governance_status) ||
+      (execCard && execCard.governance_health_verdict) ||
+      (isVeto ? 'FAILED_VETO' : 'UNVERIFIED');
+    const govClass = rawGovStatus === 'VERIFIED'
+      ? 'text-green-400 font-semibold'
+      : (rawGovStatus === 'UNVERIFIED' ? 'text-yellow-400 font-semibold' : 'text-red-400 font-bold');
+    const cardHorizon = (execCard && (execCard.primary_horizon || execCard.risk_adjusted_time_horizon)) ||
+      data.catalyst_timing || '3-12 Months';
+    const cardDriver = execCard
+      ? ((Array.isArray(execCard.top_conviction_drivers) && execCard.top_conviction_drivers.length
+          ? execCard.top_conviction_drivers.join(' • ')
+          : execCard.primary_conviction_driver) || 'Multi-engine quantitative confluence')
+      : 'Multi-engine quantitative confluence';
+    const cardThreat = (execCard && execCard.primary_invalidation_threat) ||
+      data.invalidation_condition || 'None identified';
+    const cardGuardrails = (execCard && (execCard.execution_guardrails || execCard.fiduciary_guardrails)) || {};
+    const sizingHaircut = (data.decision_manifest && data.decision_manifest.sizing_haircut_pct !== undefined)
+      ? data.decision_manifest.sizing_haircut_pct : null;
+    const cardSizing = cardGuardrails.position_sizing_pct != null
+      ? `${cardGuardrails.position_sizing_pct}% Allocation (${confidence_tier})`
+      : (sizingHaircut != null && sizingHaircut > 0
+          ? `${sizingHaircut}% Sizing Haircut (${confidence_tier})`
+          : ((execCard && execCard.capital_allocation_guideline) || confidence_tier));
+
     const execCardHTML = execCard ? `
       <!-- Executive Decision Card (§106 Institutional Synthesis) -->
       <div class="p-3.5 bg-surface-low rounded-lg border border-gold/30 mb-4 shadow-sm">
@@ -130,22 +154,22 @@ export async function renderConvictionPanel(symbol, objective = "ALL", query = "
             <span>Executive Decision Card</span>
           </div>
           <div class="text-[11px] font-mono px-2 py-0.5 rounded bg-surface-high border border-surface-border text-gray-300">
-            Horizon: <span class="text-gold font-bold">${execCard.risk_adjusted_time_horizon || '3-12 Months'}</span>
+            Horizon: <span class="text-gold font-bold">${cardHorizon}</span>
           </div>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
           <div class="p-2 bg-surface-lowest/80 rounded border border-surface-border/40">
             <div class="text-[10px] text-green-400 font-bold uppercase tracking-wider mb-0.5">Primary Conviction Driver</div>
-            <div class="text-gray-200 leading-snug">${execCard.primary_conviction_driver || 'Multi-engine quantitative confluence'}</div>
+            <div class="text-gray-200 leading-snug">${cardDriver}</div>
           </div>
           <div class="p-2 bg-surface-lowest/80 rounded border border-surface-border/40">
             <div class="text-[10px] text-red-400 font-bold uppercase tracking-wider mb-0.5">Primary Invalidation Threat</div>
-            <div class="text-gray-200 leading-snug">${execCard.primary_invalidation_threat || 'None identified'}</div>
+            <div class="text-gray-200 leading-snug">${cardThreat}</div>
           </div>
         </div>
         <div class="mt-2 text-[11px] text-muted flex flex-wrap items-center justify-between gap-2">
-          <span>Sizing Guideline: <strong class="text-gray-200">${execCard.capital_allocation_guideline || 'Model-dependent'}</strong></span>
-          <span>Governance: <strong class="${isVeto ? 'text-red-400 font-bold' : 'text-green-400 font-semibold'}">${execCard.governance_health_verdict || 'VERIFIED'}</strong></span>
+          <span>Sizing Guideline: <strong class="text-gray-200">${cardSizing}</strong></span>
+          <span>Governance: <strong class="${govClass}">${rawGovStatus}</strong></span>
         </div>
       </div>` : '';
 
@@ -182,11 +206,25 @@ export async function renderConvictionPanel(symbol, objective = "ALL", query = "
                   { id: "POSITIONAL_30D", label: "POSITIONAL 30D — Stage 2 Breakout" },
                   { id: "SWING_POSITIONAL", label: "SWING/POS — General Momentum" },
                   { id: "EARLY_MICROCAP", label: "MICROCAP — Asymmetric Growth" },
+                  { id: "MICRO_MULTIBAGGER", label: "MICRO MULTIBAGGER — Convexity & ROCE" },
+                  { id: "PRE_FLY", label: "PRE-FLY — Base Coiling & Launchpad" },
+                  { id: "DEADLIEST_COMBO", label: "DEADLIEST COMBO — Dual Fundamental + Tech" },
                   { id: "MULTIBAGGER", label: "MULTIBAGGER — Incremental ROIC" },
                   { id: "PEER_COMPARE", label: "COMPARE — Relative Valuation" },
+                  { id: "SMART_SUPERSTAR_INVESTOR", label: "SUPERSTAR — Smart Money & Governance" },
+                  { id: "MACRO_GEOPOLITICAL", label: "GEO/MACRO — Tariffs, Crude & PLI" },
+                  { id: "NEWS_VOLUME_CATALYST", label: "NEWS/CATALYST — Volume Shock & Reg 30" },
+                  { id: "RE_RATING", label: "RE-RATING — Valuation Multiple Expansion" },
                   { id: "KEDIA_SMILE", label: "KEDIA SMILE — Promoter Alignment" },
                   { id: "KACHOLIA_SCALABILITY", label: "KACHOLIA — Capital Scalability" },
-                  { id: "AGRAWAL_INFLECTION", label: "AGRAWAL — Techno-Funda Inflection" }
+                  { id: "AGRAWAL_INFLECTION", label: "AGRAWAL — Techno-Funda Inflection" },
+                  { id: "RAAMDEO_QGLP", label: "RAAMDEO QGLP — Quality Growth Longevity" },
+                  { id: "LAMBA_BALANCE_SHEET", label: "LAMBA — Zero-Debt Cash Fortress" },
+                  { id: "SUSHIL_KEDIA_CYCLE", label: "SUSHIL KEDIA — Structural Elliott Cycle" },
+                  { id: "BHANSHALI_CASH", label: "BHANSHALI — Core Free Cash Runway" },
+                  { id: "KELA_MACRO", label: "KELA — Cyclical Theme & Tailwind" },
+                  { id: "PRASHANT_JAIN_CONTRARIAN", label: "PRASHANT JAIN — Deep Contrarian Value" },
+                  { id: "NAREN_CYCLE", label: "NAREN — Mean Reversion Allocation" }
                 ].map(o => `
                   <option value="${o.id}" ${objective === o.id ? "selected" : ""}>${o.label}</option>
                 `).join('')}

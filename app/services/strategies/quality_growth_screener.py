@@ -59,11 +59,20 @@ def run_quality_growth_screener(
     try:
         quote = get_quote(norm_symbol, as_of=as_of)
         if quote:
-            market_cap = quote.market_cap  # in Cr
-            pe_ratio = quote.pe_ratio
-            close_price = quote.price
-            high_52w = quote.fifty_two_week_high
-            is_sme = getattr(quote, "is_sme", False)
+            if isinstance(quote, dict):
+                raw_mcap = quote.get("market_cap_cr") or quote.get("market_cap")
+                pe_ratio = quote.get("pe_ratio")
+                close_price = quote.get("price")
+                high_52w = quote.get("fifty_two_week_high")
+                is_sme = bool(quote.get("is_sme", False))
+            else:
+                raw_mcap = getattr(quote, "market_cap_cr", None) or getattr(quote, "market_cap", None)
+                pe_ratio = getattr(quote, "pe_ratio", None)
+                close_price = getattr(quote, "price", None)
+                high_52w = getattr(quote, "fifty_two_week_high", None)
+                is_sme = bool(getattr(quote, "is_sme", False))
+            if raw_mcap is not None:
+                market_cap = float(raw_mcap) / 1e7 if float(raw_mcap) > 5_000_000.0 else float(raw_mcap)
             
         hist = get_history(norm_symbol, period="1y", as_of=as_of)
         if hist is not None and not hist.empty:

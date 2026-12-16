@@ -13,7 +13,7 @@
 - **Repo**: `Equity_Lab` (rebranded baseline, version 0.0.0)
 - **Stack**: Python 3.14 / FastAPI / SQLite / Pydantic V2
 - **Backend**: `app/` — services, models, API routes, tests
-- **Knowledge Corpus**: `CONSOLIDATED_9_FILE_SYSTEM/` — 9 markdown files (~1.4 MB) encoding domain skills, analytical frameworks, and market knowledge
+- **Knowledge Corpus**: `CONSOLIDATED_12_FILE_SYSTEM/` — 12 markdown files (~1.4 MB) encoding domain skills, analytical frameworks, and market knowledge
 - **Strategy Registry**: 18 modules (A1–A3, B4–B8, C9–C14, D15–D18) + 5 research engines (E1–E5)
 - **Key Services**: `market_data.py`, `research_data.py`, `arbiter.py`, `data_synthesizer.py`, `orchestrator.py`, `probability.py`, `llm.py`, `prediction_ledger.py`, `score_calibration.py`, `lifecycle_engine.py`
 
@@ -23,7 +23,7 @@
 
 | # | Layer | Current Score | Key Gap |
 |---|-------|:---:|---------|
-| 1 | World & Market Knowledge | **70** | Rich in 9-file corpus but not queryable by code; no regime model connected to live VIX/macro |
+| 1 | World & Market Knowledge | **70** | Rich in 12-file corpus but not queryable by code; no regime model connected to live VIX/macro |
 | 2 | Research & Evidence Engine | **55** | Schema is excellent (point-in-time, sourced); database is empty — zero real financial observations ingested |
 | 3 | Data Intelligence Layer | **45** | Provider fallback chain exists; P0 mock-default fixed; but no real ingestion pipeline populates the cache or DB |
 | 4 | Fundamental Analysis Engine | **40** | Growth Inflection (E1), Turnaround (E2), Growth Gap (E3) exist but consume mock/synthetic data, not real financials from ResearchDataStore |
@@ -49,7 +49,7 @@
 
 #### Layer 1: World & Market Knowledge Model → 100/100
 
-**Current**: 9-file knowledge corpus is static markdown. `get_market_regime()` in `market_data.py` returns VIX-based regime but isn't connected to strategy execution.
+**Current**: 12-file knowledge corpus is static markdown. `get_market_regime()` in `market_data.py` returns VIX-based regime but isn't connected to strategy execution.
 
 **Upgrade tasks**:
 1. **Connect regime to arbiter**: `Arbiter._collect_engine_outputs()` must pass current regime (`CALM`/`ELEVATED`/`VOLATILE`/`CRISIS`) to each strategy. Strategies should adapt thresholds by regime.
@@ -195,7 +195,7 @@
 2. **Structured reasoning protocol**: LLM prompt must enforce: (a) Cite specific numbers from the provided data, (b) Identify what is known vs uncertain, (c) Flag any claim that cannot be verified from the data, (d) Never generate fake financial numbers.
 3. **Challenge mode**: After initial analysis, send a second prompt: "Now argue against your own conclusion. What evidence contradicts it? What assumptions could be wrong?" Combine both into the final response.
 4. **LLM as synthesis layer, not intelligence layer**: The LLM should NEVER be the primary source of financial data. Its role is: (a) Synthesize existing engine outputs into readable narrative, (b) Compare contradictory evidence, (c) Explain complex relationships. The deterministic engines remain the source of truth.
-5. **RAG from knowledge corpus**: Index the 9-file knowledge base. When the LLM needs domain knowledge (e.g., "what is SEPA methodology?"), retrieve the relevant section from the corpus rather than relying on the LLM's training data.
+5. **RAG from knowledge corpus**: Index the 12-file knowledge base. When the LLM needs domain knowledge (e.g., "what is SEPA methodology?"), retrieve the relevant section from the corpus rather than relying on the LLM's training data.
 
 **Definition of 100/100**: LLM never invents data. Every LLM response is grounded in real engine outputs and database records. The AI investigates and challenges rather than generates opinions.
 

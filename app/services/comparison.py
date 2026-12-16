@@ -15,6 +15,13 @@ from app.services.market_data import normalize_symbol, get_history, get_quote, c
 logger = logging.getLogger(__name__)
 
 
+def _qget(q, key: str, default=None):
+    """Safely extract quote attribute from either dict or Pydantic/model instance."""
+    if isinstance(q, dict):
+        return q.get(key, default)
+    return getattr(q, key, default)
+
+
 def compare_stocks(req: ComparisonRequest) -> ComparisonResponse:
     """Compares 2 to 5 stocks against each other and a benchmark index."""
     # Deduplicate & validate symbol count
@@ -60,16 +67,22 @@ def compare_stocks(req: ComparisonRequest) -> ComparisonResponse:
         try:
             # 1. Quote fundamentals
             quote = get_quote(sym, as_of=as_of)
-            sym_metrics["price"] = quote.price
-            sym_metrics["change_percent"] = quote.change_percent
-            sym_metrics["pe_ratio"] = quote.pe_ratio
-            sym_metrics["market_cap_inr"] = quote.market_cap
-            sym_metrics["fifty_two_week_high"] = quote.fifty_two_week_high
-            sym_metrics["fifty_two_week_low"] = quote.fifty_two_week_low
+            q_price = _qget(quote, "price")
+            q_hi = _qget(quote, "fifty_two_week_high")
+            q_lo = _qget(quote, "fifty_two_week_low")
+            q_mcap = _qget(quote, "market_cap")
+            if q_mcap is None and _qget(quote, "market_cap_cr") is not None:
+                q_mcap = float(_qget(quote, "market_cap_cr")) * 10_000_000.0
+            sym_metrics["price"] = q_price
+            sym_metrics["change_percent"] = _qget(quote, "change_percent")
+            sym_metrics["pe_ratio"] = _qget(quote, "pe_ratio")
+            sym_metrics["market_cap_inr"] = q_mcap
+            sym_metrics["fifty_two_week_high"] = q_hi
+            sym_metrics["fifty_two_week_low"] = q_lo
             
             # Distance from 52W High (%)
-            if quote.fifty_two_week_high and quote.price:
-                dist_high = round(((quote.price - quote.fifty_two_week_high) / quote.fifty_two_week_high) * 100, 2)
+            if q_hi and q_price:
+                dist_high = round(((q_price - q_hi) / q_hi) * 100, 2)
                 sym_metrics["distance_from_52w_high_pct"] = dist_high
             else:
                 sym_metrics["distance_from_52w_high_pct"] = None
@@ -103,6 +116,7 @@ def compare_stocks(req: ComparisonRequest) -> ComparisonResponse:
             cummax = closes.cummax()
             drawdown = (closes - cummax) / cummax
             max_dd = round(float(drawdown.min() * 100), 2)
+            sym_metrics["max_drawdown_pct"] = max_dd
             # Beta calculation vs benchmark
             beta = None
             try:
@@ -126,11 +140,12 @@ def compare_stocks(req: ComparisonRequest) -> ComparisonResponse:
                 logger.warning("ADTV calculation failed for %s: %s", sym, e)
             sym_metrics["adtv_30d_cr"] = adtv_30d_cr
 
-            # 3. Fundamental Quality & DuPont Metrics
+            # 3. Fundamental Quality & DuPont Metrics (live Screener TTM refresh prevents stale peer multiples)
             roce = None
             roe = None
             debt_to_equity = None
             cfo_last_year = None
+            screener_pe = None
             try:
                 from app.services.data_ingestion.screener_connector import ScreenerCloudConnector
                 fund = ScreenerCloudConnector.get_company_fundamentals(sym)
@@ -139,8 +154,11 @@ def compare_stocks(req: ComparisonRequest) -> ComparisonResponse:
                     roe = fund.get("roe_latest")
                     debt_to_equity = fund.get("debt_to_equity")
                     cfo_last_year = fund.get("cfo_last_year")
+                    screener_pe = fund.get("pe_ratio") or fund.get("pe")
             except Exception as e:
                 logger.warning("Fundamental extraction failed for %s: %s", sym, e)
+            if screener_pe is not None and (sym_metrics.get("pe_ratio") is None or abs(float(sym_metrics["pe_ratio"]) - float(screener_pe)) / max(1.0, float(screener_pe)) > 0.15):
+                sym_metrics["pe_ratio"] = float(screener_pe)
             sym_metrics["roce_latest"] = roce
             sym_metrics["roe_latest"] = roe
             sym_metrics["debt_to_equity"] = debt_to_equity
@@ -178,7 +196,7 @@ def compare_stocks(req: ComparisonRequest) -> ComparisonResponse:
                     "cfo_last_year_cr": cfo_last_year,
                 },
                 "vector_3_valuation_implied_growth": {
-                    "pe_ratio": quote.pe_ratio,
+                    "pe_ratio": _qget(quote, "pe_ratio"),
                     "reverse_dcf_implied_growth_pct": implied_growth_pct,
                     "reverse_dcf_market_expectations": dcf_verdict,
                     "distance_from_52w_high_pct": sym_metrics.get("distance_from_52w_high_pct"),
@@ -259,7 +277,7 @@ def compare_stocks(req: ComparisonRequest) -> ComparisonResponse:
 
     # Intent-Conditioned Ranking Evaluation
     intent_ranking = None
-    target_intent = (req.intent or "").upper().strip() if req.intent else None
+    target_intent = (req.intent or "GENERAL").upper().strip()
     if target_intent:
         ranked_items = []
         for sym in unique_symbols:

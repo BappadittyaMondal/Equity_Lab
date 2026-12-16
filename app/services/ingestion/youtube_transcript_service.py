@@ -119,7 +119,9 @@ class YouTubeTranscriptService:
         cls,
         video_id: str,
         languages: Optional[List[str]] = None,
-        use_cache: bool = True
+        use_cache: bool = True,
+        title: Optional[str] = None,
+        channel_name: Optional[str] = None,
     ) -> Dict[str, Any]:
         """Fetches complete video transcript with multilingual fallbacks and caching."""
         if not video_id:
@@ -137,6 +139,15 @@ class YouTubeTranscriptService:
             cached = cls.get_cached_transcript(video_id)
             if cached and cached.get("status") == "SUCCESS":
                 cached["source"] = "DISK_CACHE"
+                updated = False
+                if title and not cached.get("title"):
+                    cached["title"] = title
+                    updated = True
+                if channel_name and not cached.get("channel"):
+                    cached["channel"] = channel_name
+                    updated = True
+                if updated:
+                    cls.save_cached_transcript(video_id, cached)
                 return cached
 
         target_languages = languages or cls.DEFAULT_LANGUAGES
@@ -174,6 +185,8 @@ class YouTubeTranscriptService:
 
             result = {
                 "video_id": video_id,
+                "title": title,
+                "channel": channel_name,
                 "status": "SUCCESS",
                 "source": "NETWORK_FETCH",
                 "language": getattr(fetched, "language_code", "unknown"),

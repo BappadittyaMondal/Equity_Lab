@@ -2024,3 +2024,236 @@ Audited across 5 systemic layers: (1) Superstar Equity Mindsets, (2) Algorithmic
 2. **Geopolitical & Strategic Spectrum (Reality: 78% | Sensational Framing: 22%):**
    - *Authentic Threat Vectors:* Instability in Bangladesh, ISI revivals, cyber-espionage targeting armed forces, and Western multilateral leverage are concrete national security challenges handled under the Doval Doctrine.
    - *Analytical Filter:* Filter out partisan hyperbole. True civilizational strength lies in self-reliant industrial manufacturing (Atmanirbhar Bharat), foreign exchange resilience, and robust indigenous intelligence apparatuses.
+
+
+---
+
+## SECTION 27: 9-VIDEO MULTI-OPTICS DNA AUDIT — VALUATION (`PEGY`/`P/EV`), ASIAN CONVERGENCE, `CNY/INR` EXPORT EDGE & BREADTH DIVERGENCE (2026-12-03 BATCH)
+
+> **Deep-Transcript Forensic Audit of 9 Curated Masterclasses**  
+> **Source Material:** High-resolution transcript extraction and DNA/RNA dissection covering `zOKjei_tHl4`, `ESmCVDkI77g`, `8bihZvuT7lk`, `IEOnMqNAlEw`, `pOg9gZN3W0o`, `aG5tsTLzTRM`, `Ef74sBVDnQA`, `TVt6azBIn38`, and `hz4M3Gzbm80`.  
+> **Execution Constraint:** Zero production codebase modifications; strictly append-only knowledge repository synthesis + archived Pending Upgrade blueprint.
+
+---
+
+### 27.1 Exhaustive 9-Video Inventory & Verifiable Mechanics
+
+| # | Video ID | Speaker & Channel | Core Domain | Exact Verifiable DNA / RNA Mechanics & Principles |
+|:---:|:---|:---|:---:|:---|
+| **1** | `zOKjei_tHl4` | Bald Investor | Cash-Adjusted Valuation (`PEGY`) | Peter Lynch's **PEGY Ratio** = $P/E \div (\text{EPS Growth \%} + \text{Dividend Yield \%})$. Improves upon static P/E and growth-only PEG by rewarding cash dividends paid today while compounding; threshold $\text{PEGY} < 1.0$. Fails on cyclicals and high-RoIC reinvestors retaining 100% earnings. |
+| **2** | `ESmCVDkI77g` | Jeffrey Sachs (*Salma*) | Development Economics & Conditional Convergence | Revisits 1997 ADB *Emerging Asia* (1995-2025): Asia rose exactly +20 percentage points (30% -> 50% global PPP output). **India landed on the convergence line**; Singapore (\$150k PPP vs US \$90k) and China (>7% per capita CAGR) broke above it due to **OECD PISA educational mastery** (#1 Singapore, #2 China urban clusters, #3-#6 East Asia) and technocratic execution. |
+| **3** | `8bihZvuT7lk` | Prof. VKJ (*MBAyogaGuru*) | Cognitive Problem-Solving OS | Matchstick puzzle (`3 + 2 = 17` solved in 1 move as `9 + 2 = 11`): (1) Clear cluttered working-memory RAM before tackling hard problems; (2) Maintain emotional equanimity detached from ego/shame; (3) Never break invariant rules (`!=`), instead rotate frame of reference within valid boundaries. |
+| **4** | `IEOnMqNAlEw` | Krishan Sharma | Indian Nominal GDP & `CNY/INR` Export Inflection | Explains multi-year Nifty stagnation (~2% 1Y Nifty 500, -0.5% Nifty 50) as **Nominal GDP compression** (8.6% in Q1 FY26) starving corporate top-lines rather than FII exits alone. Rebound signal: Nominal GDP recovering toward **12-12.5%**, IIP +13.2% (Mfg +14.3%), IT Hardware exports +77%, Battery/ACC +45%, Electronics +38.8%, and **INR depreciating 10-11% vs Chinese Yuan (`CNY/INR` moving from ~11.9 to ~14.0)** unlocking China+1 competitiveness. |
+| **5** | `pOg9gZN3W0o` | Atul Suri (*Marathon Trends*) | NSE 32-Year Power Law & Trend Execution | Replicates Bessembinder on 32 years of NSE Bhavcopy (1994-2026): out of 3,214 listed stocks (~400-500 delisted), **44% lost money** vs listing price and **just 39 stocks (~1.2%) generated half of all Indian wealth** (e.g., Adani Ent ~4,800x despite 4 crashes of -91%, -82%, -79%, -75%). Rules: Cut losers (no universal magic % stop), ride winners, buy strength/sell weakness, keep portfolio on 1 page, size big on conviction. |
+| **6** | `aG5tsTLzTRM` | Jim Rohn 1981 (*Hindi Dub*) | Wealth Psychology & Action Discipline | **Law of Personal Value:** Income reverts to internal capability. **Hidden Cost of Distraction:** \$450 TV costs \$12,000+/yr in lost skill compounding. **Law of Use:** Unused talents migrate to disciplined stewards. Beware "lukewarm" indecision; convert learning immediately into daily execution. |
+| **7** | `Ef74sBVDnQA` | Nishant (*Arguably, The Reading Quest*) | Civilizational & Intellectual Faultlines | Exposes modern **False Dichotomies** and anchors 5 non-dogmatic texts: Rajiv Bhargava (*Secularism and Its Critics*), A.C. Grayling (*Towards the Light*), Stevenson & Habermas (*10 Theories of Human Nature*), Thomas Trautmann (*The Aryan Debate* - 18 scholars, open-ended), and Dipankar Gupta (*The Caged Phoenix: Can India Fly?* - GDP vs human development gap). |
+| **8** | `TVt6azBIn38` | *PaisaSmart* | ₹43L Cr Financialization of Savings Theme | Structural savings migration: Demat accounts 6x (3.5-3.6 Cr -> 21 Cr), MF AUM ₹23-24L Cr -> ₹82L Cr, ₹43L Cr annual savings moving into paper assets. Covers Brokers (**Groww**: 23% share, ₹1.4L Cr M.Cap, 52x P/E, 66% 3Y PAT; **Motilal Oswal**; **Angel One**), Wealth Managers (**360 ONE**, **Nuvama** - stickiest AUM fees), and Life Insurers (avoid P/E; use **Adjusted Book Value / EV**; **LIC** least hit by IRDAI commission curbs). |
+| **9** | `hz4M3Gzbm80` | *Financially Free* (Shubham) | Index-vs-Smallcap Divergence & Sin-Tax Forensics | Decodes Nifty +15% (`22,500 -> 25,800` on ₹1,17,000 Cr Nov FII inflows) vs bleeding small-cap/SME portfolios: global "Anti-AI" risk-off rotation away from US/Korean semis (AMD/Intel/Samsung) into defensive Large-Cap Banks & FMCG. Case Study (**ITC**): ₹500 -> ₹250 (~4.7-5% dividend floor, reclaiming 200-DMA); exposes **GST 28%->40% slab distortion** (optically inflating sales while crushing OPM from ~39-50% to ~23-28% during lagged MRP pass-through, alongside BAT ~17% stake overhang & smuggled cigarettes). |
+
+---
+
+### 27.2 Cross-Video Synthesis: Between-the-Lines & Multi-Optics Reality Audit
+
+1. **Macro-Micro Divergence Rule:** Never equate headline Nifty 50 rallies driven by ₹1L+ Cr FII blue-chip inflows with small-cap/SME risk appetite. When `Nifty 50` gains >10% while `Smallcap 250` lags deeply negative, institutions are hiding in high-dividend defensives (`INFY`, `ITC`, `ICICIBANK`) — small-cap breakouts suffer elevated trap rates.
+2. **Currency Pair Blind Spot (`CNY/INR` vs `USD/INR`):** Tracking `USD/INR` alone misses export-competitiveness inflections. A depreciation of INR specifically against `CNY` (11.9 -> 14.0) expands Indian PLI electronics, auto, and industrial hardware margins against Chinese rivals.
+3. **Accounting Distortion & Valuation Parity:** Standard trailing `P/E` systematically misprices Life Insurers (must use `P/EV` / `VNB` / `ABV`), while abrupt indirect-tax slab shifts (e.g., GST 28% -> 40% on tobacco/alcobev) distort gross sales and temporarily depress operating margins during staggered price pass-throughs.
+4. **Commercial Funnel Separation:** Videos `zOKjei_tHl4` (calculator funnel), `TVt6azBIn38` (model portfolio/SIP pitch), and `hz4M3Gzbm80` (Sunday webinar pitch) package legitimate analytical concepts inside commercial funnels — always extract the underlying mathematical logic while discarding promotional urgency.
+
+---
+
+### 27.3 Plain-English Summary for Everyday Investors
+
+1. **Why can Nifty hit record highs while your small-cap portfolio stays red?**  
+   Big foreign funds buy giant safe stocks (banks, ITC, large IT) during uncertain global times while pulling cash out of risky small/SME shares.
+2. **Why is China's currency (`CNY/INR`) a secret signal for Indian factories?**  
+   If India's rupee weakens slightly against China's yuan (e.g. moving from ₹12 to ₹14 per yuan), Indian-made electronics and parts suddenly become cheaper for global buyers than Chinese goods.
+3. **Why did ITC's margins look broken after tax changes?**  
+   When the government raises GST slabs sharply, extra tax swells the company's reported sales bill (straight to govt coffers) while profit margins dip for 1–2 quarters until retail prices are raised in small steps to catch up.
+4. **Why do only ~39 Indian stocks create half the market's wealth over 32 years?**  
+   Nearly half of all listed stocks eventually lose money compared to their IPO price. Real wealth comes from cutting weak stocks ruthlessly and letting true winners run without selling just because a stock doubled.
+
+
+---
+
+## SECTION 28: INDO-GULF CAPITAL CORRIDOR, PSU MONETIZATION MATH & EPISTEMIC YOUTUBE FORENSICS (`Coffee With Sumeet Jain` — 2026-12-07 BATCH)
+
+> **Deep-Transcript Forensic Audit & Cross-Episode Pattern Mapping**  
+> **Primary Video:** `3xqAzEFQKbU` (*"72 HOURS में EMERGENCY Declared: Gulf Sheikhs Buying Indian BANKS, Govt Selling Delhi's Prime Land"* | `CWSJ-3941`, `908s`, Hindi ASR `366` segments)  
+> **Sibling Channel Context Audited (`UCcnwa6E4BwDJKeATB6tqmsQ`):** `9I14qVmLg7k` (*CWSJ-3936 RBI Emergency Brake NRI Rupee 93*, `928.86s`), `8yIqsm_geVU` (*CWSJ-3935 RBI Opens Bad Bank*, `942.61s`), plus 15-video Dec 4–7, 2026 channel RSS feed (`uJ6PnoNzt0s`, `ab0xjtedBYQ`, `brvlUIS8HVw`, `rChO_crSFN4`, `Fc9nmZs-_ro`, `eODFa0OPNTw`).  
+> **Execution Constraint:** Zero codebase modifications (`app/`, `scripts/`, `frontend_deploy/` untouched); strictly append-only knowledge repository synthesis.
+
+---
+
+### 28.1 Episode Inventory & Structural Channel DNA (`Coffee With Sumeet Jain`)
+
+| Video ID | Episode | Core Claim Structure | Empirical Fact Core | Distortion / Ideological / Speculative Overlay |
+|:---|:---|:---|:---|:---|
+| `3xqAzEFQKbU` | `CWSJ-3941` (Banking & Delhi Land) | Links Gulf sovereign bank investments (`IDFCFIRSTB`, `RBLBANK`, `AEGISLOG`) with `NLMC` Delhi `MTNL` land sales + Hormuz crisis + underwater Mumbai–Dubai rail | `IDFCFIRSTB` ₹7,500 Cr issue (ADIA ₹3,160 Cr, pro-forma CAR `16.68%`); `ENBD` `60–74%` stake in `RBLBANK` (`26%` voting cap, branch merger deferred to Apr 1, 2027); `AEGISLOG` `$1.5B` EV / `$809M` (`~₹7,100 Cr`) 89.8% Tristar buy; `NLMC` `₹1,162 Cr` sale of 3 `MTNL` Delhi parcels vs `₹9,890.35 Cr` PSU bank NPAs & `₹36,000–38,000+ Cr` debt | Mislabels growth equity raise as `"bank rescue"`; inflates `₹1,162 Cr` land sale into `"₹33,000 Cr properties being sold"`; claims BOTH loan yields falling AND FD rates rising help banks (ignores NIM compression); claims **underwater railway lines are currently being laid in the Arabian Sea** (conceptual only, `0` EPC contracts); ASR garbles `Aegis` -> `"Agility"`; overt communal aside (`[12:55]`) |
+| `9I14qVmLg7k` | `CWSJ-3936` (RBI NRI & Rupee) | RBI `+50 bps` tightening + NRI/FPI bond easing framed as "panic & slide arrest" | RBI MPC tightened Repo (`6.00%`), rupee crossed `₹92–94` volatility band, NRI/FPI G-Sec/Corp bond channels eased | Retracts own prior week's opposite forecast while framing policy liberalization strictly as crisis defense; heavy pro-regime vs bureaucracy framing |
+| `8yIqsm_geVU` | `CWSJ-3935` (Bad Bank / NARCL) | "Bad Bank checkbook" psychological humiliation mechanism for wilful defaulters | NARCL institutional NPA resolution framework operationalized gradually over ~4 years | Hyperbolic "bad bank checkbook" narrative paired with partisan judiciary/babu attacks and explicit communal stereotyping (`"मैं मुसलमानों की बात नहीं कर रहा..."`) |
+
+---
+
+### 28.2 Extracted Quantitative & Geopolitical DNA Principles (Distilled Reality Only)
+
+1. **Foreign Sovereign Bank Equity vs Voting Control Asymmetry (`Banking Regulation Act §12(2)`):**
+   - When Gulf SWFs/banks (`ADIA` in `IDFCFIRSTB`, `Emirates NBD` in `RBLBANK`) inject multi-billion-dollar Tier-1 equity into Indian private banks, statutory **voting rights remain capped at `26%`** under **Section 12(2) of the Banking Regulation Act, 1949** even where economic ownership reaches `60–74%` (`ENBD–RBL` subsidiary route).
+   - **Valuation Trap:** Preferential equity/warrant dilution bolsters CAR (`IDFCFIRSTB` -> `16.68%`) rather than signaling insolvency, yet depresses near-term ROE (`IDFCFIRSTB ~3.83%`, `RBLBANK ~5.1–5.5%`). When market euphoria bids `RBLBANK` to `52–55x` trailing P/E on M&A news, upside vs execution risk skews asymmetrically thin.
+2. **PSU Asset-Monetization Recovery Ratio (`NLMC` Reality Check):**
+   - Compute **Recovery Coverage** before crediting PSU bank balance sheets or indebted PSUs:
+     $$\text{Bank NPA Coverage} = \frac{\text{Monetization Proceeds}}{\text{PSU Bank Defaulted Principal + Interest}}, \quad \text{Total Debt Coverage} = \frac{\text{Proceeds}}{\text{Total Debt}}$$
+   - Applied to `MTNL` (Dec 2026): `₹1,162 Cr / ₹9,890.35 Cr ≈ 11.7%` of PSU bank NPAs and `₹1,162 Cr / ₹36,000+ Cr ≈ 3.1%` of total debt across **7 lenders (`SBI`, `PNB`, `Union Bank`, `BoI`, `UCO`, `PSB`, `IOB`)** — accounts already provisioned as NPAs in 2024–2025, making recoveries minor one-time write-backs rather than multi-year earnings catalysts.
+3. **Chokepoint Acquisition Asymmetry (`Hormuz` Corridor vs `Aegis Logistics`):**
+   - Acquiring physical logistics/fuel transport assets *inside* a contested chokepoint (`AEGISLOG` paying `$809M` / `~₹7,100 Cr` cash for `89.8%` of Dubai's `Tristar Transport`, closing Q4 FY27) increases direct revenue/working-capital exposure to Persian Gulf maritime mine/insurance disruption — it does **not** "bulletproof" cash flows from Hormuz missiles unless diversified across non-Hormuz port terminals and Fujairah bypasses.
+4. **Tier-2 Infotainment Epistemic Hygiene (`Fact-vs-Confabulation Separation`):**
+   - Extract verifiable, dated corporate actions & macro policies **only after** stripping: (a) ideological/communal rhetoric (zero predictive alpha), (b) ASR brand corruptions (`Aegis` -> `"Agility"` in Hindi captions), (c) arithmetic conflation (`MTNL` total debt mistaken for property sale proceeds), and (d) uncontracted conceptual megaprojects (`Mumbai–Dubai` subsea rail `0` EPC contracts vs active maritime `IMEC` shipping).
+
+---
+
+### 28.3 Plain-English Summary for Everyday Investors
+
+1. **Did Gulf Sheikhs "rescue" IDFC First Bank from failing?**  
+   **No.** Raising `₹7,500 Cr` (`ADIA ₹3,160 Cr`, plus `CPPIB`, `LIC`, `Warburg`, `SBI Pension`) is growth capital at `~1.61%` GNPA to fund lending expansion (`16.68%` CAR). It strengthens safety, while diluting shares in the short term (`ROE ~3.83%`).
+2. **Does selling ₹1,162 Cr of MTNL land in Delhi fix PSU bank bad loans?**  
+   **Only slightly.** `₹1,162 Cr` repays barely **~11.7%** of MTNL's `₹9,890 Cr` PSU bank defaults (`~3%` of `₹36,000+ Cr` total debt), split across 7 big banks that already provisioned the losses in 2024–2025.
+3. **Should investors buy railway stocks for an "underwater Mumbai–Dubai train"?**  
+   **No.** An underwater Arabian Sea rail tunnel is still a speculative blueprint with zero active construction contracts. Real Indo-Gulf capital flows run through **shipping ports (`Aegis/Tristar`), pipelines, and RBI-regulated bank equity (`26%` voting cap)** — never buy stocks on sensational megaproject claims without signed EPC order books.
+
+---
+
+## SECTION 29: Batch 6 Video Forensics — AI Data-Center Skids, Monthly Dispatch Leading Indicators, SEBI Dec 2026 CAS Microstructure, Soft-Power Events, NRI GCC Cannibalization & Political Noise Filtering
+
+> **Ingested Date:** 2026-12-07 | **Live Verification Date:** 2026-12-07 (Screener.in, Trendlyne, PIB/Ministry of Culture, SEBI rules)  
+> **Scope:** Cross-channel DNA audit across 6 videos (`-Nhi05U1F14`, `1hW-p-hposM`, `Uhu9bLfI5zo`, `k_cCvDGBvAI`, `tLB_ifNM7aM`, `K3Ni8n0xACg`) — separating verifiable equity mechanics and market microstructure from narrative spin, internal speaker contradictions, rear-view mirror bias, and political/cultural noise.
+
+### 29.1 Channel DNA & Content Archetype Matrix
+
+| Video ID | Channel / Format | Primary Narrative / Hook | Empirical Signal Extracted | Embedded Bias / Manipulation Vector |
+| :--- | :--- | :--- | :--- | :--- |
+| `-Nhi05U1F14` | *Financially Free™* (71s Short) | *"Why Aeroflex Industries Is Suddenly Talking About 50% Growth"* | Pivot from metal bellows to Vertiv liquid-cooling skids (`FY26 ~15 Cr` -> `80/200/300/400 Cr` scale-up; growth inflection `15–20%` -> `30–50%`); verified Dec 2026 SFN skid capacity `15,000 units/annum`. | **Zero valuation caution:** omits `~72.3–74.8x` TTM P/E multiple risk (`CMP ~₹489–₹505`, `52W ₹613.70 / ₹158.00`) when projecting 30–50% growth extrapolation. |
+| `1hW-p-hposM` | *Financially Free™* (98s Short) | *"Simple Data Trick Found a 7x Auto Stock Before Everyone Else"* | Monthly OEM dispatch / market-share tracking precedes quarterly PAT: `TVS Motor` market share `13% -> 18%`, PAT `₹600 -> ₹2,700 Cr`, stock `₹500 -> ₹3,500`, `Hero` share down to `28%`. | **Rear-view survivorship bias + monetization funnel:** cherry-picks a realized 7x winner to drive Sunday webinar & Telegram (`financially_free_in`) conversion without current P/E vs ROCE comparison (`TVSMOTOR` `~53.5–53.9x` P/E vs `HEROMOTOCO` `~18.1–19.3x` P/E). |
+| `Uhu9bLfI5zo` | *Stock Market का Commando / SMKC* (785s) | *"Market To Close at 4:00 PM? SEBI New CAS Rules Explained"* | Accurate Dec 7, 2026 SEBI Closing Auction Session (`CAS`) breakdown: `~216` F&O cash stocks (out of `~2,700`; `~2,484` non-F&O) restored `3:15 -> 3:30 PM`; `10-min CAS` `3:30–3:40 PM`; stock & non-expiring index F&O extended `3:40 -> 3:45 PM`; expiring index F&O ends `3:30 PM` with `3:00–3:30 PM` 30-min VWAP; post-close stays `3:50–4:00 PM`. | **Benign clickbait packaging + ASR trap:** headline teases `"4:00 PM"` close before body debunks it (`~45%` hook padding); Hindi ASR renders `"CAS"` as `"कैश" / "cash"`, requiring phonetic normalization before rule extraction. Includes SEBI non-registered educational disclaimer. |
+| `k_cCvDGBvAI` | *Narendra Modi* (7,760s LIVE) | *The India Biennale '26 launch at Purana Qila* | Verified event scope (`4 Dec 2026 – 21 Mar 2027`, `108` days across `22` Delhi heritage venues, theme `"Tat Tvam Asi"`, PPP model with `5` private pavilions, `135,000` soft-launch tickets); *"Orange Economy"*, cultural/heritage tourism, sustainable architecture, and Indian gaming/storytelling startups named as policy themes. | **State/cultural showcase (~0% direct equity alpha):** ceremony/optics consume bulk of runtime (PM remarks only `[01:44:00–02:08:50]`). Policy mentions carry zero listed-company revenue/order-book catalyst. |
+| `tLB_ifNM7aM` | *Coffee With Sumeet Jain* (1,014s) | *"IBM Ends US Visa Sponsorship, 25,000 NRI वापस लौट रहे Bharat"* | Verified US/India H-1B trigger: IBM Consulting ended US H-1B/PERM sponsorship (`Dec 31, 2026` deadline; `1,125` of `1,278` non-US openings in India vs `89` US) amid Oct 2026 US PERM/H-1B `$100k` fee friction. | **Internal math contradiction + missing risk:** speaker claims `"80% pay cut to ₹1L/mo"` (`09:05–09:40`) AND `"paid in USD in India / ₹1 Cr starting GCC package"` (`12:15–13:15`) inside the same video; unverified `"1 lakh + 25,000"` return claim; omits **Captive GCC cannibalization** of third-party IT vendors (`TCS/INFY/WIPRO/HCLTECH`). |
+| `K3Ni8n0xACg` | *The Alternate Media* (2,326s) | *"Delimitation के बाद FCRA! चर्च-मोदी में DEAL!"* | FCRA Amendment Bill 2026 referred to 31-member JPC (chaired by Sanjay Jaiswal); Constitution (132nd Amendment) & Delimitation (Second) Bill 2026 coalition math (`2/3` majority + state ratification; rules on FCRA reductions cited `5.2L -> ~28,400 cancelled -> ~14,400–16,000 left`). | **100% partisan/communal commentary + UPI solicitation:** zero listed-stock fundamentals; must be quarantined from equity scoring signals. |
+
+### 29.2 Verified Live Financial & Structural Takeaways (As of 2026-12-07)
+
+1. **AI Data-Center Liquid Cooling & Extrapolation Guardrail (`AEROFLEX`):**  
+   - Verified Dec 2026 fundamentals (`Screener.in / Trendlyne`): CMP `~₹489–₹505`, MCap `~₹6,468–₹6,689 Cr`, P/E TTM `~72.3–74.8x`, ROCE `~18.9%`, 52W `₹613.70 / ₹158.00`, RSI `~48.2` (neutral), Q2 FY27 Rev `+87.0% YoY` (`~₹207.36 Cr`), PAT `+156.9–157% YoY` (`₹36.56 Cr`), FY26 CFO `₹65.84 Cr`; Vertiv liquid-cooling SFN skid capacity scaled to `15,000 units/annum`.  
+   - **Rule:** High-growth supply-chain pivots (steel bellows -> liquid cooling skids) belong in the AI Data-Center Thermal Supply-Chain Graph (`THERMAX`, `SCHNEIDER`, `SHILCHAR`, `APARINDS`, `POLYCAB`, `AEROFLEX`), **strictly gated by PEG / P/E-vs-ROCE sanity** so `70x+` multiples are never recommended blindly.
+
+2. **Monthly OEM Dispatch & Market-Share Delta as a Leading Indicator (`TVSMOTOR` vs `HEROMOTOCO`):**  
+   - Monthly Vahan / OEM dispatch volume shares lead quarterly P&L inflections by 1–2 quarters. However, once multi-year re-rating completes, valuation divergence dominates forward risk-reward:  
+     - `TVSMOTOR`: CMP `~₹4,338–₹4,365`, 52W `₹4,636 / ₹3,228`, RSI(14) `~48.1`, P/E TTM `~53.5–53.9x`, ROCE `~17.4%` (`ROE ~33.6%`), Qtr YoY Rev `+38.6%`, PAT `+50.2%`.  
+     - `HEROMOTOCO`: CMP `~₹5,420–₹5,533`, 52W `₹6,351 / ₹4,672`, RSI(14) `~49.1`, P/E TTM `~18.1–19.3x`, ROCE `~33.5–35.2%`, Qtr YoY Rev `+22.5%`, PAT `+42.2%`.  
+   - **Rule:** Automated monthly OEM dispatch ingestion must compare **both** market-share trend **and** forward multiple expansion (`P/E` vs `ROCE%`) to distinguish early-stage inflection from priced-in consensus.
+
+3. **SEBI Dec 7, 2026 Revised Closing Auction Session (`CAS`) Microstructure:**  
+   - **Cash Market:** CAS-eligible F&O stocks (`~216` of `~2,700` stocks) restored from `3:15 PM` back to `3:30 PM`; `10-min CAS` runs `3:30–3:40 PM` (replacing `20-min`); post-close stays `3:50–4:00 PM`.  
+   - **Derivatives Split:** Stock F&O & non-expiring index F&O trade until `3:45 PM` (`+5 min` past `3:40 PM` CAS close for closing-price hedge adjustment); **expiring index F&O settles at `3:30 PM`** using the `3:00–3:30 PM` 30-minute VWAP.  
+   - **Rule:** Algo/execution filters and ASR transcript parsers (`CAS` vs `"कैश"`) must encode this exact `3:30 / 3:30–3:40 / 3:45` split so expiring vs non-expiring contract settlement windows are never conflated.
+
+4. **Captive GCC Growth vs IT Services Outsourcing Cannibalization (`IBM` Trigger):**  
+   - IBM Consulting's termination of US H-1B/PERM sponsorships (`Dec 31, 2026` deadline; `1,125` India vs `89` US roles out of `1,278` non-US roles) paired with Oct 2026 `$100k` visa friction accelerates **multinational Captive GCC offshoring** to Hyderabad, Bengaluru, and Pune (`Grade-A office CRE` & premium gated housing tailwind).  
+   - **Critical Second-Order Haircut:** Captive GCC expansion is a **double-edged structural risk** for third-party Indian IT vendors — when global enterprises insource senior engineering directly into India GCCs, third-party IT billing faces vendor-consolidation and margin pressure alongside already compressed multiples (`TCS` `₹2,546–₹2,665`, P/E `16.6–17.6x`, ROE `51.8–65.2%`, RSI `~56.4`; `INFY` `₹1,171–₹1,222`, P/E `15.7x`, ROE `31.7–31.9%`, RSI `~56.1`; `HCLTECH` `₹1,438–₹1,490`, P/E `21.3–21.6x`, ROE `22.1–23.8%`, RSI `~57.7–58.0`; `WIPRO` `₹195–₹201`, P/E `14.7–15.2x`, ROE `14.9–15.5%`, RSI `~55–56`).
+
+5. **Non-Investable Political/Cultural Filter Rule:**  
+   - Cultural spectacles (*India Biennale '26*) and partisan legislative debates (*FCRA / Delimitation Bills*) must be assigned **0.00 equity weight** unless backed by explicit budget allocations, PSU/private capex tenders, or binding statutory tax/tariff changes.  
+   - Videos containing internal numerical contradictions within a single monologue (`-80% pay cut to ₹1L/mo` alongside `₹1 Cr starting GCC salary` / `USD pay in India`) fail automated credibility checks and trigger a mandatory narrative-consistency penalty.
+
+### 29.3 Plain-English Summary for Everyday Investors
+
+1. **Should you buy Aeroflex just because a 71-second Short promises 50% liquid-cooling growth?**  
+   **Look at the price tag first.** Aeroflex's move into Vertiv liquid-cooling skids (`15,000 units/yr` capacity; Q2 FY27 PAT `+157% YoY`) is real business execution, **but at ~72–75x P/E (`~₹489–₹505`), huge future growth is already baked into the stock price.** Never treat a hype reel as a buy signal without checking valuation.
+2. **Does tracking monthly auto dispatch data still work, like TVS vs Hero?**  
+   **Yes, for spotting shifts early — not for chasing yesterday's 7x run.** Monthly OEM dispatches reveal market-share winners months before quarterly earnings. Today, however, `TVS Motor` already trades around **54x P/E**, while `Hero MotoCorp` trades around **18–19x P/E** with higher ROCE (`~33.5–35%` vs `~17.4%`) — proving why past-winner stories shouldn't replace today's price check.
+3. **Is the Indian stock market closing at 4:00 PM now?**  
+   **No.** Under SEBI's revised Dec 7, 2026 rules, normal cash trading for `~216` F&O stocks ends at **3:30 PM**, the Closing Auction Session (`CAS`) runs **3:30–3:40 PM** (10 minutes), non-expiring F&O closes at **3:45 PM**, expiring index F&O settles at **3:30 PM** (3:00–3:30 PM VWAP), and post-close stays **3:50–4:00 PM**.
+4. **Do US H-1B cuts and "25,000 NRI returns" automatically boom Indian IT stocks?**  
+   **Not necessarily.** While IBM shifting hiring toward India (`1,125` India roles) boosts Bengaluru/Hyderabad office real estate and local high-income demand, global firms building their **own** India Captive GCCs often **take work away from** third-party IT outsourcers (`TCS`, `Infosys`, `Wipro`, `HCLTech`).
+5. **Do events like India Biennale '26 or political debates on FCRA/Delimitation give stock picks?**  
+   **No.** Cultural summits and political/religious podcasts drive engagement and clicks — not quarterly corporate cash flows. Keep them strictly separated from portfolio decisions.
+
+
+---
+
+## SECTION 30: Batch 7 Multi-Video Market & Risk Forensics — AMCA 5-Prototype L1 vs Multiple Euphoria, DRDO Srijan ToTs, Czech/Canada/EU Trade Corridors, IL&FS ALM Blueprint, Bengali Retail Finance & 2027 Astrology Panic Quarantine
+
+> **Ingested Date:** `2026-12-08` | **Live Post-Market Close Verification (`2026-12-08 19:15 IST`, Screener.in & NSE `yfinance`)**  
+> **Scope:** Cross-channel DNA audit of 8 unique YouTube videos (`kj6DfB0JUBc`, `FtT-aDXVF0U`, `3_tOZaiNtQU`, `3lz4gRQzT34`, `YLkw1FcEdmo`, `RD3qR35NCAI`, `uz3zUl1BG0I`, `Cx7qQl09RrQ`) mapping geopolitical/accounting/psychological catalysts directly to NSE/BSE listed equities and `Equity_Lab_v_0.0` engine risk controls.
+
+### 30.1 Video-to-Market Signal & Live Dec 8, 2026 Stock Verification Matrix
+
+| Video ID & Topic | Epistemic Signal & Credibility | Linked Listed Indian Equities (Dec 8, 2026 Close Metrics) | Institutional Equity Rule / Valuation Guardrail |
+| :--- | :--- | :--- | :--- |
+| **`kj6DfB0JUBc`** (*DEF Tallks*, AMCA Consortium) | **High-Signal Industry Breakdown (`84%` Real):** Verified ₹15,000 Cr AMCA 5-prototype L1 bid (`Bharat Forge + BEML + Data Patterns`) beating L&T/BEL/TASL; GE 16th `F404` dispatched to HAL while `AMCA Mk1` uses `F414`; notes P75I parallel sub split thesis & `GRSE/GSL` (`misspoken Cochin`) corvettes. | **`DATAPATTNS`**: `₹4,812.00 (+9.61% 1D, -3.8% off 52W) \| PE 111.0x \| ROCE 21.9%`<br>**`BHARATFORG`**: `₹1,967.20 (+6.80% 1D, -14.3% off 52W) \| PE 96.0x \| ROCE 12.6%`<br>**`BEML`**: `₹2,467.50 (+1.32% 1D, -5.4% off 52W) \| PE 126.0x \| ROCE 7.66%`<br>**`BEL`**: `₹409.25 (-2.77%)` \| **`DYNAMATECH`**: `₹14,180 (-1.90%)` \| **`HAL`**: `₹5,505.00 (+1.10%, PE 38.4x, ROCE 32.0%)` | **Prototype-vs-Commercial Production Discount Rule:** ₹15,000 Cr covers 5 flying prototypes over 54 months (`~2029` first flight), and official MoD award notifications remain pending. Never chase `96x–126x P/E` Tier-C spikes (`BEML/DATAPATTNS/BHARATFORG`) or `8.6% ROCE` / `278x PE` (`PTCIL -6.75%`) on headline L1 euphoria without `CFO/PAT` & debtor checks. |
+| **`FtT-aDXVF0U`** (*DEF Talks Updates*, DRDO Wind Tunnels & `SRIJAN`) | **High Technical Utility (`86%` Real):** Dec 7 Rajnath Singh Hyderabad inaugurations verified — Trisonic Blowdown (`Mach 0.4–4.0`, `6 bar @ Mach 2.0`), Subsonic Tunnel, `SRIJAN` (`19` startups + **`67` ToTs** to `21+` industries). Minor *"another tunnel inside Srijan"* slip. | Aerospace/propulsion ecosystem (`PARAS ₹1,485 PE 117x`, `ASTRAMICRO ₹1,710.6 PE 75.1x`, `SOLARINDS ₹20,250 PE 81.3x`, `ZENTEC ₹1,896.2 PE 80.5x`). | **Testing-Sovereignty Multiplier:** Cuts multi-year foreign wind-tunnel delays & IP leaks, yet **ToT agreements != immediate FY27 EPS**; maintain `PE <= 60x` / `CFO/PAT >= 0.74x` discipline. |
+| **`3_tOZaiNtQU` & `3lz4gRQzT34`** (*ET Now & CNBC-TV18*: Modi Dec 10–17 Tour) | **Primary Diplomatic Feeds (`90–92%` Real):** `Dec 10–11` Czech Republic (`$4B` trade, Skoda/Tatra, defence radar, electronics), `Dec 11–12` Canada CEPA conclusion (`$50B` `2030` target: potash/LNG/critical minerals/CPPIB pension equity vs IT/pharma/auto/textiles), `Dec 14–15` Miami G20, `Dec 16–17` EU-FTA signing. | **`COROMANDEL`**: `₹2,000.00 (+0.75%, PE 37.2x, ROCE 22.0%)`<br>**`CHAMBLFERT`**: `₹349.35 (-1.09%, PE 7.32x, ROCE 25.2%)`<br>**`SHARDAMOTR`**: `₹1,166.40 (+5.53% TODAY, -0.8% off 52W, PE 18.6x, ROCE 34.5%)`<br>**`TCS`**: `₹2,667.10 (PE 17.7x)` \| **`INFY`**: `₹1,228.90 (PE 15.8x)` | **Treaty Legal-Scrubbing Lag Gate:** Canada CEPA & EU-FTA require post-negotiation legal scrubbing, parliamentary ratification & CBAM compliance before tariff cuts lift EPS — avoid premature cyclical jumps, favor Tier A1 EU/auto leaders already passing cash & ROCE (`SHARDAMOTR`, `TCS`, `LTTS`). |
+| **`YLkw1FcEdmo`** (*Dr. Anil Lamba*: `IL&FS` Collapse Forensics) | **High Educational Forensics (`90%` Real):** Exact breakdown of ALM violation (`short-term CP/ICD funding long-gestation SPVs`), circular intra-group lending (`93%` parent revenue = interest/dividends paid via fresh sub debt), `CL > CA`, and rating-cliff contagion. (Minor `$270B` vs `₹91,000+ Cr` spoken slip). | **NBFC & Lease/Infra Watch:** `BAJFINANCE ₹1,080.5 (PE 31.4x)`, `SHRIRAMFIN ₹913.85 (PE 17.0x)`, `CHOLAFIN ₹1,759.5 (PE 24.2x)`, `MUTHOOTFIN ₹2,620 (PE 8.65x)` — critical amidst Dec 4 **RBI `+50 bps` (`6.00%`)** tightening. | **Mandatory IL&FS Forensic Checklist:** Flag non-bank corporates where **Parent Interest Income from Subsidiaries `> 35%`**, **Short-Term CP/Borrowings exceed Cash + 1Y Operating Cashflow**, **Current Ratio `< 1.0` (`CL > CA`)**, or **Debtor Days `> 150d`** + negative `CFO/PAT` (`TARIL`, `SATHLOKHAR`, `KAYNES`, `AZAD`, `AWFIS D/E 2.50`). |
+| **`Cx7qQl09RrQ`** (*Railgadh*: Honda Alpha EV) | **Mixed Auto Intel (`68%` Real):** Verified Dec 2/3 Tapukara `₹1,200 Cr` EV launch (`₹18.99L` / `₹10.89L` BaaS, `502 km`), **`10 kWh` error (`41.3` vs `51.3 kWh` LFP)**. | **`MARUTI`**: `₹13,625 (PE 31.8x)` \| **`M&M`**: `₹3,403.2 (PE 21.0x)` \| **`TMPV`**: `₹262.15 (-35.2% off 52W, PE 20.4x, ROCE 2.73%)` \| **`PRICOLLTD`**: `₹632.6 (+1.22%)` | Competition intensifies in `₹15–22L` mass SUV EVs (`eVitara`, `Creta EV`, `BE 6`, `Alpha EV`); prefer clean Tier-1/2 auto-ancillary suppliers (`SHARDAMOTR`, `BANCOINDIA`, `PRICOLLTD`) over high-capex OEM margin wars. |
+| **`RD3qR35NCAI`** (*Trading With Ark [বাংলা]*) | **Clean Retail Habit Framing (`74%` Real):** Anti-EMI consumerism, `10%` upskilling, `6–8 mo` emergency fund + insurance, passive index/rental/digital cash-flow assets, `5%` charity (`"Chanakya"` retro-attribution hype). | Retail allocation discipline -> supports passive index SIP inflows (`CDSL`, `CAMS`) & warns retail against zero-cost EMI consumer debt traps. | **Quarantine `0.00` Direct Stock Weight:** Behavioral money hygiene only; must extend `VideoIntelligenceEngine` to parse **Bengali (`bn`)** queries & disclosures cleanly. |
+| **`uz3zUl1BG0I`** (*Rrami Talks* ft. **Astro Ansh Pandit**) | **HARD QUARANTINE (`16%` Real / `0.00` Epistemic Weight):** `March 2027` WW3 / 12-nation nuclear strike / `-64%` stock crash panic / `"bank scam Jan 3–Aug 4 2027"` / `"3 jerks left hand"` consultation phone numbers / nail-prick `"Agya chakra"` physical harm / fake `"Obama Indian origin"`. | Explicit false panic triggers against **Indian Banking (`SBI/PNB/HDFC` leak spin -> `"pull into farming"`)** & **Nifty (`-64% March 2027 -> 1L 2031`)**. | **Zero-Tolerance Doomsday & Panic-Monetization Quarantine:** Reject `100%` of astrological crash dates, `2027` nuclear prophecies, & phone-consultation funnels from equity/sector risk scoring. |
+
+
+---
+
+## SECTION 31: Batch 9 Audit — Sansad eLibrary Parliamentary Standing Committees (`13,442` Reports), Delimitation `850`-Seat Noise vs Capex Bottleneck Alpha, Quant `20`-Mark Screener vs Forensics & Portfolio Utility Math
+
+> **Ingested Date:** `2026-12-08` | **Live Post-Market Close Verification (`2026-12-08 20:30 IST`, NSE `yfinance` & `Screener.in`, `elibrary.sansad.in` DSpace API)**  
+> **Scope:** Deep multi-layer DNA/RNA/Quantum/Psychological audit across 3 user-provided channels/sources (`JAbQhbb24f0`, `https://elibrary.sansad.in/collections/571cd23f-4973-410f-a639-dabb4cbd805b`, `34MMkQfIztA`) plus cross-system capability audit of `Equity_Lab_v_0.0` + `Geo_Economy_politics` (`0` code edits).
+
+### 31.1 Plain-English Summary for Everyday Investors ("One-Look Layman Takeaways")
+
+1. **Can we predict where Government spending and subsidies will go NEXT before stock news hits TV?**  
+   **Yes — by reading Parliamentary Standing Committee Reports on `elibrary.sansad.in`, not shouting TV debates.** While TV channels fought over the `850-seat` Delimitation Bill (`Dec 1–3, 2026`), bipartisan committees had already put India's exact industrial bottlenecks on public record: (`a`) **`44 GW` of solar power** waiting on delayed DISCOM contracts, (`b`) only **`5.5 GW` battery/pumped storage** against a **`61 GW` `2030` need**, (`c`) **zero domestic polysilicon/wafer** factories, (`d`) **only `~23 MT` domestic washed coking coal** vs **`48 MT` needed** for India's `300 MT` steel goal (`85–90%` still imported). Money and PLIs follow bottlenecks.
+2. **Wait — did the YouTuber in Video 1 (`JAbQhbb24f0`) get everything right?**  
+   **No! Good investment insight, sloppy & biased packaging.** The `"80 secret reports"` aren't secret (`13,442` are freely downloadable right on `elibrary.sansad.in`), those Energy/Coal/Industry findings came out between **Dec 2025 and Aug 2026** (not dropped secretly on Dec 3), he wrongly claimed `20 of 21` Heavy Industry PSUs are closed/losing money when official Lok Sabha records confirm **`11` of `21` are profitable** (`5` loss-making, `4` under closure, `1` non-op), and he injected an ugly `"Congress/AAP/Muslims bankrupt states"` rant into what was actually a nationwide DISCOM tariff-wait delay.
+3. **Why does Video 3 (`34MMkQfIztA`, Kushal Lodha Clips) say big money is made cleanly in `Nifty 200` instead of tiny risky microcaps?**  
+   **Simple portfolio math:** Suppose you have **₹1 Crore**. Even if you put a risky `₹3–4 Lakh` bet (`3–4%`) into a tiny ₹2,000 Cr stock and it **doubles (`+100%`)**, your total ₹1 Crore only becomes **₹1.04 Crore (`+4%`)** — yet that tiny stock can crash `-75%`. Meanwhile, putting your core `₹1 Crore` to work in clean **`ROCE > 20%`, low-debt `Nifty 50 / Nifty 200` businesses near their 52-week low / 200-DMA** (growing faster than India's **`12%` nominal GDP**) compounds total wealth reliably without existential wipeout risk.
+4. **Can our AI project already crawl ALL these sources automatically?**  
+   **Not yet 100% hands-free.** It scores single YouTube links and runs Screener formulas/Kelvin-style Kelly sizing today, **but** it does NOT yet have a **`elibrary.sansad.in` Standing Committee PDF scraper**, does NOT crawl **full YouTube channels/playlists automatically into transcripts**, and didn't catch the `"20/21"` PSU distortion or Hindi communal blame hidden inside `JAbQhbb24f0`.
+
+---
+
+### 31.2 Three-Source DNA / RNA / Quantum Comparison Matrix
+
+| Layer | Source 1: `JAbQhbb24f0` (*Coffee With Sumeet Jain*, `17m52s`, `hi`, `444` segs) | Source 2: `elibrary.sansad.in/collections/571cd23f...` (`13,442` Docs, DSpace API) | Source 3: `34MMkQfIztA` (*Kushal Lodha Clips*, `8m57s`, `hi`, `275` segs, Sept `2026`) |
+| :--- | :--- | :--- | :--- |
+| **Coding DNA (Real Verifiable Signal)** | Highlights genuine policy-arbitrage workflow: reading bipartisan DRSC reports before PLIs/subsidies hit front-page news (`Solar 44 GW PPA backlog`, `5.5 vs 61 GW storage`, `0 polysilicon`, `Coal 48 vs 23 MT coking coal`, Heavy Industries battery/mineral gap). Links 3 real committee PDFs on Drive. | **T0 Primary Sovereign Ground Truth:** Unfiltered Lok Sabha DSpace repository (`handle 123456789/28102`) exposing JSON search + direct PDF bitstreams (`18_Coal_Mines_and_Steel_27.pdf`, `28th Steel`, `29th KABIL Critical Minerals`, `Energy/Defence/Railways/Finance` Action Taken & Demands for Grants). | **T2 Quant + Portfolio Utility Blueprint:** `20-mark ("320 rule")` rubric (`ROCE/ROE > 20%`, `Nifty 50=3 / 200=2 / 500=1`, `52W low`, `Promoter skin-in-game`, `IC > 1`, `D/E < 1`, `5Y Sales/PAT > 10%` vs `12%` Nominal GDP [`7%` real + `5%` CPI], `5Y P/E` reversion, `200 DMA`; `>15 Buy / 10–15 Dip / 5–10 Hold / <5 Sell`) + **Core vs Satellite portfolio impact math (`₹3–4L` on `₹1 Cr` = `+4%` total impact)**. |
+| **Regulatory RNA (Psychological / Narrative Packaging)** | **"Hidden Alpha + Righteous Outrage" Hook:** Frames public 2025–2026 repository reports as *"80 SECRET AUDIT REPORTS BURIED"* during Dec 1–3 Delimitation `850`-seat theater; injects anti-opposition/communal scapegoating (`[06:34] "भिखारी... मुसलमानों"`) and exaggerates CPSE failures (`"20/21"` vs actual `10/21` non-profit/closed). | Zero emotional framing; institutional bureaucratic lag (reports currently issued through `2026-08-12`, accessioned through `2026-11-26` on DSpace; brand-new Dec reports first hit committee pages/PRS before DSpace ingest). | **Calm Institutional Pragmatism:** Explicitly admits quant formula is only `40–50%` of decision (`sector/PEG/mgmt` decide the rest); punctures retail *"I doubled a microcap at a party"* ego with net-worth arithmetic. |
+| **Verified Errors / Slips Caught** | (1) Calls Nov 30–Dec 3 Special Session *"113-day Monsoon Session"*; (2) Calls Dec 2025–Aug 2026 public PDFs *"buried Dec 3"*; (3) States `20/21` Heavy Industries PSUs closed/losing vs PIB/LS 332nd Report **`11` profitable, `5` losing, `4` closure, `1` non-op**; (4) `[01:36]` garbled `"2023 तक"` & `[05:32]` `"300 MW"` slip before GW; (5) Blames `Cong/AAP/Muslims` for DISCOM PPA delays. | Static metadata leaves `dc.subject.ministry=null` on many items; DSpace search results must be sorted by `dc.date.issued,DESC` / `dc.date.accessioned,DESC`. | (1) **`TCS ₹2,000 -> ₹2,250`** arithmetic slip called **`20%`** in `[01:46]` (actual = **`+12.5%`**); (2) `Interest Coverage > 1.0x` is too loose for rate hikes; (3) `"Lower free float = better"` ignores `>75%` PSU OFS overhang (`SJVN 81.8%`) & SEBI illiquidity; (4) **Zero `CFO/PAT` or `Debtor Days` cash-quality filter.** |
+| **Engine Score vs Reality** | `Equity_Lab`: `Tier 2 Grade B (0.45)`, `ideo=False`; `Geo`: **`100.0% PRAMĀṆIKA`**, `[STATUTORY_CEILING_VERIFIED_850]` -> **BOTH missed `[06:34]` communal blame & `20/21` inversion!** | **ZERO native connector** in either repo today! | `Equity_Lab`: `Tier 2 Grade B (0.45)`; `Geo`: `100.0% PRAMĀṆIKA` -> accurate clean pass, **yet `Equity_Lab` misses its Portfolio Contribution Utility check & `12%` Nominal-GDP floor.** |
+
+---
+
+### 31.3 Live Dec 8, 2026 Market & Forensic Matrix (Policy Bottlenecks + Quant Check)
+
+*Data Timestamp: `2026-12-08` post-market close (`yfinance` NSE prices/technicals/quarterly & `Screener.in` ratios/ROCE/MCap):*
+
+| Stock | Theme Link | CMP (`₹`) | MCap (`₹ Cr`) | P/E | ROCE / ROE | D/E | Q-Rev / PAT YoY | CFO/PAT | 200-DMA / RSI14 / 1M / 6M | Verdict (`Traffic Light`) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **`COALINDIA`** | Washeries & Coking Coal | `391.10` | `2,41,024` | `7.2x` | `35.0% / 28.3%` | `0.12x` | `+20.9% / +53.0%` | `1.39x` | `-5.2% / 48.0 / -0.8% / -11.4%` | **GREEN** — Passes `ROCE>20`, `ROE>20`, `N50`, `>12%` sales growth, `D/E<1`, `CFO>1.3x`, `7.2x PE`, `~10.5%` yield. |
+| **`TCS`** | `34MMkQfIztA` Test (`>2000->2250`) | `2,667.10` | `9,64,980–9.67L` | `17.7–18.7x` | `63.0% / 45.6–51.8%` | `0.10x` | `+15.4% / +8.8%` | `1.06x` | `+14.6% / 64.4 / +6.9% / +25.3%` | **GREEN (Wait Pullback)** — Proved `+33.4%` off `₹2,000` thesis; Watch Captive GCC overhang (`Section 29`). |
+| **`PREMIERENE`** | Solar Cell + Ingot/Wafer | `842.00` | `38,021–38,174` | `21.3–21.6x` | `32.7% / 40.1–41.5%` | `0.69x` | `+44.5% / +48.8%` | `0.84x` | `-11.0% / 49.2 / -4.5% / -22.7%` | **GREEN/AMBER** — Beats `WAAREEENER` on `CFO/PAT` (`0.84x`) & QPAT; `-25.7%` off 52W, watch PPA & `D/E`. |
+| **`WAAREEENER`** | Solar Modules & Upstream | `2,444.00` | `70,302–70,419` | `18.0–19.1x` | `38.4% / 26.7–32.5%` | `0.31x` | `+69.9% / -3.6%` | `0.44x` | `-12.2% / 54.1 / -0.2% / -18.6%` | **AMBER** — Cheap `18x P/E`, strong ROCE, **BUT `CFO/PAT 0.44x` + QPAT `-3.6%`** flags WC/module margin pressure. |
+| **`NTPC`** | Thermal + PSP / BESS Utility | `322.50` | `3,12,718–3.13L` | `10.5x` | `8.92% / 14.5–15.1%` | `1.26x` | `+21.2% / +38.6%` | `1.88x` | `-6.9% / 51.0 / +2.8% / -9.2%` | **AMBER/GARP Utility** — `10.5x PE`, strong `CFO`, regulated `~9%` ROCE caps hyper-compounding. |
+| **`POWERGRID`** | ISTS Grid Transmission | `262.60` | `2,44,234–2.45L` | `15.1–15.2x` | `9.10% / 15.3–15.7%` | `1.46x` | `+5.5% / +6.5%` | `2.57x` | `-5.6% / 49.6 / +1.7% / -8.1%` | **AMBER (Income Only)** — Fails `12%` nominal GDP hurdle (`5Y 3%`, `QRev +5.5%`). Safe dividend bond-proxy. |
+| **`ARE&M`** | Auto/EV Cell Localization | `714.65` | `13,080` | `16.4–17.2x` | `13.4% / 9.9%` | `0.04–0.08x` | `+20.8% / -7.5%` | `1.25x` | `-11.8% / 41.6 / -2.4% / -12.3%` | **AMBER** — Near-zero debt & `-29.3%` off 52W, waiting Li-ion cell margin trough. |
+| **`WEBELSOLAR`** | Smallcap Solar Cells | `76.98` | `3,342–3,346` | `9.6–9.7x` | `63.2% / 59.5–66.9%` | `0.02x` | `+114.6% / +71.5%` | `0.84x` | `-7.4% / 70.0 / +6.9% / -26.7%` | **AMBER (Satellite `<=3%`)** — Explosive numbers but `32.3%` promoter stake, smallcap, `RSI 70` hot -> small size only! |
+| **`JSWSTEEL` / `TATASTEEL`** | Coking Coal Import Victim | `1353.3` / `165.6` | `3.30L` / `2.07L` | `11.6–22.6` / `17.8–20.6` | `11–18%` / `11–13%` | `0.62–1.0` / `0.8–0.97` | `+26.5%` / `+11.6%` | `1.13x` / `3.25x` | `+7.6% RSI 61` / `-12.8% RSI 43` | **AMBER Cyclical** — Standing Committee proves `85–90%` coking coal import lag compresses structural `ROCE`. |
+| **`SUZLON`** | Wind/Hybrid RE | `34.88` | `47,950` | `21.0–21.3x` | `~34% / 24.9%` | `0.07x` | `+56.2% / +21.5%` | **`0.38x`** | `-24.8% / 34.5 / -9.6% / -35.9%` | **RED/AMBER** — Low `17.6%` promoter stake + weak **`0.38x CFO/PAT`** violate forensic safety. |
+| **`BHEL`** | Thermal/Rail PSU CPSE | `436.80` | `1,52,097` | **`52.8–52.9x`** | **`~9% / 11.3%`** | `0.22x` | `+69.5% / -280.2%` | `3.65x` | `+15.2% / 54.8 / +4.5% / +13.4%` | **RED** — `53x P/E` for `9%` ROCE & volatile PAT -> growth already priced far ahead. |
+| **`CGPOWER` / `POWERINDIA`** | Transformers / HVDC Grid | `809.95` / `31,780` | `1.28L` / `1.42L` | **`92.9–119x` / `114–118x`** | `~27%` / `29.4%` | `0.02` / `0.01` | `+30.1%` / `+63.5%` | `0.58` / `1.26` | `-3.1%` / `+3.1%` | **RED (Valuation Trap)** — Exact `34MMkQfIztA` housing-IPO warning (`80–100x PE` multiple compression risk)! |
+| **`JSWENERGY` / `SJVN`** | High-Debt RE / Hydro PSU | `491.25` / `53.82` | `90,047` / `21,150` | `38.0–38.7` / `21.4` | `~8%` / `5.73%` | **`2.07x` / `2.25x`** | `+23%` / `+117%` | `4.42` / `2.90` | `-6.5%` / `-19.5%` | **RED** — High leverage (`>2x D/E`) + `SJVN 81.8%` govt OFS overhang + RBI `6.00%` tightening risk. |
+
+---
+
+### 31.4 Cross-System Opportunity Collection & Blind-Spot Audit (Zero Code Changes)
+
+1. **What `Equity_Lab_v_0.0` + `Geo_Economy_politics` CAN Find Today:** Screener 200+ alias formulas (`custom_screener.py`), BSE Reg 30 order wins (`announcements_radar.py`), 22 news/regulatory RSS feeds (`daily_news_engine.py`), MEA/PIB sovereign RSS (`sovereign_rss.py`), concall NLP, institutional bulk/block insider traps, IL&FS ALM checks, and single YouTube video transcript Q&A + fact checks (`video_intelligence_engine.py` + `AudioStreamConnector`).
+2. **Verified Structural Blind Spots Discovered in Batch 9:**
+   - **Zero `elibrary.sansad.in` Standing Committee Harvester (`BIG ALPHA GAP`):** `13,442` public Committee Reports & PDF bitstreams exist right behind a zero-auth DSpace REST API, yet neither repo monitors them.
+   - **No End-to-End Full YouTube Channel Transcript Crawler (`BIG ARCHITECTURE GAP`):** `Equity_Lab` is single-video only (`title=None, channel=None` in transcript cache); `Geo`'s `CheckpointedYouTubeChannelIngestor` requires `YOUTUBE_API_KEY` and stops at `/v3/playlists` headers (`youtube_channel_ingestor.py:185`), never crawling channel `/uploads` videos + transcripts natively.
+   - **Missing Portfolio Utility & Nominal-GDP `12%` Floor (`MEDIUM GAP`):** `custom_screener.py:80–91` maps `5Y/7Y/10Y` CAGR aliases silently onto `3Y` fields (`sales_growth_3yr`), and `portfolio_construction.py` omits `Weight% * Expected Upside%` portfolio contribution checks & `12%` Nominal-GDP hurdle / `25–74.9%` promoter sweet-spot bounds.
+   - **Hindi Political/Communal Scapegoat & CPSE Distortion (`SMALL TARGETED GAP`):** `JAbQhbb24f0` passed `Geo` at `100% PRAMĀṆIKA` (`[STATUTORY_CEILING_VERIFIED_850]`) and `Equity_Lab` at `Grade B (0.45, ideo=False)` despite `[06:34]` `"कांग्रेस/आप भिखारी... मुसलमानों"` blame & `[10:12]` `"20/21 closed/loss"` inversion (`11/21` actually profitable).

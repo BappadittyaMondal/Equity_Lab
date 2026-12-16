@@ -32,9 +32,20 @@ def test_virtual_investment_committee_debate():
 
 
 def test_footnote_rpt_auditor():
-    """Verify RPT governance auditor detects high RPT or promoter pledging risks."""
-    # Clean stock
-    clean_res = FootnoteRPTAuditor.audit_governance_and_footnotes("SHILCHAR")
+    """Verify RPT governance auditor fails closed to UNVERIFIED when missing filings and scores explicit disclosures."""
+    # Unseeded / missing disclosure must never fabricate PRISTINE
+    unverified_res = FootnoteRPTAuditor.audit_governance_and_footnotes("UNSEEDED_XYZ")
+    assert unverified_res["governance_status"] == "UNVERIFIED"
+    assert unverified_res["governance_score"] is None
+    assert unverified_res["data_mode"] == "INSUFFICIENT_DATA"
+
+    # Verified clean disclosures
+    clean_res = FootnoteRPTAuditor.audit_governance_and_footnotes("SHILCHAR", rpt_data={
+        "rpt_revenue_pct": 1.5,
+        "promoter_pledged_pct": 0.0,
+        "auditor_qualification": None,
+        "contingent_liabilities_pct_networth": 3.0,
+    })
     assert clean_res["governance_status"] == "PRISTINE"
     assert clean_res["governance_penalty"] == 0.0
 
@@ -98,7 +109,7 @@ def test_ai_committee_api_endpoints():
     # Governance Audit Endpoint
     res2 = client.get("/api/v1/research/ai-committee/governance-audit/SHILCHAR", headers=headers)
     assert res2.status_code == 200
-    assert res2.json()["governance_status"] == "PRISTINE"
+    assert res2.json()["governance_status"] == "UNVERIFIED"
 
     # Supply Chain Graph Endpoint
     res3 = client.get("/api/v1/research/ai-committee/supply-chain/SHILCHAR", headers=headers)

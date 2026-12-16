@@ -531,13 +531,13 @@ class InstitutionalMultibaggerEngine:
 
         # Context-Aware 3-Tier Pledge Matrix (DEF-001 & Pillar 1 Alignment)
         if is_prof_managed:
-            pledge_val = 0.0  # Professionally managed: pledge check evaluates cleanly
+            pledge_val: Optional[float] = 0.0  # Professionally managed: pledge check evaluates cleanly
         elif pledged_pct is not None:
             pledge_val = float(pledged_pct)
         elif is_offline:
             pledge_val = 0.0
         else:
-            pledge_val = 50.0  # Promoter unobserved in prod: fail-closed to protect capital
+            pledge_val = None  # Keep unobserved distinct from synthetic 50% (state machine still fails closed)
             risk_flags.append("Promoter Pledge Data Missing/Unverified in Production")
 
         # Multi-period ROCE persistence tracking
@@ -555,10 +555,27 @@ class InstitutionalMultibaggerEngine:
 
         # Real EBITDA derivation (DEF-005 & DEF-C): Track proxy flags honestly
         cfo_is_proxy = False
+        fund_data = None
+        if not is_offline and (operating_profit <= 0.0 or cfo_last_year == 0.0):
+            fund_data = ScreenerCloudConnector.get_company_fundamentals(symbol)
+            if fund_data and cfo_last_year == 0.0:
+                if fund_data.get("cfo_last_year"):
+                    cfo_last_year = float(fund_data["cfo_last_year"])
+                elif fund_data.get("cfo_3yr"):
+                    cfo_last_year = round(float(fund_data["cfo_3yr"]) / 3.0, 2)
+                    cfo_is_proxy = True
+
+        # Align CFO vs operating_profit units if one came from raw INR and the other from Crores
+        if cfo_last_year > 5_000_000.0 and 0 < operating_profit < 500_000.0:
+            cfo_last_year = cfo_last_year / 10_000_000.0
+        elif 0 < abs(cfo_last_year) < 500_000.0 and operating_profit > 5_000_000.0:
+            operating_profit = operating_profit / 10_000_000.0
+
         if operating_profit > 0.0:
             cfo_ebitda_val = round(cfo_last_year / operating_profit, 2)
         elif not is_offline:
-            fund_data = ScreenerCloudConnector.get_company_fundamentals(symbol)
+            if fund_data is None:
+                fund_data = ScreenerCloudConnector.get_company_fundamentals(symbol)
             op_prof_db = float(fund_data.get("operating_profit") or 0.0) if fund_data else 0.0
             if op_prof_db > 0.0:
                 cfo_ebitda_val = round(cfo_last_year / op_prof_db, 2)
@@ -2175,13 +2192,19 @@ class MungerInversionSentinel:
             score -= 10.0
 
         # 5. Negative Capital Spread / Value Destruction
-        roce = float(item.get("roce_latest") or item.get("roce") or item.get("roce_3yr") or 15.0)
-        if roce < 12.0 and objective != "TURNAROUND":
-            killers_triggered.append(f"NEGATIVE_CAPITAL_SPREAD: ROCE {roce:.1f}% fails 12.0% cost-of-capital hurdle")
-            score -= 25.0
-        elif roce < 12.0 and objective == "TURNAROUND":
-            warnings.append(f"TURNAROUND_DEPRESSED_ROCE: ROCE {roce:.1f}% permitted under turnaround recovery context")
-            score -= 10.0
+        roce_raw = item.get("roce_latest") if item.get("roce_latest") is not None else (
+            item.get("roce") if item.get("roce") is not None else item.get("roce_3yr")
+        )
+        if roce_raw is not None:
+            roce = float(roce_raw)
+            if roce < 12.0 and objective != "TURNAROUND":
+                killers_triggered.append(f"NEGATIVE_CAPITAL_SPREAD: ROCE {roce:.1f}% fails 12.0% cost-of-capital hurdle")
+                score -= 25.0
+            elif roce < 12.0 and objective == "TURNAROUND":
+                warnings.append(f"TURNAROUND_DEPRESSED_ROCE: ROCE {roce:.1f}% permitted under turnaround recovery context")
+                score -= 10.0
+        else:
+            warnings.append("UNOBSERVED_CAPITAL_SPREAD: ROCE unavailable in payload")
 
         # 6. Sovereign Regulatory / Price-Cap Trap (The Alibaba Lesson)
         sector = str(item.get("sector") or item.get("industry") or "").upper().strip()
@@ -2686,9 +2709,14 @@ class PromoterDecouplingSentinel:
         - Above Rs 3,000 Cr: Full institutional CXO delegation and Tier-1 ERP implementation required.
         """
         clean_sym = str(item.get("symbol", "UNKNOWN")).upper().strip()
-        mcap = float(item.get("market_cap") or item.get("market_cap_cr") or 500.0)
-        prom_hold = float(item.get("promoter_holding") or item.get("promoter_holding_pct") or 50.0)
-        pledge_pct = float(item.get("pledged_pct") or item.get("promoter_pledge_pct") or 0.0)
+        raw_mcap = item.get("market_cap") if item.get("market_cap") is not None else item.get("market_cap_cr")
+        mcap = float(raw_mcap) if raw_mcap is not None else 500.0
+        if mcap > 5_000_000.0:
+            mcap = round(mcap / 10_000_000.0, 2)
+        raw_prom = item.get("promoter_holding") if item.get("promoter_holding") is not None else item.get("promoter_holding_pct")
+        prom_hold = float(raw_prom) if raw_prom is not None else 0.0
+        raw_pl = item.get("pledged_pct") if item.get("pledged_pct") is not None else item.get("promoter_pledge_pct")
+        pledge_pct = float(raw_pl) if raw_pl is not None else 0.0
         cxo_count = int(item.get("non_promoter_cxo_count") or item.get("independent_cxo_count") or (1 if mcap < 1000.0 else 0))
         has_tier1_erp = bool(item.get("tier1_erp_verified") or item.get("has_erp") or (mcap < 1000.0))
         personal_guarantees = bool(item.get("promoter_personal_guarantees", False))

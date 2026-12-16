@@ -4,7 +4,7 @@ Guards against statistical data dredging and false positives when 46+ strategy
 and screening engines run hypothesis tests simultaneously.
 """
 
-from typing import List, Dict, Any, Tuple
+from typing import List, Dict, Any
 import numpy as np
 
 
@@ -22,12 +22,9 @@ def benjamini_hochberg_fdr(p_values: List[float], alpha: float = 0.05) -> List[D
     if m == 0:
         return []
 
-    # Sort p-values while preserving original indices
     indexed_p = sorted(enumerate(p_values), key=lambda x: x[1])
-    
+
     adjusted_p_values = [1.0] * m
-    # Step-up adjustment: p_adj = min(1.0, p_(i) * m / i)
-    # Ensure monotonicity from largest to smallest
     min_adj = 1.0
     for rank_1indexed, (orig_idx, p) in reversed(list(enumerate(indexed_p, start=1))):
         adj = min(1.0, p * m / rank_1indexed)

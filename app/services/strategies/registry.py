@@ -672,6 +672,8 @@ def run_strategy_module(
     if module.id == "E1":
         from app.services.strategies.growth_inflection import evaluate_growth_inflection
         res1 = evaluate_growth_inflection(symbol, as_of=as_of)
+        e1_metrics = dict(res1.metrics_summary or {})
+        e1_metrics["growth_inflection_score"] = res1.growth_inflection_score
         return StrategyRunResponse(
             strategy_id="E1",
             strategy_name=module.name,
@@ -681,10 +683,11 @@ def run_strategy_module(
             passed_gates=(res1.growth_inflection_score >= 50.0),
             results={
                 "stage": res1.stage,
+                "growth_inflection_score": res1.growth_inflection_score,
                 "heuristic_confidence": res1.heuristic_confidence,
                 "evidence": res1.evidence
             },
-            metrics=res1.metrics_summary,
+            metrics=e1_metrics,
             risk_warnings=module.risk_warnings,
             disclaimer="Growth Inflection Engine assessment.",
             meta=res1.meta
@@ -692,6 +695,8 @@ def run_strategy_module(
     elif module.id == "E2":
         from app.services.strategies.turnaround_stage import evaluate_turnaround_stage
         res2 = evaluate_turnaround_stage(symbol, as_of=as_of)
+        e2_metrics = dict(res2.metrics_summary or {})
+        e2_metrics["success_probability_pct"] = res2.success_probability_pct
         return StrategyRunResponse(
             strategy_id="E2",
             strategy_name=module.name,
@@ -705,7 +710,7 @@ def run_strategy_module(
                 "false_turnaround_risk": res2.false_turnaround_risk,
                 "evidence": res2.evidence
             },
-            metrics=res2.metrics_summary,
+            metrics=e2_metrics,
             risk_warnings=module.risk_warnings,
             disclaimer="Turnaround Stage Engine assessment.",
             meta=res2.meta
@@ -744,6 +749,8 @@ def run_strategy_module(
     elif module.id == "E3":
         from app.services.strategies.growth_market_gap import evaluate_growth_market_gap
         res3 = evaluate_growth_market_gap(symbol, as_of=as_of)
+        e3_metrics = dict(res3.cagr_comparison or {})
+        e3_metrics["potential_rerating_score"] = res3.potential_rerating_score
         return StrategyRunResponse(
             strategy_id="E3",
             strategy_name=module.name,
@@ -754,9 +761,10 @@ def run_strategy_module(
             results={
                 "growth_recognition_gap": res3.growth_recognition_gap,
                 "gap_classification": res3.gap_classification,
+                "potential_rerating_score": res3.potential_rerating_score,
                 "evidence": res3.evidence
             },
-            metrics=res3.cagr_comparison,
+            metrics=e3_metrics,
             risk_warnings=module.risk_warnings,
             disclaimer="Growth vs Market Recognition Gap Engine assessment.",
             meta=res3.meta
@@ -867,8 +875,16 @@ def run_strategy_module(
     elif module.id == "E8":
         from app.services.strategies.moat_engine import evaluate_moat_score
         from app.services.strategies.unit_economics import evaluate_unit_economics
+        from app.services.research_data import ResearchDataStore
         res_moat = evaluate_moat_score(symbol, as_of=as_of)
-        res_unit = evaluate_unit_economics(symbol, as_of=as_of)
+        resolved_sector: Optional[str] = None
+        try:
+            comp = ResearchDataStore().get_company(symbol)
+            if comp and getattr(comp, "sector", None):
+                resolved_sector = str(comp.sector).strip() or None
+        except Exception:
+            resolved_sector = None
+        res_unit = evaluate_unit_economics(symbol, sector=resolved_sector, as_of=as_of)
         m_score = res_moat.get("moat_score")
         u_score = res_unit.get("unit_economics_score")
         is_observed = (m_score is not None or u_score is not None)
@@ -901,13 +917,14 @@ def run_strategy_module(
     elif module.id == "E9":
         from app.services.strategies.promoter_behaviour import evaluate_promoter_behaviour
         res_e9 = evaluate_promoter_behaviour(symbol, as_of=as_of)
+        is_obs_e9 = res_e9.get("data_mode") != "DATA_INSUFFICIENT"
         return StrategyRunResponse(
             strategy_id="E9",
             strategy_name=module.name,
-            status="production",
+            status="production" if is_obs_e9 else "data_insufficient",
             executed_at=res_e9["executed_at"],
             symbol=res_e9["symbol"],
-            passed_gates=(res_e9["insider_conviction_score"] >= 65.0 and res_e9["hard_gate_status"] != "FAIL"),
+            passed_gates=bool(is_obs_e9 and res_e9["insider_conviction_score"] >= 65.0 and res_e9["hard_gate_status"] != "FAIL"),
             results=res_e9,
             metrics={"insider_conviction_score": res_e9["insider_conviction_score"]},
             risk_warnings=module.risk_warnings,
@@ -950,13 +967,14 @@ def run_strategy_module(
     elif module.id == "E12":
         from app.services.strategies.concall_nlp import evaluate_concall_nlp
         res_e12 = evaluate_concall_nlp(symbol, as_of=as_of)
+        is_obs_e12 = not res_e12.get("is_synthetic", False)
         return StrategyRunResponse(
             strategy_id="E12",
             strategy_name=module.name,
-            status="production",
+            status="production" if is_obs_e12 else "data_insufficient",
             executed_at=res_e12["executed_at"],
             symbol=res_e12["symbol"],
-            passed_gates=(res_e12["commentary_confidence_score"] >= 65.0 and not res_e12.get("is_synthetic", False)),
+            passed_gates=bool(is_obs_e12 and res_e12["commentary_confidence_score"] >= 65.0),
             results=res_e12,
             metrics={"commentary_confidence_score": res_e12["commentary_confidence_score"]},
             risk_warnings=module.risk_warnings,
@@ -966,13 +984,14 @@ def run_strategy_module(
     elif module.id == "E13":
         from app.services.strategies.catalyst_corporate_actions import evaluate_catalysts_and_corporate_actions
         res_e13 = evaluate_catalysts_and_corporate_actions(symbol, as_of=as_of)
+        is_obs_e13 = not res_e13.get("is_synthetic", False)
         return StrategyRunResponse(
             strategy_id="E13",
             strategy_name=module.name,
-            status="production",
+            status="production" if is_obs_e13 else "data_insufficient",
             executed_at=res_e13["executed_at"],
             symbol=res_e13["symbol"],
-            passed_gates=(res_e13["catalyst_score"] >= 50.0 and not res_e13.get("is_synthetic", False)),
+            passed_gates=bool(is_obs_e13 and res_e13["catalyst_score"] >= 50.0),
             results={
                 "catalyst_score": res_e13["catalyst_score"],
                 "catalyst_signal": res_e13["catalyst_signal"],

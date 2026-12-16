@@ -135,4 +135,6 @@ def audit_release_distributions(root_dir: Path) -> int:
 
 if __name__ == "__main__":
     workspace_root = Path(__file__).resolve().parent.parent
+    if str(workspace_root) not in sys.path:
+        sys.path.insert(0, str(workspace_root))
     sys.exit(audit_release_distributions(workspace_root))

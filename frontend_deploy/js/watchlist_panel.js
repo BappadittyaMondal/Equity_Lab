@@ -1,33 +1,95 @@
 /**
- * watchlist_panel.js — Strategy Watchlist System (watchlist_500) for StockAnalyzer
- * Manages up to 500 equities categorized by Multibagger, Swing, SIP, Turnaround, and Custom lists.
- */import { selectSymbol } from "./main_canvas.js";
+ * watchlist_panel.js — Live Database & Digest Watchlist Panel (watchlist_500)
+ * Loads persisted watchlist symbols from /api/v1/watchlist and live digest scores
+ * from /api/v1/digest/watchlist without fabricated mock scores or prices.
+ */
+import { selectSymbol } from "./main_canvas.js";
 import { apiFetch } from "./api.js";
 
-const DEFAULT_WATCHLIST = [
-  { symbol: "RELIANCE", name: "Reliance Industries", price: 2980, chg: 2.45, score: 92, risk: "Low", category: "Multibagger" },
-  { symbol: "TCS", name: "Tata Consultancy Services", price: 4250, chg: -0.65, score: 95, risk: "Low", category: "SIP" },
-  { symbol: "HDFCBANK", name: "HDFC Bank Ltd", price: 1640, chg: 1.15, score: 91, risk: "Low", category: "SIP" },
-  { symbol: "INFY", name: "Infosys Ltd", price: 1860, chg: -0.30, score: 88, risk: "Low", category: "SIP" },
-  { symbol: "POLYCAB", name: "Polycab India Ltd", price: 6850, chg: 4.10, score: 94, risk: "Med", category: "Multibagger" },
-  { symbol: "HAL", name: "Hindustan Aeronautics", price: 4680, chg: 3.20, score: 93, risk: "Med", category: "Swing" },
-  { symbol: "BHEL", name: "Bharat Heavy Electricals", price: 295, chg: 5.80, score: 87, risk: "High", category: "Swing" },
-  { symbol: "SUZLON", name: "Suzlon Energy Ltd", price: 78, chg: 4.90, score: 82, risk: "High", category: "Turnaround" },
-  { symbol: "TRENT", name: "Trent Ltd", price: 7100, chg: 2.90, score: 90, risk: "Med", category: "Multibagger" },
-  { symbol: "DIXON", name: "Dixon Technologies", price: 12400, chg: 1.85, score: 89, risk: "Med", category: "Multibagger" },
-];
+function _normalizeSym(sym) {
+  return String(sym || "").trim().toUpperCase().replace(".NS", "").replace(".BO", "");
+}
+
+function _deriveRisk(score) {
+  if (score === null || score === undefined || Number.isNaN(Number(score))) return "Unverified";
+  const s = Number(score);
+  return s >= 70 ? "Low" : s >= 45 ? "Med" : "High";
+}
+
+async function _hydrateWatchlistFromBackend() {
+  let digestMap = {};
+  try {
+    const dResp = await apiFetch("/api/v1/digest/watchlist");
+    if (dResp.ok) {
+      const dPayload = await dResp.json();
+      digestMap = dPayload.data || {};
+    }
+  } catch (_) {}
+
+  try {
+    const wResp = await apiFetch("/api/v1/watchlist");
+    if (wResp.ok) {
+      const wPayload = await wResp.json();
+      const rawItems = Array.isArray(wPayload) ? wPayload : (wPayload.items || []);
+      const normalized = rawItems.map(item => {
+        const clean = _normalizeSym(item.symbol);
+        const dig = digestMap[item.symbol] || digestMap[`${clean}.NS`] || digestMap[clean] || null;
+        const score = (item.score !== undefined && item.score !== null)
+          ? Number(item.score)
+          : (dig && dig.conviction_score !== undefined ? Number(dig.conviction_score) : null);
+        const price = (item.current_price !== undefined && item.current_price !== null && Number(item.current_price) > 0)
+          ? Number(item.current_price)
+          : (item.price !== undefined && item.price !== null && Number(item.price) > 0 ? Number(item.price) : null);
+        const chg = (item.change_pct !== undefined && item.change_pct !== null) ? Number(item.change_pct) : null;
+        return {
+          symbol: clean,
+          name: item.company_name || item.name || clean,
+          price,
+          chg,
+          score,
+          risk: _deriveRisk(score),
+          category: item.category || "ALL",
+        };
+      });
+      if (normalized.length > 0) {
+        window.__IERL_WATCHLIST_DATA = normalized;
+        return;
+      }
+    }
+  } catch (_) {}
+
+  // Fall back to digest symbols only if DB watchlist empty/unreachable (still zero fake scores)
+  const digEntries = Object.entries(digestMap);
+  if (digEntries.length > 0) {
+    window.__IERL_WATCHLIST_DATA = digEntries.map(([sym, call]) => {
+      const clean = _normalizeSym(sym);
+      const sc = call && call.conviction_score !== undefined ? Number(call.conviction_score) : null;
+      return {
+        symbol: clean,
+        name: clean,
+        price: null,
+        chg: null,
+        score: sc,
+        risk: _deriveRisk(sc),
+        category: "ALL",
+      };
+    });
+    return;
+  }
+
+  window.__IERL_WATCHLIST_DATA = window.__IERL_WATCHLIST_DATA || [];
+}
 
 export async function renderWatchlistPanel() {
   const container = document.getElementById("watchlist-body");
   if (!container) return;
 
-  window.__IERL_WATCHLIST_DATA = window.__IERL_WATCHLIST_DATA || DEFAULT_WATCHLIST;
+  window.__IERL_WATCHLIST_DATA = window.__IERL_WATCHLIST_DATA || [];
   window.filterWatchlistCategory = filterWatchlistCategory;
   window.addSymbolToWatchlist = addSymbolToWatchlist;
 
   container.innerHTML = `
     <div class="flex flex-col h-full space-y-3">
-      <!-- Strategy Category Tabs -->
       <div class="tab-bar">
         <button class="tab-btn active" data-cat="ALL" onclick="window.filterWatchlistCategory('ALL')">All (500)</button>
         <button class="tab-btn" data-cat="Multibagger" onclick="window.filterWatchlistCategory('Multibagger')">🚀 Multibagger</button>
@@ -36,14 +98,14 @@ export async function renderWatchlistPanel() {
         <button class="tab-btn" data-cat="Turnaround" onclick="window.filterWatchlistCategory('Turnaround')">🔄 Turnaround</button>
       </div>
 
-      <!-- Quick Add Symbol Input Bar -->
       <div class="flex items-center gap-2">
         <input type="text" id="watchlist-add-input" class="form-input text-xs" placeholder="Add Ticker to Watchlist (e.g., KEI)..." />
         <button onclick="window.addSymbolFromInput()" class="btn-primary text-xs px-3 py-1.5 whitespace-nowrap">+ Add</button>
       </div>
 
-      <!-- Table of Equities -->
-      <div class="flex-1 overflow-x-auto" id="watchlist-table-container"></div>
+      <div class="flex-1 overflow-x-auto" id="watchlist-table-container">
+        <p class="text-xs text-muted p-3">Loading live watchlist from backend...</p>
+      </div>
     </div>
   `;
 
@@ -55,6 +117,7 @@ export async function renderWatchlistPanel() {
     }
   };
 
+  await _hydrateWatchlistFromBackend();
   filterWatchlistCategory("ALL");
 }
 
@@ -67,21 +130,31 @@ export function filterWatchlistCategory(cat = "ALL") {
   const tableContainer = document.getElementById("watchlist-table-container");
   if (!tableContainer) return;
 
-  const data = window.__IERL_WATCHLIST_DATA || DEFAULT_WATCHLIST;
+  const data = window.__IERL_WATCHLIST_DATA || [];
   const filtered = cat === "ALL" ? data : data.filter(item => item.category === cat);
 
+  if (filtered.length === 0) {
+    tableContainer.innerHTML = `<p class="text-xs text-muted p-3">No verified watchlist entries loaded for '${cat}'. Add a symbol or verify backend connectivity.</p>`;
+    return;
+  }
+
   const rows = filtered.map(item => {
-    const chgColor = item.chg >= 0 ? "text-green font-semibold" : "text-red font-semibold";
-    const arrow = item.chg >= 0 ? "▲" : "▼";
-    const scoreBadgeClass = item.score >= 90 ? "badge-success" : item.score >= 80 ? "badge-warning" : "badge-neutral";
+    const hasChg = item.chg !== null && item.chg !== undefined && !Number.isNaN(Number(item.chg));
+    const chgColor = !hasChg ? "text-muted" : (item.chg >= 0 ? "text-green font-semibold" : "text-red font-semibold");
+    const arrow = !hasChg ? "" : (item.chg >= 0 ? "▲ " : "▼ ");
+    const chgDisplay = hasChg ? `${arrow}${Number(item.chg).toFixed(2)}%` : "Unverified";
+    const priceDisplay = (item.price !== null && item.price !== undefined) ? `₹${Number(item.price).toLocaleString("en-IN")}` : "Unverified";
+    const hasScore = item.score !== null && item.score !== undefined && !Number.isNaN(Number(item.score));
+    const scoreBadgeClass = !hasScore ? "badge-neutral" : (item.score >= 70 ? "badge-success" : item.score >= 45 ? "badge-warning" : "badge-neutral");
+    const scoreDisplay = hasScore ? `${Number(item.score)} Conviction` : "UNVERIFIED";
 
     return `
       <tr class="border-b border-surface-border/40 hover:bg-surface-high/60 transition-colors cursor-pointer" onclick="window.selectSymbol('${item.symbol}')">
         <td class="py-2 px-3 font-mono font-bold text-gold text-xs">${item.symbol}</td>
-        <td class="py-2 px-3 text-xs font-mono text-white">₹${item.price.toLocaleString("en-IN")}</td>
-        <td class="py-2 px-3 text-xs font-mono ${chgColor}">${arrow} ${item.chg.toFixed(2)}%</td>
+        <td class="py-2 px-3 text-xs font-mono text-white">${priceDisplay}</td>
+        <td class="py-2 px-3 text-xs font-mono ${chgColor}">${chgDisplay}</td>
         <td class="py-2 px-3 text-xs text-right">
-          <span class="badge ${scoreBadgeClass}">${item.score} Conviction</span>
+          <span class="badge ${scoreBadgeClass}">${scoreDisplay}</span>
         </td>
       </tr>
     `;
@@ -104,26 +177,34 @@ export function filterWatchlistCategory(cat = "ALL") {
 
 export async function addSymbolToWatchlist(symbol, category = "Multibagger") {
   if (!symbol) return;
-  const cleanSym = symbol.trim().toUpperCase().replace(".NS", "").replace(".BO", "");
-  
-  window.__IERL_WATCHLIST_DATA = window.__IERL_WATCHLIST_DATA || DEFAULT_WATCHLIST;
-  
+  const cleanSym = _normalizeSym(symbol);
+
+  window.__IERL_WATCHLIST_DATA = window.__IERL_WATCHLIST_DATA || [];
+
   if (window.__IERL_WATCHLIST_DATA.some(i => i.symbol === cleanSym)) {
     filterWatchlistCategory("ALL");
     return;
   }
 
-  let realPrice = 1500;
-  let realChg = 0.0;
-  let realScore = 85;
+  let realPrice = null;
+  let realChg = null;
+  let realScore = null;
+
+  try {
+    await apiFetch("/api/v1/watchlist", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ symbol: cleanSym, company_name: cleanSym, notes: category })
+    });
+  } catch (_) {}
 
   try {
     const qResp = await apiFetch(`/api/v1/ticker/${encodeURIComponent(cleanSym)}`);
     if (qResp.ok) {
       const qData = await qResp.json();
       if (qData && qData.price) {
-        realPrice = qData.price;
-        realChg = qData.change_percent || 0.0;
+        realPrice = Number(qData.price);
+        realChg = qData.change_percent !== undefined ? Number(qData.change_percent) : null;
       }
     }
   } catch (_) {}
@@ -132,8 +213,8 @@ export async function addSymbolToWatchlist(symbol, category = "Multibagger") {
     const sResp = await apiFetch(`/api/v1/research/scorecard?symbol=${encodeURIComponent(cleanSym)}`);
     if (sResp.ok) {
       const sData = await sResp.json();
-      if (sData && sData.scores && sData.scores.overall_score) {
-        realScore = sData.scores.overall_score;
+      if (sData && sData.scores && sData.scores.overall_score !== undefined && sData.scores.overall_score !== null) {
+        realScore = Number(sData.scores.overall_score);
       }
     }
   } catch (_) {}
@@ -144,7 +225,7 @@ export async function addSymbolToWatchlist(symbol, category = "Multibagger") {
     price: realPrice,
     chg: realChg,
     score: realScore,
-    risk: "Med",
+    risk: _deriveRisk(realScore),
     category
   });
 

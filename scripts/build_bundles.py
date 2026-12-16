@@ -1,7 +1,7 @@
 """Automated AI Bundle Builder & Provenance Sync Script.
 
 Calculates current Git HEAD commit hash and updates MANIFEST.json and Markdown header metadata
-for both 5-file and 9-file consolidated AI reasoning bundles.
+for both 5-file and 12-file consolidated AI reasoning bundles.
 Verifies cryptographic source hash parity.
 """
 

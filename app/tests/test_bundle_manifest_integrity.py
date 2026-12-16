@@ -1,12 +1,13 @@
 """Automated Bundle Integrity & Manifest Verification Test Suite.
 
 Ensures:
-1. File sizes on disk match MANIFEST.json declared sizes.
-2. 5-file bundle has strictly 5 markdown files, each < 380,000 bytes.
-3. Multi-file bundle has all markdown files strictly < 250,000 bytes.
+1. File sizes and SHA-256 digests on disk match MANIFEST.json declared values.
+2. 5-file bundle has strictly 5 markdown files, each < 750,000 bytes.
+3. 12-file bundle has strictly 12 markdown files, each < 350,000 bytes.
 4. Content parity across both bundles is preserved for canonical skills.
 """
 
+import hashlib
 import os
 import json
 import pytest
@@ -19,7 +20,7 @@ MULTI_DIR = os.path.join(BASE_DIR, "CONSOLIDATED_12_FILE_SYSTEM")
 def test_five_file_bundle_manifest_matches_disk():
     manifest_path = os.path.join(FIVE_DIR, "MANIFEST.json")
     assert os.path.exists(manifest_path), "5-file system MANIFEST.json missing"
-    
+
     with open(manifest_path, "r", encoding="utf-8") as f:
         manifest = json.load(f)
 
@@ -29,6 +30,7 @@ def test_five_file_bundle_manifest_matches_disk():
     for file_entry in manifest["files"]:
         fname = file_entry["filename"]
         declared_bytes = file_entry["bytes"]
+        declared_sha = file_entry.get("sha256")
         actual_path = os.path.join(FIVE_DIR, fname)
         assert os.path.exists(actual_path), f"File {fname} declared in manifest missing on disk"
         with open(actual_path, "rb") as f:
@@ -40,6 +42,8 @@ def test_five_file_bundle_manifest_matches_disk():
             if norm_crlf == declared_bytes or norm_lf == declared_bytes:
                 actual_bytes = declared_bytes
         assert actual_bytes == declared_bytes, f"5-file bundle {fname} disk size ({actual_bytes}) != manifest bytes ({declared_bytes})"
+        if declared_sha and len(raw_bytes) == declared_bytes:
+            assert hashlib.sha256(raw_bytes).hexdigest() == declared_sha, f"5-file bundle {fname} SHA-256 mismatch"
         assert actual_bytes < 750000, f"5-file bundle {fname} exceeds 750KB limit: {actual_bytes} bytes"
 
 
@@ -50,9 +54,13 @@ def test_multi_file_bundle_manifest_matches_disk():
     with open(manifest_path, "r", encoding="utf-8") as f:
         manifest = json.load(f)
 
+    md_files = [f for f in sorted(os.listdir(MULTI_DIR)) if f.endswith(".md") and f != "README.md"]
+    assert len(md_files) == 12, f"Expected strictly 12 markdown files in 12-file bundle, found {len(md_files)}"
+
     for file_entry in manifest["files"]:
         fname = file_entry["filename"]
         declared_bytes = file_entry["bytes"]
+        declared_sha = file_entry.get("sha256")
         actual_path = os.path.join(MULTI_DIR, fname)
         assert os.path.exists(actual_path), f"File {fname} declared in manifest missing on disk"
         with open(actual_path, "rb") as f:
@@ -64,6 +72,8 @@ def test_multi_file_bundle_manifest_matches_disk():
             if norm_crlf == declared_bytes or norm_lf == declared_bytes:
                 actual_bytes = declared_bytes
         assert actual_bytes == declared_bytes, f"Multi-file bundle {fname} disk size ({actual_bytes}) != manifest bytes ({declared_bytes})"
+        if declared_sha and len(raw_bytes) == declared_bytes:
+            assert hashlib.sha256(raw_bytes).hexdigest() == declared_sha, f"12-file bundle {fname} SHA-256 mismatch"
         assert actual_bytes < 350000, f"Multi-file bundle {fname} exceeds 350KB limit: {actual_bytes} bytes"
 
 

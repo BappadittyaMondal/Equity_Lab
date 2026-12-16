@@ -32,8 +32,26 @@ def test_unit_economics_9_sectors():
 
 
 def test_promoter_behaviour_forensics():
-    res = evaluate_promoter_behaviour("RELIANCE")
-    assert "insider_conviction_score" in res
+    # When governance RPT/Beneish/Altman inputs are absent from DB, never fabricate PASS/CLEAN
+    unverified_res = evaluate_promoter_behaviour("RELIANCE")
+    assert "insider_conviction_score" in unverified_res
+    assert unverified_res["governance_checklist"]["hard_gate_status"] == "AMBER"
+    assert unverified_res["governance_checklist"]["related_party_risk"] == "DATA_UNVERIFIED"
+
+    # When explicit verified forensic inputs are supplied, PASS holds cleanly
+    res = evaluate_promoter_behaviour(
+        "RELIANCE",
+        promoter_data={
+            "promoter_holding_pct": 50.3,
+            "promoter_pledge_pct": 0.0,
+            "promoter_pledge_trend": "ZERO",
+            "related_party_trans_pct_revenue": 2.0,
+            "beneish_m_score": -2.50,
+            "altman_z_score": 3.50,
+            "piotroski_f_score": 8,
+            "mohanram_g_score": 7,
+        },
+    )
     assert res["governance_checklist"]["hard_gate_status"] == "PASS"
     assert res["governance_checklist"]["altman_z_score"] >= 1.81
 

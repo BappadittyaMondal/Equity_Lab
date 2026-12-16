@@ -165,6 +165,37 @@ def evaluate_portfolio_construction(
         consecutive_stop_losses=consecutive_stops
     )
 
+    # Informational Portfolio Contribution Utility Diagnostic (§Phase 226 — Kushal Clip Math)
+    mcap_val = data.get("market_cap_cr")
+    try:
+        mcap_num = float(mcap_val) if mcap_val is not None else None
+    except (ValueError, TypeError):
+        mcap_num = None
+    double_impact_pct = round(recommended_pct * 1.0, 2)
+    tail_75_impact_pct = round(-recommended_pct * 0.75, 2)
+    is_microcap_subscale = bool(
+        recommended_pct > 0.0
+        and recommended_pct <= 4.0
+        and (
+            "MICRO" in archetype_upper
+            or (mcap_num is not None and mcap_num < 5000.0)
+            or (raw_liq_cap < 4.0 and (mcap_num is None or mcap_num < 20000.0))
+        )
+    )
+    if is_microcap_subscale:
+        evidence.append(
+            f"ℹ️ Portfolio Utility Diagnostic: At a {recommended_pct:.1f}% satellite cap, even a +100% gain "
+            f"adds only +{double_impact_pct:.1f}% to total portfolio AUM (vs {tail_75_impact_pct:.2f}% impact on a -75% drawdown); "
+            f"scale core compounding in liquid Compounder/Nifty-200 leaders rather than over-relying on small satellite bets."
+        )
+
+    portfolio_utility_diagnostic = {
+        "recommended_position_pct": recommended_pct,
+        "portfolio_double_impact_pct": double_impact_pct,
+        "portfolio_75pct_crash_impact_pct": tail_75_impact_pct,
+        "is_subscale_microcap_warning": is_microcap_subscale,
+    }
+
     return {
         "symbol": norm_symbol,
         "executed_at": datetime.now().isoformat(),
@@ -175,6 +206,7 @@ def evaluate_portfolio_construction(
         "tilt_protection_active": tilt_active,
         "tilt_multiplier": tilt_multiplier,
         "consecutive_stop_losses": consecutive_stops,
+        "portfolio_utility_diagnostic": portfolio_utility_diagnostic,
         "portfolio_signal": signal.model_dump(),
         "evidence": evidence,
         "meta": create_meta_header(source="Portfolio Position Sizing Engine (§35, §36, §37)")

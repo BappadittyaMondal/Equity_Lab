@@ -4,9 +4,9 @@ Resolves ASM/ESM/GSM/T2T regulatory surveillance status for Indian equities.
 Maintains a local SQLite/PostgreSQL `surveillance_status` table that can be
 populated via REST API push or manual batch import.
 
-When surveillance data is unavailable for a symbol, returns conservative
-defaults (CLEAN with 20% circuit band) rather than failing closed, since
-this is an analytical decision-support system (not live trading).
+When surveillance data is unavailable for a symbol, fails honestly by returning
+``UNVERIFIED`` stage values (``surveillance_verified=False``,
+``circuit_band_pct=None``) rather than silently fabricating ``CLEAN`` status.
 """
 
 from typing import Dict, Any, List, Optional
@@ -51,16 +51,20 @@ class SurveillanceResolver:
                 "esm_stage": row[2],
                 "t2t_flag": bool(row[3]),
                 "fo_ban_flag": bool(row[4]),
-                "circuit_band_pct": float(row[5])
+                "circuit_band_pct": float(row[5]),
+                "surveillance_verified": True,
+                "data_source": "DB_SURVEILLANCE",
             }
-        
+
         return {
-            "asm_stage": "CLEAN",
-            "gsm_stage": "CLEAN",
-            "esm_stage": "CLEAN",
+            "asm_stage": "UNVERIFIED",
+            "gsm_stage": "UNVERIFIED",
+            "esm_stage": "UNVERIFIED",
             "t2t_flag": False,
             "fo_ban_flag": False,
-            "circuit_band_pct": 20.0
+            "circuit_band_pct": None,
+            "surveillance_verified": False,
+            "data_source": "UNVERIFIED_ABSENT_IN_DB",
         }
 
     @staticmethod

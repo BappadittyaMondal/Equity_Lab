@@ -143,15 +143,47 @@ def get_evt_tail_metrics(symbol: str) -> Dict[str, Any]:
 @router.post("/superstar-radar", response_model=Dict[str, Any])
 def get_superstar_radar(payload: SuperstarRadarRequest) -> Dict[str, Any]:
     """Query multi-tier smart money radar (Individual HNIs, Domestic DIIs, Foreign FIIs)."""
-    from app.services.strategies.shareholding_pattern import query_superstar_radar
+    from app.services.strategies.shareholding_pattern import (
+        query_superstar_radar,
+        classify_smart_money_entity,
+    )
+
+    records_input = payload.sample_records
+    source_mode = "CLIENT_SUPPLIED"
+    if records_input is None:
+        source_mode = "LIVE_DB_STORE"
+        records_input = []
+        try:
+            from app.services.research_data import ResearchDataStore
+            deals = ResearchDataStore().get_latest_bulk_deals_feed(smart_money_only=True, limit=250)
+            for d in deals:
+                cls_info = classify_smart_money_entity(str(d.get("client_name") or ""))
+                tx_raw = str(d.get("transaction_type") or "BUY").upper()
+                records_input.append({
+                    "entity_name": d.get("smart_money_entity") or cls_info.get("display_name") or d.get("client_name"),
+                    "client_name": d.get("client_name"),
+                    "tier": cls_info.get("tier") or "INDIVIDUAL",
+                    "action": "FRESH_ENTRY" if tx_raw == "BUY" else "EXIT_OR_SUB_1_PCT",
+                    "transaction_type": tx_raw,
+                    "deal_type": d.get("deal_type"),
+                    "symbol": d.get("symbol"),
+                    "deal_date": d.get("deal_date"),
+                    "trade_price_inr": d.get("trade_price"),
+                    "value_cr": d.get("value_cr"),
+                    "source_name": d.get("source_name"),
+                })
+        except Exception:
+            records_input = []
+
     radar_data = query_superstar_radar(
         tier=payload.tier,
         action=payload.action,
-        sample_records=payload.sample_records,
+        sample_records=records_input,
     )
     records = radar_data.get("records", [])
     return {
         "status": "success",
+        "source_mode": source_mode,
         "filter": {"tier": payload.tier, "action": payload.action},
         "count": len(records),
         "results": records,
@@ -166,11 +198,39 @@ def reconstruct_superstar_deals(payload: SuperstarReconstructRequest) -> Dict[st
         reconstruct_superstar_transactions,
         attribute_smart_money_action,
     )
+
+    stock_data = payload.stock_data
+    current_price = None
+    if isinstance(stock_data, dict):
+        current_price = stock_data.get("current_price") or stock_data.get("cmp")
+    if stock_data is None:
+        stock_data = {}
+        try:
+            from app.services.data_ingestion.screener_connector import ScreenerCloudConnector
+            from app.services.research_data import ResearchDataStore
+            cf = ScreenerCloudConnector.get_company_fundamentals(payload.symbol)
+            if isinstance(cf, dict):
+                stock_data.update(cf)
+                current_price = cf.get("current_price")
+            ow = [
+                s for s in ResearchDataStore().get_ownership_snapshots(payload.symbol, limit=8)
+                if s.get("fii_pct") is not None or s.get("dii_pct") is not None
+            ]
+            if len(ow) >= 2:
+                net_qoq = (
+                    (float(ow[0].get("fii_pct") or 0.0) + float(ow[0].get("dii_pct") or 0.0))
+                    - (float(ow[1].get("fii_pct") or 0.0) + float(ow[1].get("dii_pct") or 0.0))
+                )
+                stock_data["net_fii_dii_qoq_pct"] = round(net_qoq, 2)
+        except Exception:
+            pass
+
     recon_result = reconstruct_superstar_transactions(
         symbol=payload.symbol,
         current_holders=payload.current_holders,
         historical_holders=payload.historical_holders,
         bulk_deals=payload.bulk_deals,
+        current_price=float(current_price) if current_price else None,
     )
     events = recon_result.get("events", [])
     for deal in events:
@@ -180,7 +240,9 @@ def reconstruct_superstar_deals(payload: SuperstarReconstructRequest) -> Dict[st
             symbol=payload.symbol,
             investor_name=inv,
             action=act,
-            stock_data=payload.stock_data,
+            stock_data=stock_data,
+            exec_price_inr=deal.get("split_adjusted_price_inr") or deal.get("trade_price_inr"),
+            cmp_vs_exec_pct=deal.get("cmp_vs_exec_pct"),
         )
     return {
         "status": "success",

@@ -18,9 +18,53 @@ from app.services.market_data import normalize_symbol, create_meta_header, get_h
 from app.models.schemas import MarketRegimeClassification
 
 
+def _evaluate_cross_cap_breadth(
+    nifty_close: pd.Series,
+    as_of: Optional[datetime] = None,
+    smallcap_close: Optional[pd.Series] = None,
+) -> Dict[str, Any]:
+    """Compare benchmark Nifty 50 against Smallcap/Midcap index to catch large-cap vs small-cap bifurcation."""
+    sc_series = smallcap_close
+    source_label = "PROVIDED_SMALLCAP" if sc_series is not None else "NIFTY_ONLY"
+
+    if sc_series is None:
+        for proxy_sym in ("^CNXSMALLCAP", "^CNXMIDCAP"):
+            try:
+                sc_hist = get_history(proxy_sym, period="6mo", interval="1d", as_of=as_of)
+                if sc_hist is not None and not sc_hist.empty and len(sc_hist) >= 50:
+                    sc_series = sc_hist["Close"]
+                    source_label = f"CROSS_CAP_VS_{proxy_sym}"
+                    break
+            except Exception:
+                continue
+
+    if sc_series is None or len(sc_series) < 50 or len(nifty_close) < 21:
+        return {
+            "breadth_divergence_flag": False,
+            "smallcap_nifty_spread_pct": None,
+            "smallcap_above_50dma": None,
+            "breadth_source": source_label,
+        }
+
+    nifty_ret_20d = ((float(nifty_close.iloc[-1]) - float(nifty_close.iloc[-21])) / max(1e-9, float(nifty_close.iloc[-21]))) * 100.0
+    sc_ret_20d = ((float(sc_series.iloc[-1]) - float(sc_series.iloc[-21])) / max(1e-9, float(sc_series.iloc[-21]))) * 100.0
+    spread_pct = round(sc_ret_20d - nifty_ret_20d, 2)
+    sc_sma50 = float(sc_series.rolling(50).mean().iloc[-1])
+    sc_above_50dma = float(sc_series.iloc[-1]) > sc_sma50
+
+    divergence = (spread_pct <= -8.0) or (nifty_ret_20d > 3.0 and (not sc_above_50dma) and spread_pct <= -4.0)
+    return {
+        "breadth_divergence_flag": bool(divergence),
+        "smallcap_nifty_spread_pct": spread_pct,
+        "smallcap_above_50dma": bool(sc_above_50dma),
+        "breadth_source": source_label,
+    }
+
+
 def classify_market_regime(
     benchmark_symbol: str = "^NSEI",
-    as_of: Optional[datetime] = None
+    as_of: Optional[datetime] = None,
+    smallcap_close: Optional[pd.Series] = None,
 ) -> MarketRegimeClassification:
     """Classifies the market regime for Indian equities using Nifty 50 benchmark metrics."""
     norm_bench = normalize_symbol(benchmark_symbol)
@@ -75,8 +119,14 @@ def classify_market_regime(
     above_50dma = float(latest_close > sma50)
     above_200dma = float(latest_close > sma200)
 
-    # Synthesize breadth percentage proxy (50dma)
+    # Synthesize breadth percentage proxy (50dma) and verify cross-cap breadth divergence
     breadth_50dma = 75.0 if (above_50dma and sma50_slope > 0) else (40.0 if above_50dma else 20.0)
+    cross_cap = _evaluate_cross_cap_breadth(close, as_of=as_of, smallcap_close=smallcap_close)
+    breadth_div_flag = cross_cap["breadth_divergence_flag"]
+    sc_spread_pct = cross_cap["smallcap_nifty_spread_pct"]
+    breadth_src = cross_cap["breadth_source"]
+    if breadth_div_flag:
+        breadth_50dma = min(breadth_50dma, 38.0)
 
     # 4. 3-State HMM Market Regime Fitting
     hmm_res = fit_3state_hmm_market_regime(daily_returns.to_numpy()) if len(daily_returns) >= 60 else None
@@ -102,6 +152,13 @@ def classify_market_regime(
         regime_code = "R2_BULL_VOLATILE"
         desc = "Bull Volatile — Trend positive but volatility elevated, correlation dispersion rising"
         stress = "MODERATE"
+    elif breadth_div_flag:
+        regime_code = "R2_BULL_VOLATILE"
+        desc = (
+            f"Bull Volatile (Bifurcated Breadth Divergence) — Nifty rising while Smallcap/Midcap lags "
+            f"({sc_spread_pct:+.1f}% 20D spread); restrict broad small-cap risk-on exposure"
+        )
+        stress = "MODERATE"
     else:
         regime_code = "R1_BULL_TREND"
         desc = "Bull Trend — Benchmark above long-term trend, positive breadth, controlled volatility"
@@ -116,6 +173,9 @@ def classify_market_regime(
         advance_decline_ratio=round(ad_ratio, 2),
         realized_volatility_pct=round(realized_vol_20d, 1),
         market_stress_level=stress,
+        breadth_divergence_flag=breadth_div_flag,
+        smallcap_nifty_spread_pct=sc_spread_pct,
+        breadth_source=breadth_src,
         hmm_state=hmm_res.get("current_state") if hmm_res else None,
         hmm_label=hmm_res.get("state_label") if hmm_res else None,
         hmm_probabilities=hmm_res.get("state_probabilities") if hmm_res else None

@@ -18,12 +18,55 @@ def evaluate_promoter_behaviour(
 ) -> Dict[str, Any]:
     """Evaluates promoter/insider conviction signals and governance checklist."""
     norm_symbol = normalize_symbol(symbol)
+    has_explicit_input = promoter_data is not None
     data = promoter_data or {}
     evidence = []
     red_flags = []
-    is_benchmark = norm_symbol.replace(".NS", "") in ("RELIANCE", "TCS", "INFY")
+    data_mode = "EXPLICIT_INPUT" if has_explicit_input else "DATA_INSUFFICIENT"
+
+    if promoter_data is None:
+        # Query live DB ownership/fundamentals before falling back to honest unverified state
+        try:
+            from app.services.research_data import ResearchDataStore
+            from app.services.db import get_connection
+            sym_clean = norm_symbol.replace(".NS", "").replace(".BO", "")
+            conn = get_connection()
+            try:
+                fund_row = conn.execute(
+                    "SELECT promoter_holding, pledged_pct, piotroski_score FROM company_fundamentals WHERE symbol = ? OR symbol = ?",
+                    (norm_symbol, sym_clean),
+                ).fetchone()
+            finally:
+                conn.close()
+            own_snaps = []
+            try:
+                _, _, _, _, own_snaps, _ = ResearchDataStore().get_timeline(norm_symbol, as_of=as_of)
+            except Exception:
+                own_snaps = []
+            latest_own = own_snaps[-1] if own_snaps else None
+            db_prom = getattr(latest_own, "promoter_pct", None) if latest_own else None
+            db_pledge = getattr(latest_own, "promoter_pledge_pct", None) if latest_own else None
+            if db_prom is None and fund_row is not None and fund_row[0] is not None:
+                db_prom = float(fund_row[0])
+            if db_pledge is None and fund_row is not None and fund_row[1] is not None:
+                db_pledge = float(fund_row[1])
+            db_piotroski = int(float(fund_row[2])) if (fund_row is not None and fund_row[2] is not None) else None
+            if db_prom is not None or db_pledge is not None:
+                promoter_data = {
+                    "promoter_holding_pct": db_prom if db_prom is not None else 50.0,
+                    "promoter_pledge_pct": db_pledge,
+                    "promoter_pledge_trend": "ZERO" if db_pledge == 0.0 else "STABLE",
+                    "piotroski_f_score": db_piotroski,
+                }
+                data = promoter_data
+                data_mode = "OBSERVED_DB"
+                evidence.append("Loaded observed promoter/ownership snapshot from database")
+        except Exception:
+            pass
 
     # 1. Promoter Buying / Selling & SAST Signals
+    audit_observed = False
+    litigation_observed = False
     if promoter_data is not None:
         net_buy_shares = float(data.get("promoter_net_transaction_30d", 0.0))
         raw_pledge = data.get("promoter_pledge_pct")
@@ -33,6 +76,8 @@ def evaluate_promoter_behaviour(
         bulk_conviction = str(data.get("bulk_block_deal_conviction", "NEUTRAL")).upper()
         esop_grade = str(data.get("esop_alignment_grade", "NEUTRAL")).upper()
         comp_ratio = float(data.get("promoter_comp_ratio", 0.0))
+        audit_observed = has_explicit_input or ("auditor_changes_3y" in data)
+        litigation_observed = has_explicit_input or ("nclt_insolvency_flag" in data or "sebi_ban_flag" in data)
         auditor_changes = int(data.get("auditor_changes_3y", 0))
         cfo_changes = int(data.get("cfo_cs_changes_3y", 0))
         raw_rpt = data.get("related_party_trans_pct_revenue")
@@ -47,26 +92,8 @@ def evaluate_promoter_behaviour(
         mohanram_g = int(raw_mohanram) if raw_mohanram is not None else None
         promoter_holding_pct = float(data.get("promoter_holding_pct", 50.0))
         is_insolvent_or_court = bool(data.get("nclt_insolvency_flag", False) or data.get("sebi_ban_flag", False))
-    elif is_benchmark:
-        # Canonical observed benchmark parameters
-        net_buy_shares = 0.0
-        pledge_pct = 0.0
-        pledge_trend = "ZERO"
-        buying_into_weakness = False
-        bulk_conviction = "NEUTRAL"
-        esop_grade = "ALIGNED"
-        comp_ratio = 0.01
-        auditor_changes = 0
-        cfo_changes = 0
-        related_party_pct = 3.0
-        beneish_m = -2.50
-        altman_z = 3.50
-        piotroski_f = 8
-        mohanram_g = 7
-        promoter_holding_pct = 50.0
-        is_insolvent_or_court = False
     else:
-        # Unobserved symbol fallback — neutral fail-closed stance
+        # Unobserved symbol fallback — honest fail-closed unverified stance (zero hardcoded benchmarks)
         net_buy_shares = 0.0
         pledge_pct = None
         pledge_trend = "UNKNOWN"
@@ -83,7 +110,7 @@ def evaluate_promoter_behaviour(
         mohanram_g = None
         promoter_holding_pct = float(data.get("promoter_holding_pct", 50.0)) if data else 50.0
         is_insolvent_or_court = False
-        evidence.append("Promoter transaction data unobserved — neutral baseline assigned")
+        evidence.append("Promoter transaction and governance disclosures unobserved — honest UNVERIFIED baseline assigned")
 
     # Calculate Insider Conviction Score (0-100)
     net_buy_score = min(30.0, max(0.0, (net_buy_shares / 100000.0) * 10.0)) if net_buy_shares > 0 else 0.0
@@ -98,8 +125,6 @@ def evaluate_promoter_behaviour(
     insider_conviction_score = round(min(100.0, net_buy_score + pledge_score + weakness_bonus + esop_score + bulk_score), 1)
 
     # Heroic Promoter Trap Demasking (Zee Paradigm):
-    # If promoter stake is < 15% (e.g. wiped by pledge calls) or in NCLT distress,
-    # any insider buying/warrants is NOT growth conviction — it is a control defense / anti-dilution gamble.
     is_heroic_promoter_trap = (promoter_holding_pct < 15.0 and pledge_pct is not None and pledge_pct > PLEDGE_DISQUALIFY_MIN) or is_insolvent_or_court
     if is_heroic_promoter_trap and net_buy_shares > 0:
         red_flags.append("CRITICAL: Heroic Promoter Trap — Insider buying under low equity (<15%) or insolvency indicates survival/control retention gamble, not growth conviction.")
@@ -119,10 +144,12 @@ def evaluate_promoter_behaviour(
     if altman_z is not None and altman_z < 1.81:
         red_flags.append(f"CRITICAL: Altman Z-Score {altman_z:.2f} < 1.81 (Distress Zone)")
 
-    if (promoter_data is None or pledge_pct is None) and not is_benchmark:
+    if any("CRITICAL" in rf for rf in red_flags):
+        hard_gate_status = "FAIL"
+    elif promoter_data is None or pledge_pct is None or not audit_observed or related_party_pct is None:
         hard_gate_status = "AMBER"
     else:
-        hard_gate_status = "FAIL" if any("CRITICAL" in rf for rf in red_flags) else ("AMBER" if red_flags else "PASS")
+        hard_gate_status = "AMBER" if red_flags else "PASS"
 
     evidence.append(f"Insider Conviction Score: {insider_conviction_score}/100 | Net Buy: {net_buy_shares:+.0f} shares")
     pledge_disp = f"{pledge_pct:.1f}%" if pledge_pct is not None else "UNOBSERVED"
@@ -143,11 +170,14 @@ def evaluate_promoter_behaviour(
         insider_conviction_score=insider_conviction_score
     )
 
+    audit_integrity_str = ("WARNING" if auditor_changes > 0 else "CLEAN") if audit_observed else "DATA_UNVERIFIED"
+    litigation_risk_str = ("HIGH" if is_insolvent_or_court else "LOW") if litigation_observed else "DATA_UNVERIFIED"
+
     governance_checklist = GovernanceRedFlagChecklist(
         ownership_pledge_risk="HIGH" if (pledge_pct is not None and pledge_pct > 30.0) else ("DATA_UNVERIFIED" if pledge_pct is None else "LOW"),
-        audit_integrity="WARNING" if auditor_changes > 0 else "CLEAN",
+        audit_integrity=audit_integrity_str,
         related_party_risk="HIGH" if (related_party_pct and related_party_pct > 15.0) else ("ARM_LENGTH" if related_party_pct is not None else "DATA_UNVERIFIED"),
-        regulatory_litigation_risk="HIGH" if is_insolvent_or_court else "LOW",
+        regulatory_litigation_risk=litigation_risk_str,
         beneish_m_score=beneish_m,
         altman_z_score=altman_z,
         piotroski_f_score=piotroski_f,
@@ -158,6 +188,7 @@ def evaluate_promoter_behaviour(
     return {
         "symbol": norm_symbol,
         "executed_at": datetime.now().isoformat(),
+        "data_mode": data_mode,
         "insider_conviction_score": insider_conviction_score,
         "hard_gate_status": hard_gate_status,
         "related_party_pct": related_party_pct,
