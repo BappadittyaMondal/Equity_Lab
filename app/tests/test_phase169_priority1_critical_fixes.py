@@ -244,8 +244,8 @@ class TestP3CostModel:
         from app.services.backtesting.cost_model import CostModel
         cm = CostModel()
         cost = cm.cost_pct(trade_value=100_000.0)
-        # Real cost for ₹1L delivery trade should be > 0.25% (STT alone is 0.1% on sell)
-        assert cost > 0.25, f"P3: realistic cost {cost:.4f}% must exceed 0.25% (STT=0.1% sell only)"
+        # Real cost for ₹1L delivery trade should exceed 0.35% (STT is 0.1% buy + 0.1% sell = 0.2%)
+        assert cost > 0.35, f"P3: realistic cost {cost:.4f}% must exceed 0.35% (STT=0.2% round-trip)"
         # And less than 2% (sanity upper bound)
         assert cost < 2.0, f"P3: cost {cost:.4f}% is unrealistically high"
 
@@ -267,12 +267,15 @@ class TestP3CostModel:
         )
 
     def test_stt_on_sell_only(self):
-        """STT must be 0 on buy side and positive on sell side (delivery equity)."""
+        """Delivery equity STT must be 0.1% on BOTH buy and sell sides; intraday STT sell-only."""
         from app.services.backtesting.cost_model import CostModel, TradeSpec
         cm = CostModel()
-        bd = cm.compute(TradeSpec(trade_value=200_000.0))
-        assert bd.stt_buy == 0.0, "P3: STT on buy side must be 0 (delivery STT abolished Apr 2023)"
-        assert bd.stt_sell > 0.0, "P3: STT on sell side must be positive"
+        bd = cm.compute(TradeSpec(trade_value=200_000.0, is_delivery=True))
+        assert abs(bd.stt_buy - 200.0) < 0.01, "P3: delivery STT buy must be 0.1% (statutory NSE cash delivery)"
+        assert abs(bd.stt_sell - 200.0) < 0.01, "P3: delivery STT sell must be 0.1%"
+        bd_intra = cm.compute(TradeSpec(trade_value=200_000.0, is_delivery=False, apply_dp_charge=False))
+        assert bd_intra.stt_buy == 0.0, "P3: intraday STT buy must be 0"
+        assert abs(bd_intra.stt_sell - 50.0) < 0.01, "P3: intraday STT sell must be 0.025%"
 
     def test_dp_charge_absent_when_disabled(self):
         """DP charge must be 0 when apply_dp_charge=False."""
@@ -299,7 +302,7 @@ class TestP3CostModel:
         """CostModel must expose schedule_as_of date for auditability."""
         from app.services.backtesting.cost_model import CostModel
         cm = CostModel()
-        assert cm.schedule_as_of == "2024-04-01"
+        assert cm.schedule_as_of == "2026-12-19"
         assert len(cm.review_reminder) > 10
 
     def test_zero_trade_value_returns_zero_cost(self):

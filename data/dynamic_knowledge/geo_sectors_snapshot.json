@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-15T10:30:00+00:00",
+  "generated_at": "2026-12-19T19:05:00+05:30",
   "source_repo": "Geo_Economy_politics",
   "source_document": "KNOWLEDGE_LIBRARY_GEO_POLITICS.md",
   "source_sections": [
@@ -13,7 +13,9 @@
   "extended_sections": [
     "Section 207",
     "Section 208",
-    "Section 209"
+    "Section 209",
+    "Section 226",
+    "Section 227"
   ],
   "domestic_quarantine_export_threshold_pct": 25.0,
   "regimes": {
@@ -21,6 +23,8 @@
       "title": "Miami G20 Interim India-US BTA Framework (17% Cap, 1,850 Exemptions, Legal Scrubbing Window)",
       "india_proposed_tariff_pct": 25.0,
       "india_conditional_deal_pct": 17.0,
+      "ev_excluded": true,
+      "ice_luxury_auto_tariff_reduction": true,
       "bta_legal_scrubbing_regime_weights": {"signed": 0.45, "delayed": 0.25, "stalled": 0.30},
       "exempt_categories_count": 1850,
       "china_stacked_tariff_pct": 40.0,
@@ -64,9 +68,14 @@
       "severity": "MODERATE"
     },
     "MARITIME_GULF_BULLION": {
-      "title": "Brent Crude Cooling ($84-$85/bbl Surplus Relief) vs Refining Crack Compression",
+      "title": "Brent Crude Rebound (~$90/bbl) & Precious-Metals Reset (Gold ~$3,678 / GSR 86.0)",
       "brent_floor_usd": 94.0,
-      "brent_current_usd": 84.5,
+      "brent_current_usd": 90.02,
+      "gold_usd": 3677.9,
+      "silver_usd": 42.75,
+      "gold_silver_ratio": 86.03,
+      "dxy": 106.29,
+      "usdinr": 92.31,
       "wgc_pgi_gold_settlement": true,
       "headwind_sectors": [
         "SHIPPING",
@@ -127,6 +136,9 @@
       "repo_rate_pct": 6.0,
       "sdf_pct": 5.75,
       "cpi_above_tolerance_pct": 6.09,
+      "el_nino_cpi_risk": true,
+      "pay_commission_8th_due": "2027-05",
+      "ai_capex_funding_regime": "DEBT_FUNDED_TRANSITION",
       "nri_oci_corp_bond_unrestricted": true,
       "fpi_general_vrr_merged": true,
       "affected_sectors": [

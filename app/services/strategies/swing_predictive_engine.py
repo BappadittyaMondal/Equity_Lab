@@ -624,6 +624,14 @@ class SwingPredictiveEngine:
         feasibility_res["capacity_evaluation_mode"] = "EXPLICIT_PORTFOLIO_ORDER" if is_custom_size else "DEFAULT_ASSUMED_LIQUIDITY_TOKEN"
         feasibility_res["is_custom_order_size"] = is_custom_size
 
+        # Phase 232: Non-breaking realistic Indian statutory cost + STCG tax expectancy advisory
+        from app.services.backtesting.cost_model import CostModel
+        net_cost_advisory = CostModel.net_cagr_after_churn_and_tax(
+            gross_cagr_pct=round(float(target_upside_pct) * 4.0, 2),
+            turns_per_yr=12.0,
+            is_short_term=True,
+        )
+
         return {
             "current_price": round(cp, 2),
             "confluence_score": round(confluence_score, 1),
@@ -632,6 +640,7 @@ class SwingPredictiveEngine:
             "is_synthetic": is_synthetic_val,
             "mtf_context": mtf_res,
             "feasibility": feasibility_res,
+            "net_expectancy_after_cost_and_tax": net_cost_advisory,
             "horizon": "3 to 30 Days",
             "model_estimated_target": target_price,
             "target_upside_pct": target_upside_pct,

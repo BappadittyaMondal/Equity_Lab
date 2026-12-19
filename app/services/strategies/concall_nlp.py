@@ -95,6 +95,12 @@ def evaluate_concall_nlp(
         commentary_confidence_score=commentary_confidence_score
     )
 
+    drift_signals = detect_qualitative_drift_signals(
+        transcript_text=transcript_text or data.get("transcript_text", ""),
+        prev_transcript_text=data.get("prev_transcript_text"),
+        interview_text=data.get("interview_text"),
+    )
+
     return {
         "symbol": norm_symbol,
         "executed_at": datetime.now().isoformat(),
@@ -103,6 +109,66 @@ def evaluate_concall_nlp(
         "data_mode": data_mode,
         "is_synthetic": is_synthetic,
         "nlp_signal": signal.model_dump(),
+        "qualitative_drift_signals": drift_signals,
         "evidence": evidence,
         "meta": create_meta_header(source="Management Concall NLP Engine (§30)")
+    }
+
+
+def detect_qualitative_drift_signals(
+    transcript_text: Optional[str],
+    prev_transcript_text: Optional[str] = None,
+    interview_text: Optional[str] = None,
+) -> Dict[str, Any]:
+    """Additive Phase 231 concall micro-signals: adjective drift, target-year pull-in/push-out, and interview-vs-concall divergence."""
+    import re
+
+    soft_words = ("tepid", "dull", "muted", "sluggish", "cautious", "softness", "headwind")
+    strong_words = ("robust", "strong", "accelerating", "confident", "bullish", "record", "outperform")
+    year_re = re.compile(r"\b(?:fy\s*'?(2[5-9]|3[0-5])|(202[5-9]|203[0-5]))\b", re.I)
+
+    def _tone_balance(txt: str) -> int:
+        low = (txt or "").lower()
+        return sum(1 for w in strong_words if w in low) - sum(1 for w in soft_words if w in low)
+
+    def _extract_min_target_year(txt: str) -> Optional[int]:
+        yrs = []
+        for m in year_re.finditer(txt or ""):
+            raw = m.group(1) or m.group(2)
+            yrs.append(2000 + int(raw) if len(raw) == 2 else int(raw))
+        return min(yrs) if yrs else None
+
+    cur_txt = transcript_text or ""
+    cur_bal = _tone_balance(cur_txt)
+    prev_bal = _tone_balance(prev_transcript_text) if prev_transcript_text else None
+    adjective_drift = "NOT_COMPARABLE"
+    if prev_bal is not None:
+        if cur_bal - prev_bal >= 2:
+            adjective_drift = "IMPROVING_TONE"
+        elif cur_bal - prev_bal <= -2:
+            adjective_drift = "SOFTENING_TONE"
+        else:
+            adjective_drift = "STABLE_TONE"
+
+    cur_yr = _extract_min_target_year(cur_txt) if cur_txt else None
+    prev_yr = _extract_min_target_year(prev_transcript_text) if prev_transcript_text else None
+    timeline_shift = "NONE"
+    if cur_yr is not None and prev_yr is not None:
+        if cur_yr < prev_yr:
+            timeline_shift = "TIMELINE_PULL_IN_BULLISH"
+        elif cur_yr > prev_yr:
+            timeline_shift = "TIMELINE_PUSH_OUT_CAUTION"
+
+    interview_divergence = False
+    if interview_text and cur_txt:
+        int_bal = _tone_balance(interview_text)
+        if abs(int_bal - cur_bal) >= 2:
+            interview_divergence = True
+
+    return {
+        "current_tone_balance": cur_bal,
+        "previous_tone_balance": prev_bal,
+        "adjective_drift": adjective_drift,
+        "timeline_shift": timeline_shift,
+        "interview_vs_concall_divergence": interview_divergence,
     }

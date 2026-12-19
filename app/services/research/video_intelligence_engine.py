@@ -141,16 +141,110 @@ class VideoIntelligenceEngine:
             markers.append("CONSULTATION_PHONE_LEAD_FUNNEL")
         return list(dict.fromkeys(markers))
 
+    _OFFSHORE_FUNNEL_TOKENS = (
+        "exness", "zuperior", "fortressfx", "legionfunding",
+        "tradeify", "bybit", "blofin", "tradefxbook", ".manus.space",
+    )
+    _FUNNEL_CTA_RE = re.compile(
+        r"(?i)(?:https?://|partner\.|/r/|/ref/|promo|coupon|code|discount|%\s*off|zoom|register|sign\s*up|join\s+(?:now|free)|vip\s+signal|instant\s+flash|blow\s+as\s+many)"
+    )
+    _REBUTTAL_CONTEXT_RE = re.compile(
+        r"(?i)(?:warning|warn(?:s|ed)?|scam|fraud|quarantine|blacklist|avoid|unregulated|illegal|fema\s+(?:risk|red\s+flag|violation)|debunk(?:ed|s|ing)?|mislead(?:s|ing)?|false\s+claim|condemn(?:s|ed)?|audit\s+of|critique|fake\s+claim|not\s+authorized)"
+    )
+    _AI_TTS_LEAK_RE = re.compile(
+        r"(?i)(?:slow\s+emotional\s+build\s*up|with\s+background\s+tone|स्लो\s+इमोशनल\s+बिल्ड\s+अप|बैकग्राउंड\s+टोन)"
+    )
+    _PROPHECY_CLICKBAIT_RE = re.compile(
+        r"(?i)(?:\bbaba\s+vanga\b|बाबा\s+वंगा|\b72\s+hours\s*!|\bsecret\s+orders\b|\bglobal\s+emergency\s+alert\b|\bww\s*3\b|world\s+war\s*3)"
+    )
+    _PRIMARY_CIRCULAR_RE = re.compile(
+        r"\b(?:RBI/\d{4}-\d{2}/\d+|SEBI/[A-Z0-9/\-]+|DFARS\s+\d+\.\d+-\d+|PIB|WGC)\b"
+    )
+    _CRORE_AMOUNT_RE = re.compile(r"(?:₹|rs\.?\s*)([\d,]+(?:\.\d+)?)\s*(?:cr(?:ore)?s?|करोड़)", re.I)
+
     @classmethod
-    def classify_source_epistemic_tier(cls, title: str, description: str = "", channel: str = "") -> Dict[str, Any]:
+    def detect_epistemic_anomalies(
+        cls,
+        title: str = "",
+        description: str = "",
+        transcript_text: str = "",
+    ) -> Dict[str, Any]:
+        """Rebuttal-safe Phase 231 checks: offshore FEMA/prop CTA, AI-TTS/brief leaks, prophecy bait, >5x desc-vs-spoken drift, and primary circular extraction."""
+        combined = cls.normalize_asr_transcript(f"{title}\n{description}\n{transcript_text}")
+        low = combined.lower()
+        is_rebuttal = bool(cls._REBUTTAL_CONTEXT_RE.search(combined))
+
+        offshore_hits = [tok for tok in cls._OFFSHORE_FUNNEL_TOKENS if tok in low]
+        has_cta = bool(cls._FUNNEL_CTA_RE.search(combined))
+        offshore_flagged = bool(offshore_hits and has_cta and not is_rebuttal)
+
+        ai_tts_leak = bool(cls._AI_TTS_LEAK_RE.search(combined)) and not is_rebuttal
+        desc_top_lines = [ln.strip() for ln in (description or "").splitlines()[:12] if ln.strip()]
+        ab_title_bullets = sum(
+            1 for ln in desc_top_lines
+            if re.match(r"^[\*\-•]\s+.{15,95}$", ln)
+        )
+        ai_brief_leak = ab_title_bullets >= 3
+
+        prophecy_flagged = bool(cls._PROPHECY_CLICKBAIT_RE.search(combined)) and not is_rebuttal
+
+        # >5x description-vs-spoken crore magnitude mismatch (e.g. ₹39,618 Cr vs ₹400 Cr)
+        desc_vals = [float(m.replace(",", "")) for m in cls._CRORE_AMOUNT_RE.findall(description or "") if float(m.replace(",", "")) > 0]
+        spok_vals = [float(m.replace(",", "")) for m in cls._CRORE_AMOUNT_RE.findall(transcript_text or "") if float(m.replace(",", "")) > 0]
+        magnitude_mismatch = False
+        if desc_vals and spok_vals:
+            max_d, min_s = max(desc_vals), min(spok_vals)
+            max_s, min_d = max(spok_vals), min(desc_vals)
+            if (len(desc_vals) == 1 and len(spok_vals) == 1) and (max(max_d / min_s, max_s / min_d) >= 5.0):
+                magnitude_mismatch = True
+
+        circulars = list(dict.fromkeys(cls._PRIMARY_CIRCULAR_RE.findall(f"{description}\n{transcript_text}")))
+        flags: List[str] = []
+        if offshore_flagged:
+            flags.append("FEMA_OFFSHORE_CFD_PROP_FUNNEL")
+        if ai_tts_leak:
+            flags.append("AI_TTS_STAGE_DIRECTION_LEAK")
+        if ai_brief_leak:
+            flags.append("AI_BRIEF_AB_TITLE_LEAK")
+        if prophecy_flagged:
+            flags.append("PROPHECY_COUNTDOWN_CLICKBAIT")
+        if magnitude_mismatch:
+            flags.append("DESC_VS_SPOKEN_MAGNITUDE_DRIFT_5X")
+
+        return {
+            "fema_offshore_cta_detected": offshore_flagged,
+            "offshore_tokens": offshore_hits if offshore_flagged else [],
+            "ai_tts_stage_leak_detected": ai_tts_leak,
+            "ai_brief_ab_title_leak_detected": ai_brief_leak,
+            "prophecy_clickbait_detected": prophecy_flagged,
+            "desc_vs_spoken_magnitude_drift_5x": magnitude_mismatch,
+            "rebuttal_context_exempted": bool(is_rebuttal and (offshore_hits or cls._PROPHECY_CLICKBAIT_RE.search(combined) or cls._AI_TTS_LEAK_RE.search(combined))),
+            "primary_circular_citations": circulars,
+            "hard_quarantine": bool(offshore_flagged or ai_tts_leak),
+            "flags": flags,
+        }
+
+    @classmethod
+    def classify_source_epistemic_tier(
+        cls,
+        title: str,
+        description: str = "",
+        channel: str = "",
+        transcript_text: str = "",
+    ) -> Dict[str, Any]:
         """Classifies video into Tier-1 Official Concall or Tier-2 Commentary with ideological & fear-funnel quarantine."""
-        corpus = cls.normalize_asr_transcript(f"{title} {description} {channel}").lower()
+        corpus = cls.normalize_asr_transcript(f"{title} {description} {transcript_text} {channel}").lower()
 
         is_official = any(ind in corpus for ind in cls.OFFICIAL_INDICATORS)
         ideology_hits = [kw for kw in cls.IDEOLOGICAL_PARTISAN_KEYWORDS if kw in corpus]
         fear_funnel_hits = cls.detect_fear_funnel_and_self_harm(corpus)
+        epistemic_anomalies = cls.detect_epistemic_anomalies(
+            title=title,
+            description=description,
+            transcript_text=transcript_text,
+        )
         ideological_flag = len(ideology_hits) > 0
-        fear_funnel_flag = len(fear_funnel_hits) > 0
+        fear_funnel_flag = len(fear_funnel_hits) > 0 or epistemic_anomalies["hard_quarantine"]
         speculative_hits = [kw for kw in cls.SPECULATIVE_MEGAPROJECT_KEYWORDS if kw in corpus]
 
         if is_official and not fear_funnel_flag:
@@ -162,6 +256,7 @@ class VideoIntelligenceEngine:
                 "ideological_markers": ideology_hits,
                 "fear_funnel_quarantine_flag": False,
                 "fear_funnel_markers": [],
+                "epistemic_anomalies": epistemic_anomalies,
                 "speculative_megaproject_markers": speculative_hits,
                 "epistemic_weight": 1.0 if not ideological_flag else 0.75,
                 "rationale": "Official management, earnings concall, or institutional analyst briefing."
@@ -180,7 +275,8 @@ class VideoIntelligenceEngine:
             "ideological_contamination_flag": ideological_flag,
             "ideological_markers": ideology_hits,
             "fear_funnel_quarantine_flag": fear_funnel_flag,
-            "fear_funnel_markers": fear_funnel_hits,
+            "fear_funnel_markers": list(dict.fromkeys(fear_funnel_hits + epistemic_anomalies["flags"])),
+            "epistemic_anomalies": epistemic_anomalies,
             "speculative_megaproject_markers": speculative_hits,
             "epistemic_weight": 0.0 if quarantined else 0.45,
             "rationale": (
@@ -570,11 +666,12 @@ class VideoIntelligenceEngine:
         full_text = transcript_res.get("full_text", "")
         eff_channel = channel_name or str(transcript_res.get("channel") or transcript_res.get("channel_name") or "")
 
-        # 2. Classify epistemic tier (pass full normalized transcript text so mid/late-video ideology/fear-funnels never evade [:1000] slicing)
+        # 2. Classify epistemic tier (keep description separate from transcript_text so >5x desc-vs-spoken drift fires live)
         source_class = cls.classify_source_epistemic_tier(
             title=title,
-            description=full_text,
-            channel=eff_channel
+            description=str(transcript_res.get("description") or ""),
+            channel=eff_channel,
+            transcript_text=full_text,
         )
 
         # 3. Contextual financial fact check

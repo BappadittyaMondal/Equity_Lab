@@ -324,6 +324,8 @@ class SectorBreadthEngine:
         symbol: str,
         sector: str,
         snapshots: Dict[str, SectorBreadthSnapshot],
+        breakout_events: Optional[List[Dict[str, Any]]] = None,
+        cluster_constituents: Optional[List[Dict[str, Any]]] = None,
     ) -> Dict[str, Any]:
         """Evaluate whether an individual stock has sector institutional tailwind or headwind."""
         snapshot = snapshots.get(sector)
@@ -369,5 +371,93 @@ class SectorBreadthEngine:
             "rotation_score": snapshot.rotation_score,
             "breadth_50dma_ratio": snapshot.breadth_50dma_ratio,
             "is_sector_leader": symbol in snapshot.leaders,
+            "squat_false_breakout": cls.compute_squat_vs_false_breakout_ratio(breakout_events) if breakout_events else None,
+            "theme_cluster_support": cls.check_theme_cluster_leader_support(cluster_constituents) if cluster_constituents else None,
             "note": note,
+        }
+
+    @staticmethod
+    def compute_squat_vs_false_breakout_ratio(breakout_events: List[Dict[str, Any]]) -> Dict[str, Any]:
+        """Classify rolling breakout attempts into Follow-Through, Squat (closes inside base), and False Breakout (closes below base low).
+
+        Elevated false-breakout ratio signals distribution / choppy market-top regime.
+        """
+        total = len(breakout_events or [])
+        if total == 0:
+            return {
+                "total_events": 0,
+                "follow_through_count": 0,
+                "squat_count": 0,
+                "false_breakout_count": 0,
+                "squat_ratio": 0.0,
+                "false_breakout_ratio": 0.0,
+                "regime_warning": "INSUFFICIENT_DATA",
+            }
+        squats = 0
+        false_bos = 0
+        follow = 0
+        for ev in breakout_events:
+            close_p = float(ev.get("close", 0.0))
+            base_hi = float(ev.get("base_high", 0.0))
+            base_lo = float(ev.get("base_low", 0.0))
+            if base_hi <= 0.0:
+                continue
+            if close_p < base_lo:
+                false_bos += 1
+            elif close_p < base_hi:
+                squats += 1
+            else:
+                follow += 1
+        denom = follow + squats + false_bos
+        if denom == 0:
+            return {
+                "total_events": 0,
+                "follow_through_count": 0,
+                "squat_count": 0,
+                "false_breakout_count": 0,
+                "squat_ratio": 0.0,
+                "false_breakout_ratio": 0.0,
+                "regime_warning": "INSUFFICIENT_DATA",
+            }
+        squat_ratio = round(squats / denom, 3)
+        false_ratio = round(false_bos / denom, 3)
+        if false_ratio >= 0.40:
+            warning = "MARKET_TOP_FALSE_BREAKOUT_RISK"
+        elif (squat_ratio + false_ratio) >= 0.50:
+            warning = "CHOPPY_SQUAT_REGIME"
+        else:
+            warning = "HEALTHY_FOLLOW_THROUGH"
+        return {
+            "total_events": denom,
+            "follow_through_count": follow,
+            "squat_count": squats,
+            "false_breakout_count": false_bos,
+            "squat_ratio": squat_ratio,
+            "false_breakout_ratio": false_ratio,
+            "regime_warning": warning,
+        }
+
+    @staticmethod
+    def check_theme_cluster_leader_support(
+        constituents: List[Dict[str, Any]],
+        min_rs: float = 80.0,
+        min_peers: int = 2,
+    ) -> Dict[str, Any]:
+        """Verify whether a theme/micro-sector has >= min_peers leaders (RS >= min_rs, above 200 DMA, liquid)."""
+        qualifying: List[str] = []
+        for c in constituents or []:
+            rs = float(c.get("rs_rating", 0.0) or 0.0)
+            above_200 = bool(c.get("above_200dma", False))
+            turnover_cr = float(c.get("avg_turnover_cr", 0.0) or 0.0)
+            mcap_cr = float(c.get("mcap_cr", 0.0) or 0.0)
+            if rs >= min_rs and above_200 and turnover_cr >= 10.0 and mcap_cr > 500.0:
+                qualifying.append(str(c.get("symbol", "")).upper())
+        confirmed = len(qualifying) >= min_peers
+        return {
+            "theme_cluster_confirmed": confirmed,
+            "qualifying_leader_count": len(qualifying),
+            "qualifying_symbols": qualifying,
+            "min_peers_required": min_peers,
+            "min_rs_required": min_rs,
+            "status": "CLUSTER_CONFIRMED" if confirmed else "ISOLATED_OUTLIER_CAUTION",
         }

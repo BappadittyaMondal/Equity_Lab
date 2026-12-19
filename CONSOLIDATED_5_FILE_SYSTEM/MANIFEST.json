@@ -3,17 +3,17 @@
         "PROJECT_VERSION": "0.0.0",
         "BUNDLE_VERSION": "2.0",
         "SCHEMA_VERSION": "1.0",
-        "GIT_COMMIT_SOURCE": "8907115",
-        "GIT_COMMIT": "8907115",
-        "GENERATED_AT": "2026-12-16T10:51:22.826259+00:00",
+        "GIT_COMMIT_SOURCE": "65f83c5",
+        "GIT_COMMIT": "65f83c5",
+        "GENERATED_AT": "2026-12-19T14:03:26.445631+00:00",
         "GENERATOR_VERSION": "2.0",
-        "SOURCE_HASH": "bb00d6796b8c81b139f78c72a932236adf0cb7f84570433848754c6ce27c075d"
+        "SOURCE_HASH": "81a276ba1c70d1f383e20ae30d53d5ffc96ecb9a165ae3fb1c9eee5903578ad5"
     },
     "bundle_files": {
         "01_Master_System_Core_Instructions_Architecture.md": {
             "sources_count": 8,
             "output_bytes": 163443,
-            "sha256": "44d925fcf0eb71faaad1c060f9f0aa5842cfa5ec200e2b6ebad8683ef9803b09",
+            "sha256": "fb71ea985390e959f4ea08a296f831b1bf0d7b63076b69674a70faeb05535a2c",
             "embedded_sources": [
                 {
                     "position": 1,
@@ -76,7 +76,7 @@
         "02_Master_Engine_Contracts_Schemas_Registries.md": {
             "sources_count": 18,
             "output_bytes": 263685,
-            "sha256": "fde7dcd8d2418072f91cb61028f5709fa7de613c745c4551a68a9872745bcc2a",
+            "sha256": "a13913bdbd63d5750f32cb91bf29c0f283b46773b4f2ce79d9bc4c3c9b01327c",
             "embedded_sources": [
                 {
                     "position": 1,
@@ -209,7 +209,7 @@
         "03_Master_Skill_Library.md": {
             "sources_count": 21,
             "output_bytes": 633475,
-            "sha256": "a17a037bfd17c5095e95698fb0a95a011f1c6e55b2387526c27b9d08037751bb",
+            "sha256": "6a6a857351c157078955931f48dccea92b2514c2f1985ba963b5a845554ccaff",
             "embedded_sources": [
                 {
                     "position": 1,
@@ -363,7 +363,7 @@
         "04_Master_Knowledge_Base_Vol_1_Fundamentals_Valuation_Governance.md": {
             "sources_count": 24,
             "output_bytes": 167532,
-            "sha256": "26f57f5429e019ed1b7a69e18928774a27c083499e3b62321eb86042f2b10e35",
+            "sha256": "f7e527880e52975ff54233ccb7857c7a94d4d166e332b9c8a748071754809b80",
             "embedded_sources": [
                 {
                     "position": 1,
@@ -538,7 +538,7 @@
         "05_Master_Knowledge_Base_Vol_2_Sectors_Frameworks_Screening.md": {
             "sources_count": 27,
             "output_bytes": 219818,
-            "sha256": "2840b7f45be9bd019841d5ccb5b885f4c5c4db7666a153e17b9c9413d9c4f121",
+            "sha256": "486dc101109826804ba15392d5621fd01d4fb21885ea9159176951deb596fd6c",
             "embedded_sources": [
                 {
                     "position": 1,
@@ -736,29 +736,29 @@
         {
             "filename": "01_Master_System_Core_Instructions_Architecture.md",
             "bytes": 163443,
-            "sha256": "44d925fcf0eb71faaad1c060f9f0aa5842cfa5ec200e2b6ebad8683ef9803b09"
+            "sha256": "fb71ea985390e959f4ea08a296f831b1bf0d7b63076b69674a70faeb05535a2c"
         },
         {
             "filename": "02_Master_Engine_Contracts_Schemas_Registries.md",
             "bytes": 263685,
-            "sha256": "fde7dcd8d2418072f91cb61028f5709fa7de613c745c4551a68a9872745bcc2a"
+            "sha256": "a13913bdbd63d5750f32cb91bf29c0f283b46773b4f2ce79d9bc4c3c9b01327c"
         },
         {
             "filename": "03_Master_Skill_Library.md",
             "bytes": 633475,
-            "sha256": "a17a037bfd17c5095e95698fb0a95a011f1c6e55b2387526c27b9d08037751bb"
+            "sha256": "6a6a857351c157078955931f48dccea92b2514c2f1985ba963b5a845554ccaff"
         },
         {
             "filename": "04_Master_Knowledge_Base_Vol_1_Fundamentals_Valuation_Governance.md",
             "bytes": 167532,
-            "sha256": "26f57f5429e019ed1b7a69e18928774a27c083499e3b62321eb86042f2b10e35"
+            "sha256": "f7e527880e52975ff54233ccb7857c7a94d4d166e332b9c8a748071754809b80"
         },
         {
             "filename": "05_Master_Knowledge_Base_Vol_2_Sectors_Frameworks_Screening.md",
             "bytes": 219818,
-            "sha256": "2840b7f45be9bd019841d5ccb5b885f4c5c4db7666a153e17b9c9413d9c4f121"
+            "sha256": "486dc101109826804ba15392d5621fd01d4fb21885ea9159176951deb596fd6c"
         }
     ],
-    "GIT_COMMIT_SOURCE": "8907115",
-    "GIT_COMMIT": "8907115"
+    "GIT_COMMIT_SOURCE": "65f83c5",
+    "GIT_COMMIT": "65f83c5"
 }

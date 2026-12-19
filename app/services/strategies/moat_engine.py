@@ -18,7 +18,8 @@ from app.services.market_data import normalize_symbol, create_meta_header
 def evaluate_moat_score(
     symbol: str,
     inputs: Optional[Dict[str, int]] = None,
-    as_of: Optional[datetime] = None
+    as_of: Optional[datetime] = None,
+    chokepoint_inputs: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     """Evaluate multidimensional Moat Score (0-100) and Trajectory."""
     norm_symbol = normalize_symbol(symbol)
@@ -107,6 +108,15 @@ def evaluate_moat_score(
         f"Cost Advantage: {ratings['cost_advantage']}/5 | Network Effects: {ratings['network_effects']}/5",
     ]
 
+    cp_cfg = chokepoint_inputs if chokepoint_inputs is not None else {}
+    chokepoint_reality = evaluate_chokepoint_and_capacity_reality(
+        is_midstream_chokepoint=bool(cp_cfg.get("is_midstream_chokepoint", False)),
+        has_standard_lockin=bool(cp_cfg.get("has_standard_lockin", False)),
+        phase1_capacity_tpa=cp_cfg.get("phase1_capacity_tpa"),
+        domestic_demand_tpa=cp_cfg.get("domestic_demand_tpa"),
+        cost_gap_vs_import_pct=cp_cfg.get("cost_gap_vs_import_pct"),
+    )
+
     return {
         "symbol": norm_symbol,
         "executed_at": datetime.now().isoformat(),
@@ -114,6 +124,44 @@ def evaluate_moat_score(
         "moat_classification": moat_class,
         "moat_trajectory": trajectory,
         "dimensions": ratings,
+        "chokepoint_capacity_reality": chokepoint_reality,
         "evidence": evidence,
         "meta": create_meta_header(source="Competitive Advantage Engine (E7)")
+    }
+
+
+def evaluate_chokepoint_and_capacity_reality(
+    is_midstream_chokepoint: bool = False,
+    has_standard_lockin: bool = False,
+    phase1_capacity_tpa: Optional[float] = None,
+    domestic_demand_tpa: Optional[float] = None,
+    cost_gap_vs_import_pct: Optional[float] = None,
+) -> Dict[str, Any]:
+    """Additive Phase 231 advisory check: midstream bottleneck/lock-in quality vs early-stage import-substitution capacity reality."""
+    chokepoint_bonus = 0.0
+    if is_midstream_chokepoint:
+        chokepoint_bonus += 5.0
+    if has_standard_lockin:
+        chokepoint_bonus += 5.0
+
+    coverage_ratio_pct = None
+    catalyst_flag = "NOT_EVALUATED"
+    if phase1_capacity_tpa is not None and domestic_demand_tpa is not None and domestic_demand_tpa > 0:
+        coverage_ratio_pct = round((float(phase1_capacity_tpa) / float(domestic_demand_tpa)) * 100.0, 2)
+        if coverage_ratio_pct < 15.0 or (cost_gap_vs_import_pct is not None and cost_gap_vs_import_pct >= 20.0):
+            catalyst_flag = "EARLY_PHASE_HEADLINE_CAUTION"
+        elif coverage_ratio_pct >= 40.0 and (cost_gap_vs_import_pct is None or cost_gap_vs_import_pct <= 10.0):
+            catalyst_flag = "SCALED_IMPORT_SUBSTITUTION"
+        else:
+            catalyst_flag = "TRANSITIONAL_RAMP"
+
+    return {
+        "is_midstream_chokepoint": bool(is_midstream_chokepoint),
+        "has_standard_lockin": bool(has_standard_lockin),
+        "advisory_moat_bonus": chokepoint_bonus,
+        "phase1_capacity_tpa": phase1_capacity_tpa,
+        "domestic_demand_tpa": domestic_demand_tpa,
+        "demand_coverage_pct": coverage_ratio_pct,
+        "cost_gap_vs_import_pct": cost_gap_vs_import_pct,
+        "catalyst_reality_flag": catalyst_flag,
     }

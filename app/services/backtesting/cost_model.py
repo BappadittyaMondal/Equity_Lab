@@ -1,13 +1,13 @@
 """Indian Equity Transaction Cost Model — Phase 169 (P3).
 
 Computes realistic all-in round-trip transaction cost for Indian listed equity
-based on SEBI/exchange charge schedule as of FY2024-25.
+based on statutory Indian equity delivery charge schedule (verified Dec 2026).
 
 Rates are stored in config (with as_of date) and must be reviewed after each
 Union Budget or SEBI/exchange circular.
 
 Cost components (delivery equity):
-  STT:           0.1% on sell side only (Section 111A)
+  STT:           0.1% on buy AND 0.1% on sell (0.2% round-trip total)
   Exchange levy: 0.00345% (NSE) per side  [verify per exchange circular]
   SEBI fees:     0.0001% per side
   Stamp duty:    0.015% on buy side only
@@ -15,7 +15,11 @@ Cost components (delivery equity):
   DP charge:     ~₹15.93 per scrip per sell (flat, CDSL/NSDL)
   Brokerage:     variable; modelled as flat 0.10% or ₹20/order cap (discount broker)
 
-Note: Intraday/F&O rates differ — a separate IntraداyCostModel can be added.
+Capital gains tax constants (Union Budget July 2024 onwards):
+  STCG (Sec 111A, <12M): 20.0%
+  LTCG (Sec 112A, >=12M): 12.5% above ₹1,25,000/FY exemption
+
+Note: Intraday/F&O rates differ — a separate IntradayCostModel can be added.
 This project is NOT for live trading; cost model is for research/backtest accuracy only.
 """
 
@@ -26,20 +30,27 @@ from typing import Optional
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# Charge schedule (FY2024-25 Indian equity delivery — review after each Budget)
+# Charge schedule (Indian equity delivery — verified 2026-12-19)
 # ─────────────────────────────────────────────────────────────────────────────
 
-COST_SCHEDULE_AS_OF = "2024-04-01"
+COST_SCHEDULE_AS_OF = "2026-12-19"
 COST_SCHEDULE_REVIEW_REMINDER = "Review after Union Budget / SEBI/exchange circulars"
 
 # Percentages expressed as decimals (0.001 = 0.1%)
-_STT_SELL_RATE          = 0.001      # 0.1% on sell turnover
+_STT_BUY_RATE           = 0.001      # 0.1% on delivery buy turnover
+_STT_SELL_RATE          = 0.001      # 0.1% on delivery sell turnover
+_STT_INTRADAY_SELL_RATE = 0.00025    # 0.025% on intraday sell side only
 _EXCHANGE_LEVY_PER_SIDE = 0.0000345  # 0.00345% NSE transaction charge per side
 _SEBI_FEE_PER_SIDE      = 0.000001   # 0.0001% per side
 _STAMP_DUTY_BUY_RATE    = 0.00015    # 0.015% on buy side only
 _GST_RATE               = 0.18       # 18% on brokerage + exchange levy + SEBI fee
 _BROKERAGE_RATE         = 0.001      # 0.1% per side (discount broker flat cap model)
 _DP_CHARGE_PER_SELL     = 15.93      # ₹15.93 flat per scrip on sell side (CDSL)
+
+# Post-July 2024 Union Budget equity capital gains tax constants
+STCG_RATE_EQ            = 0.20       # Section 111A (<12M holding)
+LTCG_RATE_EQ            = 0.125      # Section 112A (>=12M holding)
+LTCG_EXEMPTION_INR      = 125_000.0  # Annual LTCG exemption threshold
 
 
 @dataclass
@@ -115,14 +126,14 @@ class CostModel:
         bd.exchange_levy_buy  = tv * _EXCHANGE_LEVY_PER_SIDE
         bd.sebi_fee_buy       = tv * _SEBI_FEE_PER_SIDE
         bd.stamp_duty_buy     = tv * _STAMP_DUTY_BUY_RATE   # buy only
-        bd.stt_buy            = 0.0                          # STT on delivery buy = 0 (abolished Apr 2023)
+        bd.stt_buy            = tv * _STT_BUY_RATE if spec.is_delivery else 0.0  # 0.1% delivery buy; 0% intraday
         bd.gst_buy            = (bd.brokerage_buy + bd.exchange_levy_buy + bd.sebi_fee_buy) * _GST_RATE
 
         # ── Sell side (assume sell at same trade value; approx for backtest) ──
         bd.brokerage_sell     = tv * br
         bd.exchange_levy_sell = tv * _EXCHANGE_LEVY_PER_SIDE
         bd.sebi_fee_sell      = tv * _SEBI_FEE_PER_SIDE
-        bd.stt_sell           = tv * _STT_SELL_RATE          # 0.1% sell only
+        bd.stt_sell           = tv * (_STT_SELL_RATE if spec.is_delivery else _STT_INTRADAY_SELL_RATE)
         bd.gst_sell           = (bd.brokerage_sell + bd.exchange_levy_sell + bd.sebi_fee_sell) * _GST_RATE
         bd.dp_charge_sell     = _DP_CHARGE_PER_SELL if spec.apply_dp_charge else 0.0
 
@@ -161,6 +172,41 @@ class CostModel:
         Use cost_pct() for position-size-aware computation.
         """
         return CostModel().cost_pct(trade_value=trade_value, brokerage_rate=brokerage_rate)
+
+    @staticmethod
+    def net_cagr_after_churn_and_tax(
+        gross_cagr_pct: float,
+        turns_per_yr: float,
+        trade_value: float = 100_000.0,
+        brokerage_rate: float = _BROKERAGE_RATE,
+        extra_impact_pct: float = 0.0,
+        is_short_term: bool = True,
+        stcg_rate: float = STCG_RATE_EQ,
+        ltcg_rate: float = LTCG_RATE_EQ,
+    ) -> dict:
+        """Estimate annual net return after Indian transaction costs, churn, and capital gains tax.
+
+        Reuses CostModel.cost_pct() so statutory STT (0.1% buy + 0.1% sell on delivery),
+        stamp duty, exchange/SEBI fees, GST, brokerage, and DP charge stay single-sourced.
+        """
+        turns = max(0.0, float(turns_per_yr))
+        rt_cost_pct = CostModel().cost_pct(trade_value=trade_value, brokerage_rate=brokerage_rate) + max(0.0, float(extra_impact_pct))
+        annual_friction_drag_pct = rt_cost_pct * turns
+        pre_tax_net_pct = float(gross_cagr_pct) - annual_friction_drag_pct
+        tax_rate = float(stcg_rate) if is_short_term else float(ltcg_rate)
+        tax_drag_pct = pre_tax_net_pct * tax_rate if pre_tax_net_pct > 0.0 else 0.0
+        post_tax_net_pct = pre_tax_net_pct - tax_drag_pct
+        return {
+            "gross_cagr_pct": round(float(gross_cagr_pct), 2),
+            "turns_per_yr": round(turns, 2),
+            "round_trip_cost_pct": round(rt_cost_pct, 4),
+            "annual_friction_drag_pct": round(annual_friction_drag_pct, 2),
+            "pre_tax_net_pct": round(pre_tax_net_pct, 2),
+            "tax_rate_applied": round(tax_rate, 4),
+            "tax_drag_pct": round(tax_drag_pct, 2),
+            "post_tax_net_pct": round(post_tax_net_pct, 2),
+            "high_churn_warning": turns > 24.0,
+        }
 
     @property
     def schedule_as_of(self) -> str:

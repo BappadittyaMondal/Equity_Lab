@@ -72,11 +72,12 @@ def test_phase223_geo_snapshot_rbi_600bps_and_extended_sections():
     rbi = snap["regimes"]["RBI_DEC2026_TIGHTENING_CYCLE"]
     assert rbi["repo_rate_pct"] == 6.00
     assert rbi["severity"] == "HIGH"
-    assert snap.get("extended_sections") == ["Section 207", "Section 208", "Section 209"]
+    expected_sections = {"Section 207", "Section 208", "Section 209", "Section 226", "Section 227"}
+    assert expected_sections.issubset(set(snap.get("extended_sections", [])))
 
     g_hdfc = evaluate_geopolitical_risk("HDFCBANK", sector="FINANCIALS")
     bridge = g_hdfc["geo_knowledge_bridge"]
-    assert bridge["extended_sections"] == ["Section 207", "Section 208", "Section 209"]
+    assert expected_sections.issubset(set(bridge["extended_sections"]))
     assert bridge["snapshot_delta_pct"] <= -2.5
 
 

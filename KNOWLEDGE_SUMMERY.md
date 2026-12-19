@@ -2257,3 +2257,116 @@ Audited across 5 systemic layers: (1) Superstar Equity Mindsets, (2) Algorithmic
    - **No End-to-End Full YouTube Channel Transcript Crawler (`BIG ARCHITECTURE GAP`):** `Equity_Lab` is single-video only (`title=None, channel=None` in transcript cache); `Geo`'s `CheckpointedYouTubeChannelIngestor` requires `YOUTUBE_API_KEY` and stops at `/v3/playlists` headers (`youtube_channel_ingestor.py:185`), never crawling channel `/uploads` videos + transcripts natively.
    - **Missing Portfolio Utility & Nominal-GDP `12%` Floor (`MEDIUM GAP`):** `custom_screener.py:80–91` maps `5Y/7Y/10Y` CAGR aliases silently onto `3Y` fields (`sales_growth_3yr`), and `portfolio_construction.py` omits `Weight% * Expected Upside%` portfolio contribution checks & `12%` Nominal-GDP hurdle / `25–74.9%` promoter sweet-spot bounds.
    - **Hindi Political/Communal Scapegoat & CPSE Distortion (`SMALL TARGETED GAP`):** `JAbQhbb24f0` passed `Geo` at `100% PRAMĀṆIKA` (`[STATUTORY_CEILING_VERIFIED_850]`) and `Equity_Lab` at `Grade B (0.45, ideo=False)` despite `[06:34]` `"कांग्रेस/आप भिखारी... मुसलमानों"` blame & `[10:12]` `"20/21 closed/loss"` inversion (`11/21` actually profitable).
+
+
+---
+
+## Section 32: Batch 10 — 15-Video Multi-Domain DNA/RNA Synthesis, Dec 2026 Live Verification & Quantitative Micro-Signal Extraction (`2026-12-19 16:35 IST`)
+
+> **Scope & Epistemic Hygiene:** All `15` videos (`10` unique channels, `98%–100%` transcript coverage across `~617K` chars) read end-to-end. Zero code modified. Every claim is timestamp-anchored, separated into **VERIFIED REALITY** vs **BIAS / ERROR / AGENDA**, and cross-checked against live Screener/Yahoo data (`2026-12-19 16:31 IST`) and web verification.
+
+### 32.1 Channel & Video Integrity Matrix (All 15 Videos)
+
+| # | Video ID | Channel (Speaker) | Date / Dur | Primary DNA / Pattern | Quant Signal | Agenda / Risk Tier |
+| :-: | :--- | :--- | :--- | :--- | :-: | :--- |
+| 1 | `riXxf0__314` | The Alternate Media (Aditya Satsangi) | `2026-12-19` / `54m` | Rothschild/Fed conspiracy, apocalyptic reset, anti-Abrahamic/anti-Pak/BD slurs | `0 / 10` | **QUARANTINE (`0.0`)** — UPI/PayPal/Gurukul funnel; `50%` CRR, `$85T` trade, Buffett "died", Crimea `2015` errors |
+| 2 | `dGdo9qCWMdw` | Trading & Investing 1M+ (Vivek Bajaj × Tushar Khurana) | `2026-12-18` / `103m` *(manual hi summary)* | Deep-value patience, foreign parent deck arbitrage, structural change | `7.5 / 10` | **LOW-MOD** — StockEdge `STOXMAS`/mentorship promo; 4 real Indian case studies |
+| 3 | `Cjmnf6pyyFM` | Good 2 Great (Rahul Jain × Bhuvan Gupta) | `2026-09-06` / `56m` | `4–5` concentrated stocks, `ROE>20%`, `ROIC ex-cash`, `G-Sec` yield framing | `6.0 / 10` | **MODERATE** — SEBI RA lead-gen; unit-mismatch `P/E<ROE`, TCS/INFY mcap error, skips CFO/pledge |
+| 4 | `qx6BQ2m_azY` | Moneytalks by Groww (Basant Baheti) | `2026-05-01` / `26m` | Market lore, seasonality (`Jan/Mar/Diwali`), `Fri/Mon 3:15 PM`, `80%` psych | `4.0 / 10` | **MOD-HIGH** — Broker funnel; `n=5` recency bias, disposition effect (`Bharati Shipyard ₹300→₹0`), unadjusted prices |
+| 5 | `IOBoaM71MUA` | Booming Bulls (Anish Singh Thakur) | `2026-09-25` / `26m` | Gold SMC liquidity sweeps (`PDH/PDL`, `CDH/CDL`, `15m OB/5m FVG`), ATR exhaustion | `3.5 / 10` | **HIGH (REGULATORY)** — Gates Zoom behind **FEMA-non-compliant** `Zuperior`/`Exness` referrals; BSL/SSL swap |
+| 6 | `pcq6tj7FZv8` | Financially Free™ (Harsh Singh) | `2025-10-30` / `37m` | IPO VCP + `21 EMA` `2`-red-close trail, `ESM-2`, `ROC(18M/20M)`, `NIFTY/GOLD` | `6.5 / 10` | **HIGH FUNNEL** — Webinar scarcity; unverified "double in 6M" (no starting capital); ignores `48×` churn STT/STCG drag |
+| 7 | `8Eu1V7bGj7c` | Financially Free™ (Shubham) | `2025-07-15` / `28m` | 2nd-order ancillaries, IDDM sole-vendor policy, margin-mix shift, channel stuffing | `5.0 / 10` | **HIGH FUNNEL** — Paid-community cliffhanger; HPL `₹4,500` error; hindsight bias (`RMC` missed) |
+| 8 | `wC5dY7leuw4` | Vijay Thakkar × Himanshu Sharma (CMT, CFTe, MSTA) | `2026-10-31` / `87m` | **`RS→Earnings→Theme`**, 5 entries, `Squat vs False-BO`, `0.25%` choppy risk, hybrid SL | **`9.0 / 10`** | **LOW (BENCHMARK)** — Clean CMT rigor; verify Sterlite `+1,900%`/`₹50k Cr` & PCJ units |
+| 9 | `MytrwMIFwDM` | Vijay Thakkar | `2026-07-08` / `15m` | Dual `20 SMA` fast regime + Weekly→Daily `2–5D` BO + sector ETFs | `4.5 / 10` | **LOW-MOD** — Definedge/Angel One/RA links; incomplete (no sizing/stats); ASR `₹196`/`₹17176` |
+| 10 | `UeSPMCUjw2E` | Vijay Thakkar × Rajarshi Shome (EP-75) | `2026-11-28` / `171m` | Forward sales dial (`<15%` reject), concall adjectives, timeline pull-in, `H1/H2`, interview drift, `50`-stock basket | `7.0 / 10` | **MOD-HIGH BLIND SPOT** — Explicitly ignores BS/CFO/governance; `50`-stock rule vs `70–80% PB Fintech` contradiction |
+| 11 | `EfYgOaQKO4w` | Equitymaster (Short) | `2026-08-15` / `2.9m` | Graham simplicity: microcap rank `751–1250`, `P/B 0.3–0.8` + `D/E < 1`, `30` stocks | `5.0 / 10` | **MODERATE** — Lead-gen; caption says `2013–2015` (meant `2025`, `12 yrs`); zero slippage/survivorship disclosure |
+| 12 | `wGP1G3wgAGg` | Sanket Thakar, CMT | `2026-02-24` / `11m` | Volume Footprint (`Bid/Ask Delta`, `VAH/VAL/POC`), red-candle `+Delta` absorption | `7.0 / 10` | **LOW-MOD** — Upsurge course promo; genuine orderflow confirmation concept |
+| 13 | `aVfyeCye34E` | CNBC-TV18 (Raamdeo Agrawal, 31st Study) | `2026-12-10` / `18m` | Mean reversion (`25Y`, `1,650+` firms); Buy **Cement/IT/Pvt Banks/FMCG**, Warn **Defense** | **`8.5 / 10`** | **LOW (INSTITUTIONAL)** — Motilal Oswal brand; solid empirical study (`₹122T` wealth 2021–26) |
+| 14 | `ZH46qgQf8Qo` | 7pm Audiobook (*Art of Manipulation*, Sparkman 1978) | `2025-06-09` / `60m` | 15 persuasion/dark-psych tactics mapped to concall spin, finfluencers & crowd mania | `6.0 / 10` *(defensive)* | **AI-SLOP PACKAGING** — Real 1978 book, **leaked LLM prompt at `[09:46]`**, title flip (`Ingratitude→Gratitude`), abuser example |
+| 15 | `DzC3I7YhxP0` | Kotak Mutual Fund (Nilesh Shah — 2027 Outlook) | `2026-12-16` / `30m` | Macro `2027`: `RBI +50 bps`, El Niño, AI debt-funded CapEx (`"ghoda aur ghas"`), gold/silver drop, `NIFTY EPS 1250/1400/1600` | **`8.0 / 10`** | **MODERATE (AMC PITCH)** — Pushes own SIF (`₹5,000 Cr`), AIF, GIFT City funds, REIT/InvIT |
+
+### 32.2 Live Verified Facts & Indian Stock Snapshot (`2026-12-19 16:31 IST`)
+
+- **Macro Cross-Verification (Web):** **RBI Repo Rate = `6.00%`** (`+50 bps` hike Dec 2–4, 2026, calibrated tightening; minutes Dec 18); **Nifty 50 P/E ≈ `20.96x`** (below `26,600` wall); **Gold Spot ≈ `$3,635–$3,654/oz`** (off Jan 2026 `~$5,600` peak; silver `-40%` to `-64%`); **Brent Crude ≈ `$90.00–$90.48/bbl`** (above our older Dec 15 snapshot's `$84.5/bbl`!); Marathon Fusion/GNT transmutation headlines are *experimental* only (zero spot supply impact).
+- **Corporate Claim Verification:** `JTEKT India` `₹182–183 Cr` Brazil export order (**REAL**, announced late 2023, ramping 2026); `Tata Tech` + `Honda` end-to-end vehicle program (**REAL**); `Nelco` `$20M` (`~₹191 Cr`) US Lunar Holdco/Elveo D2D + OneWeb (**REAL**, target ~2028); Motilal 31st Study (`₹122T`, `Bharti Airtel` biggest, `GE Vernova T&D` fastest, `CG Power` most consistent, `BEL` best all-round — **REAL**).
+- **Live Stock Verification (`Screener.in` + `yfinance`, `2026-12-19 16:31 IST`):**
+  - **`TCS`:** `₹2,540`, `P/E 16.8x`, `ROCE 63.0%`, `ROE 51.8%`, `QSales +11.2%`, `QPAT +14.9%`, `CFO ₹52,094 Cr`, `D/E 0.10`, `RSI 49.8`, `+16.7% 3M` — validates IT mean-reversion value.
+  - **`HDFCBANK`:** `₹876.45`, `P/E 16.9x`, `BV ₹391` (`2.24x P/B`), `QSales +9.4%`, `QPAT +5.8%`, `RSI 66.3`, `+21.5% 3M` — post-trough recovery.
+  - **`TATATECH`:** `₹676.45`, `P/E 41.8x`, `ROCE 20.9%`, `CFO ₹776 Cr` (`1.38× PAT`), `QSales +28.4%`, `QPAT +3.0%`, `D/E 0.29`, `RSI 41.9`, `-11.2% 6M` — real order-book acceleration vs margin lag.
+  - **`JTEKTINDIA`:** `₹110.52` (52W low `₹108.85`), `P/E 39.1x`, `ROCE 15.9%`, `D/E 0.09`, `CFO/PAT 1.06×`, `QSales +2.3%`, `QPAT 0.0%`, `RSI 33.0`, `-17.3% 6M` — patience thesis visible in flat earnings.
+  - **`IDEAFORGE`:** `₹862.30`, **`P/E 144x`**, `ROCE -2.81%`, **`CFO -₹63 Cr`**, `QSales +124%`, `QPAT +132.9%`, `D/E 0.01`, `RSI 57.6`, `+27.8% 1M` — high execution rebound, extreme valuation/FCF risk.
+  - **`NELCO`:** `₹690.60`, **`P/E 259x`**, `ROCE 7.21%`, `ROE 0.46%`, **`D/E 1.88x`**, `PAT ₹4 Cr`, `QSales +5.1%`, `RSI 30.8`, `-26.4% 3M` — binary regulatory option pricing.
+  - **`BAJFINANCE`:** `₹1,088`, `P/E 31.6x`, `QSales +22.8%`, `QPAT +28.7%`, `RSI 53.0` (`1` of `108` firms sustaining `≥20%` EPS CAGR 2013–2025).
+  - **`BOSCHLTD`:** `₹59,100` (52W high, `RSI 81.5`, `+51.6% 6M`); **`MARICO`:** `₹972` (52W high, `RSI 65.9`); **`NESTLEIND`:** `₹1,318.1` (`RSI 55.9`); **`LUPIN`:** `₹2,285` (`RSI 74.1`); **`STAR`:** `₹955.2` (`RSI 41.9`); **`INFY`:** `₹1,098.9` (`RSI 40.1`); **`RELIANCE`:** `₹1,246` (`RSI 33.4`, `-8.6% 1M`). *(Note: Screener returned HTTP 429 on the tail 7 tickers; Yahoo technicals verified live.)*
+
+### 32.3 High-Value New Micro-Signals Extracted (Zero Overlap with Phases 1–230)
+1. **`RS → Earnings → Theme-Cluster` Gate (`#08`):** Require `RS≥80 + >200 EMA + 30D TO≥₹10Cr + MCap>₹500Cr + P>₹10` AND `≥2–3` peers in same micro-theme to drop isolated false leaders.
+2. **`Squat vs. False-Breakout` Top Ratio + Ticker Pullback Personality Router (`#08`):** Rolling 20D false-breakouts below base low warn of market tops; habitual `-20%` shakeout stocks route to Shakeout/Pullback entries instead of Breakouts.
+3. **Volume Footprint / Intra-Candle Delta Divergence (`#12`):** `Red Candle + Positive Delta` (absorption) vs `Breakout + Weak Delta` (trap), plus `VAH/VAL/POC` concentration.
+4. **Churn/STT/Impact-Cost Expectancy Penalty (`#06`):** `48×/yr` turnover at `0.4–0.6%` round-trip friction destroys `19–29%` CAGR *before* `20%` STCG tax.
+5. **Concall Adjective Drift, Target Timeline Pull-In & Interview-vs-Concall Divergence (`#10`):** `"tepid/dull"` vs `"robust/amazing"`, dissatisfied-at-30% cues, unchanged target pulled earlier = stealth raise, TV/interview guidance cut outside concalls (`V2 Retail`).
+6. **Foreign MNC Parent Investor-Deck Arbitrage (`#02`) & Regulatory Cap-Doubling Catalyst (`#08`):** Read foreign parent deck (`JTEKT Corp`) when Indian subsidiary hides capex; track FSSAI/BIS cap expansions (`Manorama 5%→10%`).
+7. **21 EMA `2`-Consecutive-Red-Close Trail, `ESM-2` Unlock Catalyst, `ROC(18M/20M)` & `NIFTY/GOLDBEES` Ratio (`#06`)** + **Daily ATR Exhaustion (`(CDH-CDL)/ATR ≥ 0.70–0.80`) & Round-Number SL Buffer (`#05`)**.
+8. **Mean-Reversion Extremes / Replacement-Cost Lens (`#13`) & AI Debt-Funded CapEx Cycle (`#15`):** Pair `E/P − G-Sec` (fixing `#03`'s `P/E < ROE` unit error) with sector `P/B` / `P/E` z-score, `EV/tonne` replacement cost, and **AI CapEx Funding Shift** (`FCF-funded → Debt-funded`).
+9. **AI-Scripted TTS Stage-Direction Leak Detector, FEMA Offshore Broker Quarantine & Sparkman Manipulation Taxonomy (`#14`, `#05`, `#01`):** Auto-quarantine leaked LLM cues (`"slow emotional build up with background tone"`), inverted titles, FEMA-illegal referral-gated offshore CFD pitches (`Exness`/`Zuperior`), and dark-psych hooks (`Intermittent Reinforcement`, `Yes-Set`, `Guernsey` persona, `Protest Too Much`).
+10. **Out-of-Sample Seasonality Test Items (`#04`):** Backtest `Jan/Mar/Diwali` monthly seasonality and `Fri 15:15 vs Mon 15:15` close differential over 15–20 yrs NSE net of taxes before ever trusting them.
+
+
+---
+
+## 33. Batch 11 Multi-Video & Channel DNA Knowledge Ingestion (`6` Unique Videos + `2` Channels / `6` Sampled Transcripts — `2026-12-19`)
+
+> **Scope & Coverage:** `6` unique standalone videos (`yT283R53geM` submitted twice, deduplicated) + `2` full channel audits (`@sharadkohliofficial` `30`-video listing + `3` transcripts; `@UmarPunjabi-v8m` `30`-video listing + `3` transcripts) = **`12` full transcripts read end-to-end (`98.6%–100.0%` coverage, `~230K` chars)**. **Read-only code audit; ZERO code modified.**
+
+### 33.1 Source-by-Source Signal, Bias & Verification Matrix
+1. **`KdzyM2xWpmU` — *Coffee With Sumeet Jain* (`CWSJ-3974`, `2026-12-17`, `204K` views) — `RBI's 5 SECRET ORDERS IN 48 HOURS`:**
+   - **Real Dec 2026 Events Buried Inside:** `RBI/2026-27/331` (Dec 15, 2026 FCNR(B) death-claim settlement keeping USD swap to maturity); RBI Business Correspondent (BC) overhaul (eff. Apr 1, 2027, 1-bank rule & no credit-risk guarantees); **Moody's GIFT City IFSC office** (announced Dec 16, 2026, ops Jan 1, 2027); SEBI Dec 16 EGR/bullion vaulting SOP (eff. Jan 7, 2027).
+   - **Severe Distortions / Bias:** Spun into "lockdown / preparing for war"; mangles SEBI vaulting SOP into *"SEBI built a foreign hedge fund banning gold export"*; frames routine G-sec switches as *"no money to pay old loans"*; minor error placing GIFT Nifty move in 2022 (actual July 2023). Strongly pro-Modi / economic-nationalist.
+2. **`yT283R53geM` — *Coffee With Sumeet Jain* (`CWSJ-3979`, `2026-12-19`, `30K` views, DUPLICATE URL) — `$49.6 Billion SUDDENLY Leaves India!`:**
+   - **Real Dec 2026 Events:** Nov 2026 **merchandise trade deficit = `$49.63B`** (imports `$91.71B`, exports `$42.08B`); RBI net short USD forward book **`$239.18B`** (Sep 2026, `$231.38B` Oct); **Repo `6.00%`** (`+50 bps`); RBI Dec 10, 2026 **Draft NBFC Acquisition Directions** (`26% → 25%`, PAC/look-through, continuous fit-and-proper).
+   - **AI-Brief Leak & Severe Errors:** Description leaks **4 stacked LLM A/B title drafts** (lines 10–13) and names accurate facts absent in speech (`Bain Capital`, `$49.63B`, `Press Note 3`). Spoken Hindi **mangles MUFG's `₹39,618 Cr` (`20%`) Shriram Finance stake as `"₹400 crore"` (`100×` error!)**, says **`"Tiger Capital"`** instead of `Bain Capital` (`Manappuram`), confuses merchandise trade deficit with sudden capital flight, annualizes 1 peak month to `$500–600B`, claims Samsung factory launched `Mi` and calls `J-35` `"JF35"`. **Explicit anti-Muslim slur (`[10:35]`) & partisan abuse (`"Rahul Gandagi"`).**
+3. **`Jab42QP8aT0` — *Coffee With Sumeet Jain* (`CWSJ-3977`, `2026-12-18`, `183K` views) — `72 Hours! Bharat Builds Rare Magnet Factory`:**
+   - **Real Dec 2026 Events:** **Midwest Energy (`MIDWESTLTD`)** inaugurated India's first commercial sintered NdFeB magnet plant (`₹250 Cr`, `500 TPA` Phase-1, Hyderabad, Dec 14, 2026; IREL feedstock + NFTDC tech; `₹7,280 Cr` govt scheme); **US Pentagon DFARS Jan 1, 2027** upstream magnet ban; **China Jan 10, 2027** export-control truce expiry.
+   - **Severe Distortions & Safety Red Flag:** `"72 hours"` plant miracle clickbait (contradicts self); claims Nehru passed **1962 Atomic Energy Act** *"to please China"* (historical falsehood — same year as Sino-Indian War; thorium security law); claims `"50% of Chinese companies closing"`; exaggerates Chiang Rai river-pollution talks as covert India-Thailand diversion pact; slurs (`"Ladu ji"`, `"Kanjerwal"`, `"cockroach"`, vulgar attack `[01:26]`); **EXPLICIT violence incitement `[21:07–21:14]` (`"आदिवासी आए या स्टूडेंट आए वो गोली मारो यार एक बार"`).** Real capacity caveat buried inside: `500–600 TPA` vs `8,000–10,000 TPA` demand, no commercial heavy rare earths (`Dy/Tb`), `+30–40%` cost vs China (`~200k TPA`).
+4. **`jVs9BMIWyn4` — *Craig Percoco* (`2026-08-23`, `1.11M` views) — `Master Price Action`:**
+   - **Signal:** Clean `BOS / ChoCH / 3-candle FVG (50% midpoint) / close-confirmed Break & Retest` state machine; `3R–4R` target framing; **sunk-cost fallacy** guard.
+   - **Flaws / Conflicts:** Trashes indicators while description link #2 sells `"ALL My Tools & Indicators"`; **zero backtest, win-rate, slippage, or fee realism** on `1m` NY-open entries; crypto/prop affiliates (`Tradeify` `CRAIG`, `Bybit`, `Blofin`).
+5. **`L4bvNbsfRMU` — *Ishkaran Singh Bhandari* feat. *Sharad Kohli* (`2026-12-18`, `74.5K` views) — `Global Emergency Alert!`:**
+   - **Real Dec 2026 Events Verified:** UK **"Be Ready"** (`>7M` Britons withdrew extra `£225M` cash), NZ **3-day stockpile + RBNZ dual-bank advice** amid AI cyberattacks, **Kotak Mahindra Bank** proactive mid-Dec cloud suspension (no data loss), **Texas Comptroller Don Huffines `$500M` physical gold buy**, **India–US interim deal** (`17%` tariff vs Vietnam `20%` / Bangladesh `18%`, ICE luxury auto cut, EVs excluded), **RBA `36t` gold sale (`A$7.2B`)**, **DXY `~106.3–106.6`**.
+   - **Reusable Macro Logic:** `Supply-shock vs demand-pull inflation` filter; `CBU vs CKD vs Component vs Localized` 4-tier tariff mapping; `EU CBAM / NTB` exporter margin haircut; `DXY` (`57.6% EUR`) dampening gold even during US fiscal alarms; Tier-1 luxury vs Tier-2/3 EMI-sensitive realty bifurcation.
+   - **Flaws / Bias:** Contradicts `50% USD crash` alarm with `DXY 106.6`; Fort Knox conspiracy tropes; unverified `"Shanghai zero-salary"` factory story; advises exporters to *"fiddle with cost sheet"*; pro-GoI / right-leaning tags (`hindu`, `BJP`).
+6. **`Eqs4Y5g23PM` — *Rishabh Bidhuri* (`2026-07-05`, `451K` views) — `John D. Rockefeller`:**
+   - **Signal (de-conspiracized):** **Midstream chokepoint > upstream gambling** (`refinery > driller`; `TSMC`, `ASML`, exchanges, specialty chem); **standard-setting & ecosystem lock-in** (`CUDA`, ERP, certified input stacks); commodity safety branding.
+   - **Major Errors / Sponsor Capture:** **FALSE** *"Rockefeller forced Britain to free India in 1947"* (died **1937**!); **FALSE** *"majority owner of Fed"*; distorted **Aramco**, **Flexner/AIIMS** (omits NZ £1M Colombo Plan), **Borlaug HYV** seeds (`Haber-Bosch` uses natural gas, not crude waste), *"ALL medicines are petroleum"*, *"Nvidia zero competition"*. Heavy **Tickertape (`RISHABH26`)** US-stock sponsor capture.
+7. **`@sharadkohliofficial` (Channel — `30` videos, avg `22K`, median `14K`, max `109K`; `3` transcripts read):**
+   - **DNA:** `19/30` (`63.3%`) Gold/Silver/Dollar/CB videos driving `73.5%` of views; top hooks = CB gold selling (`109k`), Peter Schiff (`77k`), **`"Baba Vanga 2027 Gold 25–40%"` (`60k`)**, AI bank run (`32k`).
+   - **Verified Macro Gems:** WGC **Iran `$5.8B` (`65t`) oil-for-gold bypass** (China `$370M`, Turkey `~75%`), **9M 2026 CB buying `675t`**, Turkey `83t` / Russia `72t` / Kaz `6t` / RBA `36t` selling, **live Gold-Silver ratio `~86.0` (`$3,677.9 / $42.75`)**.
+   - **Distortions / Regulatory Note:** **Misrepresents RBA `36t` gold sale as AUD-panic defense** (RBA actually rebalanced to a `10%` gold portfolio target!); arithmetic error on dubious `160×` COMEX paper multiplier (`5,172 × 160 = 827,520t ≠ 812,000t`); repetitive WW3 fear outro funneling WhatsApp **`9811930920` "Wealth X-ray"** lead-gen (verify SEBI RIA status before paid advisory).
+8. **`@UmarPunjabi-v8m` (Channel — `30` videos, avg `342K`, median `271K`, max `1.0M`; `3` transcripts read):**
+   - **DNA:** Evergreen tutorials (`46%` views) + Dubai/lifestyle/small-capital (`24%`) + prop firms (`18%`) + psychology (`12%`). Operating from Dubai (`Opulenza LLC`) targeting Indian residents (`+91` WhatsApp, `IST`, `Zepto/Blinkit`, `₹` examples).
+   - **Useful Beginner Signal:** Capital-source rubric (**`Risk × Peace of Mind × Repeatability`** — bans college fees / credit cards / loans); `5` trader personalities (`Gambler/Overthinker/Copy/Perfectionist/Hopper`, `90`-day single-strategy lock-in, `if-then` HTF/LTF protocol, separate copy account); clean TradingView setup (borderless rectangles, Fixed Range Volume Profile, no Gann/Elliott clutter).
+   - **CRITICAL Regulatory & Ethical Red Flags:** **7-layer monetization funnel** pushing **`fortressfx.com`** (unregulated offshore MT5 CFD/FX broker — **Indian FEMA/RBI/bank-freeze exposure!**), **`legionfunding.com`** (tells Gamblers to **"buy `$5k/$2k` instant flash accounts and try to blow as many as possible"**!), `tradefxbook.com`, paid cohorts, and **`.manus.space` self-hosted unverified VIP signal track records** (no SEBI RA/IA!). Models **`10%` risk per trade** in TV demo template (`[10:14]`); contradicts `30`-day title bait vs `1.5`-yr speech.
+
+### 33.2 Live Indian Macro & Stock Cross-Check (`2026-12-19 18:46 IST`, `Screener.in` + `yfinance`)
+- **Macro:** `DXY 106.29` | `USD/INR 92.31` | `GOLD $3,677.90/oz` | `SILVER $42.75/oz` (**GSR `86.03`**) | `BRENT $90.02/bbl` | `NIFTY 25,728.55` | **Repo `6.00%`**.
+- **Verified Deals vs Spoken Slips:** `MUFG → Shriram Finance`: **`20%`, `₹39,618 Cr`** (NOT `₹400 Cr`!); `Emirates NBD → RBL Bank`: **`60%`, `~₹26,000 Cr`** (completed Jun 2026); `Bain Capital → Manappuram`: **`₹4,385 Cr`, `18%`** joint promoter (NOT `"Tiger Capital"`!).
+- **Stocks:**
+  - `MIDWESTLTD`: `₹994.10` (`52W ₹860–₹1,859.9`, **`-46.5%` off high**), MCap `₹3,595 Cr`, `P/E 32.0`, `ROCE 15.8%`, `ROE 13.6%`, `6M -23.5%`.
+  - `KOTAKBANK`: `₹520.85` (`52W ₹344.9–₹537.1`), `P/E 24.4`, `ROE 11.4%`, `RSI 61.3`, `3M +25.1%`, `6M +29.5%` *(zero bank-run panic after mid-Dec cloud outage!)*.
+  - `HDFCBANK`: `₹876.45`, `P/E 16.9`, `ROE 13.6%`, `RSI 66.3`, `3M +22.9%`.
+  - `SHRIRAMFIN`: `₹889.00`, `P/E 16.5`, `ROE 16.4%`, `RSI 41.4`, `1M -8.7%`, `3M -10.0%`.
+  - `RBLBANK`: `₹418.25`, `P/E 53.9`, `ROE 5.43%`, `RSI 62.1`, `6M +13.6%`.
+  - `YESBANK`: `₹18.58`, `P/E 13.9`, `ROE 7.10%`, `RSI 61.0`, `6M -27.1%`.
+  - `MANAPPURAM`: `₹255.00`, `P/E 12.4`, `ROE 6.97%`, `RSI 34.7`, `3M -19.0%`, `6M -20.2%`.
+  - `SAMMAANCAP`: `₹127.03`, `P/E 167`, `ROE -3.21%`, `RSI 50.9`, `6M -27.2%`.
+  - `FEDERALBNK`: `₹343.00` (`RSI 42.8`, `1M -5.9%`) & `IIFL`: `₹523.15` (`RSI 34.5`, `1M -18.8%`) *(Screener HTTP 429; Yahoo technicals live)*.
+
+### 33.3 New `0-Hit` Micro-Signals Extracted (Distinct from Phases 1–230 & Batch 10)
+1. **AI-Briefed Improv Host / Description-vs-Spoken Divergence Detector + Primary-Circular Stripper (`CWSJ`):** Detect leaked A/B LLM titles in descriptions, auto-extract primary `RBI/SEBI/PIB/DFARS` citations, flag `>5×` spoken numeric distortion vs description/web (`₹400 Cr` vs `₹39,618 Cr`).
+2. **Expanded FEMA Offshore Broker / Prop-Firm / `.manus.space` Blacklist + Hate-Speech & Violence-Incitement Hard-Quarantine (`Umar Punjabi`, `CWSJ`, `Craig Percoco`).**
+3. **`CBU vs CKD vs Component vs Localized` Tariff Transmission + `CBAM/NTB` Haircut + `Supply-Shock vs Demand-Pull` Inflation Filter (`v03`).**
+4. **Bank Cyber-Outage Operational-vs-Solvency Materiality Shield (`KOTAKBANK`, UK/NZ cyber drills).**
+5. **Trade-Deficit vs Capital-Flight Disambiguator + RBI Net Short FX Forward Book (`$231–$239B`) + Gold-Silver Ratio (`86.03`).**
+6. **Chokepoint-vs-Commodity Moat & Ecosystem Lock-In + Phase-1 Capacity vs Total Demand / Cost-Gap Check (`Rockefeller`, `MIDWESTLTD`).**
+7. **Gold Central-Bank Seller-Intent Disaggregator (`rebalancing` RBA `36t` vs `distressed` Turkey `83t` / Russia `72t` vs `structural` China/Poland `675t`).**
+8. **Optional UX / Backtest Items:** Higher-TF `FVG 50%` / `BOS-ChoCH` helper (`v02`), `5`-trader personality diagnostic + capital-source safety rubric (`Umar Punjabi`), Gold Jan `15/20Y` seasonality backtest (`@sharadkohliofficial`).
